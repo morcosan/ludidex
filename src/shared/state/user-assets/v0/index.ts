@@ -2,9 +2,9 @@ import { z } from 'zod'
 import {
   GENSHIN_CHARACTER_IDS,
   GENSHIN_DOMAIN_IDS,
-  GENSHIN_ELEMENTS,
+  GENSHIN_ELEMENT_TYPES,
   GENSHIN_NATIONS,
-  GENSHIN_WEAPONS,
+  GENSHIN_WEAPON_TYPES,
   type GenshinNation,
 } from '../../../data'
 
@@ -33,11 +33,11 @@ const UserAssetsSchema_v0 = z.object({
     }),
     elements: z.object({
       hosts: HostsSchema_v0,
-      paths: z.record(z.enum(GENSHIN_ELEMENTS), PathsSchema_v0),
+      paths: z.record(z.enum(GENSHIN_ELEMENT_TYPES), PathsSchema_v0),
     }),
     weapons: z.object({
       hosts: HostsSchema_v0,
-      paths: z.record(z.enum(GENSHIN_WEAPONS), PathsSchema_v0),
+      paths: z.record(z.enum(GENSHIN_WEAPON_TYPES), PathsSchema_v0),
     }),
     nations: z.object({
       hosts: HostsSchema_v0,

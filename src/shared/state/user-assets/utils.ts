@@ -1,8 +1,8 @@
 import {
-  GENSHIN_ELEMENTS,
+  GENSHIN_ELEMENT_TYPES,
   GENSHIN_NATIONS,
-  GENSHIN_WEAPONS,
-  type GenshinElement,
+  GENSHIN_WEAPON_TYPES,
+  type GenshinElementType,
   type GenshinNation,
   type GenshinWeaponType,
 } from '../../data'
@@ -62,17 +62,17 @@ const getGameBackgrounds = (userAssets?: UserAssets | null): string[] => {
   return getNestedAssetSrcs(userAssets?.genshin?.game, 'backgrounds' satisfies UserAssetsGameKey, 'default')
 }
 
-const getElementIcons = (userAssets?: UserAssets | null): Record<GenshinElement, string[]> => {
+const getElementIcons = (userAssets?: UserAssets | null): Record<GenshinElementType, string[]> => {
   const group = userAssets?.genshin?.elements
   return Object.fromEntries(
-    GENSHIN_ELEMENTS.map((element) => [element, getAssetSrcs(group, element)]), //
-  ) as Record<GenshinElement, string[]>
+    GENSHIN_ELEMENT_TYPES.map((element) => [element, getAssetSrcs(group, element)]), //
+  ) as Record<GenshinElementType, string[]>
 }
 
 const getWeaponIcons = (userAssets?: UserAssets | null): Record<GenshinWeaponType, string[]> => {
   const group = userAssets?.genshin?.weapons
   return Object.fromEntries(
-    GENSHIN_WEAPONS.map((weapon) => [weapon, getAssetSrcs(group, weapon)]), //
+    GENSHIN_WEAPON_TYPES.map((weapon) => [weapon, getAssetSrcs(group, weapon)]), //
   ) as Record<GenshinWeaponType, string[]>
 }
 

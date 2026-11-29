@@ -33,6 +33,7 @@ export interface CardProps extends HtmlDataProps {
   linkType?: LinkType
   /** CSS class attribute for the wrapper element */
   className?: string
+  /** CSS class attributes for specific inner elements */
   classNames?: {
     surface?: string
     content?: string

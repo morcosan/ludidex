@@ -9,6 +9,7 @@ import {
   getTrialName,
   getTrialNames,
   type DomainType,
+  type GenshinElementType,
   type GenshinNation,
   type TrialState,
 } from '../../data'
@@ -36,13 +37,19 @@ export const TrialsModal = (props: TrialsModalProps) => {
   const { t } = useTranslation()
   const userTrials = useUserDataStore((state) => state.userData?.genshin?.teams?.[teamId]?.trials)
   const setGenshinTeam = useUserDataStore((state) => state.setGenshinTeam)
-  const [filters, setFilters] = useState<Filters>({ search: '', nations: [], trialStates: [], domainTypes: [] })
+  const [filters, setFilters] = useState<Filters>({
+    elements: [],
+    nations: [],
+    trialStates: [],
+    domainTypes: [],
+    search: '',
+  })
   const [editing, setEditing] = useState(false)
   const { control, formState, handleSubmit, reset } = useForm<Record<string, string>>({
     defaultValues: {},
     mode: 'onTouched',
   })
-  const filtersCount = countFilters(filters)
+  const filterCount = countFilters(filters)
   const teamMembers = unpackTeamId(teamId).flatMap((id) => GENSHIN_CHARACTERS_BY_ID[id] ?? [])
 
   const listedTrials = useMemo(() => {
@@ -64,11 +71,15 @@ export const TrialsModal = (props: TrialsModalProps) => {
     const matchesDomainType = (domainType?: DomainType) => {
       return !filters.domainTypes?.length || Boolean(domainType && filters.domainTypes.includes(domainType))
     }
+    const matchesElements = (dmgTypes: GenshinElementType[]) => {
+      return !filters.elements?.length || filters.elements.every((element) => dmgTypes.includes(element))
+    }
 
     return SORTED_TRIALS.filter((trial) => {
       const domain = GENSHIN_DOMAIN_BY_TRIAL[trial.id]
       return (
         matchesSearch(getTrialNames(trial), domain?.name) &&
+        matchesElements(trial.enemy.dmgTypes) &&
         matchesNation(domain?.nation) &&
         matchesTrialState(userTrials?.[trial.id]) &&
         matchesDomainType(domain?.type)
@@ -82,10 +93,11 @@ export const TrialsModal = (props: TrialsModalProps) => {
 
   const handleChangeFilters = (nextFilters: Filters) => {
     setFilters({
-      search: nextFilters.search ?? '',
+      elements: nextFilters.elements ?? [],
       nations: nextFilters.nations ?? [],
       trialStates: nextFilters.trialStates ?? [],
       domainTypes: nextFilters.domainTypes ?? [],
+      search: nextFilters.search ?? '',
     })
   }
 
@@ -121,8 +133,6 @@ export const TrialsModal = (props: TrialsModalProps) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [opened])
 
-  const leftWidthClass = cx('w-lg-9')
-
   return (
     <Modal
       opened={opened}
@@ -131,7 +141,7 @@ export const TrialsModal = (props: TrialsModalProps) => {
           title={title}
           subtitle={t('game.label.domainTrials')}
           members={teamMembers}
-          className={leftWidthClass}
+          className="w-character-card"
         />
       }
       width="xxl"
@@ -140,7 +150,7 @@ export const TrialsModal = (props: TrialsModalProps) => {
       editing={editing}
       noFooter
       noDismiss={formState.isDirty}
-      classNames={{ body: 'gap-xs-9 flex h-full overflow-visible! pr-0!' }}
+      classNames={{ body: 'gap-xs-7 flex h-full overflow-visible! pr-0!' }}
       data-trials-modal
       onEdit={handleEdit}
       onSave={handleSave}
@@ -148,7 +158,7 @@ export const TrialsModal = (props: TrialsModalProps) => {
       onClose={onClose}
     >
       {/* LEFT SIDE */}
-      <div className={cx(leftWidthClass, 'gap-sm-0 flex min-h-0 flex-col')}>
+      <div className="w-character-card gap-sm-0 flex min-h-0 flex-col">
         <ScrollArea className="gap-sm-2 flex flex-1 flex-col">
           <FiltersSection type="trials" filters={filters} surface="paper" onChange={handleChangeFilters} />
         </ScrollArea>
@@ -158,18 +168,18 @@ export const TrialsModal = (props: TrialsModalProps) => {
       <div className="relative flex-1">
         <ListHeader
           title={t('game.label.trials')}
-          itemsCount={listedTrials.length}
-          filtersCount={filtersCount}
+          itemCount={listedTrials.length}
+          filterCount={filterCount}
           search={filters.search}
           surface="paper"
           className="-top-xs-4 absolute left-0 z-10 -translate-y-full"
         />
 
-        <ScrollArea className="h-full">
+        <ScrollArea className="pr-xs-5! h-full overflow-y-scroll!">
           {listedTrials.length === 0 ? (
             <p className="text-size-sm text-color-text-subtle">{t('general.notice.noTrials')}</p>
           ) : (
-            <ul className="gap-y-xs-5 gap-x-xs-9 py-xs-0 flex w-full flex-wrap">
+            <ul className="gap-xs-5 py-xs-0 flex flex-wrap">
               {listedTrials.map((trial) => (
                 <li key={trial.id}>
                   <TrialItem

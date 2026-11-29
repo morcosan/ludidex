@@ -61,8 +61,6 @@ export const CharactersModal = (props: CharactersModalProps) => {
     }
   }
 
-  const leftWidthClass = cx('w-character-card')
-
   return (
     <Modal
       opened={opened}
@@ -71,7 +69,7 @@ export const CharactersModal = (props: CharactersModalProps) => {
           title={title}
           subtitle={t('game.label.teamMembers')}
           members={selection?.slots.flatMap((char) => char ?? [])}
-          className={leftWidthClass}
+          className="w-character-card"
         />
       }
       width="xl"
@@ -82,7 +80,7 @@ export const CharactersModal = (props: CharactersModalProps) => {
       onClose={onClose}
     >
       {/* LEFT SIDE */}
-      <div className={cx(leftWidthClass, 'gap-sm-0 flex min-h-0 flex-col')}>
+      <div className="w-character-card gap-sm-0 flex min-h-0 flex-col">
         {selection && (
           <SelectionSlots
             selection={selection}
@@ -101,8 +99,8 @@ export const CharactersModal = (props: CharactersModalProps) => {
       <div className="relative flex-1">
         <ListHeader
           title={t('general.label.characters')}
-          itemsCount={listedCharacters.length}
-          filtersCount={countFilters(filters)}
+          itemCount={listedCharacters.length}
+          filterCount={countFilters(filters)}
           search={filters.search}
           surface="paper"
           className="-top-xs-4 absolute left-0 z-10 -translate-y-full"

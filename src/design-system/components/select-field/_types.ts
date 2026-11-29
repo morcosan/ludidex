@@ -24,9 +24,8 @@ export interface SelectFieldProps extends ReactProps {
   prefix?: ReactNode
   /** CSS style attribute for the wrapper element */
   className?: string
-  classNames?: {
-    option?: string
-  }
+  /** CSS class attributes for specific inner elements */
+  classNames?: { option?: string }
   /** CSS class attribute for dropdown options */
   style?: CSSProperties
 

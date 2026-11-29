@@ -56,6 +56,8 @@ export interface TextFieldProps extends ReactProps {
   ariaDescribedBy?: string
   /** CSS class attribute for the wrapper element */
   className?: string
+  /** CSS class attributes for specific inner elements */
+  classNames?: { input?: string }
   /** CSS style attribute for the wrapper element */
   style?: CSSProperties
 

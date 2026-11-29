@@ -34,7 +34,7 @@ export const CharacterAvatar = (props: CharacterAvatarProps) => {
   return (
     <span
       className={cx('relative z-0 flex aspect-square rounded-md', className, classNames[status]?.root)}
-      style={{ '--element-color': GENSHIN_ELEMENT_COLORS[character.element] }}
+      style={{ '--element-color': GENSHIN_ELEMENT_COLORS[character.element].bg }}
     >
       <span
         className={cx(

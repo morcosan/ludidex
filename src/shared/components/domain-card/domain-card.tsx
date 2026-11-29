@@ -1,8 +1,7 @@
 import { Image } from '@design-system'
-import { GlobeIcon, SwordsIcon } from 'lucide-react'
+import { GlobeIcon } from 'lucide-react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { getTrialName, getTrialNames } from '../../data'
 import { useUserAssetsStore } from '../../state/use-user-assets'
 import { useUserDataStore } from '../../state/use-user-data'
 import { CardActions } from '../_shared/card-actions'
@@ -10,6 +9,7 @@ import { CardSection } from '../_shared/card-section'
 import { CardTemplate } from '../_shared/card-template'
 import { CharacterTrait } from '../_shared/character-trait'
 import { NotesSection } from '../_shared/notes-section'
+import { TrialItem } from './_partials/trial-item'
 import { useDraft } from './_partials/use-draft'
 import { type DomainCardProps } from './_types'
 
@@ -76,34 +76,13 @@ export const DomainCard = (props: DomainCardProps) => {
       {/* TRIALS */}
       <CardSection
         title={t('game.label.trials')}
-        items={domain.trials.map((trial) => {
-          const currentName = getTrialName(trial)
-          const otherNames = [...new Set(getTrialNames(trial))].filter((name) => name !== currentName)
-          return {
-            key: trial.id,
-            label: (
-              <span className="gap-xs-2 flex leading-1">
-                <SwordsIcon aria-hidden className="size-xs-7 text-color-text-subtle" />
-                <span className="gap-xs-1 flex flex-col pt-px">
-                  {otherNames.length > 0 ? (
-                    <span className="gap-xs-2 flex flex-col">
-                      <span>{currentName}</span>
-                      {otherNames.map((name) => (
-                        <span key={name} className="text-color-text-subtle text-size-xs">
-                          {name}
-                        </span>
-                      ))}
-                    </span>
-                  ) : (
-                    currentName
-                  )}
-                </span>
-              </span>
-            ),
-            value: '',
-          }
-        })}
+        items={domain.trials.map((trial) => ({
+          key: trial.id,
+          label: <TrialItem trial={trial} />,
+          value: '',
+        }))}
         className="mt-xs-5"
+        classNames={{ label: 'min-w-0 flex-1 p-0!' }}
       />
     </CardTemplate>
   )

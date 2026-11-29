@@ -15,7 +15,7 @@ export const BannerImage = ({ character, editing }: BannerImageProps) => {
   return (
     <div
       className="relative flex aspect-4/3 overflow-hidden rounded-md"
-      style={{ '--element-color': GENSHIN_ELEMENT_COLORS[character.element] }}
+      style={{ '--element-color': GENSHIN_ELEMENT_COLORS[character.element].bg }}
     >
       <div className={cx('bg-(--element-color)', imageFilterClass)} />
       <Image

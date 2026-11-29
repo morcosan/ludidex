@@ -27,7 +27,7 @@ export const BannerImage = ({ control, editing }: BannerImageProps) => {
               'relative h-full flex-1',
               !editing && 'duration-sm transition-[flex-grow] ease-in hover:grow-4',
             )}
-            style={{ '--element-color': GENSHIN_ELEMENT_COLORS[member.element] }}
+            style={{ '--element-color': GENSHIN_ELEMENT_COLORS[member.element].bg }}
           >
             <div className={cx('bg-(--element-color)', imageFilterClass)} />
             <Image srcs={getCharacterBanners(member.id)} className="relative size-full object-cover" />

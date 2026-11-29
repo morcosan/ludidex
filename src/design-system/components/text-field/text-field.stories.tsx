@@ -38,6 +38,7 @@ const meta: Meta = {
       ariaDescription: 'Example description',
       ariaDescribedBy: '',
       className: '',
+      classNames: { input: '' },
       style: {},
     },
     events: ['onChange', 'onSubmit', 'onFocus', 'onBlur'],

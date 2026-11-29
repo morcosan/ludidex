@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 import { GENSHIN_DOMAINS, getTrialName, getTrialNames, type GenshinDomainTrial } from '../../../data'
 import { useUserAssetsStore } from '../../../state/use-user-assets'
 import { formatTime, isTimerFailed, parseTime } from '../../../utils/various'
+import { ElementIcon } from '../../element-icon/element-icon'
 
 export interface TrialItemProps extends ReactProps {
   trial: GenshinDomainTrial
@@ -26,6 +27,10 @@ export const TrialItem = (props: TrialItemProps) => {
   const trialNames = getTrialNames(trial)
   const numeral = trialName.match(/\s+([IVXLCDM]+|\d+)$/i)?.[1]
 
+  const sortedDmgTypes = [...trial.enemy.dmgTypes].sort((typeA, typeB) => {
+    return Number(trial.enemy.resTypes.includes(typeB)) - Number(trial.enemy.resTypes.includes(typeA))
+  })
+
   return (
     <Card
       className={className}
@@ -35,8 +40,8 @@ export const TrialItem = (props: TrialItemProps) => {
       }}
       data-trial-item
     >
-      <span className="bg-color-grey-4 w-sm-8 relative aspect-square overflow-hidden rounded-md">
-        {domain && <Image srcs={getDomainImages(domain.id)} className="size-full object-cover" />}
+      <span className="bg-color-grey-4 size-md-1 relative aspect-square overflow-hidden rounded-md">
+        <Image srcs={getDomainImages(domain?.id || '')} className="size-full object-cover" />
         {numeral && (
           <span className="text-size-xl text-color-white flex-center font-weight-md absolute inset-0 text-shadow-md">
             {numeral}
@@ -44,7 +49,8 @@ export const TrialItem = (props: TrialItemProps) => {
         )}
       </span>
 
-      <span className="gap-xs-2 pl-xs-3 pr-xs-7 flex min-w-0 flex-1 flex-col leading-1">
+      <span className="gap-xs-2 ml-xs-3 flex min-w-0 flex-1 flex-col leading-1">
+        {/* NAME */}
         <span className="text-size-sm font-weight-md max-h-sm-2 line-clamp-2 flex items-center">
           <TextHighlight text={trialName} keyword={search} />
           {trialNames.length > 1 && (
@@ -53,9 +59,24 @@ export const TrialItem = (props: TrialItemProps) => {
             </span>
           )}
         </span>
-        {domain && (
-          <TextHighlight text={domain.name} keyword={search} className="text-size-xs text-color-text-subtle truncate" />
-        )}
+        <TextHighlight
+          text={domain?.name || ''}
+          keyword={search}
+          className="text-size-xs text-color-text-subtle truncate"
+        />
+
+        {/* ENEMY */}
+        <span className="text-color-text-subtle gap-xs-2 text-size-xs flex items-center">
+          <span>{trial.enemy.count}x</span>
+          {sortedDmgTypes.map((type) => (
+            <ElementIcon
+              key={type}
+              element={type}
+              shielded={trial.enemy.resTypes.includes(type)}
+              className="size-xs-5"
+            />
+          ))}
+        </span>
       </span>
 
       {editing ? (
@@ -71,7 +92,8 @@ export const TrialItem = (props: TrialItemProps) => {
               id={`trials-modal-time-${trial.id}`}
               size="xs"
               invalid={fieldState.invalid}
-              className="w-sm-8 [&_input]:font-family-mono mr-xs-4"
+              className="w-sm-8 m-xs-5 h-auto! self-stretch!"
+              classNames={{ input: 'font-family-mono' }}
               onBlur={() => {
                 field.onBlur()
                 const parsedTime = parseTime(field.value)
@@ -83,7 +105,7 @@ export const TrialItem = (props: TrialItemProps) => {
           )}
         />
       ) : (
-        <span className="text-size-xs mr-xs-4 font-family-mono">
+        <span className="text-size-xs m-xs-5 font-family-mono">
           {time === undefined ? (
             '--'
           ) : isTimerFailed(time) ? (

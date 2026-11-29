@@ -117,7 +117,8 @@ export const CharacterCard = (props: CharacterCardProps) => {
                       size="xs"
                       value={statField.value ?? undefined}
                       suffix={percent && <span className="text-size-xs text-color-text-placeholder mr-xs-2">%</span>}
-                      className="w-md-1 [&_input]:font-family-mono"
+                      className="w-md-1"
+                      classNames={{ input: 'font-family-mono' }}
                       onChange={statField.onChange}
                     />
                   )}

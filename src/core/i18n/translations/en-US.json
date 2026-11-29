@@ -191,11 +191,12 @@
       "er": "ER: {value}",
       "hp": "HP: {value}",
       "level": "Lv: {value}",
-      "rating": "{value} - {label}",
       "memberSlot_ordinal_one": "{count}st member: {value}",
       "memberSlot_ordinal_two": "{count}nd member: {value}",
       "memberSlot_ordinal_few": "{count}rd member: {value}",
-      "memberSlot_ordinal_other": "{count}th member: {value}"
+      "memberSlot_ordinal_other": "{count}th member: {value}",
+      "rating": "{value} - {label}",
+      "withRes": "{element} + RES"
     },
     "placeholder": {
       "tags": "Tag, tag..."
@@ -204,9 +205,11 @@
       "anemo": "Anemo",
       "cryo": "Cryo",
       "dendro": "Dendro",
+      "dynamic": "Dynamic",
       "electro": "Electro",
       "geo": "Geo",
       "hydro": "Hydro",
+      "physical": "Physical",
       "pyro": "Pyro"
     },
     "weapons": {
@@ -249,6 +252,7 @@
       "hp": "HP",
       "normalAttack": "Normal Attack",
       "normalAttackDmg": "Normal Attack DMG",
+      "res": "RES",
       "specialBonus": "Special Bonus"
     }
   },

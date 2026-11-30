@@ -458,10 +458,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'mondstadt',
     type: 'forgery',
     trials: toTrials('cecilia', toWeekday('City of Reflections', 'Submerged Valley', 'Ruins of Thirsting Capital'), [
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
+      { count: 20, dmgTypes: ['hydro'], resTypes: ['hydro'] },
+      { count: 23, dmgTypes: ['hydro', 'physical'], resTypes: ['hydro'] },
+      { count: 22, dmgTypes: ['hydro', 'physical'], resTypes: ['hydro'] },
+      { count: 10, dmgTypes: ['hydro', 'pyro'], resTypes: ['hydro', 'pyro'] },
     ]),
   },
   {
@@ -470,10 +470,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'liyue',
     type: 'forgery',
     trials: toTrials('lianshan', toWeekday('Thundercloud', 'Thundering Ruins', 'Trial Grounds of Thunder'), [
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
+      { count: 20, dmgTypes: ['electro'], resTypes: ['electro'] },
+      { count: 16, dmgTypes: ['electro'], resTypes: ['electro'] },
+      { count: 10, dmgTypes: ['electro'], resTypes: ['electro'] },
+      { count: 8, dmgTypes: ['electro'], resTypes: ['electro'] },
     ]),
   },
   {
@@ -482,10 +482,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'inazuma',
     type: 'forgery',
     trials: toTrials('flowingsand', toWeekday('Sunken Sands', 'Altar of Sands', 'Sand Burial'), [
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
+      { count: 18, dmgTypes: ['hydro', 'pyro'], resTypes: ['hydro', 'pyro'] },
+      { count: 10, dmgTypes: ['hydro', 'pyro'], resTypes: ['hydro', 'pyro'] },
+      { count: 8, dmgTypes: ['hydro', 'pyro'], resTypes: ['hydro', 'pyro'] },
+      { count: 12, dmgTypes: ['electro', 'physical'], resTypes: ['electro'] },
     ]),
   },
   {
@@ -494,10 +494,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'sumeru',
     type: 'forgery',
     trials: toTrials('abjectpride', toWeekday('Tainted Clouds', 'Obsession', 'Leading Karma'), [
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
+      { count: 12, dmgTypes: ['dendro', 'hydro', 'electro', 'physical'], resTypes: [] },
+      { count: 16, dmgTypes: ['dendro', 'cryo', 'electro', 'physical'], resTypes: [] },
+      { count: 10, dmgTypes: ['dendro', 'hydro', 'cryo', 'electro', 'physical'], resTypes: ['dendro'] },
+      { count: 9, dmgTypes: ['dendro', 'hydro', 'physical'], resTypes: ['dendro'] },
     ]),
   },
   {
@@ -506,10 +506,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'fontaine',
     type: 'forgery',
     trials: toTrials('deeptides', toWeekday('Robotic Ruse', 'Artisanship', 'Curious Contraptions'), [
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
+      { count: 6, dmgTypes: ['electro', 'hydro', 'physical'], resTypes: [] },
+      { count: 7, dmgTypes: ['hydro', 'pyro', 'physical'], resTypes: [] },
+      { count: 5, dmgTypes: ['pyro', 'electro', 'physical'], resTypes: ['pyro', 'electro'] },
+      { count: 5, dmgTypes: ['hydro', 'pyro', 'electro', 'physical'], resTypes: ['pyro'] },
     ]),
   },
   {
@@ -518,10 +518,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'natlan',
     type: 'forgery',
     trials: toTrials('watchtower', toWeekday('Scrying Shadows', 'Attentive Observation', 'Estimation'), [
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
+      { count: 7, dmgTypes: ['dendro'], resTypes: ['dendro'] },
+      { count: 7, dmgTypes: ['dendro', 'physical'], resTypes: [] },
+      { count: 6, dmgTypes: ['dendro', 'physical'], resTypes: ['dendro'] },
+      { count: 1, dmgTypes: ['pyro'], resTypes: [], tough: true },
     ]),
   },
   {
@@ -530,10 +530,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'nodkrai',
     type: 'forgery',
     trials: toTrials('mooncourt', toWeekday('Radiant Splendor', 'Prayers Sung', 'Lunar Oblation'), [
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
+      { count: 7, dmgTypes: ['cryo', 'hydro', 'electro', 'physical'], resTypes: [] },
+      { count: 7, dmgTypes: ['cryo', 'hydro', 'electro', 'physical'], resTypes: [] },
+      { count: 7, dmgTypes: ['cryo', 'hydro', 'electro', 'physical'], resTypes: [] },
+      { count: 2, dmgTypes: ['electro'], resTypes: [] },
     ]),
   },
   {
@@ -542,10 +542,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'snezhnaya',
     type: 'forgery',
     trials: toTrials('obsession', toWeekday('Cast Iron', 'Chain Track', 'Severed Steel'), [
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
+      { count: 5, dmgTypes: ['dendro', 'anemo', 'geo', 'physical'], resTypes: [] },
+      { count: 5, dmgTypes: ['dendro', 'anemo', 'cryo', 'physical'], resTypes: [] },
+      { count: 4, dmgTypes: ['dendro', 'anemo', 'hydro', 'cryo', 'physical'], resTypes: [] },
+      { count: 2, dmgTypes: ['cryo', 'pyro'], resTypes: [] },
     ]),
   },
 
@@ -557,10 +557,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'mondstadt',
     type: 'mastery',
     trials: toTrials('forsakenrift', toWeekday('Frosted Altar', 'Frozen Abyss', 'Realm of Slumber'), [
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
+      { count: 18, dmgTypes: ['cryo'], resTypes: ['cryo'] },
+      { count: 20, dmgTypes: ['cryo', 'physical'], resTypes: ['cryo'] },
+      { count: 8, dmgTypes: ['cryo'], resTypes: ['cryo'] },
+      { count: 8, dmgTypes: ['cryo'], resTypes: ['cryo'] },
     ]),
   },
   {
@@ -569,10 +569,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'liyue',
     type: 'mastery',
     trials: toTrials('taishan', toWeekday('Altar of Flames', 'Heart of the Flames', 'Circle of Embers'), [
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
+      { count: 20, dmgTypes: ['pyro'], resTypes: ['pyro'] },
+      { count: 12, dmgTypes: ['pyro'], resTypes: ['pyro'] },
+      { count: 8, dmgTypes: ['pyro'], resTypes: ['pyro'] },
+      { count: 4, dmgTypes: ['pyro', 'physical'], resTypes: ['pyro'] },
     ]),
   },
   {
@@ -581,10 +581,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'inazuma',
     type: 'mastery',
     trials: toTrials('violetcourt', toWeekday('Reign of Violet', 'Thundering Valley', 'Vine-Infested Ruins'), [
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
+      { count: 10, dmgTypes: ['electro', 'physical'], resTypes: [] },
+      { count: 8, dmgTypes: ['pyro', 'electro', 'physical'], resTypes: [] },
+      { count: 10, dmgTypes: ['pyro', 'electro', 'physical'], resTypes: [] },
+      { count: 8, dmgTypes: ['cryo', 'pyro', 'electro', 'physical'], resTypes: [] },
     ]),
   },
   {
@@ -593,10 +593,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'sumeru',
     type: 'mastery',
     trials: toTrials('ignorance', toWeekday('Full Moon', 'Witticism', 'Basket of Discipline'), [
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
+      { count: 2, dmgTypes: ['physical', 'dynamic'], resTypes: ['physical'] },
+      { count: 3, dmgTypes: ['physical', 'dynamic'], resTypes: ['physical'] },
+      { count: 2, dmgTypes: ['physical', 'dynamic'], resTypes: ['physical'] },
+      { count: 2, dmgTypes: ['physical', 'dynamic'], resTypes: ['physical'] },
     ]),
   },
   {
@@ -605,10 +605,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'fontaine',
     type: 'mastery',
     trials: toTrials('paleglory', toWeekday('Rhyming Rhythm', 'Admonishing Engraving', 'Chiming Recitation'), [
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
+      { count: 3, dmgTypes: ['geo', 'physical'], resTypes: ['geo'] },
+      { count: 4, dmgTypes: ['dendro', 'physical'], resTypes: ['dendro'] },
+      { count: 2, dmgTypes: ['geo', 'physical'], resTypes: ['geo'] },
+      { count: 2, dmgTypes: ['dendro', 'physical'], resTypes: ['dendro'] },
     ]),
   },
   {
@@ -617,10 +617,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'natlan',
     type: 'mastery',
     trials: toTrials('blazingruins', toWeekday('Sublime Turning', 'Myriad Illusions', 'Return'), [
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
+      { count: 7, dmgTypes: ['geo'], resTypes: ['geo'] },
+      { count: 7, dmgTypes: ['geo', 'physical'], resTypes: [] },
+      { count: 6, dmgTypes: ['geo', 'physical'], resTypes: ['geo'] },
+      { count: 2, dmgTypes: ['pyro'], resTypes: ['pyro'] },
     ]),
   },
   {
@@ -629,10 +629,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'nodkrai',
     type: 'mastery',
     trials: toTrials('lightless', toWeekday('Fallen City', 'Shadowed Legacy', 'Overturned Roost'), [
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
+      { count: 7, dmgTypes: ['cryo', 'electro', 'physical'], resTypes: [] },
+      { count: 7, dmgTypes: ['cryo', 'electro', 'physical'], resTypes: [] },
+      { count: 7, dmgTypes: ['cryo', 'electro', 'physical'], resTypes: [] },
+      { count: 3, dmgTypes: ['pyro', 'cryo'], resTypes: [] },
     ]),
   },
   {
@@ -641,10 +641,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'snezhnaya',
     type: 'mastery',
     trials: toTrials('fallengrace', toWeekday('Contemplation', 'Hermitage', 'Shared Vision'), [
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
-      { count: 0, dmgTypes: [], resTypes: [] },
+      { count: 6, dmgTypes: ['dendro', 'anemo', 'geo', 'physical'], resTypes: [] },
+      { count: 5, dmgTypes: ['anemo'], resTypes: [] },
+      { count: 9, dmgTypes: ['geo'], resTypes: [] },
+      { count: 6, dmgTypes: ['geo', 'physical'], resTypes: [] },
     ]),
   },
 
@@ -659,7 +659,11 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'templefalcon_windycliff',
         name: 'Windy Cliff',
-        enemy: { count: 0, dmgTypes: [], resTypes: [] },
+        enemy: {
+          count: 11,
+          dmgTypes: ['cryo', 'hydro', 'electro', 'pyro', 'physical'],
+          resTypes: ['cryo', 'hydro', 'electro'],
+        },
       },
     ],
   },
@@ -672,7 +676,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'templewolf_scorching',
         name: 'Scorching Fire and Raging Lightning',
-        enemy: { count: 0, dmgTypes: [], resTypes: [] },
+        enemy: { count: 29, dmgTypes: ['pyro', 'cryo', 'electro', 'physical'], resTypes: ['pyro', 'cryo', 'electro'] },
       },
     ],
   },
@@ -685,7 +689,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'templelion_hideout',
         name: 'Secret Hideout',
-        enemy: { count: 0, dmgTypes: [], resTypes: [] },
+        enemy: { count: 27, dmgTypes: ['cryo', 'hydro'], resTypes: ['cryo', 'hydro'] },
       },
     ],
   },
@@ -698,7 +702,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'eaglegate_fortress',
         name: 'Fallen Fortress',
-        enemy: { count: 0, dmgTypes: [], resTypes: [] },
+        enemy: { count: 5, dmgTypes: ['pyro', 'electro', 'physical'], resTypes: [] },
       },
     ],
   },
@@ -711,7 +715,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'forsakenruins_encounter',
         name: 'Lucky Encounter in the Clouds',
-        enemy: { count: 0, dmgTypes: [], resTypes: [] },
+        enemy: { count: 3, dmgTypes: ['geo', 'pyro', 'physical'], resTypes: ['geo', 'pyro'] },
       },
     ],
   },
@@ -724,7 +728,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'waywardpath_blossoms',
         name: 'Tarry Among the Peach Blossoms',
-        enemy: { count: 0, dmgTypes: [], resTypes: [] },
+        enemy: { count: 16, dmgTypes: ['pyro', 'cryo', 'electro', 'geo', 'anemo', 'physical'], resTypes: ['geo'] },
       },
     ],
   },
@@ -737,17 +741,80 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'guizang_voyage',
         name: 'Voyage to the Sanguine Sky',
-        enemy: { count: 0, dmgTypes: [], resTypes: [] },
+        enemy: { count: 3, dmgTypes: ['physical'], resTypes: ['physical'] },
       },
       {
         id: 'guizang_travels',
         name: 'Travels of the Moonlit Venturer',
-        enemy: { count: 0, dmgTypes: [], resTypes: [] },
+        enemy: { count: 24, dmgTypes: ['pyro', 'hydro', 'cryo', 'electro'], resTypes: ['pyro'] },
       },
     ],
   },
-
-  // ------------
+  {
+    id: 'emptyboat',
+    name: 'Empty Boat of a Thousand Gates',
+    nation: 'inazuma',
+    type: 'onetime',
+    trials: [
+      {
+        id: 'emptyboat_scrolls',
+        name: 'A Thousand Scrolls',
+        enemy: { count: 2, dmgTypes: ['electro', 'pyro', 'physical'], resTypes: [] },
+      },
+    ],
+  },
+  {
+    id: 'shakkei',
+    name: 'Shakkei Pavilion',
+    nation: 'inazuma',
+    type: 'onetime',
+    trials: [
+      {
+        id: 'shakkei_castle',
+        name: 'Castle of Scrolls',
+        enemy: { count: 6, dmgTypes: ['pyro', 'hydro', 'physical'], resTypes: ['pyro', 'hydro'] },
+      },
+    ],
+  },
+  {
+    id: 'formation',
+    name: 'Formation Estate',
+    nation: 'inazuma',
+    type: 'onetime',
+    trials: [
+      {
+        id: 'formation_king',
+        name: 'King of Thieves',
+        enemy: { count: 10, dmgTypes: ['electro', 'pyro', 'hydro', 'physical'], resTypes: [] },
+      },
+    ],
+  },
+  {
+    id: 'palacepool',
+    name: 'Palace in a Pool',
+    nation: 'inazuma',
+    type: 'onetime',
+    trials: [
+      {
+        id: 'palacepool_umigozen',
+        name: "Umigozen's Mansion",
+        enemy: { count: 8, dmgTypes: ['pyro', 'hydro', 'cryo', 'physical'], resTypes: ['hydro'] },
+      },
+    ],
+  },
+  {
+    id: 'moshiri',
+    name: 'Moshiri Kara',
+    nation: 'inazuma',
+    type: 'onetime',
+    trials: [
+      {
+        id: 'moshiri_ambition',
+        name: 'Nest-Bed of Ambition',
+        enemy: { count: 22, dmgTypes: ['electro', 'geo', 'pyro', 'physical'], resTypes: [] },
+      },
+    ],
+  },
   {
     id: 'umbrellashade',
     name: "Under the Umbrella's Shade",
@@ -757,7 +824,149 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'umbrellashade_fungus',
         name: 'The Universal Fungus',
-        enemy: { count: 0, dmgTypes: [], resTypes: [] },
+        enemy: { count: 23, dmgTypes: ['hydro', 'dendro', 'cryo', 'electro', 'anemo', 'physical'], resTypes: [] },
+      },
+    ],
+  },
+  {
+    id: 'childhood',
+    name: 'Fragment of Childhood Dreams',
+    nation: 'sumeru',
+    type: 'onetime',
+    trials: [
+      {
+        id: 'childhood_inverted',
+        name: 'The Jungle of Inverted Dreams',
+        enemy: {
+          count: 17,
+          dmgTypes: ['cryo', 'electro', 'anemo', 'dendro', 'dynamic', 'physical'],
+          resTypes: ['physical'],
+        },
+      },
+    ],
+  },
+  {
+    id: 'gardenpillars',
+    name: 'Garden of Endless Pillars',
+    nation: 'sumeru',
+    type: 'onetime',
+    trials: [
+      {
+        id: 'gardenpillars_vivarium',
+        name: 'Desert Vivarium',
+        enemy: { count: 14, dmgTypes: ['dendro', 'cryo', 'hydro', 'electro', 'physical'], resTypes: [] },
+      },
+    ],
+  },
+  {
+    id: 'mirages',
+    name: 'Altar of Mirages',
+    nation: 'sumeru',
+    type: 'onetime',
+    trials: [
+      {
+        id: 'mirages_curtain',
+        name: 'Behind the Illusory Curtain',
+        enemy: {
+          count: 18,
+          dmgTypes: ['dendro', 'cryo', 'hydro', 'geo', 'anemo', 'electro', 'physical'],
+          resTypes: [],
+        },
+      },
+    ],
+  },
+  {
+    id: 'panjvahe',
+    name: 'Fane of Panjvahe',
+    nation: 'sumeru',
+    type: 'onetime',
+    trials: [
+      {
+        id: 'panjvahe_rumination',
+        name: 'Fading Rumination',
+        enemy: { count: 12, dmgTypes: ['dendro', 'hydro', 'electro', 'anemo', 'physical'], resTypes: [] },
+      },
+    ],
+  },
+  {
+    id: 'darkvalley',
+    name: 'The Dark Valley',
+    nation: 'sumeru',
+    type: 'onetime',
+    trials: [
+      {
+        id: 'darkvalley_spirit',
+        name: "The Spirit Tree's Hall",
+        enemy: { count: 20, dmgTypes: ['cryo', 'electro', 'hydro', 'physical'], resTypes: [] },
+      },
+    ],
+  },
+  {
+    id: 'deceased',
+    name: 'City of the Deceased',
+    nation: 'sumeru',
+    type: 'onetime',
+    trials: [
+      {
+        id: 'deceased_suspiration',
+        name: 'Suspiration of the Deceased',
+        enemy: {
+          count: 43,
+          dmgTypes: ['electro', 'hydro', 'pyro', 'dendro', 'geo', 'physical'],
+          resTypes: ['electro', 'hydro', 'pyro'],
+        },
+      },
+    ],
+  },
+  {
+    id: 'reddesert',
+    name: 'Red Desert Threshold',
+    nation: 'sumeru',
+    type: 'onetime',
+    trials: [
+      {
+        id: 'reddesert_edge',
+        name: 'Edge of the End',
+        enemy: { count: 6, dmgTypes: ['pyro', 'dendro', 'geo', 'electro', 'physical'], resTypes: ['geo', 'electro'] },
+      },
+    ],
+  },
+  {
+    id: 'sunandrain',
+    name: 'The Coordinates of Sun and Rain',
+    nation: 'sumeru',
+    type: 'onetime',
+    trials: [
+      {
+        id: 'sunandrain_nature',
+        name: 'The Nature of Sun and Rain',
+        enemy: { count: 10, dmgTypes: ['hydro', 'cryo', 'electro', 'physical'], resTypes: ['hydro'] },
+      },
+    ],
+  },
+  {
+    id: 'purification',
+    name: 'Purification Spring',
+    nation: 'sumeru',
+    type: 'onetime',
+    trials: [
+      {
+        id: 'purification_solemnity',
+        name: 'Sanctuary of Solemnity',
+        enemy: { count: 2, dmgTypes: ['dendro', 'hydro'], resTypes: [] },
+      },
+    ],
+  },
+  {
+    id: 'somalata',
+    name: 'Somalata Inland Sea',
+    nation: 'sumeru',
+    type: 'onetime',
+    trials: [
+      {
+        id: 'somalata_terrae',
+        name: 'Mare Terrae',
+        enemy: { count: 8, dmgTypes: ['electro', 'dendro', 'geo', 'anemo', 'hydro', 'physical'], resTypes: [] },
       },
     ],
   },

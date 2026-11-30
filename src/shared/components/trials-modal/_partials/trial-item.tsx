@@ -1,7 +1,7 @@
 import { Card, Image, TextField, TextHighlight } from '@design-system'
 import { faSkullCrossbones } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { CalendarDaysIcon } from 'lucide-react'
+import { CalendarDaysIcon, ShieldExclamationPointIcon } from 'lucide-react'
 import { Controller, type Control } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { GENSHIN_DOMAINS, getTrialName, getTrialNames, type GenshinDomainTrial } from '../../../data'
@@ -72,10 +72,20 @@ export const TrialItem = (props: TrialItemProps) => {
             <ElementIcon
               key={type}
               element={type}
-              shielded={trial.enemy.resTypes.includes(type)}
+              shielded={trial.enemy.resTypes.includes(type) || trial.enemy.tough}
               className="size-xs-5"
             />
           ))}
+          {trial.enemy.tough && (
+            <span
+              role="img"
+              aria-label={t('game.stats.highRes')}
+              title={t('game.stats.highRes')}
+              className="size-xs-5 relative block"
+            >
+              <ShieldExclamationPointIcon aria-hidden className="size-xs-7 absolute inset-0 m-auto" />
+            </span>
+          )}
         </span>
       </span>
 

@@ -1,4 +1,5 @@
-import { SwordsIcon } from 'lucide-react'
+import { ShieldExclamationPointIcon, SwordsIcon } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { getTrialName, getTrialNames, type GenshinDomainTrial } from '../../../data'
 import { ElementIcon } from '../../element-icon/element-icon'
 
@@ -7,6 +8,7 @@ type TrialItemProps = {
 }
 
 export const TrialItem = ({ trial }: TrialItemProps) => {
+  const { t } = useTranslation()
   const currentName = getTrialName(trial)
   const otherNames = [...new Set(getTrialNames(trial))].filter((name) => name !== currentName)
 
@@ -40,10 +42,20 @@ export const TrialItem = ({ trial }: TrialItemProps) => {
             <ElementIcon
               key={type}
               element={type}
-              shielded={trial.enemy.resTypes.includes(type)}
+              shielded={trial.enemy.resTypes.includes(type) || trial.enemy.tough}
               className="size-xs-5"
             />
           ))}
+          {trial.enemy.tough && (
+            <span
+              role="img"
+              aria-label={t('game.stats.highRes')}
+              title={t('game.stats.highRes')}
+              className="size-xs-5 relative block"
+            >
+              <ShieldExclamationPointIcon aria-hidden className="size-xs-7 absolute inset-0 m-auto" />
+            </span>
+          )}
         </span>
       </span>
     </span>

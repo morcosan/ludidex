@@ -21,6 +21,7 @@ interface GenshinDomainTrialEnemy {
   count: number
   dmgTypes: GenshinElementType[]
   resTypes: GenshinElementType[]
+  tough?: boolean
 }
 
 const toWeekday = (monThu: string, tueFri: string, wedSat: string): WeekdayName => {

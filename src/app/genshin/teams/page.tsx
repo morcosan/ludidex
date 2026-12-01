@@ -21,14 +21,12 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PageTemplate } from '../_shared/page-template'
 import { PreviewDrawer } from '../_shared/preview-drawer'
-import { TEAM_VIEW_TYPES } from './_config'
+import { getTeamViewTypes } from './_config'
 import { TeamListing } from './_partials/team-listing'
 
 export default function Page() {
   const { t } = useTranslation()
   const setGenshinTeam = useUserDataStore((state) => state.setGenshinTeam)
-  const viewOptionsHook = useViewOptions({ viewTypes: TEAM_VIEW_TYPES, defaultView: 'default' })
-  const { viewType, tabParam, viewOptions, viewLabel, handleViewChange, handleTabChange } = viewOptionsHook
   const { tagOptions } = useUserTags()
   const [previewTeamId, setPreviewTeamId] = useState<string | undefined>(undefined)
   const [isPreviewOpen, setIsPreviewOpen] = useState(false)
@@ -44,6 +42,8 @@ export default function Page() {
     search: '',
   })
   const { allTeams, listedTeams } = useTeamListing(filters)
+  const viewOptionsHook = useViewOptions({ viewTypes: getTeamViewTypes(allTeams), defaultView: 'default' })
+  const { viewType, tabParam, viewOptions, viewLabel, handleViewChange, handleTabChange } = viewOptionsHook
   const selectedDomain = GENSHIN_DOMAINS.find(({ id }) => id === viewType)
   const selectedTrial = selectedDomain?.trials.find(({ id }) => id === tabParam) ?? selectedDomain?.trials[0]
   const trialOptions = selectedDomain?.trials.map((trial) => ({ value: trial.id, label: getTrialName(trial) }))

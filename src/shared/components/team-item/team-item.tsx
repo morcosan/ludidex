@@ -14,13 +14,14 @@ export interface TeamItemProps extends ReactProps {
   team: GenshinTeam
   size?: 'sm' | 'md' | 'lg'
   selected?: boolean
+  labelTop?: string | null
   search?: string
   className?: string
   onClick?: (team: GenshinTeam) => void
 }
 
 export const TeamItem = (props: TeamItemProps) => {
-  const { team, size = 'md', selected, search, className, onClick } = props
+  const { team, size = 'md', selected, labelTop, search, className, onClick } = props
   const { t } = useTranslation()
 
   const classNames = ((): ClassNames => {
@@ -42,15 +43,29 @@ export const TeamItem = (props: TeamItemProps) => {
       data-team-item
       onClick={() => onClick?.(team)}
     >
-      <span className={cx('bg-color-grey-3 flex w-full justify-center rounded-sm', classNames.list)}>
-        {Array.from({ length: 4 }, (_, index) => {
-          const character = characters[index]
-          return character ? (
-            <CharacterAvatar key={character.id} character={character} className="w-1/4" />
-          ) : (
-            <div key={`empty-${index}`} className="aspect-square w-1/4" />
-          )
-        })}
+      <span className={cx('bg-color-grey-3 flex flex-col rounded-sm')}>
+        {labelTop && (
+          <span
+            className={cx(
+              'px-xs-1 py-xs-0 mt-xs-0 ml-xs-0 w-fit max-w-full',
+              'bg-color-white-alpha-15 rounded-xs',
+              'text-size-xxs font-weight-md truncate leading-1',
+            )}
+          >
+            {labelTop}
+          </span>
+        )}
+
+        <span className={cx('flex', classNames.list)}>
+          {Array.from({ length: 4 }, (_, index) => {
+            const character = characters[index]
+            return character ? (
+              <CharacterAvatar key={character.id} character={character} className="w-1/4" />
+            ) : (
+              <div key={`empty-${index}`} className="aspect-square w-1/4" />
+            )
+          })}
+        </span>
       </span>
 
       <span

@@ -1,7 +1,7 @@
 import { Button } from '@design-system'
-import { faSkullCrossbones, faTrophy } from '@fortawesome/free-solid-svg-icons'
+import { faSkullCrossbones } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { SwordsIcon } from 'lucide-react'
+import { CircleCheckBigIcon, SwordsIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GENSHIN_DOMAIN_TRIALS } from '../../../data'
@@ -30,7 +30,7 @@ export const TrialsSection = (props: TrialsSectionProps) => {
       key: 'completed',
       label: (
         <span className="gap-xs-2 flex items-center leading-1">
-          <FontAwesomeIcon icon={faTrophy} aria-hidden className="size-xs-7 text-color-text-subtle" />
+          <CircleCheckBigIcon strokeWidth={3} aria-hidden className="size-xs-7 text-color-text-subtle" />
           {t('game.label.completed')}
         </span>
       ),
@@ -40,7 +40,9 @@ export const TrialsSection = (props: TrialsSectionProps) => {
       key: 'failed',
       label: (
         <span className="gap-xs-2 flex items-center leading-1">
-          <FontAwesomeIcon icon={faSkullCrossbones} aria-hidden className="size-xs-7 text-color-text-subtle" />
+          <span className="size-xs-7 text-color-text-subtle flex">
+            <FontAwesomeIcon icon={faSkullCrossbones} aria-hidden />
+          </span>
           {t('game.label.failed')}
         </span>
       ),
@@ -90,7 +92,7 @@ export const TrialsSection = (props: TrialsSectionProps) => {
         </div>
 
         <Button size="xs" state={unsaved ? 'disabled' : 'active'} onClick={handleClickEditTrials}>
-          {t('general.action.editDomainTrials')}
+          {t('game.action.editDomainTrials')}
         </Button>
       </CardSection>
 

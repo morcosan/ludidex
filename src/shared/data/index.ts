@@ -17,12 +17,12 @@ const RATING_VALUES: RatingValue[] = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1] as const
 const RATING_LABELS = {
   10: 'Favorite',
   9: 'Amazing',
-  8: 'Superb',
+  8: 'Lovely',
   7: 'Great',
   6: 'Good',
-  5: 'Nice',
-  4: 'Fine',
-  3: 'Dull',
+  5: 'Decent',
+  4: 'So-so',
+  3: 'Weak',
   2: 'Lame',
   1: 'Awful',
 } as const
@@ -42,14 +42,14 @@ const RATING_COLORS = {
 type TierListValue = 'SS' | 'S' | 'A' | 'B' | 'C' | 'D' | 'E' | 'F'
 const TIER_LIST_VALUES: TierListValue[] = ['SS', 'S', 'A', 'B', 'C', 'D', 'E', 'F'] as const
 const TIER_LIST_LABELS = {
-  SS: 'Epic',
-  S: 'Elite',
+  SS: 'Amazing',
+  S: 'Lovely',
   A: 'Great',
   B: 'Good',
-  C: 'Fine',
-  D: 'Dull',
+  C: 'Decent',
+  D: 'So-so',
   E: 'Weak',
-  F: 'Poor',
+  F: 'Lame',
 } as const
 const TIER_LIST_COLORS = {
   SS: '#F0478F',

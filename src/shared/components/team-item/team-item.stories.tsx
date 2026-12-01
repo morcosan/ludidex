@@ -7,14 +7,15 @@ const meta: Meta = {
   ...defineMeta(TeamItem, {
     props: {
       team: {
-        id: 'sandrone_odette_vodyanitsa_yae-miko',
-        charIds: ['sandrone', 'odette', 'vodyanitsa', 'yae-miko'],
+        id: 'sandrone_odette_vodyanitsa_yaemiko',
+        charIds: ['sandrone', 'odette', 'vodyanitsa', 'yaemiko'],
         name: 'Stellar Sandrone DPS',
         rating: 10,
         tags: ['DPS', 'Main'],
       },
       size: 'md',
       selected: false,
+      labelTop: '',
     },
     events: ['onClick'],
     inlineRadios: ['size'],

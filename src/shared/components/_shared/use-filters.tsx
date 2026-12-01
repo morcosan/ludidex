@@ -6,13 +6,12 @@ import {
   faFeatherPointed,
   faHammer,
   faSkullCrossbones,
-  faTrophy,
   faUser,
   faUserGroup,
   faUsers,
 } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { GlobeIcon, SwordsIcon } from 'lucide-react'
+import { CircleCheckBigIcon, GlobeIcon, SwordsIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -109,7 +108,7 @@ export const useFilters = (props: FiltersProps) => {
       if (type === 'characters') return t('general.action.searchCharacters')
       if (type === 'teams') return t('general.action.searchTeams')
       if (type === 'domains') return t('general.action.searchDomains')
-      if (type === 'trials') return t('general.action.searchTrials')
+      if (type === 'trials') return t('game.action.searchDomainTrials')
       return ''
     })()
     return filters.search !== undefined ? (
@@ -119,6 +118,7 @@ export const useFilters = (props: FiltersProps) => {
         value={filters.search}
         label={searchLabel}
         size="lg"
+        rounded
         className={cx('max-w-xl-0 w-full', surface === 'glass' && 'bg-color-bg-region')}
         onChange={(search) => onChange?.({ ...filters, search })}
       />
@@ -249,7 +249,7 @@ export const useFilters = (props: FiltersProps) => {
         ariaLabel={t('game.label.trialState')}
         renderLabel={(trialState) => t(`game.label.${trialState}`)}
         renderIcon={(state) => {
-          if (state === 'completed') return <FontAwesomeIcon icon={faTrophy} aria-hidden className={iconClass} />
+          if (state === 'completed') return <CircleCheckBigIcon strokeWidth={3} aria-hidden className={iconClass} />
           if (state === 'failed') return <FontAwesomeIcon icon={faSkullCrossbones} aria-hidden className={iconClass} />
           if (state === 'pending') return <SwordsIcon strokeWidth={2.5} aria-hidden className={iconClass} />
         }}

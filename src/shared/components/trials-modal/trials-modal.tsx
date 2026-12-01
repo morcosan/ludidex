@@ -177,7 +177,7 @@ export const TrialsModal = (props: TrialsModalProps) => {
 
         <ScrollArea className="pr-xs-5! h-full overflow-y-scroll!">
           {listedTrials.length === 0 ? (
-            <p className="text-size-sm text-color-text-subtle">{t('general.notice.noTrials')}</p>
+            <p className="text-size-sm text-color-text-subtle">{t('game.notice.noTrials')}</p>
           ) : (
             <ul className="gap-xs-5 py-xs-0 flex flex-wrap">
               {listedTrials.map((trial) => (

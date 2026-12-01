@@ -6,8 +6,8 @@ import { EMPTY_USER_DATA } from '../../state/utils'
 import { TeamCard } from './team-card'
 
 const team: GenshinTeam = {
-  id: 'sandrone_odette_vodyanitsa_yae-miko',
-  charIds: ['sandrone', 'odette', 'vodyanitsa', 'yae-miko'],
+  id: 'sandrone_odette_vodyanitsa_yaemiko',
+  charIds: ['sandrone', 'odette', 'vodyanitsa', 'yaemiko'],
   name: 'Stellar Sandrone DPS',
   rating: 10,
   tags: ['DPS', 'Main'],
@@ -38,7 +38,7 @@ const meta: Meta = {
             sandrone: { status: 'main' },
             odette: { status: 'main' },
             vodyanitsa: { status: 'main' },
-            'yae-miko': { status: 'main' },
+            yaemiko: { status: 'main' },
           },
           teams: {
             [team.id]: {

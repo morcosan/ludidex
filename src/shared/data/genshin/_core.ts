@@ -39,6 +39,6 @@ export const GENSHIN_ELEMENT_COLORS: Record<GenshinElementType, { bg: string; fg
   hydro:    { bg: 'oklch(67.5% 0.142 250)', fg: 'oklch(70% 0.185 235)' },
   pyro:     { bg: 'oklch(67.7% 0.166 36)',  fg: 'oklch(66% 0.240 33)'  },
   cryo:     { bg: 'oklch(88.7% 0.050 214)', fg: 'oklch(82% 0.140 205)' },
-  physical: { bg: 'oklch(80% 0.010 260)',   fg: 'oklch(70% 0.020 260)' },
+  physical: { bg: 'oklch(70% 0.010 260)',   fg: 'oklch(60% 0.020 260)' },
   dynamic:  { bg: 'oklch(74% 0.130 355)',   fg: 'oklch(68% 0.250 355)' },
 } as const

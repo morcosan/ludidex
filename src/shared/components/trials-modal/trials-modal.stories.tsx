@@ -6,7 +6,7 @@ import { useUserDataStore } from '../../state/use-user-data'
 import { EMPTY_USER_DATA } from '../../state/utils'
 import { TrialsModal, type TrialsModalProps } from './trials-modal'
 
-const TEAM_ID = 'sandrone_odette_vodyanitsa_yae-miko'
+const TEAM_ID = 'sandrone_odette_vodyanitsa_yaemiko'
 
 const meta: Meta = {
   title: 'App / Components / Trials Modal',

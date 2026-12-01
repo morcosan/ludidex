@@ -34,18 +34,18 @@ export const ElementIcon = (props: ElementIconProps) => {
 
       <span
         aria-hidden
-        className="absolute inset-[-18%]"
+        className="absolute inset-[-20%]"
         style={{
           backgroundImage: `radial-gradient(circle, ${GENSHIN_ELEMENT_COLORS[element].fg} 25%, transparent 60%)`,
         }}
       />
 
       {element === 'physical' ? (
-        <AxeIcon strokeWidth={0} aria-hidden className="fill-color-white size-full brightness-0 invert" />
+        <AxeIcon strokeWidth={0} aria-hidden className="fill-color-white size-full opacity-80 brightness-0 invert" />
       ) : element === 'dynamic' ? (
-        <LoaderPinwheelIcon strokeWidth={1.5} aria-hidden className="size-full brightness-0 invert" />
+        <LoaderPinwheelIcon strokeWidth={1.5} aria-hidden className="size-full opacity-80 brightness-0 invert" />
       ) : (
-        <Image srcs={elementIcons[element]} className="size-full brightness-0 invert" />
+        <Image srcs={elementIcons[element]} className="size-full opacity-80 brightness-0 invert" />
       )}
     </span>
   )

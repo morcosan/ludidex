@@ -3,14 +3,15 @@ import { type UserAssets_v0 } from './v0'
 export const USER_ASSETS: UserAssets_v0 = {
   genshin: {
     game: {
-      hosts: {
-        icons: ['https://encrypted-tbn0.gstatic.com'],
-        banners: ['https://assetsio.gnwcdn.com', 'https://metro.co.uk'],
-        backgrounds: ['https://upload-os-bbs.hoyolab.com/upload'],
+      icons: {
+        hosts: ['https://encrypted-tbn0.gstatic.com'],
+        paths: {
+          default: ['/images?q=tbn:ANd9GcTd6K1nBJAu2P4JeIGXCRjbZbJMA7GrWqOl0b4J9s35Sg&s=10'],
+        },
       },
-      paths: {
-        icons: { default: ['/images?q=tbn:ANd9GcTd6K1nBJAu2P4JeIGXCRjbZbJMA7GrWqOl0b4J9s35Sg&s=10'] },
-        banners: {
+      banners: {
+        hosts: ['https://assetsio.gnwcdn.com', 'https://metro.co.uk'],
+        paths: {
           default: [
             [
               '/Genshin-Impact-Version-7-2-Livestream-Header.jpg',
@@ -40,81 +41,86 @@ export const USER_ASSETS: UserAssets_v0 = {
             ['/wp-content/uploads/2022/04/genshinimpact-5347.jpg'],
           ],
         },
-        backgrounds: {
+      },
+      backgrounds: {
+        hosts: ['https://upload-os-bbs.hoyolab.com/upload'],
+        paths: {
           default: [
-            // Mondstadt
-            '/2023/03/29/235415858/1bb54331a176903fca3eb41531ca309d_2828815581975161632.jpg',
-            '/2024/03/09/134610437/10cfb2635dff31c3d047b41ee311b791_4707380608670101531.png',
-            '/2024/06/28/54757874/c6e8d879973902ab9e02d67e2f0dbff2_34790530923495001.png',
-            '/2024/08/01/54289781/3a028dfaf6e43bf1e0dd0280d8cf7a8a_6010818909702330883.png',
-            '/2024/08/13/116695987/1807b3e53379527fbcec17c4913109ef_2107583260347604207.png',
-            '/2024/11/28/248330833/1a227ec874f24b2a362a480c36e2fcb5_4307714332769226534.webp',
-            '/2025/01/08/248330833/d07bb5140755c2c03a7106735d2009d9_7203688208795014650.webp',
-            '/2026/04/21/17138284/8549ba29fd3add9b56aa8daf9aa94311_4296493394681652714.png',
-            '/2026/04/21/423764469/68f70e98190246a1ac4177db45baa442_3194025147810994470.jpg',
+            [
+              // Mondstadt
+              '/2023/03/29/235415858/1bb54331a176903fca3eb41531ca309d_2828815581975161632.jpg',
+              '/2024/03/09/134610437/10cfb2635dff31c3d047b41ee311b791_4707380608670101531.png',
+              '/2024/06/28/54757874/c6e8d879973902ab9e02d67e2f0dbff2_34790530923495001.png',
+              '/2024/08/01/54289781/3a028dfaf6e43bf1e0dd0280d8cf7a8a_6010818909702330883.png',
+              '/2024/08/13/116695987/1807b3e53379527fbcec17c4913109ef_2107583260347604207.png',
+              '/2024/11/28/248330833/1a227ec874f24b2a362a480c36e2fcb5_4307714332769226534.webp',
+              '/2025/01/08/248330833/d07bb5140755c2c03a7106735d2009d9_7203688208795014650.webp',
+              '/2026/04/21/17138284/8549ba29fd3add9b56aa8daf9aa94311_4296493394681652714.png',
+              '/2026/04/21/423764469/68f70e98190246a1ac4177db45baa442_3194025147810994470.jpg',
 
-            // Liyue
-            '/2021/05/06/1018493/fac28a8d696175766cf33e74761a3d46_2822635551012784834.png',
-            '/2022/08/08/147524834/3d78105d098767e3b4bb0c1a7dcdf158_2154178175965614016.png',
-            '/2024/01/20/10853419/4c47438dafbb96379615c7eaf5487300_9168356300530313456.jpg',
-            '/2024/01/20/10853419/75ebe20e16405f4a3f6b4df78794604e_477339642011616659.jpg',
-            '/2024/01/20/10853419/768afd2bf38a3600e8efd267d53cbdba_806237331253688166.jpg',
-            '/2024/02/03/128362329/9eb0cabbec5a5a4010f30ad221aeb755_3790558913904121740.png',
-            '/2024/11/28/248330833/5b0c255623567014bbf9af6e65e2c783_8950032019038358670.webp',
-            '/2024/11/28/248330833/7162335102e18c7100e37fd989598a47_1375588079901440421.webp',
-            '/2024/11/28/248330833/89ba482aa6f501c3da7eafeda17ace18_6192477514022251569.webp',
-            '/2025/02/01/175012314/d32449251130c656b525e5d9cd3647e6_9091439050320877562.png',
+              // Liyue
+              '/2021/05/06/1018493/fac28a8d696175766cf33e74761a3d46_2822635551012784834.png',
+              '/2022/08/08/147524834/3d78105d098767e3b4bb0c1a7dcdf158_2154178175965614016.png',
+              '/2024/01/20/10853419/4c47438dafbb96379615c7eaf5487300_9168356300530313456.jpg',
+              '/2024/01/20/10853419/75ebe20e16405f4a3f6b4df78794604e_477339642011616659.jpg',
+              '/2024/01/20/10853419/768afd2bf38a3600e8efd267d53cbdba_806237331253688166.jpg',
+              '/2024/02/03/128362329/9eb0cabbec5a5a4010f30ad221aeb755_3790558913904121740.png',
+              '/2024/11/28/248330833/5b0c255623567014bbf9af6e65e2c783_8950032019038358670.webp',
+              '/2024/11/28/248330833/7162335102e18c7100e37fd989598a47_1375588079901440421.webp',
+              '/2024/11/28/248330833/89ba482aa6f501c3da7eafeda17ace18_6192477514022251569.webp',
+              '/2025/02/01/175012314/d32449251130c656b525e5d9cd3647e6_9091439050320877562.png',
 
-            // Inazuma
-            '/2021/07/12/46095429/8ffbfd529a1496de29ba1a4d31b79711_7822286388108146520.png',
-            '/2021/08/13/6644941/74b2e70d94e9029dd32b7cc118bc3029_8945518620030312868.jpg',
-            '/2021/09/01/1050598/0c0b8c7d6c641703834fe06f8aecb139_4512934167259533703.png',
-            '/2022/07/09/104919182/e16e31022184749c31e128f4a6f25c53_3148032552351036892.png',
-            '/2022/08/30/7775885/0167b1d26176a16ea01b9a5a8691b303_4192761801356163332.jpg',
-            '/2022/08/30/7775885/54adb68457bf804d2419940fad46c5d8_5261923170416726882.jpg',
-            '/2022/08/30/7775885/ab0dcf5682442cdbbe0938cd37393b80_1150657579912120571.jpg',
-            '/2022/08/30/7775885/fef8ba2f877a8d6fc5db9e1429a9a10b_4540653811669667942.jpg',
-            '/2024/02/20/330457750/2efeda98a406ec2f1fe608b948591a48_1024661589559306183.jpg',
-            '/2024/07/12/105914127/2209df04c51d8362914797295983113f_5371959636147907899.jpg',
-            '/2024/11/28/248330833/aa11d131f5eab2538b8c350a7abdc952_3271568942901878641.webp',
-            '/2025/02/23/49995555/b8b195c6dea251869b63ef4155f76353_4769495667523273479.png',
+              // Inazuma
+              '/2021/07/12/46095429/8ffbfd529a1496de29ba1a4d31b79711_7822286388108146520.png',
+              '/2021/08/13/6644941/74b2e70d94e9029dd32b7cc118bc3029_8945518620030312868.jpg',
+              '/2021/09/01/1050598/0c0b8c7d6c641703834fe06f8aecb139_4512934167259533703.png',
+              '/2022/07/09/104919182/e16e31022184749c31e128f4a6f25c53_3148032552351036892.png',
+              '/2022/08/30/7775885/0167b1d26176a16ea01b9a5a8691b303_4192761801356163332.jpg',
+              '/2022/08/30/7775885/54adb68457bf804d2419940fad46c5d8_5261923170416726882.jpg',
+              '/2022/08/30/7775885/ab0dcf5682442cdbbe0938cd37393b80_1150657579912120571.jpg',
+              '/2022/08/30/7775885/fef8ba2f877a8d6fc5db9e1429a9a10b_4540653811669667942.jpg',
+              '/2024/02/20/330457750/2efeda98a406ec2f1fe608b948591a48_1024661589559306183.jpg',
+              '/2024/07/12/105914127/2209df04c51d8362914797295983113f_5371959636147907899.jpg',
+              '/2024/11/28/248330833/aa11d131f5eab2538b8c350a7abdc952_3271568942901878641.webp',
+              '/2025/02/23/49995555/b8b195c6dea251869b63ef4155f76353_4769495667523273479.png',
 
-            // Sumeru
-            '/2022/08/25/149346781/932673683579767cee87e9594944b259_5858288694017928097.png',
-            '/2022/08/28/105659699/721a64b56525465335bd35fc1559f8f3_194310879418985810.jpg',
-            '/2022/08/30/192059521/50b933697e71d7a0ec85319e683ed1b2_7868909657898288333.png',
-            '/2022/09/02/192059521/f6cc72fe73c89ef1813febb1ee77a734_3490128271402374509.png',
-            '/2022/09/03/116949900/d0a45f80ced8e540e306d855526ea5e1_4464192709962908777.jpg',
-            '/2022/09/10/49429782/d1041ad6acf1235c27203a2a6681d711_2413612559809578078.png',
-            '/2023/01/28/113996216/acf05f9dd746ee63cedc1f70723170f4_2647480231439912336.jpg',
-            '/2023/02/10/171854818/00c5d883b300d3d92ab0eec591e98407_4744244687374243583.png',
-            '/2023/09/27/191291234/7f7e95e665ba5ed41ea6755b91583b51_2114145851933869293.jpg',
-            '/2023/09/27/191291234/83493c5f633b83ef3c33e7f2812fdc13_2430927698494587270.jpg',
-            '/2024/01/24/294340389/e0c3cde98a1d41123b738c99d3e8832f_4847220835782666810.png',
-            '/2024/03/09/134610437/c8003bd5b1c5464519ea3d30b502f02b_1081602006098893312.png',
-            '/2024/11/28/248330833/d631c66e99da1b788a37ad29fc0fbad7_4282967650679109586.webp',
-            '/2025/03/20/233989690/99697ff224da77e2e6e902f0bc4b2e00_6970077306746243066.jpg',
+              // Sumeru
+              '/2022/08/25/149346781/932673683579767cee87e9594944b259_5858288694017928097.png',
+              '/2022/08/28/105659699/721a64b56525465335bd35fc1559f8f3_194310879418985810.jpg',
+              '/2022/08/30/192059521/50b933697e71d7a0ec85319e683ed1b2_7868909657898288333.png',
+              '/2022/09/02/192059521/f6cc72fe73c89ef1813febb1ee77a734_3490128271402374509.png',
+              '/2022/09/03/116949900/d0a45f80ced8e540e306d855526ea5e1_4464192709962908777.jpg',
+              '/2022/09/10/49429782/d1041ad6acf1235c27203a2a6681d711_2413612559809578078.png',
+              '/2023/01/28/113996216/acf05f9dd746ee63cedc1f70723170f4_2647480231439912336.jpg',
+              '/2023/02/10/171854818/00c5d883b300d3d92ab0eec591e98407_4744244687374243583.png',
+              '/2023/09/27/191291234/7f7e95e665ba5ed41ea6755b91583b51_2114145851933869293.jpg',
+              '/2023/09/27/191291234/83493c5f633b83ef3c33e7f2812fdc13_2430927698494587270.jpg',
+              '/2024/01/24/294340389/e0c3cde98a1d41123b738c99d3e8832f_4847220835782666810.png',
+              '/2024/03/09/134610437/c8003bd5b1c5464519ea3d30b502f02b_1081602006098893312.png',
+              '/2024/11/28/248330833/d631c66e99da1b788a37ad29fc0fbad7_4282967650679109586.webp',
+              '/2025/03/20/233989690/99697ff224da77e2e6e902f0bc4b2e00_6970077306746243066.jpg',
 
-            // Fontaine
-            '/2023/10/02/84860311/3cbe31c628a80d203faf5f18498f28f2_1864228476553440482.JPG',
-            '/2023/10/02/84860311/e7e45202dcfe6926a7ced3961e73a711_2082143147171322830.JPG',
-            '/2023/10/12/123072064/ca6ff2442eced8cc99419dcd29b6a83b_2575872958065714414.png',
-            '/2023/10/22/17138284/bc2af5b1c142fd41b889bd8c1595e0be_7460636900547738730.png',
-            '/2024/02/01/185336373/7c06aa81a78c35632879c52e68068fd3_1349419115786575528.jpg',
-            '/2024/05/12/250371235/03972008f73721b2b26a371398a27367_55404933821575876.png',
-            '/2024/06/10/250371235/7be8098260370335675f1f12ae62994f_3026632768390200364.png',
-            '/2024/07/28/194742343/f6542688943f9329930c6412dcfd7fc1_2527900143946016084.png',
-            '/2024/08/16/294340389/2424843ee791a2d22ce951319a963d7b_3849338927802462717.png',
-            '/2025/03/12/301439551/e8fd2d572560652e5a4678dfe7cde104_5611541843231180934.webp',
-            '/2025/05/01/193337672/97bff3c99a45aa0bb09fcd52395deb08_7177193916634894278.jpg',
+              // Fontaine
+              '/2023/10/02/84860311/3cbe31c628a80d203faf5f18498f28f2_1864228476553440482.JPG',
+              '/2023/10/02/84860311/e7e45202dcfe6926a7ced3961e73a711_2082143147171322830.JPG',
+              '/2023/10/12/123072064/ca6ff2442eced8cc99419dcd29b6a83b_2575872958065714414.png',
+              '/2023/10/22/17138284/bc2af5b1c142fd41b889bd8c1595e0be_7460636900547738730.png',
+              '/2024/02/01/185336373/7c06aa81a78c35632879c52e68068fd3_1349419115786575528.jpg',
+              '/2024/05/12/250371235/03972008f73721b2b26a371398a27367_55404933821575876.png',
+              '/2024/06/10/250371235/7be8098260370335675f1f12ae62994f_3026632768390200364.png',
+              '/2024/07/28/194742343/f6542688943f9329930c6412dcfd7fc1_2527900143946016084.png',
+              '/2024/08/16/294340389/2424843ee791a2d22ce951319a963d7b_3849338927802462717.png',
+              '/2025/03/12/301439551/e8fd2d572560652e5a4678dfe7cde104_5611541843231180934.webp',
+              '/2025/05/01/193337672/97bff3c99a45aa0bb09fcd52395deb08_7177193916634894278.jpg',
 
-            // Natlan
-            '/2024/11/19/248330833/1b874f712e67579e53c7bad51f9ef74c_1893305520538976612.jpg',
-            '/2025/01/19/248330833/1f3d3f042d664d254cba506d1c5fe72b_1259660902909452784.webp',
+              // Natlan
+              '/2024/11/19/248330833/1b874f712e67579e53c7bad51f9ef74c_1893305520538976612.jpg',
+              '/2025/01/19/248330833/1f3d3f042d664d254cba506d1c5fe72b_1259660902909452784.webp',
 
-            // Nod-Krai
+              // Nod-Krai
 
-            // Snezhnaya
+              // Snezhnaya
+            ],
           ],
         },
       },
@@ -157,16 +163,13 @@ export const USER_ASSETS: UserAssets_v0 = {
       },
     },
     characters: {
-      hosts: {
-        icons: [
+      icons: {
+        hosts: [
           'https://i.gachabase.net',
           'https://static.wikia.nocookie.net/gensin-impact/images',
           'https://sunderarmor.com/GENSHIN/Characters/1',
         ],
-        banners: ['https://i.gachabase.net', 'https://cdn.prydwen.gg'],
-      },
-      paths: {
-        icons: {
+        paths: {
           aino: [
             '/ZddK4PxqGi1gLepzTYvK9bZOjI9DCg9iixIerRpMPBE/q:50/f:webp/plain/gi/assets/23fbc9f5ed9b64b97ec208d8abc4dcc5.png',
             '/a/a3/Aino_Icon.png',
@@ -372,7 +375,7 @@ export const USER_ASSETS: UserAssets_v0 = {
             '/2/20/Shikanoin_Heizou_Icon.png',
             '/Heizou.png',
           ],
-          'hu-tao': [
+          hutao: [
             '/-8s64l35_GlmEnLjqW_riqpc_K1gsqf_Q7xPQgJ6aEc/q:50/f:webp/plain/gi/assets/dfe3cc7f3d99516ba404349cb959a4ad.png',
             '/e/e9/Hu_Tao_Icon.png',
             '/Hu%20Tao.png',
@@ -457,7 +460,7 @@ export const USER_ASSETS: UserAssets_v0 = {
             '/f/ff/Sangonomiya_Kokomi_Icon.png',
             '/Kokomi.png',
           ],
-          'lan-yan': [
+          lanyan: [
             '/tZN85QzwSt4yRQhLs1p4NMJizdyGts55TzqfwbjqpX8/q:50/f:webp/plain/gi/assets/989302ad5e15f4e18c80ec5c36575229.png',
             '/e/e6/Lan_Yan_Icon.png',
             '/Lan%20Yan.png',
@@ -650,13 +653,13 @@ export const USER_ASSETS: UserAssets_v0 = {
             '/8/87/Tighnari_Icon.png',
             '/Tighnari.png',
           ],
-          'traveler-anemo': ['', '/5/59/Traveler_Icon.png', '/Traveler%20(Anemo).png'],
-          'traveler-cryo': ['', '/5/59/Traveler_Icon.png', '/Traveler%20(Cryo).png'],
-          'traveler-dendro': ['', '/5/59/Traveler_Icon.png', '/Traveler%20(Dendro).png'],
-          'traveler-electro': ['', '/5/59/Traveler_Icon.png', '/Traveler%20(Electro).png'],
-          'traveler-geo': ['', '/5/59/Traveler_Icon.png', '/Traveler%20(Geo).png'],
-          'traveler-hydro': ['', '/5/59/Traveler_Icon.png', '/Traveler%20(Hydro).png'],
-          'traveler-pyro': ['', '/5/59/Traveler_Icon.png', '/Traveler%20(Pyro).png'],
+          mcanemo: ['', '/5/59/Traveler_Icon.png', '/Traveler%20(Anemo).png'],
+          mccryo: ['', '/5/59/Traveler_Icon.png', '/Traveler%20(Cryo).png'],
+          mcdendro: ['', '/5/59/Traveler_Icon.png', '/Traveler%20(Dendro).png'],
+          mcelectro: ['', '/5/59/Traveler_Icon.png', '/Traveler%20(Electro).png'],
+          mcgeo: ['', '/5/59/Traveler_Icon.png', '/Traveler%20(Geo).png'],
+          mchydro: ['', '/5/59/Traveler_Icon.png', '/Traveler%20(Hydro).png'],
+          mcpyro: ['', '/5/59/Traveler_Icon.png', '/Traveler%20(Pyro).png'],
           valeriy: [
             '/x1npnEDcWW7PTF9Q5BO2ksFFtuoGJj2VLY-HdzCj4PI/q:50/f:webp/plain/gi/assets/b21a22b6e99dac5f41f591ce207bf2d5.png',
             '/3/32/Valeriy_Icon.png',
@@ -727,7 +730,7 @@ export const USER_ASSETS: UserAssets_v0 = {
             '/2/24/Xinyan_Icon.png',
             '/Xinyan.png',
           ],
-          'yae-miko': [
+          yaemiko: [
             '/bg4e1bGjVhnJ62p6t32mtVuYSO1CWOxSJAzUEfVyLuE/q:50/f:webp/plain/gi/assets/e2436c0a4ddf1eb9583c2649968f2a34.png',
             '/b/ba/Yae_Miko_Icon.png',
             '/Yae%20Miko.png',
@@ -752,7 +755,7 @@ export const USER_ASSETS: UserAssets_v0 = {
             '/8/88/Yoimiya_Icon.png',
             '/Yoimiya.png',
           ],
-          'yun-jin': [
+          yunjin: [
             '/PqT4pdFwOU5wh-OVlHbAmYBf_vqY4KvUYR8pMjvvB74/q:50/f:webp/plain/gi/assets/8e94aa98964b5ab0e8f611859df71642.png',
             '/9/9c/Yun_Jin_Icon.png',
             '/Yun%20Jin.png',
@@ -774,7 +777,10 @@ export const USER_ASSETS: UserAssets_v0 = {
             '/QvLx-iGSbwRIOiW7RvsFue5PA87hvyfrF7mYmG87SKE/q:50/f:webp/plain/gi/assets/a2d466b12c8542f1b6d8871baebc1ab5.png',
           ],
         },
-        banners: {
+      },
+      banners: {
+        hosts: ['https://i.gachabase.net', 'https://cdn.prydwen.gg'],
+        paths: {
           aino: [
             '/sjV3nbHBnm9hqAvDfHcEAutfT4SVI4XNgY6qFrDY6qc/q:50/f:webp/plain/gi/assets/3a6031eb8b0fd05795bc57d0784c4a4d.png',
           ],
@@ -898,7 +904,7 @@ export const USER_ASSETS: UserAssets_v0 = {
           heizou: [
             '/l1dct9-LotC9MmwEwxO-LQn29LeHPryVxHwffjVmnUM/q:50/f:webp/plain/gi/assets/4ce438fc763a1a9e5dc46b213d839592.png',
           ],
-          'hu-tao': [
+          hutao: [
             '/4pz8R9brgRyUIO2K6pjpf3yp1H__-G_pR2ocx3hfcHk/q:50/f:webp/plain/gi/assets/cf691e6d0df8eb1f65240ac80aed53ed.png',
           ],
           iansan: [
@@ -949,7 +955,7 @@ export const USER_ASSETS: UserAssets_v0 = {
           kokomi: [
             '/_UDtoL3VRJY92Ctv7GzRtdWlq7wlag9PodCjtaK84Kw/q:50/f:webp/plain/gi/assets/b0ea6f78da8321aa138c2e8d7e6054ac.png',
           ],
-          'lan-yan': [
+          lanyan: [
             '/DmAhwSICBA95Ir9JLEVbj0rDYacne8pzK3JZH6WHTs8/q:50/f:webp/plain/gi/assets/63699cea3a15a65ddc322f6ca2b1f54b.png',
           ],
           lauma: [
@@ -1066,13 +1072,13 @@ export const USER_ASSETS: UserAssets_v0 = {
           tighnari: [
             '/bUFhqWtTIHtt-KSj8L9jjGkN_QeGkMfhwPV7x0I8Ncg/q:50/f:webp/plain/gi/assets/0eee2cfc197cc3ab8bb61843eece4566.png',
           ],
-          'traveler-anemo': ['', '/images/genshin-impact/characters/traveler-electro_full.webp'],
-          'traveler-cryo': ['', '/images/genshin-impact/characters/traveler-electro_full.webp'],
-          'traveler-dendro': ['', '/images/genshin-impact/characters/traveler-electro_full.webp'],
-          'traveler-electro': ['', '/images/genshin-impact/characters/traveler-electro_full.webp'],
-          'traveler-geo': ['', '/images/genshin-impact/characters/traveler-electro_full.webp'],
-          'traveler-hydro': ['', '/images/genshin-impact/characters/traveler-electro_full.webp'],
-          'traveler-pyro': ['', '/images/genshin-impact/characters/traveler-electro_full.webp'],
+          mcanemo: ['', '/images/genshin-impact/characters/traveler-electro_full.webp'],
+          mccryo: ['', '/images/genshin-impact/characters/traveler-electro_full.webp'],
+          mcdendro: ['', '/images/genshin-impact/characters/traveler-electro_full.webp'],
+          mcelectro: ['', '/images/genshin-impact/characters/traveler-electro_full.webp'],
+          mcgeo: ['', '/images/genshin-impact/characters/traveler-electro_full.webp'],
+          mchydro: ['', '/images/genshin-impact/characters/traveler-electro_full.webp'],
+          mcpyro: ['', '/images/genshin-impact/characters/traveler-electro_full.webp'],
           valeriy: [
             '/ZjqFI2lfvXXjD9meVmgz39dZhvNVPpQ2vVlH1fCuJcc/q:50/f:webp/plain/gi/assets/90c95de1ed73f327be2c847d734d331d.png',
           ],
@@ -1115,7 +1121,7 @@ export const USER_ASSETS: UserAssets_v0 = {
           xinyan: [
             '/Br4fUSv0KDjQ2SNaksNHetysQBLT0kRCXKB-dGWUkEk/q:50/f:webp/plain/gi/assets/eb98341475fdf7d25cace5ae368b7566.png',
           ],
-          'yae-miko': [
+          yaemiko: [
             '/xtshdx15M_AjGGGQ8FsM-krV4FmTbLfkxDRsXyJPUSs/q:50/f:webp/plain/gi/assets/b7fecf2a4f0b58e8789380fa90c7f41c.png',
           ],
           yanfei: [
@@ -1130,7 +1136,7 @@ export const USER_ASSETS: UserAssets_v0 = {
           yoimiya: [
             '/YasyV0ucAepUh-OlJvT6AyPKSF4zXjW_AiSbcBuyNKo/q:50/f:webp/plain/gi/assets/a6570bebf0182477c92fdf47e1ec1a51.png',
           ],
-          'yun-jin': [
+          yunjin: [
             '/oTHCE64I3i7m6Opv5ctilLZGP3017jTN2JEbB9felxE/q:50/f:webp/plain/gi/assets/fb5529d34c7a57f23a1850225c6951b9.png',
           ],
           zhongli: [

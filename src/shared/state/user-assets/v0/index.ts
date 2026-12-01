@@ -11,66 +11,34 @@ import {
 type GenshinNationWithIcon = Exclude<GenshinNation, 'other'>
 type UserAssetsGroup_v0 = {
   hosts: string[]
-  paths: Record<string, string[] | string[][]>
+  paths: Partial<Record<string, (string | string[])[]>>
 }
 
+const GENSHIN_NATION_TYPES = GENSHIN_NATIONS.filter((nation): nation is GenshinNationWithIcon => nation !== 'other')
+
+const PathsValueSchema_v0 = z.union([z.string(), z.array(z.string())])
 const HostsSchema_v0 = z.array(z.string())
-const PathsSchema_v0 = z.array(z.string())
+const PathsSchema_v0 = (keys: any) => z.partialRecord(keys, z.array(PathsValueSchema_v0))
+const GroupSchema_v0 = (keys: any) => z.object({ hosts: HostsSchema_v0, paths: PathsSchema_v0(keys) })
 
 const UserAssetsSchema_v0 = z.object({
   genshin: z.object({
     game: z.object({
-      hosts: z.object({
-        icons: HostsSchema_v0,
-        banners: HostsSchema_v0,
-        backgrounds: HostsSchema_v0,
-      }),
-      paths: z.object({
-        icons: z.object({ default: PathsSchema_v0 }),
-        banners: z.object({ default: z.array(PathsSchema_v0) }),
-        backgrounds: z.object({ default: PathsSchema_v0 }),
-      }),
+      icons: GroupSchema_v0(z.string()),
+      banners: GroupSchema_v0(z.string()),
+      backgrounds: GroupSchema_v0(z.string()),
     }),
-    elements: z.object({
-      hosts: HostsSchema_v0,
-      paths: z.record(z.enum(GENSHIN_ELEMENT_TYPES), PathsSchema_v0),
-    }),
-    weapons: z.object({
-      hosts: HostsSchema_v0,
-      paths: z.record(z.enum(GENSHIN_WEAPON_TYPES), PathsSchema_v0),
-    }),
-    nations: z.object({
-      hosts: HostsSchema_v0,
-      paths: z.record(
-        z.enum(GENSHIN_NATIONS.filter((nation): nation is GenshinNationWithIcon => nation !== 'other')),
-        PathsSchema_v0,
-      ),
-    }),
+    elements: GroupSchema_v0(z.enum(GENSHIN_ELEMENT_TYPES)),
+    weapons: GroupSchema_v0(z.enum(GENSHIN_WEAPON_TYPES)),
+    nations: GroupSchema_v0(z.enum(GENSHIN_NATION_TYPES)),
     characters: z.object({
-      hosts: z.object({
-        icons: HostsSchema_v0,
-        banners: HostsSchema_v0,
-      }),
-      paths: z.object({
-        icons: z.partialRecord(z.enum(GENSHIN_CHARACTER_IDS), PathsSchema_v0),
-        banners: z.partialRecord(z.enum(GENSHIN_CHARACTER_IDS), PathsSchema_v0),
-      }),
+      icons: GroupSchema_v0(z.enum(GENSHIN_CHARACTER_IDS)),
+      banners: GroupSchema_v0(z.enum(GENSHIN_CHARACTER_IDS)),
     }),
-    domains: z.object({
-      hosts: HostsSchema_v0,
-      paths: z.partialRecord(z.enum(GENSHIN_DOMAIN_IDS), PathsSchema_v0),
-    }),
+    domains: GroupSchema_v0(z.enum(GENSHIN_DOMAIN_IDS)),
   }),
 })
 
 type UserAssets_v0 = z.infer<typeof UserAssetsSchema_v0>
-type UserAssetsGameKey_v0 = keyof UserAssets_v0['genshin']['game']['paths']
-type UserAssetsCharacterKey_v0 = keyof UserAssets_v0['genshin']['characters']['paths']
 
-export {
-  UserAssetsSchema_v0,
-  type UserAssets_v0,
-  type UserAssetsCharacterKey_v0,
-  type UserAssetsGameKey_v0,
-  type UserAssetsGroup_v0,
-}
+export { UserAssetsSchema_v0, type UserAssets_v0, type UserAssetsGroup_v0 }

@@ -13,6 +13,7 @@ export interface SearchFieldProps extends ReactProps {
   value: string
   label: string
   size?: TextFieldSize
+  rounded?: boolean
   disabled?: boolean
   className?: string
   style?: CSSProperties
@@ -25,7 +26,7 @@ export interface SearchFieldProps extends ReactProps {
 }
 
 export const SearchField = (props: SearchFieldProps) => {
-  const { id, value, label, size = 'md', disabled, onChange, onBlur, className, style } = props
+  const { id, value, label, size = 'md', rounded, disabled, onChange, onBlur, className, style } = props
   const { t } = useTranslation()
   const [innerValue, setInnerValue] = useState(value)
   const debouncedFnRef = useRef<ReturnType<typeof debounce>>(null)
@@ -33,11 +34,11 @@ export const SearchField = (props: SearchFieldProps) => {
   const isPendingRef = useRef(false)
 
   const iconClass = ((): string => {
-    if (size === 'xs') return 'ml-xs-1 -mr-xs-0 text-size-xs'
-    if (size === 'sm') return 'ml-xs-1 -mr-xs-1 text-size-sm'
-    if (size === 'md') return 'ml-xs-2 -mr-xs-2 text-size-md'
-    if (size === 'lg') return 'ml-xs-3 -mr-xs-2 text-size-md'
-    if (size === 'xl') return 'ml-xs-4 -mr-xs-3 text-size-md'
+    if (size === 'xs') return cx(rounded ? 'ml-xs-2 -mr-xs-1' : 'ml-xs-2 -mr-xs-1', 'text-size-xs')
+    if (size === 'sm') return cx(rounded ? 'ml-xs-2 -mr-xs-1' : 'ml-xs-2 -mr-xs-1', 'text-size-sm')
+    if (size === 'md') return cx(rounded ? 'ml-xs-3 -mr-xs-1' : 'ml-xs-2 -mr-xs-2', 'text-size-md')
+    if (size === 'lg') return cx(rounded ? 'ml-xs-3 -mr-xs-2' : 'ml-xs-3 -mr-xs-2', 'text-size-md')
+    if (size === 'xl') return cx(rounded ? 'ml-xs-4 -mr-xs-3' : 'ml-xs-4 -mr-xs-3', 'text-size-md')
     return ''
   })()
 
@@ -103,7 +104,7 @@ export const SearchField = (props: SearchFieldProps) => {
           </IconButton>
         )
       }
-      className={className}
+      className={cx(className, rounded && 'rounded-xl! before:rounded-xl!')}
       style={style}
       onChange={handleChange}
       onBlur={handleBlur}

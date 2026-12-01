@@ -433,7 +433,7 @@ export const GENSHIN_CHARACTERS: GenshinCharacter[] = [
     na1HitDmg: [37.5, 67.5],
   },
   {
-    id: 'hu-tao',
+    id: 'hutao',
     name: 'Hu Tao',
     fullName: 'Hu Tao',
     element: 'pyro',
@@ -613,7 +613,7 @@ export const GENSHIN_CHARACTERS: GenshinCharacter[] = [
     na1HitDmg: [48.8, 96.4],
   },
   {
-    id: 'lan-yan',
+    id: 'lanyan',
     name: 'Lan Yan',
     fullName: 'Lan Yan',
     element: 'anemo',
@@ -963,7 +963,7 @@ export const GENSHIN_CHARACTERS: GenshinCharacter[] = [
     na1HitDmg: [44.6, 88.2],
   },
   {
-    id: 'traveler-anemo',
+    id: 'mcanemo',
     name: 'Anemo Traveler',
     fullName: 'Traveler (Anemo) / Aether / Lumine',
     element: 'anemo',
@@ -973,7 +973,7 @@ export const GENSHIN_CHARACTERS: GenshinCharacter[] = [
     na1HitDmg: [44.5, 87.9],
   },
   {
-    id: 'traveler-cryo',
+    id: 'mccryo',
     name: 'Cryo Traveler',
     fullName: 'Traveler (Cryo) / Aether / Lumine',
     element: 'cryo',
@@ -983,7 +983,7 @@ export const GENSHIN_CHARACTERS: GenshinCharacter[] = [
     na1HitDmg: [44.5, 87.9],
   },
   {
-    id: 'traveler-dendro',
+    id: 'mcdendro',
     name: 'Dendro Traveler',
     fullName: 'Traveler (Dendro) / Aether / Lumine',
     element: 'dendro',
@@ -993,7 +993,7 @@ export const GENSHIN_CHARACTERS: GenshinCharacter[] = [
     na1HitDmg: [44.5, 87.9],
   },
   {
-    id: 'traveler-electro',
+    id: 'mcelectro',
     name: 'Electro Traveler',
     fullName: 'Traveler (Electro) / Aether / Lumine',
     element: 'electro',
@@ -1003,7 +1003,7 @@ export const GENSHIN_CHARACTERS: GenshinCharacter[] = [
     na1HitDmg: [44.5, 87.9],
   },
   {
-    id: 'traveler-geo',
+    id: 'mcgeo',
     name: 'Geo Traveler',
     fullName: 'Traveler (Geo) / Aether / Lumine',
     element: 'geo',
@@ -1013,7 +1013,7 @@ export const GENSHIN_CHARACTERS: GenshinCharacter[] = [
     na1HitDmg: [44.5, 87.9],
   },
   {
-    id: 'traveler-hydro',
+    id: 'mchydro',
     name: 'Hydro Traveler',
     fullName: 'Traveler (Hydro) / Aether / Lumine',
     element: 'hydro',
@@ -1023,7 +1023,7 @@ export const GENSHIN_CHARACTERS: GenshinCharacter[] = [
     na1HitDmg: [44.5, 87.9],
   },
   {
-    id: 'traveler-pyro',
+    id: 'mcpyro',
     name: 'Pyro Traveler',
     fullName: 'Traveler (Pyro) / Aether / Lumine',
     element: 'pyro',
@@ -1173,7 +1173,7 @@ export const GENSHIN_CHARACTERS: GenshinCharacter[] = [
     na1HitDmg: [76.5, 151.3],
   },
   {
-    id: 'yae-miko',
+    id: 'yaemiko',
     name: 'Yae Miko',
     fullName: 'Yae Miko',
     element: 'electro',
@@ -1223,7 +1223,7 @@ export const GENSHIN_CHARACTERS: GenshinCharacter[] = [
     na1HitDmg: [35.6, 63.6],
   },
   {
-    id: 'yun-jin',
+    id: 'yunjin',
     name: 'Yun Jin',
     fullName: 'Yun Jin',
     element: 'geo',

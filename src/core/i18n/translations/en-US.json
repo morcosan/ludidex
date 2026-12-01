@@ -20,7 +20,6 @@
       "delete": "Delete",
       "deleteTeam": "Delete team",
       "download": "Download",
-      "editDomainTrials": "Edit domain trials",
       "editLabels": "Edit labels",
       "editTags": "Edit tags",
       "next": "Next",
@@ -31,7 +30,6 @@
       "searchDomains": "Search domains",
       "searchSettings": "Search settings",
       "searchTeams": "Search teams",
-      "searchTrials": "Search trials",
       "searchViews": "Search views",
       "selectTeamMembers": "Select team members",
       "showLess": "Show less",
@@ -117,7 +115,6 @@
       "noCharacters": "No characters match the selected filters",
       "noDomains": "No domains match the selected filters",
       "noTeams": "No teams match the selected filters",
-      "noTrials": "No trials match the selected filters",
       "noViews": "No views match current search"
     },
     "colors": {
@@ -133,6 +130,10 @@
     }
   },
   "game": {
+    "action": {
+      "editDomainTrials": "Edit domain trials",
+      "searchDomainTrials": "Search domain trials"
+    },
     "label": {
       "aesthetic": "Aesthetic",
       "affinity": "Affinity",
@@ -142,6 +143,7 @@
       "bosses": "Bosses",
       "building": "Building",
       "completed": "Completed",
+      "completedTrials": "Completed trials",
       "domainTrials": "Domain trials",
       "domainType": "Domain type",
       "duo": "Duo",
@@ -150,6 +152,7 @@
       "exploration": "Exploration",
       "genshin": "Genshin Impact",
       "failed": "Failed",
+      "failedTrials": "Failed trials",
       "ignored": "Ignored",
       "level": "Level",
       "mainDps": "Main DPS",
@@ -196,7 +199,12 @@
       "memberSlot_ordinal_few": "{count}rd member: {value}",
       "memberSlot_ordinal_other": "{count}th member: {value}",
       "rating": "{value} - {label}",
+      "trialCount_one": "{count} trial",
+      "trialCount_other": "{count} trials",
       "withRes": "{element} + RES"
+    },
+    "notice": {
+      "noTrials": "No trials match the selected filters"
     },
     "placeholder": {
       "tags": "Tag, tag..."

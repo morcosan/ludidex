@@ -1,4 +1,5 @@
 import { Image } from '@design-system'
+import { type Ref } from 'react'
 import { GENSHIN_ELEMENT_COLORS, type CharacterStatus, type GenshinCharacter } from '../../data'
 import { useUserAssetsStore } from '../../state/use-user-assets'
 import { AvatarAura } from '../avatar-aura/avatar-aura'
@@ -13,10 +14,11 @@ export interface CharacterAvatarProps extends ReactProps {
   character: GenshinCharacter
   status?: CharacterStatus
   className?: string
+  ref?: Ref<HTMLSpanElement>
 }
 
 export const CharacterAvatar = (props: CharacterAvatarProps) => {
-  const { character, status = 'main', className } = props
+  const { character, status = 'main', className, ref } = props
   const { getCharacterIcons } = useUserAssetsStore()
   const iconSrcs = getCharacterIcons(character.id)
 
@@ -33,6 +35,7 @@ export const CharacterAvatar = (props: CharacterAvatarProps) => {
 
   return (
     <span
+      ref={ref}
       className={cx('relative z-0 flex aspect-square rounded-md', className, classNames[status]?.root)}
       style={{ '--element-color': GENSHIN_ELEMENT_COLORS[character.element].bg }}
     >

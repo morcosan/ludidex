@@ -1,5 +1,5 @@
+import { CSS_KEY__REDUCED_MOTION } from '@design-system'
 import { type CSSObject, keyframes } from '@emotion/react'
-import { CSS_KEY__REDUCED_MOTION } from '../../../design-system/utilities/css-utils'
 
 const COLOR_RAY_PRIMARY = 'rgba(255,255,220,.85)'
 const COLOR_RAY_SECONDARY = 'rgba(255,255,255,.8)'

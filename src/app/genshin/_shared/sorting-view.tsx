@@ -23,7 +23,7 @@ interface SortingViewProps<T> {
   sortOrder?: 'asc' | 'desc'
   classNames?: {
     row?: string
-    content?: string
+    list?: string
   }
 }
 
@@ -76,6 +76,8 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
   const hasItemGroups = itemGroups.length > 0
 
   const labelWrapperClass = cx('w-md-3 border-color-border-on-glass border-r')
+  const rowClass = cx('flex items-start items-stretch', classNames.row)
+  const listClass = cx('flex h-fit flex-1 flex-wrap', classNames.list)
 
   const renderLabel = (value?: number, label?: ReactNode, isStatic = false) => (
     <div className={cx('pr-xs-6 relative flex items-center justify-end', labelWrapperClass)}>
@@ -100,9 +102,9 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
 
       {itemGroups.map(({ key, items: groupItems }, index) => (
         <Fragment key={key}>
-          <div className={cx('flex items-start items-stretch', classNames.row)}>
+          <div className={rowClass}>
             <div className={labelWrapperClass} />
-            <ul className={classNames.content}>{groupItems.map(renderItem)}</ul>
+            <ul className={listClass}>{groupItems.map(renderItem)}</ul>
           </div>
           {sortOrder === 'asc'
             ? renderLabel(itemGroups[index].value)
@@ -114,9 +116,9 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
         <>
           {hasItemGroups && <div className={cx('h-md-3', labelWrapperClass)} />}
           {renderLabel(undefined, t('general.label.failed'), true)}
-          <div className={cx('flex items-start items-stretch', classNames.row)}>
+          <div className={rowClass}>
             <div className={labelWrapperClass} />
-            <ul className={classNames.content}>{failedItems.map(renderItem)}</ul>
+            <ul className={listClass}>{failedItems.map(renderItem)}</ul>
           </div>
         </>
       )}
@@ -125,9 +127,9 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
         <>
           {(hasItemGroups || failedItems.length > 0) && <div className={cx('h-md-3', labelWrapperClass)} />}
           {renderLabel(undefined, t('general.label.empty'), true)}
-          <div className={cx('flex items-start items-stretch', classNames.row)}>
+          <div className={rowClass}>
             <div className={labelWrapperClass} />
-            <ul className={classNames.content}>{emptyItems.map(renderItem)}</ul>
+            <ul className={listClass}>{emptyItems.map(renderItem)}</ul>
           </div>
         </>
       )}

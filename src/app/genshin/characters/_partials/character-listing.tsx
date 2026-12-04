@@ -1,5 +1,11 @@
 import { CharacterItem } from '@app-shared/components'
-import { GENSHIN_CHARACTERS, type GenshinCharacter } from '@app-shared/data'
+import {
+  CHARACTER_STATUSES,
+  GENSHIN_CHARACTERS,
+  RATING_VALUES,
+  TIER_LIST_VALUES,
+  type GenshinCharacter,
+} from '@app-shared/data'
 import { type CharacterLabel, type ItemSize } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
 import { useUserSettingsStore } from '@app-shared/state/use-user-settings'
@@ -10,31 +16,18 @@ import { ScrollArea } from '@design-system'
 import { useTranslation } from 'react-i18next'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
-import { type CharacterViewType, type SortingViewType, VIEW_CONFIGS } from '../_config'
-
-export interface ItemSizeClass {
-  list: string
-  row: string
-}
-
-const SIZE_CLASSES: Record<ItemSize, ItemSizeClass> = {
-  sm: {
-    list: 'gap-xs-3 m-xs-3',
-    row: 'min-h-md-1',
-  },
-  md: {
-    list: 'gap-xs-4 m-xs-4',
-    row: 'min-h-md-5',
-  },
-  lg: {
-    list: 'gap-xs-6 m-xs-6',
-    row: 'min-h-md-7',
-  },
-}
+import { type ListingClassNames, type RankValue } from '../../_shared/types'
+import {
+  CHAR_TIER_KEYS_BY_VIEW,
+  CHAR_VIEW_CONFIGS,
+  type CharSortViewType,
+  type CharTierViewType,
+  type CharViewType,
+} from '../_config'
 
 interface CharacterListingProps extends ReactProps {
   characters: GenshinCharacter[]
-  viewType: CharacterViewType
+  viewType: CharViewType
   selectedItemId?: string
   search?: string
   onClickItem: (character: GenshinCharacter) => void
@@ -44,34 +37,33 @@ export const CharacterListing = (props: CharacterListingProps) => {
   const { characters, viewType, selectedItemId, search, className, onClickItem } = props
   const { t } = useTranslation()
   const userData = useUserDataStore((state) => state.userData?.genshin)
+  const setGenshinCharacter = useUserDataStore((state) => state.setGenshinCharacter)
   const userSettings = useUserSettingsStore((state) => state.userSettings)
   const { getCharLabel } = useCharacterLabel()
 
   const isRankingView = viewType.startsWith('tier-') || viewType === 'rating' || viewType === 'status'
   const isSortingView = viewType.startsWith('sort-')
-  const sortingConfig = isSortingView ? VIEW_CONFIGS[viewType as SortingViewType] : undefined
+  const sortingConfig = isSortingView ? CHAR_VIEW_CONFIGS[viewType as CharSortViewType] : undefined
 
-  const classNames = SIZE_CLASSES[userSettings.charItemSize]
-  const contentClass = cx('py-xs-0 flex h-fit flex-1 flex-wrap', classNames.list)
+  const classNamesBySize: Record<ItemSize, ListingClassNames> = {
+    sm: { list: 'gap-xs-3 p-xs-3', row: 'min-h-md-1' },
+    md: { list: 'gap-xs-4 p-xs-4', row: 'min-h-md-4' },
+    lg: { list: 'gap-xs-6 p-xs-6', row: 'min-h-md-6' },
+  }
+  const classNames = classNamesBySize[userSettings.charItemSize]
 
   const getValue = (character: GenshinCharacter, viewType: ViewType) => {
     const characterUserData = userData?.characters?.[character.id]
     if (viewType === 'rating') return characterUserData?.rating
     if (viewType === 'status') return characterUserData?.status
-    if (viewType === 'tier-main-dps') return characterUserData?.tierLists?.mainDps
-    if (viewType === 'tier-sub-dps') return characterUserData?.tierLists?.subDps
-    if (viewType === 'tier-support') return characterUserData?.tierLists?.support
-    if (viewType === 'tier-exploration') return characterUserData?.tierLists?.exploration
-    if (viewType === 'tier-story') return characterUserData?.tierLists?.story
-    if (viewType === 'tier-aesthetic') return characterUserData?.tierLists?.aesthetic
-    if (viewType === 'tier-personality') return characterUserData?.tierLists?.personality
-    return undefined
+    const tierListKey = CHAR_TIER_KEYS_BY_VIEW[viewType as CharTierViewType]
+    return tierListKey ? characterUserData?.tierLists?.[tierListKey] : undefined
   }
 
   const getSortCharLabel = (character: GenshinCharacter, existingLabel: CharacterLabel | null): string | undefined => {
     if (!viewType.startsWith('sort-')) return undefined
 
-    const config = VIEW_CONFIGS[viewType as SortingViewType]
+    const config = CHAR_VIEW_CONFIGS[viewType as CharSortViewType]
     if (config.label === existingLabel) return undefined
 
     const value = config.getValue(character, userData?.characters?.[character.id])
@@ -89,20 +81,44 @@ export const CharacterListing = (props: CharacterListingProps) => {
     if (viewType === 'sort-base-attack') return t('game.format.baseAttack', { value: formattedValue })
   }
 
+  const handleDragDrop = (character: GenshinCharacter, newValue: RankValue) => {
+    const characterData = userData?.characters?.[character.id]
+
+    if (viewType === 'rating') {
+      const rating = RATING_VALUES.find((rating) => rating === newValue)
+      setGenshinCharacter(character.id, { ...characterData, rating })
+      return
+    }
+
+    if (viewType === 'status') {
+      const status = CHARACTER_STATUSES.find((status) => status === newValue)
+      setGenshinCharacter(character.id, { ...characterData, status })
+      return
+    }
+
+    const tierListKey = CHAR_TIER_KEYS_BY_VIEW[viewType as CharTierViewType]
+    if (tierListKey) {
+      const tierListValue = TIER_LIST_VALUES.find((tier) => tier === newValue)
+      const tierLists = { ...characterData?.tierLists, [tierListKey]: tierListValue }
+      setGenshinCharacter(character.id, { ...characterData, tierLists })
+    }
+  }
+
   const renderItem = (character: GenshinCharacter) => (
     <li key={character.id}>
       <CharacterItem
         character={character}
-        search={search}
+        selected={selectedItemId === character.id}
         status={userData?.characters?.[character.id]?.status}
         size={userSettings.charItemSize}
+        draggable={isRankingView}
         labelTop={
           userSettings.charLabelTop
             ? getCharLabel(character, userSettings.charLabelTop)
             : getSortCharLabel(character, userSettings.charLabelBottom)
         }
         labelBottom={getCharLabel(character, userSettings.charLabelBottom)}
-        selected={selectedItemId === character.id}
+        search={search}
         onClick={onClickItem}
       />
     </li>
@@ -116,13 +132,10 @@ export const CharacterListing = (props: CharacterListingProps) => {
         <RankingView
           items={characters}
           viewType={viewType}
-          classNames={{
-            row: classNames.row,
-            list: classNames.list,
-            content: contentClass,
-          }}
           getValue={getValue}
           renderItem={renderItem}
+          classNames={classNames}
+          onDragDrop={handleDragDrop}
         />
       ) : sortingConfig ? (
         <SortingView
@@ -132,13 +145,10 @@ export const CharacterListing = (props: CharacterListingProps) => {
           valueStep={sortingConfig.step}
           getValue={(character) => sortingConfig.getValue(character, userData?.characters?.[character.id])}
           renderItem={renderItem}
-          classNames={{
-            row: classNames.row,
-            content: contentClass,
-          }}
+          classNames={classNames}
         />
       ) : (
-        <ul className={cx('m-0!', contentClass)}>{characters.map(renderItem)}</ul>
+        <ul className={cx('flex h-fit flex-1 flex-wrap p-0!', classNames.list)}>{characters.map(renderItem)}</ul>
       )}
     </ScrollArea>
   )

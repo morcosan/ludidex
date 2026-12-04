@@ -1,0 +1,46 @@
+import { useDroppable } from '@dnd-kit/react'
+import { type ReactNode } from 'react'
+import { type ListingClassNames, type RankValue } from '../types'
+
+export interface GroupData<T> {
+  key: string
+  label: ReactNode
+  value: RankValue
+  items: T[]
+  bgColor?: string
+}
+
+export interface RankingGroupProps<T> {
+  data: GroupData<T>
+  renderItem: (item: T) => ReactNode
+  classNames: ListingClassNames
+}
+
+export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
+  const { data, classNames, renderItem } = props
+  const { ref, isDropTarget } = useDroppable<ReactDropData<RankValue>>({
+    id: `rank-${data.key}`,
+    data: { value: data.value },
+  })
+
+  return (
+    <div ref={ref} className={cx('flex items-start items-stretch', classNames.row)}>
+      {/* TIER LABEL */}
+      <div className="w-md-6 px-xs-2 border-color-border-on-glass relative flex items-start border-r">
+        {data.bgColor && (
+          <span className="inset-xs-1 absolute -z-10 rounded-sm" style={{ backgroundColor: data.bgColor }} />
+        )}
+        <div className={cx('w-full px-0!', classNames.list)}>
+          <div className={cx('flex-center flex', classNames.row)}>{data.label}</div>
+        </div>
+      </div>
+
+      <div className="relative flex-1">
+        {/* HIGHLIGHT */}
+        {isDropTarget && <div className="bg-color-bg-selection absolute inset-0 opacity-50" />}
+        {/* ITEMS */}
+        <ul className={cx('flex h-fit flex-1 flex-wrap', classNames.list)}>{data.items.map(renderItem)}</ul>
+      </div>
+    </div>
+  )
+}

@@ -12,74 +12,68 @@ import {
 import { useUserDataStore } from '@app-shared/state/use-user-data'
 import { type ViewType } from '@app-shared/utils/use-view-options'
 import { withAlpha } from '@app-shared/utils/various'
+import { DragDropProvider, type DragEndEvent } from '@dnd-kit/react'
 import { type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { type GroupData, RankingGroup } from './_partials/ranking-group'
+import { type ListingClassNames, type RankValue } from './types'
 
-type RankValue = string | number | null | undefined
-
-interface RankData<T> {
-  key: string
-  label: ReactNode
-  items: T[]
-  bgColor?: string
-}
-
-interface RankingViewProps<T> {
+export interface RankingViewProps<T> {
   items: T[]
   viewType: ViewType
-  classNames: {
-    row: string
-    list: string
-    content: string
-  }
   getValue: (item: T, viewType: ViewType) => RankValue
   renderItem: (item: T) => ReactNode
+  classNames: ListingClassNames
+  onDragDrop?: (item: T, value: RankValue) => void
 }
 
 export const RankingView = <T,>(props: RankingViewProps<T>) => {
-  const { items, viewType, classNames, renderItem, getValue } = props
+  const { items, viewType, classNames, renderItem, getValue, onDragDrop } = props
   const { t } = useTranslation()
   const preferences = useUserDataStore((state) => state.userData?.preferences)
   const ratingLabels = { ...RATING_LABELS, ...preferences?.ratingLabels }
   const tierListLabels = { ...TIER_LIST_LABELS, ...preferences?.tierListLabels }
-  const labelClass = cx(classNames.row, classNames.list)
 
-  const getNoTierData = (key: string): RankData<T> => ({
+  const getNoTierData = (key: string): GroupData<T> => ({
     key,
     label: <span>--</span>,
+    value: undefined,
     items: items.filter((item) => {
       const value = getValue(item, viewType)
       return value === undefined || value === null
     }),
   })
 
-  const getRatingData = (): RankData<T>[] => [
-    ...RATING_VALUES.map((value): RankData<T> => ({
+  const getRatingGroups = (): GroupData<T>[] => [
+    ...RATING_VALUES.map((value): GroupData<T> => ({
       key: String(value),
       label: renderLabel(<RatingIcon value={value} large />, ratingLabels[value]),
+      value,
       items: items.filter((item) => getValue(item, 'rating') === value),
       bgColor: withAlpha(RATING_COLORS[value], 0.7),
     })),
     getNoTierData('no-rating'),
   ]
 
-  const getStatusData = (): RankData<T>[] => [
-    ...CHARACTER_STATUSES.map((status): RankData<T> => ({
+  const getStatusGroups = (): GroupData<T>[] => [
+    ...CHARACTER_STATUSES.map((status): GroupData<T> => ({
       key: status,
       label: renderLabel(<StatusIcon value={status} large className="text-color-white!" />, t(`game.label.${status}`)),
+      value: status,
       items: items.filter((item) => getValue(item, 'status') === status),
       bgColor: withAlpha(STATUS_COLORS[status], 0.6),
     })),
     getNoTierData('no-status'),
   ]
 
-  const getTierData = (): RankData<T>[] => [
-    ...TIER_LIST_VALUES.map((value): RankData<T> => ({
+  const getTierGroups = (): GroupData<T>[] => [
+    ...TIER_LIST_VALUES.map((value): GroupData<T> => ({
       key: value,
       label: renderLabel(
         <span className="text-size-xxl mt-xs-1 ml-[-0.15em] leading-1 tracking-[-0.15em]">{value}</span>,
         tierListLabels[value],
       ),
+      value,
       items: items.filter((item) => getValue(item, viewType) === value),
       bgColor: withAlpha(TIER_LIST_COLORS[value], 0.8),
     })),
@@ -93,21 +87,26 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
     </span>
   )
 
-  const tiers = viewType === 'rating' ? getRatingData() : viewType === 'status' ? getStatusData() : getTierData()
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { source, target } = event.operation
+    if (event.canceled || !source || !target) return
+
+    const { value: item } = source.data as ReactDragData<T>
+    const { value } = target.data as ReactDropData<RankValue>
+    if (getValue(item, viewType) === value) return
+
+    onDragDrop?.(item, value)
+  }
+
+  const groups = viewType === 'rating' ? getRatingGroups() : viewType === 'status' ? getStatusGroups() : getTierGroups()
 
   return (
-    <div className="divide-color-border-on-glass flex h-fit w-full flex-col divide-y">
-      {tiers.map(({ key, label, items: tierItems, bgColor }) => (
-        <div key={key} className={cx('flex items-start items-stretch', classNames.row)}>
-          {/* TIER LABEL */}
-          <div className="w-md-6 px-xs-2 border-color-border-on-glass relative flex items-start border-r">
-            {bgColor && <span className="inset-xs-1 absolute -z-10 rounded-sm" style={{ backgroundColor: bgColor }} />}
-            <div className={cx('flex-center mx-0! flex w-full', labelClass)}>{label}</div>
-          </div>
-          {/* ITEMS */}
-          <ul className={classNames.content}>{tierItems.map(renderItem)}</ul>
-        </div>
-      ))}
-    </div>
+    <DragDropProvider onDragEnd={handleDragEnd}>
+      <div className="divide-color-border-on-glass flex h-fit w-full flex-col divide-y">
+        {groups.map((group) => (
+          <RankingGroup key={group.key} data={group} renderItem={renderItem} classNames={classNames} />
+        ))}
+      </div>
+    </DragDropProvider>
   )
 }

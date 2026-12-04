@@ -65,6 +65,15 @@ export const MemberSelector = (props: MemberSelectorProps) => {
     }
   }
 
+  const handleSwapSlots = (sourceIndex: number, targetIndex: number) => {
+    const nextCharIds = [...charIds]
+    const sourceId = nextCharIds[sourceIndex]
+    nextCharIds[sourceIndex] = nextCharIds[targetIndex]
+    nextCharIds[targetIndex] = sourceId
+    field.onChange(nextCharIds)
+    setMemberIndex(targetIndex)
+  }
+
   const handleCloseModal = () => {
     setIsModalOpen(false)
     field.onBlur()
@@ -96,7 +105,8 @@ export const MemberSelector = (props: MemberSelectorProps) => {
         title={modalTitle}
         selection={selection}
         onSelect={handleSelectMember}
-        onChangeSlot={setMemberIndex}
+        onPickSlot={setMemberIndex}
+        onSwapSlots={handleSwapSlots}
         onClose={handleCloseModal}
       />
     </>

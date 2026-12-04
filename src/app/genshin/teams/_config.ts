@@ -1,10 +1,13 @@
 import { GENSHIN_DOMAINS } from '@app-shared/data'
-import { type GenshinTeam } from '@app-shared/state/types'
+import { type GenshinTeam, type GenshinTeamUserData } from '@app-shared/state/types'
 import { type DomainViewType, type ViewType } from '@app-shared/utils/use-view-options'
 
-export type TeamViewType = (typeof TEAM_BASE_VIEW_TYPES)[number] | DomainViewType
+type TeamViewType = TeamBaseViewType | DomainViewType
+type TeamBaseViewType = (typeof TEAM_BASE_VIEW_TYPES)[number]
+type TeamTierViewType = Extract<TeamBaseViewType, `tier-${string}`>
+type TeamTierListKey = keyof NonNullable<GenshinTeamUserData['tierLists']>
 
-export const TEAM_BASE_VIEW_TYPES = [
+const TEAM_BASE_VIEW_TYPES = [
   'default',
   'rating',
   'tier-synergy',
@@ -15,10 +18,17 @@ export const TEAM_BASE_VIEW_TYPES = [
   'sort-trials-failed',
 ] as const satisfies readonly ViewType[]
 
-export const DOMAIN_VIEW_STEP = 10 // seconds
-export const TRIALS_VIEW_STEP = 10
+const TEAM_TIER_KEYS_BY_VIEW = {
+  'tier-synergy': 'synergy',
+  'tier-story': 'story',
+  'tier-aesthetic': 'aesthetic',
+  'tier-affinity': 'affinity',
+} as const satisfies Record<TeamTierViewType, TeamTierListKey>
 
-export const getTeamViewTypes = (teams: GenshinTeam[]): TeamViewType[] => {
+const DOMAIN_VIEW_STEP = 10 // seconds
+const TRIALS_VIEW_STEP = 10
+
+const getTeamViewTypes = (teams: GenshinTeam[]): TeamViewType[] => {
   const domainIdsWithTrials = GENSHIN_DOMAINS.filter(({ trials }) => {
     return trials.some(({ id }) => teams.some((team) => team.trials?.[id] !== undefined))
   })
@@ -26,4 +36,14 @@ export const getTeamViewTypes = (teams: GenshinTeam[]): TeamViewType[] => {
     .map(({ id }) => id)
 
   return [...TEAM_BASE_VIEW_TYPES, ...domainIdsWithTrials]
+}
+
+export {
+  DOMAIN_VIEW_STEP,
+  getTeamViewTypes,
+  TEAM_BASE_VIEW_TYPES,
+  TEAM_TIER_KEYS_BY_VIEW,
+  TRIALS_VIEW_STEP,
+  type TeamTierViewType,
+  type TeamViewType,
 }

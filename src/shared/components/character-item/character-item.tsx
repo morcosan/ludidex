@@ -1,4 +1,5 @@
 import { Card, TextHighlight } from '@design-system'
+import { useDraggable } from '@dnd-kit/react'
 import { type CharacterStatus, type GenshinCharacter } from '../../data'
 import { CharacterAvatar } from '../character-avatar/character-avatar'
 
@@ -13,6 +14,7 @@ export interface CharacterItemProps extends ReactProps {
   size?: 'sm' | 'md' | 'lg'
   selected?: boolean
   disabled?: boolean
+  draggable?: boolean
   tooltip?: string
   labelTop?: string | null
   labelBottom?: string | null
@@ -28,6 +30,7 @@ export const CharacterItem = (props: CharacterItemProps) => {
     size = 'md',
     selected,
     disabled,
+    draggable,
     tooltip,
     labelTop,
     labelBottom,
@@ -37,6 +40,11 @@ export const CharacterItem = (props: CharacterItemProps) => {
     onClick,
   } = props
   const hasName = size !== 'sm'
+  const { ref } = useDraggable<ReactDragData<GenshinCharacter>>({
+    id: character.id,
+    data: { value: character },
+    disabled: !draggable,
+  })
 
   const classNames = ((): ClassNames => {
     if (size === 'sm') return { size: 'w-md-1', name: '' }
@@ -53,8 +61,9 @@ export const CharacterItem = (props: CharacterItemProps) => {
 
   return (
     <Card
+      ref={ref}
       state={disabled ? 'disabled' : selected ? 'selected' : 'active'}
-      className={className}
+      className={cx(className, draggable && 'cursor-grab!')}
       tooltip={tooltip || (size === 'sm' ? character.name : undefined)}
       classNames={{
         surface: cx(hasName ? 'p-xs-0!' : 'p-px!'),

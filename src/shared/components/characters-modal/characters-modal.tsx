@@ -23,13 +23,14 @@ export interface CharactersModalProps {
   selection?: CharactersModalSelection
   className?: string
   onSelect?: (character: GenshinCharacter | null, slotIndex?: number) => void
-  onChangeSlot?: (slotIndex: number) => void
+  onPickSlot?: (slotIndex: number) => void
+  onSwapSlots?: (sourceIndex: number, targetIndex: number) => void
   onClose?: () => void
 }
 
 export const CharactersModal = (props: CharactersModalProps) => {
   const { opened, title, selection } = props
-  const { onSelect, onChangeSlot, onClose } = props
+  const { onSelect, onPickSlot, onSwapSlots, onClose } = props
   const { t } = useTranslation()
   const userData = useUserDataStore((state) => state.userData?.genshin)
   const userSettings = useUserSettingsStore((state) => state.userSettings)
@@ -46,7 +47,7 @@ export const CharactersModal = (props: CharactersModalProps) => {
 
   const getCharSlotIndex = (char: GenshinCharacter) => selection?.slots.findIndex((slot) => slot?.id === char.id) ?? -1
 
-  const onClickOption = (character: GenshinCharacter) => {
+  const onClickCharacter = (character: GenshinCharacter) => {
     if (!selection) {
       onSelect?.(character)
       return
@@ -55,7 +56,7 @@ export const CharactersModal = (props: CharactersModalProps) => {
     const slotIndex = getCharSlotIndex(character)
     if (slotIndex > -1) {
       onSelect?.(null, slotIndex)
-      onChangeSlot?.(slotIndex)
+      onPickSlot?.(slotIndex)
     } else {
       onSelect?.(character, selection.index)
     }
@@ -84,8 +85,9 @@ export const CharactersModal = (props: CharactersModalProps) => {
         {selection && (
           <SelectionSlots
             selection={selection}
-            onChangeSlot={onChangeSlot}
+            onPickSlot={onPickSlot}
             onClearSlot={(slotIndex) => onSelect?.(null, slotIndex)}
+            onSwapSlots={onSwapSlots}
           />
         )}
 
@@ -124,9 +126,9 @@ export const CharactersModal = (props: CharactersModalProps) => {
                       labelBottom={
                         userSettings.charLabelBottom && getCharLabel(character, userSettings.charLabelBottom)
                       }
-                      onClick={onClickOption}
+                      onClick={onClickCharacter}
                     >
-                      {slotIndex > -1 && <SlotCorner digit={String(slotIndex + 1)} variant="item" />}
+                      {slotIndex > -1 && <SlotCorner digit={String(slotIndex + 1)} selected />}
                     </CharacterItem>
                   </li>
                 )

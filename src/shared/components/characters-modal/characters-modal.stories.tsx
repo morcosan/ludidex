@@ -19,7 +19,7 @@ const meta: Meta = {
       },
       className: '',
     },
-    events: ['onSelect', 'onChangeSlot', 'onClose'],
+    events: ['onSelect', 'onPickSlot', 'onSwapSlots', 'onClose'],
     clearDefaults: ['title', 'selection'],
 
     render: (props: CharactersModalProps) => {
@@ -40,9 +40,21 @@ const meta: Meta = {
         props.onSelect?.(character, slotIndex)
       }
 
-      const handleChangeSlot = (slotIndex: number) => {
+      const handlePickSlot = (slotIndex: number) => {
         setSelection((state) => (state ? { ...state, index: slotIndex } : undefined))
-        props.onChangeSlot?.(slotIndex)
+        props.onPickSlot?.(slotIndex)
+      }
+
+      const handleSwapSlots = (sourceIndex: number, targetIndex: number) => {
+        setSelection((state) => {
+          if (!state) return undefined
+          const slots = [...state.slots]
+          const sourceSlot = slots[sourceIndex]
+          slots[sourceIndex] = slots[targetIndex]
+          slots[targetIndex] = sourceSlot
+          return { slots, index: targetIndex }
+        })
+        props.onSwapSlots?.(sourceIndex, targetIndex)
       }
 
       // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -66,7 +78,8 @@ const meta: Meta = {
             opened={opened}
             selection={selection}
             onSelect={handleSelect}
-            onChangeSlot={handleChangeSlot}
+            onPickSlot={handlePickSlot}
+            onSwapSlots={handleSwapSlots}
             onClose={() => {
               setOpened(false)
               props.onClose?.()

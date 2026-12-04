@@ -1,9 +1,12 @@
-import { Card } from '@design-system'
+import { DragDropProvider, type DragEndEvent, KeyboardSensor, PointerSensor } from '@dnd-kit/react'
 import { useTranslation } from 'react-i18next'
 import { type GenshinCharacter } from '../../../data'
 import { useUserDataStore } from '../../../state/use-user-data'
-import { CharacterItem } from '../../character-item/character-item'
-import { SlotCorner } from './slot-corner'
+import { CharacterAvatar } from '../../character-avatar/character-avatar'
+import { CharacterSlot, type SlotDragData } from './character-slot'
+
+// Allow dragging content inside buttons
+const sensors = [PointerSensor.configure({ preventActivation: () => false }), KeyboardSensor]
 
 export interface CharactersModalSelection {
   slots: (GenshinCharacter | null)[]
@@ -12,58 +15,61 @@ export interface CharactersModalSelection {
 
 interface SelectionSlotsProps {
   selection: CharactersModalSelection
-  onChangeSlot?: (slotIndex: number) => void
+  onPickSlot?: (slotIndex: number) => void
   onClearSlot?: (slotIndex: number) => void
+  onSwapSlots?: (sourceIndex: number, targetIndex: number) => void
 }
 
 export const SelectionSlots = (props: SelectionSlotsProps) => {
-  const { selection, onChangeSlot, onClearSlot } = props
+  const { selection, onPickSlot, onClearSlot, onSwapSlots } = props
   const { t } = useTranslation()
   const characters = useUserDataStore((state) => state.userData?.genshin?.characters)
 
   const isSlotSelected = (slotIndex: number) => selection.index === slotIndex
-
-  const onClickSlot = (slotIndex: number) => {
-    onChangeSlot?.(slotIndex)
-    onClearSlot?.(slotIndex)
-  }
-
-  const getSlotTooltip = (slot: GenshinCharacter | null, slotIndex: number) => {
+  const getCharStatus = (char: GenshinCharacter) => characters?.[char.id]?.status
+  const getSlotTooltip = (char: GenshinCharacter | null, slotIndex: number) => {
     return t('game.format.memberSlot', {
       count: slotIndex + 1,
       ordinal: true,
-      value: slot?.name ?? t('general.label.empty'),
+      value: char?.name ?? t('general.label.empty'),
     })
   }
 
+  const onClickSlot = (slotIndex: number) => {
+    onPickSlot?.(slotIndex)
+    onClearSlot?.(slotIndex)
+  }
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { source, target } = event.operation
+    if (event.canceled || !source || !target) return
+
+    const { value: sourceIndex } = source.data as SlotDragData
+    const { value: targetIndex } = target.data as SlotDragData
+    if (sourceIndex === undefined) return
+
+    if (targetIndex !== undefined && sourceIndex !== targetIndex) {
+      onSwapSlots?.(sourceIndex, targetIndex)
+    } else {
+      onPickSlot?.(sourceIndex)
+    }
+  }
+
   return (
-    <ul className="py-xs-0 gap-xs-5 flex">
-      {selection.slots.map((slot, index) => (
-        <li key={index}>
-          {slot ? (
-            <CharacterItem
-              character={slot}
-              status={characters?.[slot.id]?.status}
-              size="sm"
+    <DragDropProvider sensors={sensors} onDragEnd={handleDragEnd}>
+      <ul className="py-xs-0 gap-xs-5 flex">
+        {selection.slots.map((slot, index) => (
+          <li key={index}>
+            <CharacterSlot
+              index={index}
+              avatar={slot && <CharacterAvatar character={slot} status={getCharStatus(slot)} className="size-full" />}
               selected={isSlotSelected(index)}
               tooltip={getSlotTooltip(slot, index)}
               onClick={() => onClickSlot(index)}
-            >
-              <SlotCorner digit={String(index + 1)} variant={isSlotSelected(index) ? 'item' : 'slot'} />
-            </CharacterItem>
-          ) : (
-            <Card
-              tooltip={getSlotTooltip(slot, index)}
-              state={isSlotSelected(index) ? 'selected' : 'active'}
-              classNames={{ surface: 'p-px!', content: 'relative' }}
-              onClick={() => onClickSlot(index)}
-            >
-              <div className="w-md-1 bg-color-bg-skeleton aspect-square rounded-md" />
-              <SlotCorner digit={String(index + 1)} variant={isSlotSelected(index) ? 'item' : 'slot'} />
-            </Card>
-          )}
-        </li>
-      ))}
-    </ul>
+            />
+          </li>
+        ))}
+      </ul>
+    </DragDropProvider>
   )
 }

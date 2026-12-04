@@ -13,6 +13,7 @@ const meta: Meta = {
     },
     clearDefaults: ['character'],
     inlineRadios: ['status'],
+    hasRef: true,
   }),
 }
 

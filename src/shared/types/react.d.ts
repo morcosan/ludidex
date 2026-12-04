@@ -27,6 +27,8 @@ declare global {
   type ReactFocusEvent = FocusEvent
   type ReactKeyboardEvent = KeyboardEvent
   type ReactMouseEvent = MouseEvent
+  type ReactDragData<T> = { value: T }
+  type ReactDropData<T> = { value: T }
 
   interface ReactProps<T = any> extends HtmlDataProps {
     ref?: Ref<T>

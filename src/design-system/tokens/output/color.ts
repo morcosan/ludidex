@@ -213,8 +213,8 @@ export const TOKENS__COLOR = {
     value: { light: 'oklch(0.968 0.078 101.5)', dark: 'oklch(0.968 0.078 101.5)' },
   },
   'bg-dragdrop': {
-    ref: { light: '{color.yellow-alpha-5}', dark: '{color.yellow-4}' },
-    value: { light: 'oklch(0.918 0.143 98.22 / .16)', dark: 'oklch(0.968 0.078 101.5)' },
+    ref: { light: '{color.yellow-alpha-6}', dark: '{color.yellow-4}' },
+    value: { light: 'oklch(0.918 0.143 98.22 / .24)', dark: 'oklch(0.968 0.078 101.5)' },
   },
   'border-active': {
     ref: { light: '{color.grey-12}', dark: '{color.grey-8}' },
@@ -269,8 +269,8 @@ export const TOKENS__COLOR = {
     value: { light: 'oklch(0.460 0.102 67.0)', dark: 'oklch(0.460 0.102 67.0)' },
   },
   'border-dragdrop': {
-    ref: { light: '{color.yellow-alpha-10}', dark: '{color.yellow-4}' },
-    value: { light: 'oklch(0.720 0.156 82.0 / 0.56)', dark: 'oklch(0.968 0.078 101.5)' },
+    ref: { light: '{color.yellow-alpha-11}', dark: '{color.yellow-4}' },
+    value: { light: 'oklch(0.630 0.140 77.0 / 0.64)', dark: 'oklch(0.968 0.078 101.5)' },
   },
   'text-default': {
     ref: { light: '{color.black}', dark: '{color.white}' },

@@ -170,7 +170,7 @@
   --ds-color-bg-selection: var(--ds-color-yellow-2);
   --ds-color-bg-selection-hover: var(--ds-color-yellow-3);
   --ds-color-bg-selection-press: var(--ds-color-yellow-4);
-  --ds-color-bg-dragdrop: var(--ds-color-yellow-alpha-5);
+  --ds-color-bg-dragdrop: var(--ds-color-yellow-alpha-6);
   --ds-color-border-active: var(--ds-color-grey-12);
   --ds-color-border-hover: var(--ds-color-grey-11);
   --ds-color-border-default: var(--ds-color-grey-7);
@@ -184,7 +184,7 @@
   --ds-color-border-selection: var(--ds-color-yellow-11);
   --ds-color-border-selection-hover: var(--ds-color-yellow-12);
   --ds-color-border-selection-press: var(--ds-color-yellow-13);
-  --ds-color-border-dragdrop: var(--ds-color-yellow-alpha-10);
+  --ds-color-border-dragdrop: var(--ds-color-yellow-alpha-11);
   --ds-color-text-default: var(--ds-color-black);
   --ds-color-text-inverse: var(--ds-color-white);
   --ds-color-text-subtle: var(--ds-color-grey-13);

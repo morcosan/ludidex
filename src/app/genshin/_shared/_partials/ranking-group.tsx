@@ -1,9 +1,6 @@
-import { CSS_KEY__REDUCED_MOTION, useThemeService } from '@design-system'
 import { useDroppable } from '@dnd-kit/react'
-import { type CSSObject, keyframes } from '@emotion/react'
-import { faCaretLeft, faCaretRight } from '@fortawesome/free-solid-svg-icons'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { type ReactNode } from 'react'
+import { useDndAnim } from '@app-shared/utils/use-dnd-anim'
 import { type ListingClassNames, type RankValue } from '../types'
 import { DraggableItem } from './draggable-item'
 
@@ -27,8 +24,8 @@ export interface RankingGroupProps<T> {
 }
 
 export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
-  const { tokens } = useThemeService()
   const { data, classNames, renderItem, sortItems, draggedItem, getItemId, canDragItem, onDragItem } = props
+  const { renderIcons } = useDndAnim('vertical')
   const { ref, isDropTarget } = useDroppable<ReactDropData<RankValue>>({
     id: `rank-${data.key}`,
     data: { value: data.value },
@@ -49,29 +46,6 @@ export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
       )}
     />
   )
-  const getCaretCss = (dir: 'left' | 'right'): CSSObject => {
-    const caretKeyframes = keyframes({
-      from: {
-        translate: dir === 'left' ? '2px 0' : '-2px 0',
-        color: tokens.color['yellow-alpha-11'],
-      },
-      to: {
-        translate: dir === 'left' ? '-2px 0' : '2px 0',
-        color: tokens.color['yellow-alpha-12'],
-      },
-    })
-    return {
-      position: 'absolute',
-      top: '50%',
-      transform: 'translateY(-50%)',
-      left: dir === 'left' ? '-24px' : undefined,
-      right: dir === 'right' ? '-24px' : undefined,
-      fontSize: '24px',
-      animation: `${caretKeyframes} ${tokens.duration['xl']} ease-in-out infinite alternate`,
-      [CSS_KEY__REDUCED_MOTION]: { animation: 'none' },
-    }
-  }
-
   return (
     <div ref={ref} className={cx('flex items-start items-stretch', classNames?.row)}>
       {/* TIER LABEL */}
@@ -103,12 +77,7 @@ export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
                     <>
                       <div ref={itemRef} className="relative">
                         {renderItem(item)}
-                        {isDragging && (
-                          <>
-                            <FontAwesomeIcon aria-hidden icon={faCaretLeft} css={getCaretCss('left')} />
-                            <FontAwesomeIcon aria-hidden icon={faCaretRight} css={getCaretCss('right')} />
-                          </>
-                        )}
+                        {renderIcons(isDragging)}
                       </div>
                       {isDropTarget && isDragging && renderPlaceholder()}
                     </>

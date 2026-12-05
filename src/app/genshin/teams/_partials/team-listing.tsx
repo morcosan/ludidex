@@ -107,7 +107,7 @@ export const TeamListing = (props: TeamListingProps) => {
       selected: team.id === selectedTeamId,
       size: userSettings.teamItemSize,
       labelTop: getLabelTop(team),
-      className: ghost ? 'opacity-50!' : undefined,
+      className: ghost ? cx('invisible') : undefined,
       onClick: onClickItem,
     }
     return (

@@ -53,21 +53,10 @@ export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
         </div>
       </div>
 
-      <div className="relative flex-1">
-        {/* HIGHLIGHT */}
-        {isDropTarget && (
-          <div
-            className={cx(
-              'inset-xs-0 pointer-events-none absolute rounded-sm',
-              'bg-color-bg-dragdrop border-color-border-dragdrop border-2 border-dashed',
-            )}
-          />
-        )}
-        {/* ITEMS */}
-        <ul className={cx('flex h-fit flex-1 flex-wrap', classNames?.list)}>
-          {sortedItems.map((item) => renderItem(item, getItemId(item) === ghostItemId ? ghostOverlay : undefined))}
-        </ul>
-      </div>
+      {/* ITEMS */}
+      <ul className={cx('flex h-fit flex-1 flex-wrap', classNames?.list)}>
+        {sortedItems.map((item) => renderItem(item, getItemId(item) === ghostItemId ? ghostOverlay : undefined))}
+      </ul>
     </div>
   )
 }

@@ -119,7 +119,7 @@ export const CharacterListing = (props: CharacterListingProps) => {
         ? getCharLabel(character, userSettings.charLabelTop)
         : getSortCharLabel(character, userSettings.charLabelBottom),
       labelBottom: getCharLabel(character, userSettings.charLabelBottom),
-      className: ghost ? 'opacity-50!' : undefined,
+      className: ghost ? cx('invisible') : undefined,
       onClick: onClickItem,
     }
     return (

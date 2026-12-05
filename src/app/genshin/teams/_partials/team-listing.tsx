@@ -110,7 +110,7 @@ export const TeamListing = (props: TeamListingProps) => {
           selected={team.id === selectedTeamId}
           size={userSettings.teamItemSize}
           labelTop={getLabelTop(team)}
-          className={ghost ? cx('invisible') : undefined}
+          className={!ref ? cx('invisible') : undefined}
           onClick={onClickItem}
           ref={ref}
         />

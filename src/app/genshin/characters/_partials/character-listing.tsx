@@ -125,7 +125,7 @@ export const CharacterListing = (props: CharacterListingProps) => {
           }
           labelBottom={getCharLabel(character, userSettings.charLabelBottom)}
           search={search}
-          className={ghost ? cx('invisible') : undefined}
+          className={!ref ? cx('invisible') : undefined}
           onClick={onClickItem}
         />
         {ghost && <DragDropPlaceholder />}

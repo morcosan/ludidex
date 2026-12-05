@@ -19,6 +19,7 @@ interface SortingViewProps<T> {
   items: T[]
   itemsPool: T[]
   valueStep: number
+  getItemId: (item: T) => string
   getItemValue: (item: T) => number | undefined
   renderItem: (item: T) => ReactNode
   sortOrder?: 'asc' | 'desc'
@@ -31,10 +32,11 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
     items,
     itemsPool,
     valueStep,
-    sortOrder = 'desc',
-    classNames,
+    getItemId,
     getItemValue,
     renderItem,
+    sortOrder = 'desc',
+    classNames,
   } = props
   const { t } = useTranslation()
 
@@ -102,7 +104,11 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
         <Fragment key={key}>
           <div className={rowClass}>
             <div className={labelWrapperClass} />
-            <ul className={listClass}>{groupItems.map((item) => renderItem(item))}</ul>
+            <ul className={listClass}>
+              {groupItems.map((item) => (
+                <li key={getItemId(item)}>{renderItem(item)}</li>
+              ))}
+            </ul>
           </div>
           {sortOrder === 'asc'
             ? renderLabel(itemGroups[index].value)
@@ -116,7 +122,11 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
           {renderLabel(undefined, t('general.label.failed'), true)}
           <div className={rowClass}>
             <div className={labelWrapperClass} />
-            <ul className={listClass}>{failedItems.map((item) => renderItem(item))}</ul>
+            <ul className={listClass}>
+              {failedItems.map((item) => (
+                <li key={getItemId(item)}>{renderItem(item)}</li>
+              ))}
+            </ul>
           </div>
         </>
       )}
@@ -127,7 +137,11 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
           {renderLabel(undefined, t('general.label.empty'), true)}
           <div className={rowClass}>
             <div className={labelWrapperClass} />
-            <ul className={listClass}>{emptyItems.map((item) => renderItem(item))}</ul>
+            <ul className={listClass}>
+              {emptyItems.map((item) => (
+                <li key={getItemId(item)}>{renderItem(item)}</li>
+              ))}
+            </ul>
           </div>
         </>
       )}

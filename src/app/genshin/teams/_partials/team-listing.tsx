@@ -103,10 +103,10 @@ export const TeamListing = (props: TeamListingProps) => {
   const renderItem = (team: GenshinTeam, ghost?: ReactNode) => {
     const itemProps: TeamItemProps = {
       team,
+      search,
       selected: team.id === selectedTeamId,
       size: userSettings.teamItemSize,
       labelTop: getLabelTop(team),
-      search,
       className: ghost ? 'invisible' : undefined,
       onClick: onClickItem,
     }

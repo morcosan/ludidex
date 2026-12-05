@@ -111,6 +111,7 @@ export const CharacterListing = (props: CharacterListingProps) => {
   const renderItem = (character: GenshinCharacter, ghost?: ReactNode) => {
     const itemProps: CharacterItemProps = {
       character,
+      search,
       selected: selectedItemId === character.id,
       status: userData?.characters?.[character.id]?.status,
       size: userSettings.charItemSize,
@@ -118,7 +119,6 @@ export const CharacterListing = (props: CharacterListingProps) => {
         ? getCharLabel(character, userSettings.charLabelTop)
         : getSortCharLabel(character, userSettings.charLabelBottom),
       labelBottom: getCharLabel(character, userSettings.charLabelBottom),
-      search,
       className: ghost ? 'opacity-50!' : undefined,
       onClick: onClickItem,
     }

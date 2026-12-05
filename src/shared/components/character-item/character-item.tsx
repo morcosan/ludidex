@@ -40,7 +40,7 @@ export const CharacterItem = (props: CharacterItemProps) => {
     onClick,
   } = props
   const hasName = size !== 'sm'
-  const { ref } = useDraggable<ReactDragData<GenshinCharacter>>({
+  const { ref, isDragging } = useDraggable<ReactDragData<GenshinCharacter>>({
     id: character.id,
     data: { value: character },
     disabled: !draggable,
@@ -63,8 +63,8 @@ export const CharacterItem = (props: CharacterItemProps) => {
     <Card
       ref={ref}
       state={disabled ? 'disabled' : selected ? 'selected' : 'active'}
-      className={cx(className, draggable && 'cursor-grab!')}
       tooltip={tooltip || (size === 'sm' ? character.name : undefined)}
+      className={cx(className, isDragging && 'cursor-grab!')}
       classNames={{
         surface: cx(hasName ? 'p-xs-0!' : 'p-px!'),
         content: 'relative flex w-full flex-col',

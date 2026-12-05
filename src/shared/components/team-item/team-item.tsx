@@ -25,7 +25,7 @@ export interface TeamItemProps extends ReactProps {
 export const TeamItem = (props: TeamItemProps) => {
   const { team, size = 'md', selected, draggable, labelTop, search, className, onClick } = props
   const { t } = useTranslation()
-  const { ref } = useDraggable<ReactDragData<GenshinTeam>>({
+  const { ref, isDragging } = useDraggable<ReactDragData<GenshinTeam>>({
     id: team.id,
     data: { value: team },
     disabled: !draggable,
@@ -46,7 +46,7 @@ export const TeamItem = (props: TeamItemProps) => {
     <Card
       ref={ref}
       state={selected ? 'selected' : 'active'}
-      className={cx(classNames.size, className, draggable && 'cursor-grab!')}
+      className={cx(classNames.size, className, isDragging && 'cursor-grab!')}
       classNames={{ surface: 'p-xs-0!', content: 'flex w-full flex-col' }}
       data-team-item
       onClick={() => onClick?.(team)}

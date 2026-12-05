@@ -12,7 +12,7 @@ export interface GroupData<T> {
 
 export interface RankingGroupProps<T> {
   data: GroupData<T>
-  renderItem: (item: T) => ReactNode
+  renderItem: (item: T, ghost?: ReactNode) => ReactNode
   getItemId: (item: T) => string
   sortItems: (items: T[]) => T[]
   draggedItem: T | null
@@ -25,10 +25,20 @@ export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
     id: `rank-${data.key}`,
     data: { value: data.value },
   })
-  const ghostItem = isDropTarget ? draggedItem : null
+  const isSource = draggedItem && data.items.some((item) => getItemId(item) === getItemId(draggedItem))
+  const ghostItem = isDropTarget && !isSource ? draggedItem : null
   const ghostItemId = ghostItem ? getItemId(ghostItem) : null
   const sortedItems = sortItems(
     ghostItem ? [...data.items.filter((item) => getItemId(item) !== ghostItemId), ghostItem] : data.items,
+  )
+
+  const ghostOverlay = (
+    <div
+      className={cx(
+        'pointer-events-none absolute inset-0 rounded-md',
+        'bg-color-bg-dragdrop border-color-border-dragdrop border-2 border-dashed',
+      )}
+    />
   )
 
   return (
@@ -55,7 +65,7 @@ export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
         )}
         {/* ITEMS */}
         <ul className={cx('flex h-fit flex-1 flex-wrap', classNames?.list)}>
-          {sortedItems.map((item) => renderItem(item))}
+          {sortedItems.map((item) => renderItem(item, getItemId(item) === ghostItemId ? ghostOverlay : undefined))}
         </ul>
       </div>
     </div>

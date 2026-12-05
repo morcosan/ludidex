@@ -6,7 +6,7 @@ import { useUserSettingsStore } from '@app-shared/state/use-user-settings'
 import { type ViewType } from '@app-shared/utils/use-view-options'
 import { formatTime, isTimerFailed } from '@app-shared/utils/various'
 import { ScrollArea } from '@design-system'
-import { useState, type RefObject } from 'react'
+import { useState, type ReactNode, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
@@ -99,18 +99,20 @@ export const TeamListing = (props: TeamListingProps) => {
 
   const isSavedTeam = (team: GenshinTeam) => teamsPool.some((poolTeam) => poolTeam.id === team.id)
 
-  const renderItem = (team: GenshinTeam) => (
-    <li key={team.id}>
+  const renderItem = (team: GenshinTeam, ghost?: ReactNode) => (
+    <li key={team.id} className="relative">
       <TeamItem
         team={team}
         selected={team.id === selectedTeamId}
         size={userSettings.teamItemSize}
-        draggable={isRankingView && isSavedTeam(team)}
+        draggable={isRankingView && isSavedTeam(team) && !ghost}
         labelTop={getLabelTop(team)}
         search={search}
+        className={ghost ? 'invisible' : undefined}
         onClick={onClickItem}
-        onDrag={setDraggedItem}
+        onDrag={ghost ? undefined : setDraggedItem}
       />
+      {ghost}
     </li>
   )
 

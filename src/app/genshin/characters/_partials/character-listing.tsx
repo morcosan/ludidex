@@ -13,6 +13,7 @@ import { useCharacterLabel } from '@app-shared/utils/use-character-label'
 import { type ViewType } from '@app-shared/utils/use-view-options'
 import { formatInteger } from '@app-shared/utils/various'
 import { ScrollArea } from '@design-system'
+import { type ReactNode } from 'react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RankingView } from '../../_shared/ranking-view'
@@ -107,14 +108,14 @@ export const CharacterListing = (props: CharacterListingProps) => {
     }
   }
 
-  const renderItem = (character: GenshinCharacter) => (
-    <li key={character.id}>
+  const renderItem = (character: GenshinCharacter, ghost?: ReactNode) => (
+    <li key={character.id} className="relative">
       <CharacterItem
         character={character}
         selected={selectedItemId === character.id}
         status={userData?.characters?.[character.id]?.status}
         size={userSettings.charItemSize}
-        draggable={isRankingView}
+        draggable={isRankingView && !ghost}
         labelTop={
           userSettings.charLabelTop
             ? getCharLabel(character, userSettings.charLabelTop)
@@ -122,9 +123,11 @@ export const CharacterListing = (props: CharacterListingProps) => {
         }
         labelBottom={getCharLabel(character, userSettings.charLabelBottom)}
         search={search}
+        className={ghost ? 'invisible' : undefined}
         onClick={onClickItem}
-        onDrag={setDraggedItem}
+        onDrag={ghost ? undefined : setDraggedItem}
       />
+      {ghost}
     </li>
   )
 

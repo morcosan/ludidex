@@ -107,7 +107,7 @@ export const TeamListing = (props: TeamListingProps) => {
       selected: team.id === selectedTeamId,
       size: userSettings.teamItemSize,
       labelTop: getLabelTop(team),
-      className: ghost ? 'invisible' : undefined,
+      className: ghost ? 'opacity-50!' : undefined,
       onClick: onClickItem,
     }
     return (
@@ -156,7 +156,9 @@ export const TeamListing = (props: TeamListingProps) => {
           classNames={classNames}
         />
       ) : (
-        <ul className={cx('flex h-fit flex-1 flex-wrap p-0!', classNames.list)}>{teams.map(renderItem)}</ul>
+        <ul className={cx('flex h-fit flex-1 flex-wrap p-0!', classNames.list)}>
+          {teams.map((item) => renderItem(item))}
+        </ul>
       )}
     </ScrollArea>
   )

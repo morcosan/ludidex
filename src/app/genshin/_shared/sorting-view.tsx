@@ -102,7 +102,7 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
         <Fragment key={key}>
           <div className={rowClass}>
             <div className={labelWrapperClass} />
-            <ul className={listClass}>{groupItems.map(renderItem)}</ul>
+            <ul className={listClass}>{groupItems.map((item) => renderItem(item))}</ul>
           </div>
           {sortOrder === 'asc'
             ? renderLabel(itemGroups[index].value)
@@ -116,7 +116,7 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
           {renderLabel(undefined, t('general.label.failed'), true)}
           <div className={rowClass}>
             <div className={labelWrapperClass} />
-            <ul className={listClass}>{failedItems.map(renderItem)}</ul>
+            <ul className={listClass}>{failedItems.map((item) => renderItem(item))}</ul>
           </div>
         </>
       )}
@@ -127,7 +127,7 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
           {renderLabel(undefined, t('general.label.empty'), true)}
           <div className={rowClass}>
             <div className={labelWrapperClass} />
-            <ul className={listClass}>{emptyItems.map(renderItem)}</ul>
+            <ul className={listClass}>{emptyItems.map((item) => renderItem(item))}</ul>
           </div>
         </>
       )}

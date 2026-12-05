@@ -81,7 +81,7 @@ export const TeamListing = (props: TeamListingProps) => {
     return undefined
   }
 
-  const handleDragDrop = (team: GenshinTeam, newValue: RankValue) => {
+  const handleDropItem = (team: GenshinTeam, newValue: RankValue) => {
     if (!teamsPool.some((poolTeam) => poolTeam.id === team.id)) return
 
     if (viewType === 'rating') {
@@ -141,7 +141,7 @@ export const TeamListing = (props: TeamListingProps) => {
           sortItems={sortItems}
           draggedItem={draggedItem}
           classNames={classNames}
-          onDropItem={handleDragDrop}
+          onDropItem={handleDropItem}
           onDragEnd={() => setDraggedItem(null)}
         />
       ) : isSortingView ? (

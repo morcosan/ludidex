@@ -147,12 +147,12 @@ export const CharacterListing = (props: CharacterListingProps) => {
         <RankingView
           items={characters}
           viewType={viewType}
+          getItemId={(character) => character.id}
           getItemValue={getValue}
           renderItem={renderItem}
           sortItems={sortItems}
           classNames={classNames}
           draggedItem={draggedItem}
-          getItemId={(character) => character.id}
           onDropItem={handleDropItem}
           onDragEnd={() => setDraggedItem(null)}
         />

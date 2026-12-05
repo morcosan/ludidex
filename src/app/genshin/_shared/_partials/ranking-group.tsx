@@ -1,8 +1,7 @@
 import { useDroppable } from '@dnd-kit/react'
 import { type ReactNode } from 'react'
-import { DragDropPlaceholder } from '../drag-drop-placeholder'
-import { DraggableItem } from '../draggable-item'
 import { type ListingClassNames, type RankValue } from '../types'
+import { DraggableItem } from './draggable-item'
 
 export interface GroupData<T> {
   key: string
@@ -37,6 +36,15 @@ export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
       ? sortItems([...data.items.filter((item) => getItemId(item) !== draggedItemId), draggedItem])
       : data.items
 
+  const renderPlaceholder = () => (
+    <div
+      className={cx(
+        'pointer-events-none absolute inset-0 rounded-md',
+        'bg-color-bg-dragdrop border-color-border-dragdrop border-2 border-dashed',
+      )}
+    />
+  )
+
   return (
     <div ref={ref} className={cx('flex items-start items-stretch', classNames?.row)}>
       {/* TIER LABEL */}
@@ -58,7 +66,7 @@ export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
           return (
             <li key={itemId} className="relative">
               {isGhost || !canDrag ? (
-                renderItem(item, undefined, cx('invisible'))
+                renderItem(item, undefined, 'invisible')
               ) : (
                 <DraggableItem
                   id={itemId}
@@ -67,12 +75,12 @@ export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
                   render={(itemRef, isDragging) => (
                     <>
                       {renderItem(item, itemRef)}
-                      {isDropTarget && isDragging && <DragDropPlaceholder />}
+                      {isDropTarget && isDragging && renderPlaceholder()}
                     </>
                   )}
                 />
               )}
-              {isDropTarget && isGhost && <DragDropPlaceholder />}
+              {isDropTarget && isGhost && renderPlaceholder()}
             </li>
           )
         })}

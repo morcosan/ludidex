@@ -6,10 +6,8 @@ import { useUserSettingsStore } from '@app-shared/state/use-user-settings'
 import { type ViewType } from '@app-shared/utils/use-view-options'
 import { formatTime, isTimerFailed } from '@app-shared/utils/various'
 import { ScrollArea } from '@design-system'
-import { useState, type RefObject } from 'react'
+import { type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
-import { DragDropPlaceholder } from '../../_shared/drag-drop-placeholder'
-import { DraggableItem } from '../../_shared/draggable-item'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
 import { type ListingClassNames, type RankValue } from '../../_shared/types'
@@ -39,7 +37,6 @@ export const TeamListing = (props: TeamListingProps) => {
   const { t } = useTranslation()
   const setGenshinTeam = useUserDataStore((state) => state.setGenshinTeam)
   const userSettings = useUserSettingsStore((state) => state.userSettings)
-  const [draggedItem, setDraggedItem] = useState<GenshinTeam | null>(null)
 
   const classNamesBySize: Record<ItemSize, ListingClassNames> = {
     sm: { list: 'gap-xs-4 p-xs-4', row: 'min-h-sm-9' },
@@ -101,38 +98,18 @@ export const TeamListing = (props: TeamListingProps) => {
 
   const isSavedTeam = (team: GenshinTeam) => teamsPool.some((poolTeam) => poolTeam.id === team.id)
 
-  const renderItem = (team: GenshinTeam, isTarget?: boolean, isGhost?: boolean) => {
-    const render = (ref?: TeamItemProps['ref'], hasPlaceholder?: boolean) => (
-      <>
-        <TeamItem
-          team={team}
-          search={search}
-          selected={team.id === selectedTeamId}
-          size={userSettings.teamItemSize}
-          labelTop={getLabelTop(team)}
-          className={!ref ? cx('invisible') : undefined}
-          onClick={onClickItem}
-          ref={ref}
-        />
-        {isTarget && hasPlaceholder && <DragDropPlaceholder />}
-      </>
-    )
-    return (
-      <li key={team.id} className="relative">
-        {isRankingView ? (
-          isGhost ? (
-            render(undefined, true)
-          ) : isSavedTeam(team) ? (
-            <DraggableItem id={team.id} value={team} onDrag={setDraggedItem} render={render} />
-          ) : (
-            render()
-          )
-        ) : (
-          render()
-        )}
-      </li>
-    )
-  }
+  const renderItem = (team: GenshinTeam, ref?: TeamItemProps['ref'], className?: string) => (
+    <TeamItem
+      ref={ref}
+      team={team}
+      selected={team.id === selectedTeamId}
+      size={userSettings.teamItemSize}
+      labelTop={getLabelTop(team)}
+      search={search}
+      className={className}
+      onClick={onClickItem}
+    />
+  )
 
   return (
     <ScrollArea ref={scrollRef} className={cx('flex flex-1', className)}>
@@ -146,10 +123,9 @@ export const TeamListing = (props: TeamListingProps) => {
           getItemValue={getRankingValue}
           renderItem={renderItem}
           sortItems={sortItems}
-          draggedItem={draggedItem}
+          canDragItem={isSavedTeam}
           classNames={classNames}
           onDropItem={handleDropItem}
-          onDragEnd={() => setDraggedItem(null)}
         />
       ) : isSortingView ? (
         <SortingView
@@ -157,6 +133,7 @@ export const TeamListing = (props: TeamListingProps) => {
           items={teams}
           itemsPool={teamsPool}
           valueStep={isDomainView ? DOMAIN_VIEW_STEP : TRIALS_VIEW_STEP}
+          getItemId={(team) => team.id}
           getItemValue={getSortingValue}
           renderItem={renderItem}
           sortOrder={isDomainView ? 'asc' : 'desc'}
@@ -164,7 +141,9 @@ export const TeamListing = (props: TeamListingProps) => {
         />
       ) : (
         <ul className={cx('flex h-fit flex-1 flex-wrap p-0!', classNames.list)}>
-          {teams.map((item) => renderItem(item))}
+          {teams.map((team) => (
+            <li key={team.id}>{renderItem(team)}</li>
+          ))}
         </ul>
       )}
     </ScrollArea>

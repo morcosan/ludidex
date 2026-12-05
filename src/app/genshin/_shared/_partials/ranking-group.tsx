@@ -13,6 +13,7 @@ export interface GroupData<T> {
 export interface RankingGroupProps<T> {
   data: GroupData<T>
   renderItem: (item: T) => ReactNode
+  sortItems: (items: T[]) => T[]
   classNames: ListingClassNames
 }
 

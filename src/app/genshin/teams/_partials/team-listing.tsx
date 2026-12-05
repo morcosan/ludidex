@@ -22,16 +22,17 @@ import {
 interface TeamListingProps extends ReactProps {
   teams: GenshinTeam[]
   teamsPool: GenshinTeam[]
-  search?: string
   viewType: TeamViewType
+  sortItems: (items: GenshinTeam[]) => GenshinTeam[]
   selectedTrialId?: string
   selectedTeamId?: string
-  scrollRef?: RefObject<HTMLDivElement | null>
+  search?: string
   onClickItem?: (team: GenshinTeam) => void
+  scrollRef?: RefObject<HTMLDivElement | null>
 }
 
 export const TeamListing = (props: TeamListingProps) => {
-  const { teams, teamsPool, viewType, selectedTrialId, selectedTeamId, scrollRef, search, className } = props
+  const { teams, teamsPool, viewType, sortItems, selectedTrialId, selectedTeamId, scrollRef, search, className } = props
   const { onClickItem } = props
   const { t } = useTranslation()
   const setGenshinTeam = useUserDataStore((state) => state.setGenshinTeam)
@@ -121,6 +122,7 @@ export const TeamListing = (props: TeamListingProps) => {
           viewType={viewType}
           getValue={getRankingValue}
           renderItem={renderItem}
+          sortItems={sortItems}
           classNames={classNames}
           onDragDrop={handleDragDrop}
         />

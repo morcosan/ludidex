@@ -28,13 +28,14 @@ import {
 interface CharacterListingProps extends ReactProps {
   characters: GenshinCharacter[]
   viewType: CharViewType
+  sortItems: (items: GenshinCharacter[]) => GenshinCharacter[]
   selectedItemId?: string
   search?: string
-  onClickItem: (character: GenshinCharacter) => void
+  onClickItem?: (character: GenshinCharacter) => void
 }
 
 export const CharacterListing = (props: CharacterListingProps) => {
-  const { characters, viewType, selectedItemId, search, className, onClickItem } = props
+  const { characters, viewType, sortItems, selectedItemId, search, className, onClickItem } = props
   const { t } = useTranslation()
   const userData = useUserDataStore((state) => state.userData?.genshin)
   const setGenshinCharacter = useUserDataStore((state) => state.setGenshinCharacter)
@@ -134,6 +135,7 @@ export const CharacterListing = (props: CharacterListingProps) => {
           viewType={viewType}
           getValue={getValue}
           renderItem={renderItem}
+          sortItems={sortItems}
           classNames={classNames}
           onDragDrop={handleDragDrop}
         />

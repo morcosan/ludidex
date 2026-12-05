@@ -23,12 +23,13 @@ export interface RankingViewProps<T> {
   viewType: ViewType
   getValue: (item: T, viewType: ViewType) => RankValue
   renderItem: (item: T) => ReactNode
+  sortItems: (items: T[]) => T[]
   classNames: ListingClassNames
   onDragDrop?: (item: T, value: RankValue) => void
 }
 
 export const RankingView = <T,>(props: RankingViewProps<T>) => {
-  const { items, viewType, classNames, renderItem, getValue, onDragDrop } = props
+  const { items, viewType, classNames, renderItem, getValue, sortItems, onDragDrop } = props
   const { t } = useTranslation()
   const preferences = useUserDataStore((state) => state.userData?.preferences)
   const ratingLabels = { ...RATING_LABELS, ...preferences?.ratingLabels }
@@ -104,7 +105,13 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
     <DragDropProvider onDragEnd={handleDragEnd}>
       <div className="divide-color-border-on-glass flex h-fit w-full flex-col divide-y">
         {groups.map((group) => (
-          <RankingGroup key={group.key} data={group} renderItem={renderItem} classNames={classNames} />
+          <RankingGroup
+            key={group.key}
+            data={group}
+            renderItem={renderItem}
+            sortItems={sortItems}
+            classNames={classNames}
+          />
         ))}
       </div>
     </DragDropProvider>

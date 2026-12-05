@@ -61,10 +61,7 @@ export const CharacterSlot = (props: CharacterSlotProps) => {
       {avatar && (
         <span
           ref={draggableRef}
-          className={cx(
-            'bg-color-white absolute z-10 rounded-md',
-            isDragging ? '-inset-px cursor-grab p-px shadow-md' : 'inset-0',
-          )}
+          className={cx('bg-color-white absolute z-10 rounded-md', isDragging ? '-inset-px p-px shadow-md' : 'inset-0')}
           onClick={(event) => event.detail === 0 && event.stopPropagation()}
         >
           {isDragging && <FontAwesomeIcon aria-hidden icon={faCaretLeft} css={getCaretCss('left')} />}

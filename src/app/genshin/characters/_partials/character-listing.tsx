@@ -84,7 +84,7 @@ export const CharacterListing = (props: CharacterListingProps) => {
     if (viewType === 'sort-base-attack') return t('game.format.baseAttack', { value: formattedValue })
   }
 
-  const handleDragDrop = (character: GenshinCharacter, newValue: RankValue) => {
+  const handleDropItem = (character: GenshinCharacter, newValue: RankValue) => {
     const characterData = userData?.characters?.[character.id]
 
     if (viewType === 'rating') {
@@ -144,7 +144,8 @@ export const CharacterListing = (props: CharacterListingProps) => {
           classNames={classNames}
           draggedItem={draggedItem}
           getItemId={(character) => character.id}
-          onDragDrop={handleDragDrop}
+          onDropItem={handleDropItem}
+          onDragEnd={() => setDraggedItem(null)}
         />
       ) : sortingConfig ? (
         <SortingView

@@ -27,11 +27,23 @@ export interface RankingViewProps<T> {
   sortItems: (items: T[]) => T[]
   draggedItem: T | null
   classNames?: ListingClassNames
-  onDragDrop?: (item: T, value: RankValue) => void
+  onDropItem?: (item: T, value: RankValue) => void
+  onDragEnd?: () => void
 }
 
 export const RankingView = <T,>(props: RankingViewProps<T>) => {
-  const { items, viewType, getItemId, getItemValue, renderItem, sortItems, draggedItem, classNames, onDragDrop } = props
+  const {
+    items,
+    viewType,
+    getItemId,
+    getItemValue,
+    renderItem,
+    sortItems,
+    draggedItem,
+    classNames,
+    onDropItem,
+    onDragEnd,
+  } = props
   const { t } = useTranslation()
   const preferences = useUserDataStore((state) => state.userData?.preferences)
   const ratingLabels = { ...RATING_LABELS, ...preferences?.ratingLabels }
@@ -91,6 +103,8 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
   )
 
   const handleDragEnd = (event: DragEndEvent) => {
+    onDragEnd?.()
+
     const { source, target } = event.operation
     if (event.canceled || !source || !target) return
 
@@ -98,7 +112,7 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
     const { value } = target.data as ReactDropData<RankValue>
     if (getItemValue(item, viewType) === value) return
 
-    onDragDrop?.(item, value)
+    onDropItem?.(item, value)
   }
 
   const groups = viewType === 'rating' ? getRatingGroups() : viewType === 'status' ? getStatusGroups() : getTierGroups()

@@ -22,7 +22,7 @@ export interface CharacterItemProps extends ReactProps {
   search?: string
   className?: string
   onClick?: (character: GenshinCharacter) => void
-  onDrag?: (character: GenshinCharacter | null) => void
+  onDrag?: (character: GenshinCharacter) => void
 }
 
 export const CharacterItem = (props: CharacterItemProps) => {
@@ -50,7 +50,7 @@ export const CharacterItem = (props: CharacterItemProps) => {
   })
 
   useEffect(() => {
-    onDrag?.(isDragging ? character : null)
+    isDragging && onDrag?.(character)
   }, [character, isDragging, onDrag])
 
   const classNames = ((): ClassNames => {

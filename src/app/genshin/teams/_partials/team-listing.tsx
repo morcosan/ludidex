@@ -130,7 +130,8 @@ export const TeamListing = (props: TeamListingProps) => {
           sortItems={sortItems}
           draggedItem={draggedItem}
           classNames={classNames}
-          onDragDrop={handleDragDrop}
+          onDropItem={handleDragDrop}
+          onDragEnd={() => setDraggedItem(null)}
         />
       ) : isSortingView ? (
         <SortingView

@@ -21,7 +21,7 @@ export interface TeamItemProps extends ReactProps {
   search?: string
   className?: string
   onClick?: (team: GenshinTeam) => void
-  onDrag?: (team: GenshinTeam | null) => void
+  onDrag?: (team: GenshinTeam) => void
 }
 
 export const TeamItem = (props: TeamItemProps) => {
@@ -34,7 +34,7 @@ export const TeamItem = (props: TeamItemProps) => {
   })
 
   useEffect(() => {
-    onDrag?.(isDragging ? team : null)
+    isDragging && onDrag?.(team)
   }, [isDragging, onDrag, team])
 
   const classNames = ((): ClassNames => {

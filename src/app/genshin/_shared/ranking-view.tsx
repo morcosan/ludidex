@@ -13,9 +13,9 @@ import { useUserDataStore } from '@app-shared/state/use-user-data'
 import { type ViewType } from '@app-shared/utils/use-view-options'
 import { withAlpha } from '@app-shared/utils/various'
 import { DragDropProvider, type DragEndEvent } from '@dnd-kit/react'
-import { type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { type GroupData, RankingGroup } from './_partials/ranking-group'
+import { RankingGroup, type GroupData } from './_partials/ranking-group'
 import { type ListingClassNames, type RankValue } from './types'
 
 export interface RankingViewProps<T> {
@@ -23,12 +23,11 @@ export interface RankingViewProps<T> {
   viewType: ViewType
   getItemId: (item: T) => string
   getItemValue: (item: T, viewType: ViewType) => RankValue
-  renderItem: (item: T, isTarget?: boolean, isGhost?: boolean) => ReactNode
+  canDragItem: (item: T) => boolean
+  renderItem: (item: T, ref?: (element: Element | null) => void, className?: string) => ReactNode
   sortItems: (items: T[]) => T[]
-  draggedItem: T | null
   classNames?: ListingClassNames
   onDropItem?: (item: T, value: RankValue) => void
-  onDragEnd?: () => void
 }
 
 export const RankingView = <T,>(props: RankingViewProps<T>) => {
@@ -37,13 +36,13 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
     viewType,
     getItemId,
     getItemValue,
+    canDragItem,
     renderItem,
     sortItems,
-    draggedItem,
     classNames,
-    onDropItem,
-    onDragEnd,
+    onDropItem, //
   } = props
+  const [draggedItem, setDraggedItem] = useState<T | null>(null)
   const { t } = useTranslation()
   const preferences = useUserDataStore((state) => state.userData?.preferences)
   const ratingLabels = { ...RATING_LABELS, ...preferences?.ratingLabels }
@@ -103,7 +102,7 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
   )
 
   const handleDragEnd = (event: DragEndEvent) => {
-    onDragEnd?.()
+    setDraggedItem(null)
 
     const { source, target } = event.operation
     if (event.canceled || !source || !target) return
@@ -124,11 +123,13 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
           <RankingGroup
             key={group.key}
             data={group}
+            draggedItem={draggedItem}
             getItemId={getItemId}
+            canDragItem={canDragItem}
             renderItem={renderItem}
             sortItems={sortItems}
-            draggedItem={draggedItem}
             classNames={classNames}
+            onDragItem={setDraggedItem}
           />
         ))}
       </div>

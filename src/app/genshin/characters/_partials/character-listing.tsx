@@ -109,8 +109,8 @@ export const CharacterListing = (props: CharacterListingProps) => {
     }
   }
 
-  const renderItem = (character: GenshinCharacter, isGhost?: boolean) => {
-    const render = (ref: CharacterItemProps['ref'], ghost?: boolean) => (
+  const renderItem = (character: GenshinCharacter, isTarget?: boolean, isGhost?: boolean) => {
+    const render = (ref?: CharacterItemProps['ref'], hasPlaceholder?: boolean) => (
       <>
         <CharacterItem
           ref={ref}
@@ -128,16 +128,20 @@ export const CharacterListing = (props: CharacterListingProps) => {
           className={!ref ? cx('invisible') : undefined}
           onClick={onClickItem}
         />
-        {ghost && <DragDropPlaceholder />}
+        {isTarget && hasPlaceholder && <DragDropPlaceholder />}
       </>
     )
 
     return (
       <li key={character.id} className="relative">
-        {isRankingView && !isGhost ? (
-          <DraggableItem id={character.id} value={character} onDrag={setDraggedItem} render={render} />
+        {isRankingView ? (
+          isGhost ? (
+            render(undefined, true)
+          ) : (
+            <DraggableItem id={character.id} value={character} onDrag={setDraggedItem} render={render} />
+          )
         ) : (
-          render(undefined, isGhost)
+          render()
         )}
       </li>
     )

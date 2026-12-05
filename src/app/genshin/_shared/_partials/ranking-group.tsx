@@ -66,8 +66,10 @@ export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
           const canDrag = canDragItem(item)
           return (
             <li key={itemId} className="relative">
-              {isGhost || !canDrag ? (
+              {isGhost ? (
                 renderItem(item, undefined, 'invisible')
+              ) : !canDrag ? (
+                renderItem(item)
               ) : (
                 <DraggableItem
                   id={itemId}

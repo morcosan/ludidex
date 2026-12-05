@@ -59,7 +59,7 @@ export const SelectionSlots = (props: SelectionSlotsProps) => {
       plugins={(defaults) => [...defaults, Feedback.configure({ dropAnimation: null })]} // Disable drop animation
       onDragEnd={handleDragEnd}
     >
-      <ul className="py-xs-0 gap-xs-5 flex">
+      <ul className="mt-xs-3 pr-xs-3 flex justify-between">
         {selection.slots.map((slot, index) => (
           <li key={index}>
             <CharacterSlot

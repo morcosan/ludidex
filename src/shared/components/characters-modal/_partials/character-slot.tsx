@@ -28,21 +28,20 @@ export const CharacterSlot = (props: CharacterSlotProps) => {
     const caretKeyframes = keyframes({
       from: {
         translate: dir === 'left' ? '2px 0' : '-2px 0',
-        color: tokens.color['black-alpha-7'],
+        color: tokens.color['yellow-alpha-11'],
       },
       to: {
         translate: dir === 'left' ? '-2px 0' : '2px 0',
-        color: tokens.color['black-alpha-8'],
+        color: tokens.color['yellow-alpha-12'],
       },
     })
-
     return {
       position: 'absolute',
       top: '50%',
       transform: 'translateY(-50%)',
       left: dir === 'left' ? '-24px' : undefined,
       right: dir === 'right' ? '-24px' : undefined,
-      fontSize: '28px',
+      fontSize: '24px',
       animation: `${caretKeyframes} ${tokens.duration['xl']} ease-in-out infinite alternate`,
       [CSS_KEY__REDUCED_MOTION]: { animation: 'none' },
     }

@@ -5,12 +5,12 @@ import { useEffect, type ReactNode } from 'react'
 interface DraggableItemProps<T> {
   id: string | number
   value: T
-  onDrag?: (value: T) => void
   render: (ref: (element: Element | null) => void, dragging: boolean) => ReactNode
+  onDrag?: (value: T) => void
 }
 
 export const DraggableItem = <T,>(props: DraggableItemProps<T>) => {
-  const { id, value, onDrag, render } = props
+  const { id, value, render, onDrag } = props
   const { ref, isDragging } = useDraggable<ReactDragData<T>>({
     id,
     data: { value },

@@ -1,6 +1,4 @@
 import { Card, TextHighlight } from '@design-system'
-import { useDraggable } from '@dnd-kit/react'
-import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GENSHIN_CHARACTERS_BY_ID, type GenshinCharacter } from '../../data'
 import { type GenshinTeam } from '../../state/types'
@@ -12,30 +10,19 @@ interface ClassNames {
   label: string
 }
 
-export interface TeamItemProps extends ReactProps {
+export interface TeamItemProps extends ReactProps<HTMLDivElement | HTMLButtonElement | HTMLAnchorElement> {
   team: GenshinTeam
   size?: 'sm' | 'md' | 'lg'
   selected?: boolean
-  draggable?: boolean
   labelTop?: string | null
   search?: string
   className?: string
   onClick?: (team: GenshinTeam) => void
-  onDrag?: (team: GenshinTeam) => void
 }
 
 export const TeamItem = (props: TeamItemProps) => {
-  const { team, size = 'md', selected, draggable, labelTop, search, className, onClick, onDrag } = props
+  const { team, size = 'md', selected, labelTop, search, className, onClick, ref } = props
   const { t } = useTranslation()
-  const { ref, isDragging } = useDraggable<ReactDragData<GenshinTeam>>({
-    id: team.id,
-    data: { value: team },
-    disabled: !draggable,
-  })
-
-  useEffect(() => {
-    isDragging && onDrag?.(team)
-  }, [isDragging, onDrag, team])
 
   const classNames = ((): ClassNames => {
     if (size === 'sm') return { size: 'w-lg-1', list: 'gap-xs-0 p-xs-0', label: 'py-xs-0' }
@@ -52,7 +39,7 @@ export const TeamItem = (props: TeamItemProps) => {
     <Card
       ref={ref}
       state={selected ? 'selected' : 'active'}
-      className={cx(classNames.size, className, isDragging && 'cursor-grab!')}
+      className={cx(classNames.size, className)}
       classNames={{ surface: 'p-xs-0!', content: 'flex w-full flex-col' }}
       data-team-item
       onClick={() => onClick?.(team)}

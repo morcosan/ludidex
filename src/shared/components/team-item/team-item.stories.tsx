@@ -15,12 +15,12 @@ const meta: Meta = {
       },
       size: 'md',
       selected: false,
-      draggable: false,
       labelTop: '',
     },
-    events: ['onClick', 'onDrag'],
+    events: ['onClick'],
     inlineRadios: ['size'],
     clearDefaults: ['team', 'size'],
+    hasRef: true,
   }),
 }
 

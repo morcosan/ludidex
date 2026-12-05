@@ -15,14 +15,14 @@ const meta: Meta = {
       size: 'md',
       selected: false,
       disabled: false,
-      draggable: false,
       tooltip: '',
       labelTop: '',
       labelBottom: '',
     },
-    events: ['onClick', 'onDrag'],
+    events: ['onClick'],
     inlineRadios: ['status', 'size'],
     clearDefaults: ['character', 'status'],
+    hasRef: true,
   }),
 }
 

@@ -1,4 +1,4 @@
-import { CharacterItem } from '@app-shared/components'
+import { CharacterItem, type CharacterItemProps } from '@app-shared/components'
 import {
   CHARACTER_STATUSES,
   GENSHIN_CHARACTERS,
@@ -15,6 +15,7 @@ import { formatInteger } from '@app-shared/utils/various'
 import { ScrollArea } from '@design-system'
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { DraggableItem } from '../../_shared/draggable-item'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
 import { type ListingClassNames, type RankValue } from '../../_shared/types'
@@ -107,28 +108,36 @@ export const CharacterListing = (props: CharacterListingProps) => {
     }
   }
 
-  const renderItem = (character: GenshinCharacter, ghost?: ReactNode) => (
-    <li key={character.id} className="relative">
-      <CharacterItem
-        character={character}
-        selected={selectedItemId === character.id}
-        draggable={isRankingView && !ghost}
-        status={userData?.characters?.[character.id]?.status}
-        size={userSettings.charItemSize}
-        labelTop={
-          userSettings.charLabelTop
-            ? getCharLabel(character, userSettings.charLabelTop)
-            : getSortCharLabel(character, userSettings.charLabelBottom)
-        }
-        labelBottom={getCharLabel(character, userSettings.charLabelBottom)}
-        search={search}
-        className={ghost ? 'opacity-50!' : undefined}
-        onClick={onClickItem}
-        onDrag={ghost ? undefined : setDraggedItem}
-      />
-      {ghost}
-    </li>
-  )
+  const renderItem = (character: GenshinCharacter, ghost?: ReactNode) => {
+    const itemProps: CharacterItemProps = {
+      character,
+      selected: selectedItemId === character.id,
+      status: userData?.characters?.[character.id]?.status,
+      size: userSettings.charItemSize,
+      labelTop: userSettings.charLabelTop
+        ? getCharLabel(character, userSettings.charLabelTop)
+        : getSortCharLabel(character, userSettings.charLabelBottom),
+      labelBottom: getCharLabel(character, userSettings.charLabelBottom),
+      search,
+      className: ghost ? 'opacity-50!' : undefined,
+      onClick: onClickItem,
+    }
+    return (
+      <li key={character.id} className="relative">
+        {isRankingView && !ghost ? (
+          <DraggableItem
+            id={character.id}
+            value={character}
+            onDrag={setDraggedItem}
+            render={(ref) => <CharacterItem {...itemProps} ref={ref} />}
+          />
+        ) : (
+          <CharacterItem {...itemProps} />
+        )}
+        {ghost}
+      </li>
+    )
+  }
 
   return (
     <ScrollArea className={cx('flex flex-1', className)}>

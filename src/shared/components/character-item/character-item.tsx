@@ -1,6 +1,4 @@
 import { Card, TextHighlight } from '@design-system'
-import { useDraggable } from '@dnd-kit/react'
-import { useEffect } from 'react'
 import { type CharacterStatus, type GenshinCharacter } from '../../data'
 import { CharacterAvatar } from '../character-avatar/character-avatar'
 
@@ -9,20 +7,18 @@ interface ClassNames {
   name: string
 }
 
-export interface CharacterItemProps extends ReactProps {
+export interface CharacterItemProps extends ReactProps<HTMLDivElement | HTMLButtonElement | HTMLAnchorElement> {
   character: GenshinCharacter
   status?: CharacterStatus
   size?: 'sm' | 'md' | 'lg'
   selected?: boolean
   disabled?: boolean
-  draggable?: boolean
   tooltip?: string
   labelTop?: string | null
   labelBottom?: string | null
   search?: string
   className?: string
   onClick?: (character: GenshinCharacter) => void
-  onDrag?: (character: GenshinCharacter) => void
 }
 
 export const CharacterItem = (props: CharacterItemProps) => {
@@ -32,7 +28,6 @@ export const CharacterItem = (props: CharacterItemProps) => {
     size = 'md',
     selected,
     disabled,
-    draggable,
     tooltip,
     labelTop,
     labelBottom,
@@ -40,18 +35,9 @@ export const CharacterItem = (props: CharacterItemProps) => {
     className,
     children,
     onClick,
-    onDrag,
+    ref,
   } = props
   const hasName = size !== 'sm'
-  const { ref, isDragging } = useDraggable<ReactDragData<GenshinCharacter>>({
-    id: character.id,
-    data: { value: character },
-    disabled: !draggable,
-  })
-
-  useEffect(() => {
-    isDragging && onDrag?.(character)
-  }, [character, isDragging, onDrag])
 
   const classNames = ((): ClassNames => {
     if (size === 'sm') return { size: 'w-md-1', name: '' }
@@ -71,7 +57,7 @@ export const CharacterItem = (props: CharacterItemProps) => {
       ref={ref}
       state={disabled ? 'disabled' : selected ? 'selected' : 'active'}
       tooltip={tooltip || (size === 'sm' ? character.name : undefined)}
-      className={cx(className, isDragging && 'cursor-grab!')}
+      className={className}
       classNames={{
         surface: cx(hasName ? 'p-xs-0!' : 'p-px!'),
         content: 'relative flex w-full flex-col',

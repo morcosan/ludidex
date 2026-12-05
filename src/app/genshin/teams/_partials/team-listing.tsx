@@ -1,4 +1,4 @@
-import { TeamItem } from '@app-shared/components'
+import { TeamItem, type TeamItemProps } from '@app-shared/components'
 import { GENSHIN_DOMAIN_IDS, RATING_VALUES, TIER_LIST_VALUES } from '@app-shared/data'
 import { type GenshinTeam, type ItemSize } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
@@ -8,6 +8,7 @@ import { formatTime, isTimerFailed } from '@app-shared/utils/various'
 import { ScrollArea } from '@design-system'
 import { useState, type ReactNode, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
+import { DraggableItem } from '../../_shared/draggable-item'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
 import { type ListingClassNames, type RankValue } from '../../_shared/types'
@@ -99,22 +100,32 @@ export const TeamListing = (props: TeamListingProps) => {
 
   const isSavedTeam = (team: GenshinTeam) => teamsPool.some((poolTeam) => poolTeam.id === team.id)
 
-  const renderItem = (team: GenshinTeam, ghost?: ReactNode) => (
-    <li key={team.id} className="relative">
-      <TeamItem
-        team={team}
-        selected={team.id === selectedTeamId}
-        size={userSettings.teamItemSize}
-        draggable={isRankingView && isSavedTeam(team) && !ghost}
-        labelTop={getLabelTop(team)}
-        search={search}
-        className={ghost ? 'invisible' : undefined}
-        onClick={onClickItem}
-        onDrag={ghost ? undefined : setDraggedItem}
-      />
-      {ghost}
-    </li>
-  )
+  const renderItem = (team: GenshinTeam, ghost?: ReactNode) => {
+    const itemProps: TeamItemProps = {
+      team,
+      selected: team.id === selectedTeamId,
+      size: userSettings.teamItemSize,
+      labelTop: getLabelTop(team),
+      search,
+      className: ghost ? 'invisible' : undefined,
+      onClick: onClickItem,
+    }
+    return (
+      <li key={team.id} className="relative">
+        {isRankingView && isSavedTeam(team) && !ghost ? (
+          <DraggableItem
+            id={team.id}
+            value={team}
+            onDrag={setDraggedItem}
+            render={(ref) => <TeamItem {...itemProps} ref={ref} />}
+          />
+        ) : (
+          <TeamItem {...itemProps} />
+        )}
+        {ghost}
+      </li>
+    )
+  }
 
   return (
     <ScrollArea ref={scrollRef} className={cx('flex flex-1', className)}>

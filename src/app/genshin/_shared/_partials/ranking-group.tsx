@@ -1,5 +1,7 @@
 import { useDroppable } from '@dnd-kit/react'
 import { type ReactNode } from 'react'
+import { DragDropPlaceholder } from '../drag-drop-placeholder'
+import { DraggableItem } from '../draggable-item'
 import { type ListingClassNames, type RankValue } from '../types'
 
 export interface GroupData<T> {
@@ -12,15 +14,17 @@ export interface GroupData<T> {
 
 export interface RankingGroupProps<T> {
   data: GroupData<T>
-  renderItem: (item: T, isTarget?: boolean, isGhost?: boolean) => ReactNode
-  getItemId: (item: T) => string
-  sortItems: (items: T[]) => T[]
   draggedItem: T | null
+  renderItem: (item: T, ref?: (element: Element | null) => void, className?: string) => ReactNode
+  getItemId: (item: T) => string
+  canDragItem: (item: T) => boolean
+  sortItems: (items: T[]) => T[]
   classNames?: ListingClassNames
+  onDragItem?: (item: T) => void
 }
 
 export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
-  const { data, classNames, renderItem, sortItems, draggedItem, getItemId } = props
+  const { data, classNames, renderItem, sortItems, draggedItem, getItemId, canDragItem, onDragItem } = props
   const { ref, isDropTarget } = useDroppable<ReactDropData<RankValue>>({
     id: `rank-${data.key}`,
     data: { value: data.value },
@@ -47,7 +51,26 @@ export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
 
       {/* ITEMS */}
       <ul className={cx('flex h-fit flex-1 flex-wrap', classNames?.list)}>
-        {sortedItems.map((item) => renderItem(item, isDropTarget, hasGhost && getItemId(item) === draggedItemId))}
+        {sortedItems.map((item) => {
+          const itemId = getItemId(item)
+          const isGhost = hasGhost && itemId === draggedItemId
+          const canDrag = canDragItem(item)
+          return (
+            <li key={itemId} className="relative">
+              {isGhost || !canDrag ? (
+                renderItem(item, undefined, cx('invisible'))
+              ) : (
+                <DraggableItem
+                  id={itemId}
+                  value={item}
+                  onDrag={onDragItem}
+                  render={(itemRef) => renderItem(item, itemRef)}
+                />
+              )}
+              {isGhost && <DragDropPlaceholder />}
+            </li>
+          )
+        })}
       </ul>
     </div>
   )

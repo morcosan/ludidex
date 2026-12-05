@@ -101,8 +101,8 @@ export const TeamListing = (props: TeamListingProps) => {
 
   const isSavedTeam = (team: GenshinTeam) => teamsPool.some((poolTeam) => poolTeam.id === team.id)
 
-  const renderItem = (team: GenshinTeam, isGhost?: boolean) => {
-    const render = (ref: TeamItemProps['ref'], ghost?: boolean) => (
+  const renderItem = (team: GenshinTeam, isTarget?: boolean, isGhost?: boolean) => {
+    const render = (ref?: TeamItemProps['ref'], hasPlaceholder?: boolean) => (
       <>
         <TeamItem
           team={team}
@@ -114,15 +114,21 @@ export const TeamListing = (props: TeamListingProps) => {
           onClick={onClickItem}
           ref={ref}
         />
-        {ghost && <DragDropPlaceholder />}
+        {isTarget && hasPlaceholder && <DragDropPlaceholder />}
       </>
     )
     return (
       <li key={team.id} className="relative">
-        {isRankingView && isSavedTeam(team) && !isGhost ? (
-          <DraggableItem id={team.id} value={team} onDrag={setDraggedItem} render={render} />
+        {isRankingView ? (
+          isGhost ? (
+            render(undefined, true)
+          ) : isSavedTeam(team) ? (
+            <DraggableItem id={team.id} value={team} onDrag={setDraggedItem} render={render} />
+          ) : (
+            render()
+          )
         ) : (
-          render(undefined, isGhost)
+          render()
         )}
       </li>
     )

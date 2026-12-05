@@ -23,7 +23,7 @@ export interface RankingViewProps<T> {
   viewType: ViewType
   getItemId: (item: T) => string
   getItemValue: (item: T, viewType: ViewType) => RankValue
-  renderItem: (item: T, isGhost?: boolean) => ReactNode
+  renderItem: (item: T, isTarget?: boolean, isGhost?: boolean) => ReactNode
   sortItems: (items: T[]) => T[]
   draggedItem: T | null
   classNames?: ListingClassNames

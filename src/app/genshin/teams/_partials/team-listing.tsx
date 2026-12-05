@@ -7,6 +7,7 @@ import { type ViewType } from '@app-shared/utils/use-view-options'
 import { formatTime, isTimerFailed } from '@app-shared/utils/various'
 import { ScrollArea } from '@design-system'
 import { type RefObject } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
@@ -37,6 +38,7 @@ export const TeamListing = (props: TeamListingProps) => {
   const { t } = useTranslation()
   const setGenshinTeam = useUserDataStore((state) => state.setGenshinTeam)
   const userSettings = useUserSettingsStore((state) => state.userSettings)
+  const [draggedItem, setDraggedItem] = useState<GenshinTeam | null>(null)
 
   const classNamesBySize: Record<ItemSize, ListingClassNames> = {
     sm: { list: 'gap-xs-4 p-xs-4', row: 'min-h-sm-9' },
@@ -108,6 +110,7 @@ export const TeamListing = (props: TeamListingProps) => {
         labelTop={getLabelTop(team)}
         search={search}
         onClick={onClickItem}
+        onDrag={setDraggedItem}
       />
     </li>
   )
@@ -120,9 +123,11 @@ export const TeamListing = (props: TeamListingProps) => {
         <RankingView
           items={teams}
           viewType={viewType}
+          getItemId={(team) => team.id}
           getItemValue={getRankingValue}
           renderItem={renderItem}
           sortItems={sortItems}
+          draggedItem={draggedItem}
           classNames={classNames}
           onDragDrop={handleDragDrop}
         />

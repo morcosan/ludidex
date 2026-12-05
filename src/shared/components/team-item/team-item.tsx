@@ -1,5 +1,6 @@
 import { Card, TextHighlight } from '@design-system'
 import { useDraggable } from '@dnd-kit/react'
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GENSHIN_CHARACTERS_BY_ID, type GenshinCharacter } from '../../data'
 import { type GenshinTeam } from '../../state/types'
@@ -20,16 +21,21 @@ export interface TeamItemProps extends ReactProps {
   search?: string
   className?: string
   onClick?: (team: GenshinTeam) => void
+  onDrag?: (team: GenshinTeam | null) => void
 }
 
 export const TeamItem = (props: TeamItemProps) => {
-  const { team, size = 'md', selected, draggable, labelTop, search, className, onClick } = props
+  const { team, size = 'md', selected, draggable, labelTop, search, className, onClick, onDrag } = props
   const { t } = useTranslation()
   const { ref, isDragging } = useDraggable<ReactDragData<GenshinTeam>>({
     id: team.id,
     data: { value: team },
     disabled: !draggable,
   })
+
+  useEffect(() => {
+    onDrag?.(isDragging ? team : null)
+  }, [isDragging, onDrag, team])
 
   const classNames = ((): ClassNames => {
     if (size === 'sm') return { size: 'w-lg-1', list: 'gap-xs-0 p-xs-0', label: 'py-xs-0' }

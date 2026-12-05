@@ -107,7 +107,7 @@ export const CharacterListing = (props: CharacterListingProps) => {
     }
   }
 
-  const renderItem = (character: GenshinCharacter, isGhost?: boolean) => (
+  const renderItem = (character: GenshinCharacter) => (
     <li key={character.id}>
       <CharacterItem
         character={character}
@@ -122,7 +122,6 @@ export const CharacterListing = (props: CharacterListingProps) => {
         }
         labelBottom={getCharLabel(character, userSettings.charLabelBottom)}
         search={search}
-        className={isGhost ? 'pointer-events-none opacity-50' : undefined}
         onClick={onClickItem}
         onDrag={setDraggedItem}
       />

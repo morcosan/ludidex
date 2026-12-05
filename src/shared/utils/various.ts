@@ -1,4 +1,15 @@
+import { Feedback } from '@dnd-kit/dom'
+import { DragDropProvider, KeyboardSensor, PointerSensor } from '@dnd-kit/react'
+import { type ComponentProps } from 'react'
 import { type Filters } from '../components/_shared/use-filters'
+
+type DndPlugin = ComponentProps<typeof DragDropProvider>['plugins']
+
+// Allow drag inside buttons
+const DND_SENSORS = [PointerSensor.configure({ preventActivation: () => false }), KeyboardSensor]
+
+// Disable drop animation
+const DND_NO_ANIM_PLUGIN: DndPlugin = (defaults) => [...defaults, Feedback.configure({ dropAnimation: null })]
 
 const getDateAsYYYYMMDD = (date: Date): string => {
   return [
@@ -111,6 +122,8 @@ const parseUserInput = (value: string) => {
 
 export {
   countFilters,
+  DND_NO_ANIM_PLUGIN,
+  DND_SENSORS,
   formatFileSize,
   formatInteger,
   formatPercent,

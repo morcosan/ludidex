@@ -1,8 +1,8 @@
-import { Feedback } from '@dnd-kit/dom'
-import { DragDropProvider, type DragEndEvent, KeyboardSensor, PointerSensor } from '@dnd-kit/react'
+import { DragDropProvider, type DragEndEvent } from '@dnd-kit/react'
 import { useTranslation } from 'react-i18next'
 import { type GenshinCharacter } from '../../../data'
 import { useUserDataStore } from '../../../state/use-user-data'
+import { DND_NO_ANIM_PLUGIN, DND_SENSORS } from '../../../utils/various'
 import { CharacterAvatar } from '../../character-avatar/character-avatar'
 import { CharacterSlot, type SlotDragData } from './character-slot'
 
@@ -54,11 +54,7 @@ export const SelectionSlots = (props: SelectionSlotsProps) => {
   }
 
   return (
-    <DragDropProvider
-      sensors={[PointerSensor.configure({ preventActivation: () => false }), KeyboardSensor]} // Allow drag inside buttons
-      plugins={(defaults) => [...defaults, Feedback.configure({ dropAnimation: null })]} // Disable drop animation
-      onDragEnd={handleDragEnd}
-    >
+    <DragDropProvider sensors={DND_SENSORS} plugins={DND_NO_ANIM_PLUGIN} onDragEnd={handleDragEnd}>
       <ul className="mt-xs-3 pr-xs-3 flex justify-between">
         {selection.slots.map((slot, index) => (
           <li key={index}>

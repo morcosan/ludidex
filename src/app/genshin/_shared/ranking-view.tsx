@@ -11,7 +11,7 @@ import {
 } from '@app-shared/data'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
 import { type ViewType } from '@app-shared/utils/use-view-options'
-import { withAlpha } from '@app-shared/utils/various'
+import { DND_SENSORS, withAlpha } from '@app-shared/utils/various'
 import { DragDropProvider, type DragEndEvent } from '@dnd-kit/react'
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -117,7 +117,7 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
   const groups = viewType === 'rating' ? getRatingGroups() : viewType === 'status' ? getStatusGroups() : getTierGroups()
 
   return (
-    <DragDropProvider onDragEnd={handleDragEnd}>
+    <DragDropProvider sensors={DND_SENSORS} onDragEnd={handleDragEnd}>
       <div className="divide-color-border-on-glass flex h-fit w-full flex-col divide-y">
         {groups.map((group) => (
           <RankingGroup

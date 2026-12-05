@@ -64,10 +64,15 @@ export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
                   id={itemId}
                   value={item}
                   onDrag={onDragItem}
-                  render={(itemRef) => renderItem(item, itemRef)}
+                  render={(itemRef, isDragging) => (
+                    <>
+                      {renderItem(item, itemRef)}
+                      {isDropTarget && isDragging && <DragDropPlaceholder />}
+                    </>
+                  )}
                 />
               )}
-              {isGhost && <DragDropPlaceholder />}
+              {isDropTarget && isGhost && <DragDropPlaceholder />}
             </li>
           )
         })}

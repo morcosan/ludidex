@@ -112,9 +112,9 @@ export const CharacterListing = (props: CharacterListingProps) => {
       <CharacterItem
         character={character}
         selected={selectedItemId === character.id}
+        draggable={isRankingView && !ghost}
         status={userData?.characters?.[character.id]?.status}
         size={userSettings.charItemSize}
-        draggable={isRankingView && !ghost}
         labelTop={
           userSettings.charLabelTop
             ? getCharLabel(character, userSettings.charLabelTop)
@@ -122,7 +122,7 @@ export const CharacterListing = (props: CharacterListingProps) => {
         }
         labelBottom={getCharLabel(character, userSettings.charLabelBottom)}
         search={search}
-        className={ghost ? 'invisible' : undefined}
+        className={ghost ? 'opacity-50!' : undefined}
         onClick={onClickItem}
         onDrag={ghost ? undefined : setDraggedItem}
       />

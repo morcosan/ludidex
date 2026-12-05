@@ -1,5 +1,6 @@
 import { Card, TextHighlight } from '@design-system'
 import { useDraggable } from '@dnd-kit/react'
+import { useEffect } from 'react'
 import { type CharacterStatus, type GenshinCharacter } from '../../data'
 import { CharacterAvatar } from '../character-avatar/character-avatar'
 
@@ -21,6 +22,7 @@ export interface CharacterItemProps extends ReactProps {
   search?: string
   className?: string
   onClick?: (character: GenshinCharacter) => void
+  onDrag?: (character: GenshinCharacter | null) => void
 }
 
 export const CharacterItem = (props: CharacterItemProps) => {
@@ -38,6 +40,7 @@ export const CharacterItem = (props: CharacterItemProps) => {
     className,
     children,
     onClick,
+    onDrag,
   } = props
   const hasName = size !== 'sm'
   const { ref, isDragging } = useDraggable<ReactDragData<GenshinCharacter>>({
@@ -45,6 +48,10 @@ export const CharacterItem = (props: CharacterItemProps) => {
     data: { value: character },
     disabled: !draggable,
   })
+
+  useEffect(() => {
+    onDrag?.(isDragging ? character : null)
+  }, [character, isDragging, onDrag])
 
   const classNames = ((): ClassNames => {
     if (size === 'sm') return { size: 'w-md-1', name: '' }

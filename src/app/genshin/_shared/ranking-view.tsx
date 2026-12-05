@@ -21,15 +21,17 @@ import { type ListingClassNames, type RankValue } from './types'
 export interface RankingViewProps<T> {
   items: T[]
   viewType: ViewType
-  getValue: (item: T, viewType: ViewType) => RankValue
+  getItemId: (item: T) => string
+  getItemValue: (item: T, viewType: ViewType) => RankValue
   renderItem: (item: T) => ReactNode
   sortItems: (items: T[]) => T[]
-  classNames: ListingClassNames
+  draggedItem: T | null
+  classNames?: ListingClassNames
   onDragDrop?: (item: T, value: RankValue) => void
 }
 
 export const RankingView = <T,>(props: RankingViewProps<T>) => {
-  const { items, viewType, classNames, renderItem, getValue, sortItems, onDragDrop } = props
+  const { items, viewType, getItemId, getItemValue, renderItem, sortItems, draggedItem, classNames, onDragDrop } = props
   const { t } = useTranslation()
   const preferences = useUserDataStore((state) => state.userData?.preferences)
   const ratingLabels = { ...RATING_LABELS, ...preferences?.ratingLabels }
@@ -40,7 +42,7 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
     label: <span>--</span>,
     value: undefined,
     items: items.filter((item) => {
-      const value = getValue(item, viewType)
+      const value = getItemValue(item, viewType)
       return value === undefined || value === null
     }),
   })
@@ -50,7 +52,7 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
       key: String(value),
       label: renderLabel(<RatingIcon value={value} large />, ratingLabels[value]),
       value,
-      items: items.filter((item) => getValue(item, 'rating') === value),
+      items: items.filter((item) => getItemValue(item, 'rating') === value),
       bgColor: withAlpha(RATING_COLORS[value], 0.7),
     })),
     getNoTierData('no-rating'),
@@ -61,7 +63,7 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
       key: status,
       label: renderLabel(<StatusIcon value={status} large className="text-color-white!" />, t(`game.label.${status}`)),
       value: status,
-      items: items.filter((item) => getValue(item, 'status') === status),
+      items: items.filter((item) => getItemValue(item, 'status') === status),
       bgColor: withAlpha(STATUS_COLORS[status], 0.6),
     })),
     getNoTierData('no-status'),
@@ -75,7 +77,7 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
         tierListLabels[value],
       ),
       value,
-      items: items.filter((item) => getValue(item, viewType) === value),
+      items: items.filter((item) => getItemValue(item, viewType) === value),
       bgColor: withAlpha(TIER_LIST_COLORS[value], 0.8),
     })),
     getNoTierData('no-tier'),
@@ -94,7 +96,7 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
 
     const { value: item } = source.data as ReactDragData<T>
     const { value } = target.data as ReactDropData<RankValue>
-    if (getValue(item, viewType) === value) return
+    if (getItemValue(item, viewType) === value) return
 
     onDragDrop?.(item, value)
   }
@@ -108,8 +110,10 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
           <RankingGroup
             key={group.key}
             data={group}
+            getItemId={getItemId}
             renderItem={renderItem}
             sortItems={sortItems}
+            draggedItem={draggedItem}
             classNames={classNames}
           />
         ))}

@@ -120,7 +120,7 @@ export const TeamListing = (props: TeamListingProps) => {
         <RankingView
           items={teams}
           viewType={viewType}
-          getValue={getRankingValue}
+          getItemValue={getRankingValue}
           renderItem={renderItem}
           sortItems={sortItems}
           classNames={classNames}
@@ -132,7 +132,7 @@ export const TeamListing = (props: TeamListingProps) => {
           items={teams}
           itemsPool={teamsPool}
           valueStep={isDomainView ? DOMAIN_VIEW_STEP : TRIALS_VIEW_STEP}
-          getValue={getSortingValue}
+          getItemValue={getSortingValue}
           renderItem={renderItem}
           sortOrder={isDomainView ? 'asc' : 'desc'}
           classNames={classNames}

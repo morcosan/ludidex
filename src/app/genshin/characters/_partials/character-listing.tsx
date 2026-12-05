@@ -13,6 +13,7 @@ import { useCharacterLabel } from '@app-shared/utils/use-character-label'
 import { type ViewType } from '@app-shared/utils/use-view-options'
 import { formatInteger } from '@app-shared/utils/various'
 import { ScrollArea } from '@design-system'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
@@ -41,6 +42,7 @@ export const CharacterListing = (props: CharacterListingProps) => {
   const setGenshinCharacter = useUserDataStore((state) => state.setGenshinCharacter)
   const userSettings = useUserSettingsStore((state) => state.userSettings)
   const { getCharLabel } = useCharacterLabel()
+  const [draggedItem, setDraggedItem] = useState<GenshinCharacter | null>(null)
 
   const isRankingView = viewType.startsWith('tier-') || viewType === 'rating' || viewType === 'status'
   const isSortingView = viewType.startsWith('sort-')
@@ -105,7 +107,7 @@ export const CharacterListing = (props: CharacterListingProps) => {
     }
   }
 
-  const renderItem = (character: GenshinCharacter) => (
+  const renderItem = (character: GenshinCharacter, isGhost?: boolean) => (
     <li key={character.id}>
       <CharacterItem
         character={character}
@@ -120,7 +122,9 @@ export const CharacterListing = (props: CharacterListingProps) => {
         }
         labelBottom={getCharLabel(character, userSettings.charLabelBottom)}
         search={search}
+        className={isGhost ? 'pointer-events-none opacity-50' : undefined}
         onClick={onClickItem}
+        onDrag={setDraggedItem}
       />
     </li>
   )
@@ -133,10 +137,12 @@ export const CharacterListing = (props: CharacterListingProps) => {
         <RankingView
           items={characters}
           viewType={viewType}
-          getValue={getValue}
+          getItemValue={getValue}
           renderItem={renderItem}
           sortItems={sortItems}
           classNames={classNames}
+          draggedItem={draggedItem}
+          getItemId={(character) => character.id}
           onDragDrop={handleDragDrop}
         />
       ) : sortingConfig ? (
@@ -145,12 +151,14 @@ export const CharacterListing = (props: CharacterListingProps) => {
           items={characters}
           itemsPool={GENSHIN_CHARACTERS}
           valueStep={sortingConfig.step}
-          getValue={(character) => sortingConfig.getValue(character, userData?.characters?.[character.id])}
+          getItemValue={(character) => sortingConfig.getValue(character, userData?.characters?.[character.id])}
           renderItem={renderItem}
           classNames={classNames}
         />
       ) : (
-        <ul className={cx('flex h-fit flex-1 flex-wrap p-0!', classNames.list)}>{characters.map(renderItem)}</ul>
+        <ul className={cx('flex h-fit flex-1 flex-wrap p-0!', classNames.list)}>
+          {characters.map((character) => renderItem(character))}
+        </ul>
       )}
     </ScrollArea>
   )

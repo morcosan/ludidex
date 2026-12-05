@@ -1,6 +1,7 @@
 import { formatInteger, formatTime, isTimerFailed, roundValue } from '@app-shared/utils/various'
 import { Fragment, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { type ListingClassNames } from './types'
 
 interface SortGroup<T> {
   key: string
@@ -18,13 +19,10 @@ interface SortingViewProps<T> {
   items: T[]
   itemsPool: T[]
   valueStep: number
-  getValue: (item: T) => number | undefined
+  getItemValue: (item: T) => number | undefined
   renderItem: (item: T) => ReactNode
   sortOrder?: 'asc' | 'desc'
-  classNames?: {
-    row?: string
-    list?: string
-  }
+  classNames?: ListingClassNames
 }
 
 export const SortingView = <T,>(props: SortingViewProps<T>) => {
@@ -34,13 +32,13 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
     itemsPool,
     valueStep,
     sortOrder = 'desc',
-    classNames = {},
-    getValue,
+    classNames,
+    getItemValue,
     renderItem,
   } = props
   const { t } = useTranslation()
 
-  const poolValues = itemsPool.map((item) => ({ item, value: getValue(item) }))
+  const poolValues = itemsPool.map((item) => ({ item, value: getItemValue(item) }))
   const sortedPool = poolValues
     .filter(
       (entry): entry is SortedItem<T> => entry.value !== undefined && !(type === 'timer' && isTimerFailed(entry.value)),
@@ -71,13 +69,13 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
     ...group,
     items: group.items.filter((item) => visibleItems.has(item)),
   }))
-  const failedItems = type === 'timer' ? items.filter((item) => isTimerFailed(getValue(item))) : []
-  const emptyItems = items.filter((item) => getValue(item) === undefined)
+  const failedItems = type === 'timer' ? items.filter((item) => isTimerFailed(getItemValue(item))) : []
+  const emptyItems = items.filter((item) => getItemValue(item) === undefined)
   const hasItemGroups = itemGroups.length > 0
 
   const labelWrapperClass = cx('w-md-3 border-color-border-on-glass border-r')
-  const rowClass = cx('flex items-start items-stretch', classNames.row)
-  const listClass = cx('flex h-fit flex-1 flex-wrap', classNames.list)
+  const rowClass = cx('flex items-start items-stretch', classNames?.row)
+  const listClass = cx('flex h-fit flex-1 flex-wrap', classNames?.list)
 
   const renderLabel = (value?: number, label?: ReactNode, isStatic = false) => (
     <div className={cx('pr-xs-6 relative flex items-center justify-end', labelWrapperClass)}>

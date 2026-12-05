@@ -13,8 +13,9 @@ import { useCharacterLabel } from '@app-shared/utils/use-character-label'
 import { type ViewType } from '@app-shared/utils/use-view-options'
 import { formatInteger } from '@app-shared/utils/various'
 import { ScrollArea } from '@design-system'
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { DragDropPlaceholder } from '../../_shared/_partials/drag-drop-placeholder'
 import { DraggableItem } from '../../_shared/draggable-item'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
@@ -108,33 +109,36 @@ export const CharacterListing = (props: CharacterListingProps) => {
     }
   }
 
-  const renderItem = (character: GenshinCharacter, ghost?: ReactNode) => {
-    const itemProps: CharacterItemProps = {
-      character,
-      search,
-      selected: selectedItemId === character.id,
-      status: userData?.characters?.[character.id]?.status,
-      size: userSettings.charItemSize,
-      labelTop: userSettings.charLabelTop
-        ? getCharLabel(character, userSettings.charLabelTop)
-        : getSortCharLabel(character, userSettings.charLabelBottom),
-      labelBottom: getCharLabel(character, userSettings.charLabelBottom),
-      className: ghost ? cx('invisible') : undefined,
-      onClick: onClickItem,
-    }
+  const renderItem = (character: GenshinCharacter, isGhost?: boolean) => {
+    const render = (ref: CharacterItemProps['ref'], ghost?: boolean) => (
+      <>
+        <CharacterItem
+          ref={ref}
+          character={character}
+          selected={selectedItemId === character.id}
+          status={userData?.characters?.[character.id]?.status}
+          size={userSettings.charItemSize}
+          labelTop={
+            userSettings.charLabelTop
+              ? getCharLabel(character, userSettings.charLabelTop)
+              : getSortCharLabel(character, userSettings.charLabelBottom)
+          }
+          labelBottom={getCharLabel(character, userSettings.charLabelBottom)}
+          search={search}
+          className={ghost ? cx('invisible') : undefined}
+          onClick={onClickItem}
+        />
+        {ghost && <DragDropPlaceholder />}
+      </>
+    )
+
     return (
       <li key={character.id} className="relative">
-        {isRankingView && !ghost ? (
-          <DraggableItem
-            id={character.id}
-            value={character}
-            onDrag={setDraggedItem}
-            render={(ref) => <CharacterItem {...itemProps} ref={ref} />}
-          />
+        {isRankingView && !isGhost ? (
+          <DraggableItem id={character.id} value={character} onDrag={setDraggedItem} render={render} />
         ) : (
-          <CharacterItem {...itemProps} />
+          render(undefined, isGhost)
         )}
-        {ghost}
       </li>
     )
   }

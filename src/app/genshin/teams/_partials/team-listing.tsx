@@ -6,8 +6,9 @@ import { useUserSettingsStore } from '@app-shared/state/use-user-settings'
 import { type ViewType } from '@app-shared/utils/use-view-options'
 import { formatTime, isTimerFailed } from '@app-shared/utils/various'
 import { ScrollArea } from '@design-system'
-import { useState, type ReactNode, type RefObject } from 'react'
+import { useState, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
+import { DragDropPlaceholder } from '../../_shared/_partials/drag-drop-placeholder'
 import { DraggableItem } from '../../_shared/draggable-item'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
@@ -100,29 +101,29 @@ export const TeamListing = (props: TeamListingProps) => {
 
   const isSavedTeam = (team: GenshinTeam) => teamsPool.some((poolTeam) => poolTeam.id === team.id)
 
-  const renderItem = (team: GenshinTeam, ghost?: ReactNode) => {
-    const itemProps: TeamItemProps = {
-      team,
-      search,
-      selected: team.id === selectedTeamId,
-      size: userSettings.teamItemSize,
-      labelTop: getLabelTop(team),
-      className: ghost ? cx('invisible') : undefined,
-      onClick: onClickItem,
-    }
+  const renderItem = (team: GenshinTeam, isGhost?: boolean) => {
+    const render = (ref: TeamItemProps['ref'], ghost?: boolean) => (
+      <>
+        <TeamItem
+          team={team}
+          search={search}
+          selected={team.id === selectedTeamId}
+          size={userSettings.teamItemSize}
+          labelTop={getLabelTop(team)}
+          className={ghost ? cx('invisible') : undefined}
+          onClick={onClickItem}
+          ref={ref}
+        />
+        {ghost && <DragDropPlaceholder />}
+      </>
+    )
     return (
       <li key={team.id} className="relative">
-        {isRankingView && isSavedTeam(team) && !ghost ? (
-          <DraggableItem
-            id={team.id}
-            value={team}
-            onDrag={setDraggedItem}
-            render={(ref) => <TeamItem {...itemProps} ref={ref} />}
-          />
+        {isRankingView && isSavedTeam(team) && !isGhost ? (
+          <DraggableItem id={team.id} value={team} onDrag={setDraggedItem} render={render} />
         ) : (
-          <TeamItem {...itemProps} />
+          render(undefined, isGhost)
         )}
-        {ghost}
       </li>
     )
   }

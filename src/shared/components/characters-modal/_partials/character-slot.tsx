@@ -22,7 +22,7 @@ export const CharacterSlot = (props: CharacterSlotProps) => {
   const { source } = useDragOperation<SlotDragData>()
   const { ref: draggableRef, isDragging } = useDraggable<SlotDragData>({ id: index, data: { value: index } })
   const { ref: droppableRef, isDropTarget } = useDroppable<SlotDragData>({ id: index, data: { value: index } })
-  const isSelected = source ? isDropTarget : selected
+  const isSelected = source ? false : selected
 
   const getCaretCss = (dir: 'left' | 'right'): CSSObject => {
     const caretKeyframes = keyframes({
@@ -72,6 +72,15 @@ export const CharacterSlot = (props: CharacterSlotProps) => {
           {isDragging && <FontAwesomeIcon aria-hidden icon={faCaretRight} css={getCaretCss('right')} />}
           {avatar}
         </span>
+      )}
+
+      {isDropTarget && (
+        <div
+          className={cx(
+            '-inset-xs-1 pointer-events-none absolute z-20 rounded-md',
+            'bg-color-bg-dragdrop border-color-border-dragdrop border-2 border-dashed',
+          )}
+        />
       )}
     </Card>
   )

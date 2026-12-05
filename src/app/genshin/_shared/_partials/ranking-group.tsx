@@ -1,7 +1,7 @@
 import { useDroppable } from '@dnd-kit/react'
 import { type ReactNode } from 'react'
 import { useDndAnim } from '@app-shared/utils/use-dnd-anim'
-import { type ListingClassNames, type RankValue } from '../types'
+import { type ListingClassNames, type RankValue, type RenderItemProps } from '../types'
 import { DraggableItem } from './draggable-item'
 
 export interface GroupData<T> {
@@ -15,7 +15,7 @@ export interface GroupData<T> {
 export interface RankingGroupProps<T> {
   data: GroupData<T>
   draggedItem: T | null
-  renderItem: (item: T, ref?: (element: Element | null) => void, className?: string) => ReactNode
+  renderItem: (props: RenderItemProps<T>) => ReactNode
   getItemId: (item: T) => string
   canDragItem: (item: T) => boolean
   sortItems: (items: T[]) => T[]
@@ -67,9 +67,9 @@ export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
           return (
             <li key={itemId} className="relative">
               {isGhost ? (
-                renderItem(item, undefined, 'invisible')
+                renderItem({ item, className: 'invisible' })
               ) : !canDrag ? (
-                renderItem(item)
+                renderItem({ item })
               ) : (
                 <DraggableItem
                   id={itemId}
@@ -77,10 +77,7 @@ export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
                   onDrag={onDragItem}
                   render={(itemRef, isDragging) => (
                     <>
-                      <div ref={itemRef} className="relative">
-                        {renderItem(item)}
-                        {renderIcons(isDragging)}
-                      </div>
+                      {renderItem({ item, ref: itemRef, children: renderIcons(isDragging) })}
                       {isDropTarget && isDragging && renderPlaceholder()}
                     </>
                   )}

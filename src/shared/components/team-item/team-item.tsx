@@ -21,7 +21,7 @@ export interface TeamItemProps extends ReactProps<HTMLDivElement | HTMLButtonEle
 }
 
 export const TeamItem = (props: TeamItemProps) => {
-  const { team, size = 'md', selected, labelTop, search, className, onClick, ref } = props
+  const { team, size = 'md', selected, labelTop, search, className, children, onClick, ref } = props
   const { t } = useTranslation()
 
   const classNames = ((): ClassNames => {
@@ -82,6 +82,8 @@ export const TeamItem = (props: TeamItemProps) => {
           <span className="text-color-text-placeholder">{t('general.label.newTeam')}</span>
         )}
       </span>
+
+      {children}
     </Card>
   )
 }

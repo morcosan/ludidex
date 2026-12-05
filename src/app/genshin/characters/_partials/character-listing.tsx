@@ -1,4 +1,4 @@
-import { CharacterItem, type CharacterItemProps } from '@app-shared/components'
+import { CharacterItem } from '@app-shared/components'
 import {
   CHARACTER_STATUSES,
   GENSHIN_CHARACTERS,
@@ -16,7 +16,7 @@ import { ScrollArea } from '@design-system'
 import { useTranslation } from 'react-i18next'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
-import { type ListingClassNames, type RankValue } from '../../_shared/types'
+import { type ListingClassNames, type RankValue, type RenderItemProps } from '../../_shared/types'
 import {
   CHAR_TIER_KEYS_BY_VIEW,
   CHAR_VIEW_CONFIGS,
@@ -105,23 +105,25 @@ export const CharacterListing = (props: CharacterListingProps) => {
     }
   }
 
-  const renderItem = (character: GenshinCharacter, ref?: CharacterItemProps['ref'], className?: string) => (
+  const renderItem = ({ item, ref, className, children }: RenderItemProps<GenshinCharacter>) => (
     <CharacterItem
       ref={ref}
-      character={character}
-      selected={selectedItemId === character.id}
-      status={userData?.characters?.[character.id]?.status}
+      character={item}
+      selected={selectedItemId === item.id}
+      status={userData?.characters?.[item.id]?.status}
       size={userSettings.charItemSize}
       labelTop={
         userSettings.charLabelTop
-          ? getCharLabel(character, userSettings.charLabelTop)
-          : getSortCharLabel(character, userSettings.charLabelBottom)
+          ? getCharLabel(item, userSettings.charLabelTop)
+          : getSortCharLabel(item, userSettings.charLabelBottom)
       }
-      labelBottom={getCharLabel(character, userSettings.charLabelBottom)}
+      labelBottom={getCharLabel(item, userSettings.charLabelBottom)}
       search={search}
       className={className}
       onClick={onClickItem}
-    />
+    >
+      {children}
+    </CharacterItem>
   )
 
   return (
@@ -148,13 +150,13 @@ export const CharacterListing = (props: CharacterListingProps) => {
           valueStep={sortingConfig.step}
           getItemId={(character) => character.id}
           getItemValue={(character) => sortingConfig.getValue(character, userData?.characters?.[character.id])}
-          renderItem={renderItem}
+          renderItem={(character) => renderItem({ item: character })}
           classNames={classNames}
         />
       ) : (
         <ul className={cx('flex h-fit flex-1 flex-wrap p-0!', classNames.list)}>
           {characters.map((character) => (
-            <li key={character.id}>{renderItem(character)}</li>
+            <li key={character.id}>{renderItem({ item: character })}</li>
           ))}
         </ul>
       )}

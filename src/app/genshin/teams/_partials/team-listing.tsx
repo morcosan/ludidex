@@ -1,4 +1,4 @@
-import { TeamItem, type TeamItemProps } from '@app-shared/components'
+import { TeamItem } from '@app-shared/components'
 import { GENSHIN_DOMAIN_IDS, RATING_VALUES, TIER_LIST_VALUES } from '@app-shared/data'
 import { type GenshinTeam, type ItemSize } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
@@ -10,7 +10,7 @@ import { type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
-import { type ListingClassNames, type RankValue } from '../../_shared/types'
+import { type ListingClassNames, type RankValue, type RenderItemProps } from '../../_shared/types'
 import {
   DOMAIN_VIEW_STEP,
   TEAM_TIER_KEYS_BY_VIEW,
@@ -98,17 +98,19 @@ export const TeamListing = (props: TeamListingProps) => {
 
   const isSavedTeam = (team: GenshinTeam) => teamsPool.some((poolTeam) => poolTeam.id === team.id)
 
-  const renderItem = (team: GenshinTeam, ref?: TeamItemProps['ref'], className?: string) => (
+  const renderItem = ({ item, ref, className, children }: RenderItemProps<GenshinTeam>) => (
     <TeamItem
       ref={ref}
-      team={team}
-      selected={team.id === selectedTeamId}
+      team={item}
+      selected={item.id === selectedTeamId}
       size={userSettings.teamItemSize}
-      labelTop={getLabelTop(team)}
+      labelTop={getLabelTop(item)}
       search={search}
       className={className}
       onClick={onClickItem}
-    />
+    >
+      {children}
+    </TeamItem>
   )
 
   return (
@@ -135,14 +137,14 @@ export const TeamListing = (props: TeamListingProps) => {
           valueStep={isDomainView ? DOMAIN_VIEW_STEP : TRIALS_VIEW_STEP}
           getItemId={(team) => team.id}
           getItemValue={getSortingValue}
-          renderItem={renderItem}
+          renderItem={(team) => renderItem({ item: team })}
           sortOrder={isDomainView ? 'asc' : 'desc'}
           classNames={classNames}
         />
       ) : (
         <ul className={cx('flex h-fit flex-1 flex-wrap p-0!', classNames.list)}>
           {teams.map((team) => (
-            <li key={team.id}>{renderItem(team)}</li>
+            <li key={team.id}>{renderItem({ item: team })}</li>
           ))}
         </ul>
       )}

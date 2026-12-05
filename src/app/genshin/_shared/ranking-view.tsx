@@ -16,7 +16,7 @@ import { DragDropProvider, type DragEndEvent } from '@dnd-kit/react'
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RankingGroup, type GroupData } from './_partials/ranking-group'
-import { type ListingClassNames, type RankValue } from './types'
+import { type ListingClassNames, type RankValue, type RenderItemProps } from './types'
 
 export interface RankingViewProps<T> {
   items: T[]
@@ -24,7 +24,7 @@ export interface RankingViewProps<T> {
   getItemId: (item: T) => string
   getItemValue: (item: T, viewType: ViewType) => RankValue
   canDragItem: (item: T) => boolean
-  renderItem: (item: T, ref?: (element: Element | null) => void, className?: string) => ReactNode
+  renderItem: (props: RenderItemProps<T>) => ReactNode
   sortItems: (items: T[]) => T[]
   classNames?: ListingClassNames
   onDropItem?: (item: T, value: RankValue) => void

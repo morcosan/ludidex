@@ -12,7 +12,7 @@ export interface GroupData<T> {
 
 export interface RankingGroupProps<T> {
   data: GroupData<T>
-  renderItem: (item: T, isGhost?: boolean) => ReactNode
+  renderItem: (item: T, isTarget?: boolean, isGhost?: boolean) => ReactNode
   getItemId: (item: T) => string
   sortItems: (items: T[]) => T[]
   draggedItem: T | null
@@ -25,12 +25,13 @@ export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
     id: `rank-${data.key}`,
     data: { value: data.value },
   })
-  const isSource = draggedItem && data.items.some((item) => getItemId(item) === getItemId(draggedItem))
-  const ghostItem = isDropTarget && !isSource ? draggedItem : null
-  const ghostItemId = ghostItem ? getItemId(ghostItem) : null
-  const sortedItems = ghostItem
-    ? sortItems([...data.items.filter((item) => getItemId(item) !== ghostItemId), ghostItem])
-    : data.items
+  const draggedItemId = draggedItem ? getItemId(draggedItem) : null
+  const isSource = data.items.some((item) => getItemId(item) === draggedItemId)
+  const hasGhost = isSource ? false : isDropTarget
+  const sortedItems =
+    hasGhost && draggedItem
+      ? sortItems([...data.items.filter((item) => getItemId(item) !== draggedItemId), draggedItem])
+      : data.items
 
   return (
     <div ref={ref} className={cx('flex items-start items-stretch', classNames?.row)}>
@@ -46,7 +47,7 @@ export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
 
       {/* ITEMS */}
       <ul className={cx('flex h-fit flex-1 flex-wrap', classNames?.list)}>
-        {sortedItems.map((item) => renderItem(item, getItemId(item) === ghostItemId))}
+        {sortedItems.map((item) => renderItem(item, isDropTarget, hasGhost && getItemId(item) === draggedItemId))}
       </ul>
     </div>
   )

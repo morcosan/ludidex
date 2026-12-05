@@ -28,9 +28,9 @@ export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
   const isSource = draggedItem && data.items.some((item) => getItemId(item) === getItemId(draggedItem))
   const ghostItem = isDropTarget && !isSource ? draggedItem : null
   const ghostItemId = ghostItem ? getItemId(ghostItem) : null
-  const sortedItems = sortItems(
-    ghostItem ? [...data.items.filter((item) => getItemId(item) !== ghostItemId), ghostItem] : data.items,
-  )
+  const sortedItems = ghostItem
+    ? sortItems([...data.items.filter((item) => getItemId(item) !== ghostItemId), ghostItem])
+    : data.items
 
   const ghostOverlay = (
     <div

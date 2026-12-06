@@ -117,7 +117,13 @@ export const CharacterListing = (props: CharacterListingProps) => {
           ? getCharLabel(item, userSettings.charLabelTop)
           : getSortCharLabel(item, userSettings.charLabelBottom)
       }
-      labelBottom={getCharLabel(item, userSettings.charLabelBottom)}
+      labelBottom={
+        userSettings.charLabelBottom
+          ? getCharLabel(item, userSettings.charLabelBottom)
+          : userSettings.charLabelTop
+            ? getSortCharLabel(item, userSettings.charLabelTop)
+            : undefined
+      }
       search={search}
       className={className}
       onClick={onClickItem}

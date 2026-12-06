@@ -776,6 +776,12 @@ export const USER_ASSETS: UserAssets_v0 = {
           lohen: [
             '/QvLx-iGSbwRIOiW7RvsFue5PA87hvyfrF7mYmG87SKE/q:50/f:webp/plain/gi/assets/a2d466b12c8542f1b6d8871baebc1ab5.png',
           ],
+          anastasya: [
+            '/MkCoPHsiURszc1S_jfn8sQxfFQ8gGmQLp7FXLyhFBvk/q:50/f:webp/plain/gi/assets/e5337e123927ed861e5863dcaf027702.png',
+          ],
+          danica: [
+            '/sPYUZN0is_RK7uLDPmw1df2Hqc6UtlDb_8_QHWytRAQ/q:50/f:webp/plain/gi/assets/86c4cbe06ed7831ea555f4545fd62413.png',
+          ],
         },
       },
       banners: {
@@ -1150,6 +1156,12 @@ export const USER_ASSETS: UserAssets_v0 = {
           ],
           lohen: [
             '/D0YdyJnvimpxogBJEl8AmBKSgzWRqWt04nOzveEDfA8/q:50/f:webp/plain/gi/assets/5430d0685ce6d84fb6a9a4bcbe8c29c6.png',
+          ],
+          anastasya: [
+            '/clKrrBG_qfDv9jHuUE_GnqVlloP79lxQG9ay6m_lNAA/q:50/f:webp/plain/gi/assets/7d45a97221f1bab0b57a641ff1a25710.png',
+          ],
+          danica: [
+            '/w2s_tdo3eVmW7_mi1ltevI75qLLnKL4oI4ooP0vV5TM/q:50/f:webp/plain/gi/assets/511fe3f27cd0857f3d7592d370fabddb.png',
           ],
         },
       },

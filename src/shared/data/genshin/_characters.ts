@@ -1292,6 +1292,26 @@ export const GENSHIN_CHARACTERS: GenshinCharacter[] = [
     bonusStat: '+38.4% CRIT DMG',
     na1HitDmg: [54, 106.7],
   },
+  {
+    id: 'anastasya',
+    name: 'Anastasya',
+    fullName: 'Anastasya Feodorovna Snezhnaya / Tsaritsa',
+    element: 'cryo',
+    weapon: 'bow',
+    nation: 'snezhnaya',
+    bonusStat: '+38.4% CRIT DMG',
+    na1HitDmg: [39.6, 78.3],
+  },
+  {
+    id: 'danica',
+    name: 'Danica',
+    fullName: 'Danica Postelnitskaya',
+    element: 'electro',
+    weapon: 'claymore',
+    nation: 'snezhnaya',
+    bonusStat: '+28.8% ATK',
+    na1HitDmg: [63.5, 125.5],
+  },
 ] as const
 
 export const GENSHIN_CHARACTERS_BY_ID = {

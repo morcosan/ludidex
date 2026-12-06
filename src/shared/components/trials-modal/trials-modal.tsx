@@ -17,6 +17,7 @@ import { useUserDataStore } from '../../state/use-user-data'
 import { unpackTeamId } from '../../state/utils'
 import { countFilters, formatTime, isTimerFailed, parseTime } from '../../utils/various'
 import { ModalTitle } from '../_shared/modal-title'
+import { TrialsSummary } from '../_shared/trials-summary'
 import { FiltersSection, type Filters } from '../filters-section/filters-section'
 import { ListHeader } from '../list-header/list-header'
 import { TrialItem } from './_partials/trial-item'
@@ -159,6 +160,8 @@ export const TrialsModal = (props: TrialsModalProps) => {
     >
       {/* LEFT SIDE */}
       <div className="w-character-card gap-sm-0 flex min-h-0 flex-col">
+        <TrialsSummary trials={userTrials} variant="header" className="mt-xs-5 mb-xs-9 mr-xs-1" />
+
         <ScrollArea className="gap-sm-2 flex flex-1 flex-col">
           <FiltersSection type="trials" filters={filters} surface="paper" onChange={handleChangeFilters} />
         </ScrollArea>

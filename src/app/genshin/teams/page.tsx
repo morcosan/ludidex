@@ -41,7 +41,7 @@ export default function Page() {
     tags: tagOptions,
     search: '',
   })
-  const { allTeams, listedTeams } = useTeamListing(filters)
+  const { allTeams, listedTeams, sortTeams } = useTeamListing(filters)
   const viewOptionsHook = useViewOptions({ viewTypes: getTeamViewTypes(allTeams), defaultView: 'default' })
   const { viewType, tabParam, viewOptions, viewLabel, handleViewChange, handleTabChange } = viewOptionsHook
   const selectedDomain = GENSHIN_DOMAINS.find(({ id }) => id === viewType)
@@ -139,6 +139,7 @@ export default function Page() {
             teams={currTeams}
             teamsPool={allTeams}
             viewType={viewType}
+            sortItems={sortTeams}
             selectedTrialId={selectedTrial?.id}
             selectedTeamId={isPreviewOpen ? previewTeamId : undefined}
             scrollRef={scrollRef}

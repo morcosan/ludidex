@@ -1,5 +1,5 @@
 import { type Filters } from '../components'
-import { CHARACTER_STATUSES, GENSHIN_CHARACTERS } from '../data'
+import { CHARACTER_STATUSES, GENSHIN_CHARACTERS, type GenshinCharacter } from '../data'
 import { useUserDataStore } from '../state/use-user-data'
 import { useUserSettingsStore } from '../state/use-user-settings'
 import { sortByName } from './various'
@@ -23,21 +23,24 @@ export const useCharacterListing = (filters: Filters) => {
     )
   })
 
-  const sortedCharacters = [...filteredCharacters].sort(sortByName)
-  const listedCharacters =
-    charSorting === 'name'
-      ? sortedCharacters
-      : sortedCharacters.sort((characterA, characterB) => {
-          const dataA = charData?.[characterA.id]
-          const dataB = charData?.[characterB.id]
+  const sortCharacters = (characters: GenshinCharacter[]) => {
+    const sortedCharacters = [...characters].sort(sortByName)
+    if (charSorting === 'name') return sortedCharacters
 
-          if (charSorting === 'level') return (dataB?.stats?.level ?? 0) - (dataA?.stats?.level ?? 0)
-          if (charSorting === 'rating') return (dataB?.rating ?? 0) - (dataA?.rating ?? 0)
+    return sortedCharacters.sort((characterA, characterB) => {
+      const dataA = charData?.[characterA.id]
+      const dataB = charData?.[characterB.id]
 
-          const statusRankA = dataA?.status ? CHARACTER_STATUSES.indexOf(dataA.status) : CHARACTER_STATUSES.length
-          const statusRankB = dataB?.status ? CHARACTER_STATUSES.indexOf(dataB.status) : CHARACTER_STATUSES.length
-          return statusRankA - statusRankB
-        })
+      if (charSorting === 'level') return (dataB?.stats?.level ?? 0) - (dataA?.stats?.level ?? 0)
+      if (charSorting === 'rating') return (dataB?.rating ?? 0) - (dataA?.rating ?? 0)
 
-  return { listedCharacters }
+      const statusRankA = dataA?.status ? CHARACTER_STATUSES.indexOf(dataA.status) : CHARACTER_STATUSES.length
+      const statusRankB = dataB?.status ? CHARACTER_STATUSES.indexOf(dataB.status) : CHARACTER_STATUSES.length
+      return statusRankA - statusRankB
+    })
+  }
+
+  const listedCharacters = sortCharacters(filteredCharacters)
+
+  return { listedCharacters, sortCharacters }
 }

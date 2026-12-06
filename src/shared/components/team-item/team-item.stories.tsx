@@ -20,6 +20,7 @@ const meta: Meta = {
     events: ['onClick'],
     inlineRadios: ['size'],
     clearDefaults: ['team', 'size'],
+    hasRef: true,
   }),
 }
 

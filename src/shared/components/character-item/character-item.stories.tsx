@@ -22,6 +22,7 @@ const meta: Meta = {
     events: ['onClick'],
     inlineRadios: ['status', 'size'],
     clearDefaults: ['character', 'status'],
+    hasRef: true,
   }),
 }
 

@@ -10,7 +10,7 @@ import { type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
-import { type ListingClassNames, type RankValue } from '../../_shared/types'
+import { type ListingClassNames, type RankValue, type RenderItemParam } from '../../_shared/types'
 import {
   DOMAIN_VIEW_STEP,
   TEAM_TIER_KEYS_BY_VIEW,
@@ -22,16 +22,17 @@ import {
 interface TeamListingProps extends ReactProps {
   teams: GenshinTeam[]
   teamsPool: GenshinTeam[]
-  search?: string
   viewType: TeamViewType
+  sortItems: (items: GenshinTeam[]) => GenshinTeam[]
   selectedTrialId?: string
   selectedTeamId?: string
-  scrollRef?: RefObject<HTMLDivElement | null>
+  search?: string
   onClickItem?: (team: GenshinTeam) => void
+  scrollRef?: RefObject<HTMLDivElement | null>
 }
 
 export const TeamListing = (props: TeamListingProps) => {
-  const { teams, teamsPool, viewType, selectedTrialId, selectedTeamId, scrollRef, search, className } = props
+  const { teams, teamsPool, viewType, sortItems, selectedTrialId, selectedTeamId, scrollRef, search, className } = props
   const { onClickItem } = props
   const { t } = useTranslation()
   const setGenshinTeam = useUserDataStore((state) => state.setGenshinTeam)
@@ -78,7 +79,7 @@ export const TeamListing = (props: TeamListingProps) => {
     return undefined
   }
 
-  const handleDragDrop = (team: GenshinTeam, newValue: RankValue) => {
+  const handleDropItem = (team: GenshinTeam, newValue: RankValue) => {
     if (!teamsPool.some((poolTeam) => poolTeam.id === team.id)) return
 
     if (viewType === 'rating') {
@@ -97,18 +98,19 @@ export const TeamListing = (props: TeamListingProps) => {
 
   const isSavedTeam = (team: GenshinTeam) => teamsPool.some((poolTeam) => poolTeam.id === team.id)
 
-  const renderItem = (team: GenshinTeam) => (
-    <li key={team.id}>
-      <TeamItem
-        team={team}
-        selected={team.id === selectedTeamId}
-        size={userSettings.teamItemSize}
-        draggable={isRankingView && isSavedTeam(team)}
-        labelTop={getLabelTop(team)}
-        search={search}
-        onClick={onClickItem}
-      />
-    </li>
+  const renderItem = ({ item, ref, className, children }: RenderItemParam<GenshinTeam>) => (
+    <TeamItem
+      ref={ref}
+      team={item}
+      selected={item.id === selectedTeamId}
+      size={userSettings.teamItemSize}
+      labelTop={getLabelTop(item)}
+      search={search}
+      className={className}
+      onClick={onClickItem}
+    >
+      {children}
+    </TeamItem>
   )
 
   return (
@@ -119,10 +121,13 @@ export const TeamListing = (props: TeamListingProps) => {
         <RankingView
           items={teams}
           viewType={viewType}
-          getValue={getRankingValue}
+          getItemId={(team) => team.id}
+          getItemValue={getRankingValue}
           renderItem={renderItem}
+          sortItems={sortItems}
+          canDragItem={isSavedTeam}
           classNames={classNames}
-          onDragDrop={handleDragDrop}
+          onDropItem={handleDropItem}
         />
       ) : isSortingView ? (
         <SortingView
@@ -130,13 +135,18 @@ export const TeamListing = (props: TeamListingProps) => {
           items={teams}
           itemsPool={teamsPool}
           valueStep={isDomainView ? DOMAIN_VIEW_STEP : TRIALS_VIEW_STEP}
-          getValue={getSortingValue}
-          renderItem={renderItem}
+          getItemId={(team) => team.id}
+          getItemValue={getSortingValue}
+          renderItem={(team) => renderItem({ item: team })}
           sortOrder={isDomainView ? 'asc' : 'desc'}
           classNames={classNames}
         />
       ) : (
-        <ul className={cx('flex h-fit flex-1 flex-wrap p-0!', classNames.list)}>{teams.map(renderItem)}</ul>
+        <ul className={cx('flex h-fit flex-1 flex-wrap p-0!', classNames.list)}>
+          {teams.map((team) => (
+            <li key={team.id}>{renderItem({ item: team })}</li>
+          ))}
+        </ul>
       )}
     </ScrollArea>
   )

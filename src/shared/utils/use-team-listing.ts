@@ -10,10 +10,13 @@ export const useTeamListing = (filters: Filters) => {
   const teamData = useUserDataStore((state) => state.userData?.genshin?.teams)
   const charData = useUserDataStore((state) => state.userData?.genshin?.characters)
 
+  const sortTeams = (teams: GenshinTeam[]) => [...teams].sort(sortByName)
+
   const allTeams = useMemo((): GenshinTeam[] => {
-    return Object.entries(teamData ?? {})
-      .map(([id, team]): GenshinTeam => ({ ...team, id, charIds: unpackTeamId(id) }))
-      .sort(sortByName)
+    const teams = Object.entries(teamData ?? {}).map(
+      ([id, team]): GenshinTeam => ({ ...team, id, charIds: unpackTeamId(id) }),
+    )
+    return sortTeams(teams)
   }, [teamData])
 
   const search = filters.search?.trim().toLocaleLowerCase()
@@ -39,5 +42,5 @@ export const useTeamListing = (filters: Filters) => {
     return matchesSearch && matchesFilters
   })
 
-  return { allTeams, listedTeams }
+  return { allTeams, listedTeams, sortTeams }
 }

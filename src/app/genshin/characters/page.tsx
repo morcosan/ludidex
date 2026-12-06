@@ -37,7 +37,7 @@ export default function Page() {
     tags: tagOptions,
     search: '',
   })
-  const { listedCharacters } = useCharacterListing(filters)
+  const { listedCharacters, sortCharacters } = useCharacterListing(filters)
 
   useClickOutside({
     enabled: isPreviewOpen,
@@ -90,6 +90,7 @@ export default function Page() {
         <CharacterListing
           characters={listedCharacters}
           viewType={viewType}
+          sortItems={sortCharacters}
           selectedItemId={isPreviewOpen ? previewCharacter?.id : undefined}
           search={filters.search}
           className={viewType === 'default' ? 'mt-xs-9' : 'mt-xs-7'}

@@ -1,5 +1,5 @@
 import { RATING_VALUES, type CharacterStatus, type RatingValue, type TierListValue } from '../../../data'
-import { type GenshinCharacterUserData } from '../../../state/types'
+import { type CharacterData } from '../../../state/types'
 import { useUserTags } from '../../../utils/use-user-tags'
 import { toNumber } from '../../../utils/various'
 import { type GenshinStats, type GenshinTalents, type GenshinTierLists } from '../_types'
@@ -62,37 +62,38 @@ export const useDraftUtils = () => {
     return result
   }
 
-  const createDraft = (userData?: GenshinCharacterUserData): CharacterDraft => {
+  const createDraft = (character: CharacterData): CharacterDraft => {
     const tierLists = {} as CharacterDraft['tierLists']
     for (const field of TIER_LIST_FIELDS) {
-      tierLists[field] = userData?.tierLists?.[field] ?? null
+      tierLists[field] = character.tierLists?.[field] ?? null
     }
 
     return {
       tierLists,
-      rating: RATING_VALUES.find((rating) => rating === userData?.rating) ?? null,
-      status: userData?.status ?? null,
-      tags: sortTags(userData?.tags ?? []),
-      notes: userData?.notes ?? '',
-      stats: createNumberDraft(STAT_FIELDS, userData?.stats),
-      talents: createNumberDraft(TALENT_FIELDS, userData?.talents),
+      rating: RATING_VALUES.find((rating) => rating === character.rating) ?? null,
+      status: character.status ?? null,
+      tags: sortTags(character.tags ?? []),
+      notes: character.notes ?? '',
+      stats: createNumberDraft(STAT_FIELDS, character.stats),
+      talents: createNumberDraft(TALENT_FIELDS, character.talents),
     }
   }
 
-  const buildCharacter = (draft: CharacterDraft): GenshinCharacterUserData => {
+  const buildCharacter = (draft: CharacterDraft, character: CharacterData): CharacterData => {
     const tags = [...new Set(draft.tags.filter(Boolean))]
     const tierLists = buildTierLists(draft.tierLists)
     const stats = buildNumberRecord(STAT_FIELDS, draft.stats)
     const talents = buildNumberRecord(TALENT_FIELDS, draft.talents)
 
     return {
-      ...(draft.rating === null ? {} : { rating: draft.rating }),
-      ...(draft.status === null ? {} : { status: draft.status }),
-      ...(tags.length === 0 ? {} : { tags }),
-      ...(draft.notes ? { notes: draft.notes } : {}),
-      ...(Object.keys(tierLists).length === 0 ? {} : { tierLists }),
-      ...(Object.keys(stats).length === 0 ? {} : { stats }),
-      ...(Object.keys(talents).length === 0 ? {} : { talents }),
+      ...character,
+      rating: draft.rating ?? undefined,
+      status: draft.status ?? undefined,
+      tags: tags.length ? tags : undefined,
+      notes: draft.notes || undefined,
+      tierLists: Object.keys(tierLists).length ? tierLists : undefined,
+      stats: Object.keys(stats).length ? stats : undefined,
+      talents: Object.keys(talents).length ? talents : undefined,
     }
   }
 

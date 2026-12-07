@@ -1,9 +1,10 @@
 import { Image } from '@design-system'
-import { GENSHIN_ELEMENT_COLORS, type GenshinCharacter } from '../../../data'
+import { GENSHIN_ELEMENT_COLORS } from '../../../data'
+import { type CharacterData } from '../../../state/types'
 import { useUserAssetsStore } from '../../../state/use-user-assets'
 
 interface BannerImageProps {
-  character: GenshinCharacter
+  character: CharacterData
   editing?: boolean
 }
 

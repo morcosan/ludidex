@@ -118,9 +118,10 @@ const useUserDataStore = create<UserDataStore>((set, get) => ({
     set((state) => {
       const userData = state.userData ?? EMPTY_USER_DATA
       const characters = { ...userData.genshin?.characters }
+      const { rating, status, tierLists, stats, talents, tags, notes } = { ...data }
+      const hasData = [rating, status, tierLists, stats, talents, tags, notes].some((value) => value !== undefined)
 
-      if (data) {
-        const { rating, status, tierLists, stats, talents, tags, notes } = data
+      if (hasData) {
         characters[characterId] = { rating, status, tierLists, stats, talents, tags, notes }
       } else {
         delete characters[characterId]
@@ -135,9 +136,11 @@ const useUserDataStore = create<UserDataStore>((set, get) => ({
     set((state) => {
       const userData = state.userData ?? EMPTY_USER_DATA
       const domains = { ...userData.genshin?.domains }
+      const { rating, notes } = { ...data }
+      const hasData = [rating, notes].some((value) => value !== undefined)
 
-      if (data) {
-        domains[domainId] = data
+      if (hasData) {
+        domains[domainId] = { rating, notes }
       } else {
         delete domains[domainId]
       }
@@ -151,9 +154,10 @@ const useUserDataStore = create<UserDataStore>((set, get) => ({
     set((state) => {
       const userData = state.userData ?? EMPTY_USER_DATA
       const teams = { ...userData.genshin?.teams }
+      const { name, rating, tags, notes, tierLists, trials } = { ...data }
+      const hasData = [name, rating, tags, notes, tierLists, trials].some((value) => value !== undefined)
 
-      if (data) {
-        const { name, rating, tags, notes, tierLists, trials } = data
+      if (hasData && name) {
         teams[teamId] = { name, rating, tags, notes, tierLists, trials }
       } else {
         delete teams[teamId]

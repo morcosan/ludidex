@@ -1,5 +1,5 @@
 import { GENSHIN_DOMAINS } from '@app-shared/data'
-import { type GenshinTeam, type GenshinTeamUserData } from '@app-shared/state/types'
+import { type GenshinTeamUserData, type TeamData } from '@app-shared/state/types'
 import { type DomainViewType, type ViewType } from '@app-shared/utils/use-view-options'
 
 type TeamViewType = TeamBaseViewType | DomainViewType
@@ -28,7 +28,7 @@ const TEAM_TIER_KEYS_BY_VIEW = {
 const DOMAIN_VIEW_STEP = 10 // seconds
 const TRIALS_VIEW_STEP = 10
 
-const getTeamViewTypes = (teams: GenshinTeam[]): TeamViewType[] => {
+const getTeamViewTypes = (teams: TeamData[]): TeamViewType[] => {
   const domainIdsWithTrials = GENSHIN_DOMAINS.filter(({ trials }) => {
     return trials.some(({ id }) => teams.some((team) => team.trials?.[id] !== undefined))
   })

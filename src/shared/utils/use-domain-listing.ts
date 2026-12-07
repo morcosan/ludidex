@@ -1,12 +1,23 @@
+import { useMemo } from 'react'
 import { type Filters } from '../components'
 import { GENSHIN_DOMAINS, getTrialNames } from '../data'
+import { type DomainData } from '../state/types'
+import { useUserDataStore } from '../state/use-user-data'
 import { sortByName } from './various'
 
 export const useDomainListing = (filters: Filters) => {
+  const userData = useUserDataStore((state) => state.userData?.genshin?.domains)
   const elements = filters.elements ?? []
   const search = filters.search?.trim().toLocaleLowerCase()
 
-  const listedDomains = GENSHIN_DOMAINS.filter((domain) => {
+  const sortDomains = (domains: DomainData[]) => [...domains].sort(sortByName)
+
+  const allDomains = useMemo((): DomainData[] => {
+    const domains = GENSHIN_DOMAINS.map((domain): DomainData => ({ ...domain, ...userData?.[domain.id] }))
+    return sortDomains(domains)
+  }, [userData])
+
+  const filteredDomains = allDomains.filter((domain) => {
     const matchesSearch =
       !search ||
       domain.name.toLocaleLowerCase().includes(search) ||
@@ -18,7 +29,9 @@ export const useDomainListing = (filters: Filters) => {
     const matchesDomainTypes = !filters.domainTypes?.length || filters.domainTypes.includes(domain.type)
 
     return matchesSearch && matchesElements && matchesNations && matchesDomainTypes
-  }).sort(sortByName)
+  })
 
-  return { listedDomains }
+  const listedDomains = sortDomains(filteredDomains)
+
+  return { allDomains, listedDomains, sortDomains }
 }

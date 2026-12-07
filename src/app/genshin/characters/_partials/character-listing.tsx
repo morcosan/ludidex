@@ -1,12 +1,6 @@
 import { CharacterItem } from '@app-shared/components'
-import {
-  CHARACTER_STATUSES,
-  GENSHIN_CHARACTERS,
-  RATING_VALUES,
-  TIER_LIST_VALUES,
-  type GenshinCharacter,
-} from '@app-shared/data'
-import { type CharacterLabel, type ItemSize } from '@app-shared/state/types'
+import { CHARACTER_STATUSES, RATING_VALUES, TIER_LIST_VALUES } from '@app-shared/data'
+import { type CharacterData, type CharacterLabel, type ItemSize } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
 import { useUserSettingsStore } from '@app-shared/state/use-user-settings'
 import { useCharacterLabel } from '@app-shared/utils/use-character-label'
@@ -26,18 +20,18 @@ import {
 } from '../_config'
 
 interface CharacterListingProps extends ReactProps {
-  characters: GenshinCharacter[]
+  characters: CharacterData[]
+  charactersPool: CharacterData[]
   viewType: CharViewType
-  sortItems: (items: GenshinCharacter[]) => GenshinCharacter[]
+  sortItems: (items: CharacterData[]) => CharacterData[]
   selectedItemId?: string
   search?: string
-  onClickItem?: (character: GenshinCharacter) => void
+  onClickItem?: (character: CharacterData) => void
 }
 
 export const CharacterListing = (props: CharacterListingProps) => {
-  const { characters, viewType, sortItems, selectedItemId, search, className, onClickItem } = props
+  const { characters, charactersPool, viewType, sortItems, selectedItemId, search, className, onClickItem } = props
   const { t } = useTranslation()
-  const userData = useUserDataStore((state) => state.userData?.genshin)
   const setGenshinCharacter = useUserDataStore((state) => state.setGenshinCharacter)
   const userSettings = useUserSettingsStore((state) => state.userSettings)
   const { getCharLabel } = useCharacterLabel()
@@ -53,21 +47,20 @@ export const CharacterListing = (props: CharacterListingProps) => {
   }
   const classNames = classNamesBySize[userSettings.charItemSize]
 
-  const getValue = (character: GenshinCharacter, viewType: ViewType) => {
-    const characterUserData = userData?.characters?.[character.id]
-    if (viewType === 'rating') return characterUserData?.rating
-    if (viewType === 'status') return characterUserData?.status
+  const getItemValue = (character: CharacterData, viewType: ViewType) => {
+    if (viewType === 'rating') return character.rating
+    if (viewType === 'status') return character.status
     const tierListKey = CHAR_TIER_KEYS_BY_VIEW[viewType as CharTierViewType]
-    return tierListKey ? characterUserData?.tierLists?.[tierListKey] : undefined
+    return tierListKey ? character.tierLists?.[tierListKey] : undefined
   }
 
-  const getSortCharLabel = (character: GenshinCharacter, existingLabel: CharacterLabel | null): string | undefined => {
+  const getSortCharLabel = (character: CharacterData, existingLabel: CharacterLabel | null): string | undefined => {
     if (!viewType.startsWith('sort-')) return undefined
 
     const config = CHAR_VIEW_CONFIGS[viewType as CharSortViewType]
     if (config.label === existingLabel) return undefined
 
-    const value = config.getValue(character, userData?.characters?.[character.id])
+    const value = config.getValue(character)
     if (value === undefined) return undefined
 
     const formattedValue = `${formatInteger(value, config.step >= 1_000)}${config.type === 'percent' ? '%' : ''}`
@@ -82,35 +75,32 @@ export const CharacterListing = (props: CharacterListingProps) => {
     if (viewType === 'sort-base-attack') return t('game.format.baseAttack', { value: formattedValue })
   }
 
-  const handleDropItem = (character: GenshinCharacter, newValue: RankValue) => {
-    const characterData = userData?.characters?.[character.id]
-
+  const handleDropItem = (character: CharacterData, newValue: RankValue) => {
     if (viewType === 'rating') {
       const rating = RATING_VALUES.find((rating) => rating === newValue)
-      setGenshinCharacter(character.id, { ...characterData, rating })
+      setGenshinCharacter(character.id, { ...character, rating })
       return
     }
 
     if (viewType === 'status') {
       const status = CHARACTER_STATUSES.find((status) => status === newValue)
-      setGenshinCharacter(character.id, { ...characterData, status })
+      setGenshinCharacter(character.id, { ...character, status })
       return
     }
 
     const tierListKey = CHAR_TIER_KEYS_BY_VIEW[viewType as CharTierViewType]
     if (tierListKey) {
       const tierListValue = TIER_LIST_VALUES.find((tier) => tier === newValue)
-      const tierLists = { ...characterData?.tierLists, [tierListKey]: tierListValue }
-      setGenshinCharacter(character.id, { ...characterData, tierLists })
+      const tierLists = { ...character.tierLists, [tierListKey]: tierListValue }
+      setGenshinCharacter(character.id, { ...character, tierLists })
     }
   }
 
-  const renderItem = ({ item, ref, className, children }: RenderItemParam<GenshinCharacter>) => (
+  const renderItem = ({ item, ref, className, children }: RenderItemParam<CharacterData>) => (
     <CharacterItem
       ref={ref}
       character={item}
       selected={selectedItemId === item.id}
-      status={userData?.characters?.[item.id]?.status}
       size={userSettings.charItemSize}
       labelTop={
         userSettings.charLabelTop
@@ -141,7 +131,7 @@ export const CharacterListing = (props: CharacterListingProps) => {
           items={characters}
           viewType={viewType}
           getItemId={(character) => character.id}
-          getItemValue={getValue}
+          getItemValue={getItemValue}
           canDragItem={() => true}
           renderItem={renderItem}
           sortItems={sortItems}
@@ -152,10 +142,10 @@ export const CharacterListing = (props: CharacterListingProps) => {
         <SortingView
           type={sortingConfig.type}
           items={characters}
-          itemsPool={GENSHIN_CHARACTERS}
+          itemsPool={charactersPool}
           valueStep={sortingConfig.step}
           getItemId={(character) => character.id}
-          getItemValue={(character) => sortingConfig.getValue(character, userData?.characters?.[character.id])}
+          getItemValue={(character) => sortingConfig.getValue(character)}
           renderItem={(character) => renderItem({ item: character })}
           classNames={classNames}
         />

@@ -1,10 +1,9 @@
-import type { GenshinDomain } from '../../data'
-import type { GenshinDomainUserData } from '../../state/types'
+import type { DomainData } from '../../state/types'
 
 export interface DomainCardProps extends ReactProps {
-  domain: GenshinDomain
+  domain: DomainData
   opened?: boolean
   className?: string
-  onSave?: (data: GenshinDomainUserData) => void
+  onSave?: (domain: DomainData) => void
   onClose?: () => void
 }

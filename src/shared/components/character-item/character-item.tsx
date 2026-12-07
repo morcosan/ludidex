@@ -1,5 +1,5 @@
 import { Card, TextHighlight } from '@design-system'
-import { type CharacterStatus, type GenshinCharacter } from '../../data'
+import { type CharacterData } from '../../state/types'
 import { CharacterAvatar } from '../character-avatar/character-avatar'
 
 interface ClassNames {
@@ -8,8 +8,7 @@ interface ClassNames {
 }
 
 export interface CharacterItemProps extends ReactProps<HTMLDivElement | HTMLButtonElement | HTMLAnchorElement> {
-  character: GenshinCharacter
-  status?: CharacterStatus
+  character: CharacterData
   size?: 'sm' | 'md' | 'lg'
   selected?: boolean
   disabled?: boolean
@@ -18,13 +17,12 @@ export interface CharacterItemProps extends ReactProps<HTMLDivElement | HTMLButt
   labelBottom?: string | null
   search?: string
   className?: string
-  onClick?: (character: GenshinCharacter) => void
+  onClick?: (character: CharacterData) => void
 }
 
 export const CharacterItem = (props: CharacterItemProps) => {
   const {
     character,
-    status,
     size = 'md',
     selected,
     disabled,
@@ -72,7 +70,7 @@ export const CharacterItem = (props: CharacterItemProps) => {
           </span>
         )}
 
-        <CharacterAvatar character={character} status={status} className={classNames.size} />
+        <CharacterAvatar character={character} className={classNames.size} />
 
         {labelBottom && (
           <span className={cx('bottom-px', labelRootClass)}>

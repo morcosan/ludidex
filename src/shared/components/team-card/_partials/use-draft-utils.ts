@@ -1,5 +1,5 @@
 import { MAX_TEAM_SIZE, RATING_VALUES, type RatingValue, type TierListValue } from '../../../data'
-import { type GenshinTeam } from '../../../state/types'
+import { type TeamData } from '../../../state/types'
 import { packTeamId } from '../../../state/utils'
 import { useUserTags } from '../../../utils/use-user-tags'
 import { parseUserInput } from '../../../utils/various'
@@ -31,7 +31,7 @@ export const useDraftUtils = () => {
     return result
   }
 
-  const createDraft = (team: GenshinTeam): TeamDraft => {
+  const createDraft = (team: TeamData): TeamDraft => {
     const tierLists = {} as TeamDraft['tierLists']
     for (const field of TIER_LIST_FIELDS) {
       tierLists[field] = team.tierLists?.[field] ?? null
@@ -47,7 +47,7 @@ export const useDraftUtils = () => {
     }
   }
 
-  const buildTeam = (draft: TeamDraft, team: GenshinTeam): GenshinTeam => {
+  const buildTeam = (draft: TeamDraft, team: TeamData): TeamData => {
     const charIds = [...new Set(draft.charIds.filter((id): id is string => Boolean(id)))]
     const tags = [...new Set(draft.tags.filter(Boolean))]
     const tierLists = buildTierLists(draft.tierLists)

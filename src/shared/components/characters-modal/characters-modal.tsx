@@ -1,8 +1,7 @@
 import { Modal, ScrollArea } from '@design-system'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { type GenshinCharacter } from '../../data'
-import { useUserDataStore } from '../../state/use-user-data'
+import { type CharacterData } from '../../state/types'
 import { useUserSettingsStore } from '../../state/use-user-settings'
 import { useCharacterLabel } from '../../utils/use-character-label'
 import { useCharacterListing } from '../../utils/use-character-listing'
@@ -22,7 +21,7 @@ export interface CharactersModalProps {
   title: string
   selection?: CharactersModalSelection
   className?: string
-  onSelect?: (character: GenshinCharacter | null, slotIndex?: number) => void
+  onSelect?: (character: CharacterData | null, slotIndex?: number) => void
   onPickSlot?: (slotIndex: number) => void
   onSwapSlots?: (sourceIndex: number, targetIndex: number) => void
   onClose?: () => void
@@ -32,7 +31,6 @@ export const CharactersModal = (props: CharactersModalProps) => {
   const { opened, title, selection } = props
   const { onSelect, onPickSlot, onSwapSlots, onClose } = props
   const { t } = useTranslation()
-  const userData = useUserDataStore((state) => state.userData?.genshin)
   const userSettings = useUserSettingsStore((state) => state.userSettings)
   const [filters, setFilters] = useState<Filters>({
     elements: [],
@@ -45,9 +43,10 @@ export const CharactersModal = (props: CharactersModalProps) => {
   const { getCharLabel } = useCharacterLabel()
   const { listedCharacters } = useCharacterListing(filters)
 
-  const getCharSlotIndex = (char: GenshinCharacter) => selection?.slots.findIndex((slot) => slot?.id === char.id) ?? -1
+  const getCharSlotIndex = (character: CharacterData) =>
+    selection?.slots.findIndex((slot) => slot?.id === character.id) ?? -1
 
-  const onClickCharacter = (character: GenshinCharacter) => {
+  const onClickCharacter = (character: CharacterData) => {
     if (!selection) {
       onSelect?.(character)
       return
@@ -69,7 +68,7 @@ export const CharactersModal = (props: CharactersModalProps) => {
         <ModalTitle
           title={title}
           subtitle={t('game.label.teamMembers')}
-          members={selection?.slots.flatMap((char) => char ?? [])}
+          members={selection?.slots.flatMap((character) => character ?? [])}
           className="w-character-card"
         />
       }
@@ -119,7 +118,6 @@ export const CharactersModal = (props: CharactersModalProps) => {
                   <li key={character.id} className="relative">
                     <CharacterItem
                       character={character}
-                      status={userData?.characters?.[character.id]?.status}
                       selected={slotIndex > -1}
                       size={userSettings.charItemSize}
                       labelTop={userSettings.charLabelTop && getCharLabel(character, userSettings.charLabelTop)}

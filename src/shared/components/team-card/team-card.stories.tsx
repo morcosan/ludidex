@@ -1,11 +1,11 @@
 import { defineMeta } from '@storybook-docs'
 import { type Meta, type StoryObj } from '@storybook/react-vite'
-import { type GenshinTeam } from '../../state/types'
+import { type TeamData } from '../../state/types'
 import { useUserDataStore } from '../../state/use-user-data'
 import { EMPTY_USER_DATA } from '../../state/utils'
 import { TeamCard } from './team-card'
 
-const team: GenshinTeam = {
+const team: TeamData = {
   id: 'sandrone_odette_vodyanitsa_yaemiko',
   charIds: ['sandrone', 'odette', 'vodyanitsa', 'yaemiko'],
   name: 'Stellar Sandrone DPS',

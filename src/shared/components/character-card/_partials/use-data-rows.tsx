@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next'
-import { useUserDataStore } from '../../../state/use-user-data'
 import type {
   CharacterCardProps,
   DataRow,
@@ -11,7 +10,6 @@ import type {
 
 export const useDataRows = (props: CharacterCardProps) => {
   const { character } = props
-  const userData = useUserDataStore((state) => state.userData?.genshin?.characters?.[character.id])
   const { t } = useTranslation()
 
   const formatValue = (value?: unknown): string => {
@@ -59,13 +57,13 @@ export const useDataRows = (props: CharacterCardProps) => {
   const dataSections: DataSection[] = [
     {
       label: t('game.label.talents'),
-      rows: buildStatRows(userData?.talents || {}, talentRows),
+      rows: buildStatRows(character.talents || {}, talentRows),
       path: 'talents',
       mono: true,
     },
     {
       label: t('game.label.stats'),
-      rows: buildStatRows(userData?.stats || {}, statRows),
+      rows: buildStatRows(character.stats || {}, statRows),
       path: 'stats',
       mono: true,
     },

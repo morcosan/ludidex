@@ -1,13 +1,13 @@
 import { Button, Modal } from '@design-system'
 import { useTranslation } from 'react-i18next'
 import { GENSHIN_CHARACTERS_BY_ID } from '../../../data'
-import { type GenshinTeam } from '../../../state/types'
-import { CharacterAvatar } from '../../character-avatar/character-avatar'
+import { type TeamData } from '../../../state/types'
 import { ErrorNotice } from '../../_shared/error-notice'
+import { CharacterAvatar } from '../../character-avatar/character-avatar'
 
 interface TeamDeleteModalProps {
   opened: boolean
-  team: GenshinTeam
+  team: TeamData
   onClose?: () => void
   onConfirm?: () => void
 }

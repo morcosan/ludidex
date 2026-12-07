@@ -1,14 +1,14 @@
 import { TextField } from '@design-system'
 import { useController, type Control } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { type GenshinTeam } from '../../../state/types'
+import { type TeamData } from '../../../state/types'
 import { useUserDataStore } from '../../../state/use-user-data'
 import { parseUserInput } from '../../../utils/various'
 import { ErrorNotice } from '../../_shared/error-notice'
 import { type TeamDraft } from './use-draft-utils'
 
 interface TeamNameProps {
-  team: GenshinTeam
+  team: TeamData
   editing: boolean
   control: Control<TeamDraft>
 }

@@ -7,7 +7,7 @@ import {
   TEAM_SIZES,
   getTrialName,
 } from '@app-shared/data'
-import { type GenshinTeam } from '@app-shared/state/types'
+import { type TeamData } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
 import { useClickOutside } from '@app-shared/utils/use-click-outside'
 import { useTeamListing } from '@app-shared/utils/use-team-listing'
@@ -30,7 +30,7 @@ export default function Page() {
   const { tagOptions } = useUserTags()
   const [previewTeamId, setPreviewTeamId] = useState<string | undefined>(undefined)
   const [isPreviewOpen, setIsPreviewOpen] = useState(false)
-  const [emptyTeams, setEmptyTeams] = useState<GenshinTeam[]>([])
+  const [emptyTeams, setEmptyTeams] = useState<TeamData[]>([])
   const scrollRef = useRef<HTMLDivElement>(null)
   const canScrollRef = useRef(false)
   const [filters, setFilters] = useUrlFilters({
@@ -42,11 +42,28 @@ export default function Page() {
     search: '',
   })
   const { allTeams, listedTeams, sortTeams } = useTeamListing(filters)
-  const viewOptionsHook = useViewOptions({ viewTypes: getTeamViewTypes(allTeams), defaultView: 'default' })
-  const { viewType, tabParam, viewOptions, viewLabel, handleViewChange, handleTabChange } = viewOptionsHook
+  const { viewType, tabParam, viewOptions, viewLabel, handleViewChange, handleTabChange } = useViewOptions({
+    viewTypes: getTeamViewTypes(allTeams),
+    defaultView: 'default',
+  })
+
+  const previewTeam = [...allTeams, ...emptyTeams].find((team) => team.id === previewTeamId)
+  const isEmptyPreview = emptyTeams.some((team) => team.id === previewTeamId)
+  const currTeams = [...listedTeams, ...emptyTeams]
+
   const selectedDomain = GENSHIN_DOMAINS.find(({ id }) => id === viewType)
   const selectedTrial = selectedDomain?.trials.find(({ id }) => id === tabParam) ?? selectedDomain?.trials[0]
   const trialOptions = selectedDomain?.trials.map((trial) => ({ value: trial.id, label: getTrialName(trial) }))
+
+  const filterCount = countFilters(filters)
+  const topBarFilters: Filters = { search: filters.search, elements: filters.elements }
+  const sectionFilters: Filters = {
+    statuses: filters.statuses,
+    nations: filters.nations,
+    weaponTypes: filters.weaponTypes,
+    teamSizes: filters.teamSizes,
+    tags: filters.tags,
+  }
 
   useClickOutside({
     enabled: isPreviewOpen,
@@ -61,23 +78,10 @@ export default function Page() {
     callback: () => setIsPreviewOpen(false),
   })
 
-  const previewTeam = [...allTeams, ...emptyTeams].find((team) => team.id === previewTeamId)
-  const isEmptyPreview = emptyTeams.some((team) => team.id === previewTeamId)
-  const currTeams = [...listedTeams, ...emptyTeams]
-  const filterCount = countFilters(filters)
-  const topBarFilters: Filters = { search: filters.search, elements: filters.elements }
-  const sectionFilters: Filters = {
-    statuses: filters.statuses,
-    nations: filters.nations,
-    weaponTypes: filters.weaponTypes,
-    teamSizes: filters.teamSizes,
-    tags: filters.tags,
-  }
-
   const handleClosePreview = () => setIsPreviewOpen(false)
   const handleChangeFilters = (newFilters: Filters) => setFilters({ ...filters, ...newFilters })
 
-  const handleClickTeam = (team: GenshinTeam) => {
+  const handleClickTeam = (team: TeamData) => {
     if (isPreviewOpen && previewTeamId === team.id) {
       setIsPreviewOpen(false)
       return
@@ -86,7 +90,7 @@ export default function Page() {
     setIsPreviewOpen(true)
   }
 
-  const handleSaveTeam = (team: GenshinTeam) => {
+  const handleSaveTeam = (team: TeamData) => {
     if (!previewTeamId) return
     setGenshinTeam(previewTeamId, null)
     setGenshinTeam(team.id, team)
@@ -94,7 +98,7 @@ export default function Page() {
     setEmptyTeams((state) => state.filter((emptyTeam) => emptyTeam.id !== previewTeamId))
   }
 
-  const handleDeleteTeam = (team: GenshinTeam) => {
+  const handleDeleteTeam = (team: TeamData) => {
     const isEmptyTeam = emptyTeams.some((emptyTeam) => emptyTeam.id === team.id)
     if (isEmptyTeam) {
       setEmptyTeams((state) => state.filter((emptyTeam) => emptyTeam.id !== team.id))

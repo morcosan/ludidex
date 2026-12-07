@@ -4,7 +4,6 @@ import { useEffect } from 'react'
 import { Controller } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { useUserAssetsStore } from '../../state/use-user-assets'
-import { useUserDataStore } from '../../state/use-user-data'
 import { CardActions } from '../_shared/card-actions'
 import { CardSection, type SectionItem } from '../_shared/card-section'
 import { CardTemplate } from '../_shared/card-template'
@@ -24,7 +23,6 @@ export { type CharacterCardProps }
 export const CharacterCard = (props: CharacterCardProps) => {
   const { character, opened = true, className, onClose } = props
   const { t } = useTranslation()
-  const userData = useUserDataStore((state) => state.userData?.genshin?.characters?.[character.id])
   const { getElementIcons, getWeaponIcons, getNationIcons } = useUserAssetsStore()
   const elementIcons = getElementIcons()
   const weaponIcons = getWeaponIcons()
@@ -90,10 +88,10 @@ export const CharacterCard = (props: CharacterCardProps) => {
       </div>
 
       {/* TAGS */}
-      <TagsSection editing={isEditing} control={control} tags={userData?.tags} />
+      <TagsSection editing={isEditing} control={control} tags={character.tags} />
 
       {/* THOUGHTS */}
-      <NotesSection editing={isEditing} control={control} notes={userData?.notes} />
+      <NotesSection editing={isEditing} control={control} notes={character.notes} />
 
       {/* TIER LISTS */}
       <TierListsSection editing={isEditing} control={control} rows={tierListRows} />

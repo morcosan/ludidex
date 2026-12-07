@@ -1,11 +1,10 @@
-import type { GenshinCharacter } from '../../data'
-import type { GenshinCharacterUserData } from '../../state/types'
+import type { CharacterData } from '../../state/types'
 
 export interface CharacterCardProps extends ReactProps {
-  character: GenshinCharacter
+  character: CharacterData
   opened?: boolean
   className?: string
-  onSave?: (data: GenshinCharacterUserData) => void
+  onSave?: (character: CharacterData) => void
   onClose?: () => void
 }
 
@@ -26,6 +25,6 @@ export interface DataSection {
   mono?: boolean
 }
 
-export type GenshinStats = NonNullable<GenshinCharacterUserData['stats']>
-export type GenshinTalents = NonNullable<GenshinCharacterUserData['talents']>
-export type GenshinTierLists = NonNullable<GenshinCharacterUserData['tierLists']>
+export type GenshinStats = NonNullable<CharacterData['stats']>
+export type GenshinTalents = NonNullable<CharacterData['talents']>
+export type GenshinTierLists = NonNullable<CharacterData['tierLists']>

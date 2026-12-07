@@ -1,12 +1,11 @@
-import { type GenshinCharacter } from '@app-shared/data'
-import { type CharacterLabel, type GenshinCharacterUserData } from '@app-shared/state/types'
+import { type CharacterData, type CharacterLabel } from '@app-shared/state/types'
 import { type ViewType } from '@app-shared/utils/use-view-options'
 
 type CharViewType = (typeof CHAR_VIEW_TYPES)[number]
 type CharSortViewType = Extract<CharViewType, `sort-${string}`>
 type CharTierViewType = Extract<CharViewType, `tier-${string}`>
-type CharTierListKey = keyof NonNullable<GenshinCharacterUserData['tierLists']>
-type CharStatKey = keyof NonNullable<GenshinCharacterUserData['stats']>
+type CharTierListKey = keyof NonNullable<CharacterData['tierLists']>
+type CharStatKey = keyof NonNullable<CharacterData['stats']>
 
 const CHAR_VIEW_TYPES = [
   'default',
@@ -31,12 +30,12 @@ const CHAR_VIEW_TYPES = [
 ] as const satisfies readonly ViewType[]
 
 const getStatValueFn = (stat: CharStatKey) => {
-  return (_: GenshinCharacter, userData?: GenshinCharacterUserData) => userData?.stats?.[stat]
+  return (character: CharacterData) => character.stats?.[stat]
 }
 
 interface ViewConfig {
   step: number
-  getValue: (character: GenshinCharacter, userData?: GenshinCharacterUserData) => number | undefined
+  getValue: (character: CharacterData) => number | undefined
   type: 'default' | 'percent'
   label?: CharacterLabel
 }
@@ -50,7 +49,7 @@ const CHAR_VIEW_CONFIGS: Record<CharSortViewType, ViewConfig> = {
   'sort-er': { step: 10, getValue: getStatValueFn('er'), type: 'percent', label: 'er' },
   'sort-crit-rate': { step: 10, getValue: getStatValueFn('critRate'), type: 'percent', label: 'critRate' },
   'sort-crit-dmg': { step: 10, getValue: getStatValueFn('critDmg'), type: 'percent', label: 'critDmg' },
-  'sort-base-attack': { step: 10, getValue: (c: GenshinCharacter) => c.na1HitDmg[1] || undefined, type: 'percent' },
+  'sort-base-attack': { step: 10, getValue: (character: CharacterData) => character.na1HitDmg[1] || undefined, type: 'percent' },
 }
 
 const CHAR_TIER_KEYS_BY_VIEW = {

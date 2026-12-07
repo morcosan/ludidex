@@ -11,7 +11,6 @@ const meta: Meta = {
     },
     props: {
       character: GENSHIN_CHARACTERS.find((character) => character.id === 'vodyanitsa'),
-      status: 'main',
       size: 'md',
       selected: false,
       disabled: false,
@@ -20,8 +19,8 @@ const meta: Meta = {
       labelBottom: '',
     },
     events: ['onClick'],
-    inlineRadios: ['status', 'size'],
-    clearDefaults: ['character', 'status'],
+    inlineRadios: ['size'],
+    clearDefaults: ['character'],
     hasRef: true,
   }),
 }

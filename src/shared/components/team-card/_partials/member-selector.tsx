@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { type Control, useController } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { GENSHIN_CHARACTERS_BY_ID, type GenshinCharacter } from '../../../data'
-import { type GenshinTeam } from '../../../state/types'
+import { type TeamData } from '../../../state/types'
 import { useUserDataStore } from '../../../state/use-user-data'
 import { packTeamId } from '../../../state/utils'
 import { ErrorNotice } from '../../_shared/error-notice'
@@ -13,7 +13,7 @@ import { type TeamDraft } from './use-draft-utils'
 interface MemberSelectorProps {
   editing: boolean
   control: Control<TeamDraft>
-  team: GenshinTeam
+  team: TeamData
   getTeamName: () => string
 }
 

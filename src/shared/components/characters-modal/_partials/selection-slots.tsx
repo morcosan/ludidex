@@ -24,7 +24,6 @@ export const SelectionSlots = (props: SelectionSlotsProps) => {
   const characters = useUserDataStore((state) => state.userData?.genshin?.characters)
 
   const isSlotSelected = (slotIndex: number) => selection.index === slotIndex
-  const getCharStatus = (char: GenshinCharacter) => characters?.[char.id]?.status
   const getSlotTooltip = (char: GenshinCharacter | null, slotIndex: number) => {
     return t('game.format.memberSlot', {
       count: slotIndex + 1,
@@ -60,7 +59,14 @@ export const SelectionSlots = (props: SelectionSlotsProps) => {
           <li key={index}>
             <CharacterSlot
               index={index}
-              avatar={slot && <CharacterAvatar character={slot} status={getCharStatus(slot)} className="size-full" />}
+              avatar={
+                slot && (
+                  <CharacterAvatar
+                    character={{ ...slot, ...characters?.[slot.id] }}
+                    className="size-full"
+                  />
+                )
+              }
               selected={isSlotSelected(index)}
               tooltip={getSlotTooltip(slot, index)}
               onClick={() => onClickSlot(index)}

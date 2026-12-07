@@ -1,12 +1,12 @@
 import { Button } from '@design-system'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { type GenshinTeam } from '../../../state/types'
+import { type TeamData } from '../../../state/types'
 import { TrialsSummary } from '../../_shared/trials-summary'
 import { TrialsModal } from '../../trials-modal/trials-modal'
 
 interface TrialsSectionProps {
-  team: GenshinTeam
+  team: TeamData
   unsaved: boolean
   getTeamName: () => string
 }

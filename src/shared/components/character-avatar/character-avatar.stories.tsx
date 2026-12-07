@@ -8,11 +8,9 @@ const meta: Meta = {
   ...defineMeta(CharacterAvatar, {
     props: {
       character: GENSHIN_CHARACTERS.find((character) => character.id === 'vodyanitsa'),
-      status: 'main',
       className: 'h-md-4 w-md-4',
     },
     clearDefaults: ['character'],
-    inlineRadios: ['status'],
     hasRef: true,
   }),
 }

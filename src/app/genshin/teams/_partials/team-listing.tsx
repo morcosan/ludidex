@@ -1,6 +1,6 @@
 import { TeamItem } from '@app-shared/components'
 import { GENSHIN_DOMAIN_IDS, RATING_VALUES, TIER_LIST_VALUES } from '@app-shared/data'
-import { type GenshinTeam, type ItemSize } from '@app-shared/state/types'
+import { type ItemSize, type TeamData } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
 import { useUserSettingsStore } from '@app-shared/state/use-user-settings'
 import { type ViewType } from '@app-shared/utils/use-view-options'
@@ -20,14 +20,14 @@ import {
 } from '../_config'
 
 interface TeamListingProps extends ReactProps {
-  teams: GenshinTeam[]
-  teamsPool: GenshinTeam[]
+  teams: TeamData[]
+  teamsPool: TeamData[]
   viewType: TeamViewType
-  sortItems: (items: GenshinTeam[]) => GenshinTeam[]
+  sortItems: (items: TeamData[]) => TeamData[]
   selectedTrialId?: string
   selectedTeamId?: string
   search?: string
-  onClickItem?: (team: GenshinTeam) => void
+  onClickItem?: (team: TeamData) => void
   scrollRef?: RefObject<HTMLDivElement | null>
 }
 
@@ -49,24 +49,24 @@ export const TeamListing = (props: TeamListingProps) => {
   const isDomainView = GENSHIN_DOMAIN_IDS.includes(viewType)
   const isSortingView = viewType.startsWith('sort-') || isDomainView
 
-  const getRankingValue = (team: GenshinTeam, viewType: ViewType) => {
+  const getRankingValue = (team: TeamData, viewType: ViewType) => {
     if (viewType === 'rating') return team.rating
     const tierListKey = TEAM_TIER_KEYS_BY_VIEW[viewType as TeamTierViewType]
     return tierListKey ? team.tierLists?.[tierListKey] : undefined
   }
 
-  const getSortingValue = (team: GenshinTeam) => {
+  const getSortingValue = (team: TeamData) => {
     if (viewType === 'sort-trials-done') return getDoneTrialCount(team) || undefined
     if (viewType === 'sort-trials-failed') return getFailedTrialCount(team) || undefined
     return selectedTrialId ? team.trials?.[selectedTrialId] : undefined
   }
 
-  const getFailedTrialCount = (team: GenshinTeam) => Object.values(team.trials ?? {}).filter(isTimerFailed).length
-  const getDoneTrialCount = (team: GenshinTeam) => {
+  const getFailedTrialCount = (team: TeamData) => Object.values(team.trials ?? {}).filter(isTimerFailed).length
+  const getDoneTrialCount = (team: TeamData) => {
     return Object.values(team.trials ?? {}).filter((time) => !isTimerFailed(time)).length
   }
 
-  const getLabelTop = (team: GenshinTeam) => {
+  const getLabelTop = (team: TeamData) => {
     let count = 0
     if (viewType === 'sort-trials-done') count = getDoneTrialCount(team)
     if (viewType === 'sort-trials-failed') count = getFailedTrialCount(team)
@@ -79,7 +79,7 @@ export const TeamListing = (props: TeamListingProps) => {
     return undefined
   }
 
-  const handleDropItem = (team: GenshinTeam, newValue: RankValue) => {
+  const handleDropItem = (team: TeamData, newValue: RankValue) => {
     if (!teamsPool.some((poolTeam) => poolTeam.id === team.id)) return
 
     if (viewType === 'rating') {
@@ -96,9 +96,9 @@ export const TeamListing = (props: TeamListingProps) => {
     }
   }
 
-  const isSavedTeam = (team: GenshinTeam) => teamsPool.some((poolTeam) => poolTeam.id === team.id)
+  const isSavedTeam = (team: TeamData) => teamsPool.some((poolTeam) => poolTeam.id === team.id)
 
-  const renderItem = ({ item, ref, className, children }: RenderItemParam<GenshinTeam>) => (
+  const renderItem = ({ item, ref, className, children }: RenderItemParam<TeamData>) => (
     <TeamItem
       ref={ref}
       team={item}

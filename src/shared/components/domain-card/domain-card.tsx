@@ -3,7 +3,6 @@ import { GlobeIcon } from 'lucide-react'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useUserAssetsStore } from '../../state/use-user-assets'
-import { useUserDataStore } from '../../state/use-user-data'
 import { CardActions } from '../_shared/card-actions'
 import { CardSection } from '../_shared/card-section'
 import { CardTemplate } from '../_shared/card-template'
@@ -11,6 +10,7 @@ import { CharacterTrait } from '../_shared/character-trait'
 import { NotesSection } from '../_shared/notes-section'
 import { TrialItem } from './_partials/trial-item'
 import { useDraft } from './_partials/use-draft'
+import { type DomainDraft } from './_partials/use-draft-utils'
 import { type DomainCardProps } from './_types'
 
 export { type DomainCardProps } from './_types'
@@ -19,7 +19,6 @@ export const DomainCard = (props: DomainCardProps) => {
   const { domain, opened = true, className, onClose } = props
   const { t } = useTranslation()
   const { getDomainImages, getNationIcons } = useUserAssetsStore()
-  const userData = useUserDataStore((state) => state.userData?.genshin?.domains?.[domain.id])
   const nationIcons = getNationIcons()
   const { control, hasChanges, isEditing, handleClickDiscard, handleClickEdit, handleClickSave } = useDraft(props)
 
@@ -36,11 +35,16 @@ export const DomainCard = (props: DomainCardProps) => {
   return (
     <CardTemplate
       editing={isEditing}
+      control={control}
+      fieldNames={['rating'] satisfies (keyof DomainDraft)[]}
       banner={
         <div className="bg-color-bg-skeleton relative flex aspect-2/1 overflow-hidden rounded-md">
           <Image
             srcs={getDomainImages(domain.id)}
-            className="duration-sm relative size-full object-cover transition-transform ease-in hover:scale-110"
+            className={cx(
+              'relative size-full object-cover',
+              !isEditing && 'duration-sm transition-transform ease-in hover:scale-110',
+            )}
           />
         </div>
       }
@@ -71,7 +75,7 @@ export const DomainCard = (props: DomainCardProps) => {
       />
 
       {/* THOUGHTS */}
-      <NotesSection editing={isEditing} control={control} notes={userData?.notes} />
+      <NotesSection editing={isEditing} control={control} notes={domain.notes} />
 
       {/* TRIALS */}
       <CardSection

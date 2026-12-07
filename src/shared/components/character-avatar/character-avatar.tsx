@@ -1,6 +1,7 @@
 import { Image } from '@design-system'
 import { type Ref } from 'react'
-import { GENSHIN_ELEMENT_COLORS, type CharacterStatus, type GenshinCharacter } from '../../data'
+import { GENSHIN_ELEMENT_COLORS, type CharacterStatus } from '../../data'
+import { type CharacterData } from '../../state/types'
 import { useUserAssetsStore } from '../../state/use-user-assets'
 import { AvatarAura } from '../avatar-aura/avatar-aura'
 
@@ -11,16 +12,16 @@ interface ClassNames {
 }
 
 export interface CharacterAvatarProps extends ReactProps {
-  character: GenshinCharacter
-  status?: CharacterStatus
+  character: CharacterData
   className?: string
   ref?: Ref<HTMLSpanElement>
 }
 
 export const CharacterAvatar = (props: CharacterAvatarProps) => {
-  const { character, status = 'main', className, ref } = props
+  const { character, className, ref } = props
   const { getCharacterIcons } = useUserAssetsStore()
   const iconSrcs = getCharacterIcons(character.id)
+  const status = character.status ?? 'main'
 
   const classNames: Record<CharacterStatus, ClassNames> = {
     maxed: { root: '', bg: 'saturate-130', img: 'saturate-130' },

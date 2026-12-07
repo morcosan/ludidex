@@ -1,7 +1,7 @@
 import { Card, TextHighlight } from '@design-system'
 import { useTranslation } from 'react-i18next'
 import { GENSHIN_CHARACTERS_BY_ID, type GenshinCharacter } from '../../data'
-import { type GenshinTeam } from '../../state/types'
+import { type TeamData } from '../../state/types'
 import { CharacterAvatar } from '../character-avatar/character-avatar'
 
 interface ClassNames {
@@ -11,13 +11,13 @@ interface ClassNames {
 }
 
 export interface TeamItemProps extends ReactProps<HTMLDivElement | HTMLButtonElement | HTMLAnchorElement> {
-  team: GenshinTeam
+  team: TeamData
   size?: 'sm' | 'md' | 'lg'
   selected?: boolean
   labelTop?: string | null
   search?: string
   className?: string
-  onClick?: (team: GenshinTeam) => void
+  onClick?: (team: TeamData) => void
 }
 
 export const TeamItem = (props: TeamItemProps) => {

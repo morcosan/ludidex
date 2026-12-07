@@ -1,5 +1,7 @@
+import { useCallback, useMemo } from 'react'
 import { type Filters } from '../components'
-import { CHARACTER_STATUSES, GENSHIN_CHARACTERS, type GenshinCharacter } from '../data'
+import { CHARACTER_STATUSES, GENSHIN_CHARACTERS } from '../data'
+import { type CharacterData } from '../state/types'
 import { useUserDataStore } from '../state/use-user-data'
 import { useUserSettingsStore } from '../state/use-user-settings'
 import { sortByName } from './various'
@@ -10,37 +12,44 @@ export const useCharacterListing = (filters: Filters) => {
 
   const search = filters.search?.trim().toLocaleLowerCase()
 
-  const filteredCharacters = GENSHIN_CHARACTERS.filter((character) => {
-    const status = charData?.[character.id]?.status
+  const sortCharacters = useCallback(
+    (characters: CharacterData[]) => {
+      const sortedCharacters = [...characters].sort(sortByName)
+      if (charSorting === 'name') return sortedCharacters
+
+      return sortedCharacters.sort((characterA, characterB) => {
+        if (charSorting === 'level') return (characterB.stats?.level ?? 0) - (characterA.stats?.level ?? 0)
+        if (charSorting === 'rating') return (characterB.rating ?? 0) - (characterA.rating ?? 0)
+
+        const statusRankA = characterA.status ? CHARACTER_STATUSES.indexOf(characterA.status) : CHARACTER_STATUSES.length
+        const statusRankB = characterB.status ? CHARACTER_STATUSES.indexOf(characterB.status) : CHARACTER_STATUSES.length
+        return statusRankA - statusRankB
+      })
+    },
+    [charSorting],
+  )
+
+  const allCharacters = useMemo((): CharacterData[] => {
+    const characters = GENSHIN_CHARACTERS.map((character): CharacterData => ({
+      ...character,
+      ...charData?.[character.id],
+    }))
+    return sortCharacters(characters)
+  }, [charData, sortCharacters])
+
+  const filteredCharacters = allCharacters.filter((character) => {
     const matchesSearch = !search || character.fullName.toLocaleLowerCase().includes(search)
     return (
       matchesSearch &&
       (!filters.elements?.length || filters.elements.includes(character.element)) &&
-      (!filters.statuses?.length || (status !== undefined && filters.statuses.includes(status))) &&
+      (!filters.statuses?.length || (character.status !== undefined && filters.statuses.includes(character.status))) &&
       (!filters.nations?.length || filters.nations.includes(character.nation)) &&
       (!filters.weaponTypes?.length || filters.weaponTypes.includes(character.weapon)) &&
-      (!filters.tags?.length || filters.tags.every((tag) => charData?.[character.id]?.tags?.includes(tag)))
+      (!filters.tags?.length || filters.tags.every((tag) => character.tags?.includes(tag)))
     )
   })
 
-  const sortCharacters = (characters: GenshinCharacter[]) => {
-    const sortedCharacters = [...characters].sort(sortByName)
-    if (charSorting === 'name') return sortedCharacters
-
-    return sortedCharacters.sort((characterA, characterB) => {
-      const dataA = charData?.[characterA.id]
-      const dataB = charData?.[characterB.id]
-
-      if (charSorting === 'level') return (dataB?.stats?.level ?? 0) - (dataA?.stats?.level ?? 0)
-      if (charSorting === 'rating') return (dataB?.rating ?? 0) - (dataA?.rating ?? 0)
-
-      const statusRankA = dataA?.status ? CHARACTER_STATUSES.indexOf(dataA.status) : CHARACTER_STATUSES.length
-      const statusRankB = dataB?.status ? CHARACTER_STATUSES.indexOf(dataB.status) : CHARACTER_STATUSES.length
-      return statusRankA - statusRankB
-    })
-  }
-
   const listedCharacters = sortCharacters(filteredCharacters)
 
-  return { listedCharacters, sortCharacters }
+  return { allCharacters, listedCharacters, sortCharacters }
 }

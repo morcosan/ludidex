@@ -3,12 +3,12 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { CircleCheckBigIcon, SwordsIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { GENSHIN_DOMAIN_TRIALS } from '../../data'
-import { type GenshinTeam } from '../../state/types'
+import { type TeamData } from '../../state/types'
 import { isTimerFailed } from '../../utils/various'
 import { CardSection, type SectionItem } from './card-section'
 
 interface TrialsSummaryProps extends ReactProps {
-  trials: GenshinTeam['trials']
+  trials: TeamData['trials']
   variant: 'section' | 'header'
 }
 

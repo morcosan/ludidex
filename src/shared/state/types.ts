@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { RATING_LABELS, TIER_LIST_LABELS, type TagColor } from '../data'
+import { RATING_LABELS, TIER_LIST_LABELS, type GenshinCharacter, type GenshinDomain, type TagColor } from '../data'
 import { type UserAssets_v0, type UserAssetsGroup_v0 } from './user-assets/v0'
 import { UserDataSchema_v0, type GenshinCharacter_v0, type GenshinDomain_v0, type GenshinTeam_v0 } from './user-data/v0'
 import { CharacterLabelSchema, CharacterSortingSchema, ItemSizeSchema, UserSettingsSchema } from './user-settings'
@@ -18,21 +18,25 @@ type UserAssetsGroup = UserAssetsGroup_v0
 type UserData = z.infer<typeof UserDataSchema_v0>
 type UserSettings = z.infer<typeof UserSettingsSchema>
 
-interface GenshinTeam extends GenshinTeamUserData {
+interface CharacterData extends GenshinCharacter, GenshinCharacterUserData {}
+interface DomainData extends GenshinDomain, GenshinDomainUserData {}
+interface TeamData extends GenshinTeamUserData {
   id: string
   charIds: string[]
 }
 
 export {
+  type CharacterData,
   type CharacterLabel,
   type CharacterSorting,
+  type DomainData,
   type GenshinCharacterUserData,
   type GenshinDomainUserData,
-  type GenshinTeam,
   type GenshinTeamUserData,
   type ItemSize,
   type RatingLabels,
   type TagColors,
+  type TeamData,
   type TierListLabels,
   type UserAssets,
   type UserAssetsGroup,

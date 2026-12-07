@@ -1,24 +1,25 @@
 import { Card, Image, TextHighlight } from '@design-system'
 import { SwordsIcon } from 'lucide-react'
-import { type GenshinDomain } from '../../data'
+import { type DomainData } from '../../state/types'
 import { useUserAssetsStore } from '../../state/use-user-assets'
 
-export interface DomainItemProps extends ReactProps {
-  domain: GenshinDomain
+export interface DomainItemProps extends ReactProps<HTMLDivElement | HTMLButtonElement | HTMLAnchorElement> {
+  domain: DomainData
   selected?: boolean
   search?: string
   className?: string
-  onClick?: (domain: GenshinDomain) => void
+  onClick?: (domain: DomainData) => void
 }
 
 export const DomainItem = (props: DomainItemProps) => {
-  const { domain, selected, search, className, onClick } = props
+  const { domain, selected, search, className, children, onClick, ref } = props
   const { getDomainImages } = useUserAssetsStore()
 
   const sizeClass = cx('w-lg-2')
 
   return (
     <Card
+      ref={ref}
       state={selected ? 'selected' : 'active'}
       className={className}
       classNames={{
@@ -53,6 +54,8 @@ export const DomainItem = (props: DomainItemProps) => {
       >
         <TextHighlight text={domain.name} keyword={search} />
       </span>
+
+      {children}
     </Card>
   )
 }

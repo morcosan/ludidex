@@ -80,6 +80,7 @@ export default function Page() {
       leftSide={
         <DomainListing
           domains={listedDomains}
+          domainsPool={allDomains}
           viewType={viewType}
           sortItems={sortDomains}
           selectedItemId={isPreviewOpen ? previewDomainId : undefined}

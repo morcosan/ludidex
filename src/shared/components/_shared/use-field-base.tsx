@@ -44,7 +44,7 @@ export const useFieldBase = <T extends string | number>(props: UseFieldBaseProps
     const optionValue = getOptionValue(option)
     return (
       <>
-        {optionValue !== undefined && renderIcon?.(optionValue, cx('mr-xs-1'))}
+        {optionValue !== undefined && renderIcon?.(optionValue, cx(labelWidth === 'sm' ? 'mr-xs-2' : 'mr-xs-1'))}
         <span className={labelClassName}>{option.label}</span>
       </>
     )
@@ -54,17 +54,13 @@ export const useFieldBase = <T extends string | number>(props: UseFieldBaseProps
     onChange?.(values.find((item) => String(item) === selected))
   }
 
-  if (readonly) {
-    return (
-      <div className={cx('h-field-h-xs flex max-w-full items-center', iconPos === 'right' && 'justify-end', className)}>
-        {value && iconPos === 'left' && renderIcon?.(value, 'mr-xs-1')}
-        <span className={cx(labelClassName, 'font-weight-md')}>{label}</span>
-        {value && iconPos === 'right' && renderIcon?.(value, 'ml-xs-1')}
-      </div>
-    )
-  }
-
-  return (
+  return readonly ? (
+    <div className={cx('h-field-h-xs flex max-w-full items-center', iconPos === 'right' && 'justify-end', className)}>
+      {value && iconPos === 'left' && renderIcon?.(value, labelWidth === 'sm' ? 'mr-xs-2' : 'mr-xs-1')}
+      <span className={cx(labelClassName, 'font-weight-md')}>{label}</span>
+      {value && iconPos === 'right' && renderIcon?.(value, labelWidth === 'sm' ? 'ml-xs-2' : 'ml-xs-1')}
+    </div>
+  ) : (
     <SelectField
       id={id}
       size="xs"

@@ -39,7 +39,7 @@ export const TierListsSection = <T extends FieldValues>(props: TierListsSectionP
                   labels={tierListLabels}
                   readonly={!editing}
                   iconPos="right"
-                  className="w-md-6"
+                  className="w-md-7"
                   onChange={(value) => tierField.onChange(value ?? null)}
                 />
               )}

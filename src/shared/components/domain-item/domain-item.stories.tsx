@@ -9,6 +9,7 @@ const meta: Meta = {
     props: {
       domain: GENSHIN_DOMAINS.find((domain) => domain.id === 'midsummer'),
       selected: false,
+      labelTop: '',
       className: '',
     },
     events: ['onClick'],

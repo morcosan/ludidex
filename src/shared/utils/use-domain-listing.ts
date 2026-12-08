@@ -6,16 +6,16 @@ import { useUserDataStore } from '../state/use-user-data'
 import { sortByName } from './various'
 
 export const useDomainListing = (filters: Filters) => {
-  const userData = useUserDataStore((state) => state.userData?.genshin?.domains)
+  const userDomains = useUserDataStore((state) => state.userData?.genshin?.domains)
   const elements = filters.elements ?? []
   const search = filters.search?.trim().toLocaleLowerCase()
 
   const sortDomains = (domains: DomainData[]) => [...domains].sort(sortByName)
 
   const allDomains = useMemo((): DomainData[] => {
-    const domains = GENSHIN_DOMAINS.map((domain): DomainData => ({ ...domain, ...userData?.[domain.id] }))
+    const domains = GENSHIN_DOMAINS.map((domain): DomainData => ({ ...domain, ...userDomains?.[domain.id] }))
     return sortDomains(domains)
-  }, [userData])
+  }, [userDomains])
 
   const filteredDomains = allDomains.filter((domain) => {
     const matchesSearch =

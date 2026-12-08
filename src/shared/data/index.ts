@@ -22,7 +22,7 @@ const RATING_LABELS = {
   6: 'Good',
   5: 'Decent',
   4: 'So-so',
-  3: 'Weak',
+  3: 'Flawed',
   2: 'Lame',
   1: 'Awful',
 } as const

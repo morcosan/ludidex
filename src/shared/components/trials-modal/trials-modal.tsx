@@ -1,30 +1,18 @@
 import { Modal, ScrollArea } from '@design-system'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import {
-  GENSHIN_CHARACTERS_BY_ID,
-  GENSHIN_DOMAIN_BY_TRIAL,
-  GENSHIN_DOMAIN_TRIALS,
-  getTrialName,
-  getTrialNames,
-  type DomainType,
-  type GenshinElementType,
-  type GenshinNation,
-  type TrialState,
-} from '../../data'
+import { GENSHIN_CHARACTERS_BY_ID } from '../../data'
 import { useUserDataStore } from '../../state/use-user-data'
 import { unpackTeamId } from '../../state/utils'
-import { countFilters, formatTime, isTimerFailed, parseTime } from '../../utils/various'
+import { useTrialListing, type TrialHistory } from '../../utils/use-trial-listing'
+import { countFilters, formatTime, parseTime } from '../../utils/various'
 import { ModalTitle } from '../_shared/modal-title'
 import { TrialsSummary } from '../_shared/trials-summary'
 import { FiltersSection, type Filters } from '../filters-section/filters-section'
+import { GhostlyItem } from '../ghostly-item/ghostly-item'
 import { ListHeader } from '../list-header/list-header'
 import { TrialItem } from './_partials/trial-item'
-
-const SORTED_TRIALS = [...GENSHIN_DOMAIN_TRIALS].sort((trialA, trialB) => {
-  return getTrialName(trialA).localeCompare(getTrialName(trialB))
-})
 
 export interface TrialsModalProps {
   opened: boolean
@@ -50,47 +38,12 @@ export const TrialsModal = (props: TrialsModalProps) => {
     defaultValues: {},
     mode: 'onTouched',
   })
+  const [ghostTrials, setGhostTrials] = useState<Record<string, TrialHistory>>({})
+  const { allTrials, listedTrials } = useTrialListing({ filters, teamId, ghostTrials })
   const filterCount = countFilters(filters)
   const teamMembers = unpackTeamId(teamId).flatMap((id) => GENSHIN_CHARACTERS_BY_ID[id] ?? [])
 
-  const listedTrials = useMemo(() => {
-    const search = filters.search?.trim().toLocaleLowerCase()
-    const matchesSearch = (trialNames: string[], domainName?: string) => {
-      return (
-        !search ||
-        trialNames.some((name) => name.toLocaleLowerCase().includes(search)) ||
-        Boolean(domainName?.toLocaleLowerCase().includes(search))
-      )
-    }
-    const matchesNation = (nation?: GenshinNation) => {
-      return !filters.nations?.length || Boolean(nation && filters.nations.includes(nation))
-    }
-    const matchesTrialState = (time?: number) => {
-      const trialState: TrialState = time === undefined ? 'pending' : isTimerFailed(time) ? 'failed' : 'completed'
-      return !filters.trialStates?.length || filters.trialStates.includes(trialState)
-    }
-    const matchesDomainType = (domainType?: DomainType) => {
-      return !filters.domainTypes?.length || Boolean(domainType && filters.domainTypes.includes(domainType))
-    }
-    const matchesElements = (dmgTypes: GenshinElementType[]) => {
-      return !filters.elements?.length || filters.elements.every((element) => dmgTypes.includes(element))
-    }
-
-    return SORTED_TRIALS.filter((trial) => {
-      const domain = GENSHIN_DOMAIN_BY_TRIAL[trial.id]
-      return (
-        matchesSearch(getTrialNames(trial), domain?.name) &&
-        matchesElements(trial.enemy.dmgTypes) &&
-        matchesNation(domain?.nation) &&
-        matchesTrialState(userTrials?.[trial.id]) &&
-        matchesDomainType(domain?.type)
-      )
-    })
-  }, [filters, userTrials])
-
-  const getDefaultValues = () => {
-    return Object.fromEntries(SORTED_TRIALS.map(({ id }) => [id, formatTime(userTrials?.[id]) ?? '']))
-  }
+  const getDefaultValues = () => Object.fromEntries(allTrials.map(({ id, time }) => [id, formatTime(time) ?? '']))
 
   const handleChangeFilters = (nextFilters: Filters) => {
     setFilters({
@@ -100,6 +53,7 @@ export const TrialsModal = (props: TrialsModalProps) => {
       domainTypes: nextFilters.domainTypes ?? [],
       search: nextFilters.search ?? '',
     })
+    setGhostTrials({})
   }
 
   const handleEdit = () => {
@@ -116,14 +70,19 @@ export const TrialsModal = (props: TrialsModalProps) => {
     const currentTeam = useUserDataStore.getState().userData?.genshin?.teams?.[teamId]
     if (!currentTeam) return
 
-    const parsedTrials = Object.fromEntries(
+    const parsedTimes = Object.fromEntries(
       Object.entries(values).flatMap(([trialId, value]) => {
         if (!value.trim()) return []
         const time = parseTime(value)
         return time === undefined ? [] : [[trialId, time]]
       }),
     )
-    setGenshinTeam(teamId, { ...currentTeam, trials: parsedTrials })
+    const editedTrials = allTrials
+      .filter((trial) => trial.time !== parsedTimes[trial.id])
+      .map((prev): TrialHistory => ({ prev, next: { ...prev, time: parsedTimes[prev.id], ghostly: true } }))
+
+    setGenshinTeam(teamId, { ...currentTeam, trials: parsedTimes })
+    setGhostTrials(Object.fromEntries(editedTrials.map(({ prev, next }) => [prev.id, { prev, next }])))
     reset(values)
     setEditing(false)
   })
@@ -185,14 +144,19 @@ export const TrialsModal = (props: TrialsModalProps) => {
             <ul className="gap-xs-5 py-xs-0 flex flex-wrap">
               {listedTrials.map((trial) => (
                 <li key={trial.id}>
-                  <TrialItem
-                    trial={trial}
-                    control={control}
-                    time={userTrials?.[trial.id]}
-                    editing={editing}
-                    search={filters.search}
-                    className="w-xl-0"
-                  />
+                  {trial.ghostly ? (
+                    <GhostlyItem className="w-xl-0" onTimeout={() => setGhostTrials({})}>
+                      <TrialItem trial={trial} control={control} editing={false} search={filters.search} />
+                    </GhostlyItem>
+                  ) : (
+                    <TrialItem
+                      trial={trial}
+                      control={control}
+                      editing={editing}
+                      search={filters.search}
+                      className="w-xl-0"
+                    />
+                  )}
                 </li>
               ))}
             </ul>

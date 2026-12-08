@@ -8,7 +8,7 @@ import { CardSection } from '../_shared/card-section'
 import { CardTemplate } from '../_shared/card-template'
 import { CharacterTrait } from '../_shared/character-trait'
 import { NotesSection } from '../_shared/notes-section'
-import { TrialItem } from './_partials/trial-item'
+import { TrialRow } from './_partials/trial-row'
 import { useDraft } from './_partials/use-draft'
 import { type DomainDraft } from './_partials/use-draft-utils'
 import { type DomainCardProps } from './_types'
@@ -82,7 +82,7 @@ export const DomainCard = (props: DomainCardProps) => {
         title={t('game.label.trials')}
         items={domain.trials.map((trial) => ({
           key: trial.id,
-          label: <TrialItem trial={trial} />,
+          label: <TrialRow trial={trial} />,
           value: '',
         }))}
         className="mt-xs-5"

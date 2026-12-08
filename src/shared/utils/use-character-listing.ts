@@ -7,7 +7,7 @@ import { useUserSettingsStore } from '../state/use-user-settings'
 import { sortByName } from './various'
 
 export const useCharacterListing = (filters: Filters) => {
-  const charData = useUserDataStore((state) => state.userData?.genshin?.characters)
+  const userChars = useUserDataStore((state) => state.userData?.genshin?.characters)
   const charSorting = useUserSettingsStore((state) => state.userSettings.charSorting)
 
   const search = filters.search?.trim().toLocaleLowerCase()
@@ -21,8 +21,12 @@ export const useCharacterListing = (filters: Filters) => {
         if (charSorting === 'level') return (characterB.stats?.level ?? 0) - (characterA.stats?.level ?? 0)
         if (charSorting === 'rating') return (characterB.rating ?? 0) - (characterA.rating ?? 0)
 
-        const statusRankA = characterA.status ? CHARACTER_STATUSES.indexOf(characterA.status) : CHARACTER_STATUSES.length
-        const statusRankB = characterB.status ? CHARACTER_STATUSES.indexOf(characterB.status) : CHARACTER_STATUSES.length
+        const statusRankA = characterA.status
+          ? CHARACTER_STATUSES.indexOf(characterA.status)
+          : CHARACTER_STATUSES.length
+        const statusRankB = characterB.status
+          ? CHARACTER_STATUSES.indexOf(characterB.status)
+          : CHARACTER_STATUSES.length
         return statusRankA - statusRankB
       })
     },
@@ -32,10 +36,10 @@ export const useCharacterListing = (filters: Filters) => {
   const allCharacters = useMemo((): CharacterData[] => {
     const characters = GENSHIN_CHARACTERS.map((character): CharacterData => ({
       ...character,
-      ...charData?.[character.id],
+      ...userChars?.[character.id],
     }))
     return sortCharacters(characters)
-  }, [charData, sortCharacters])
+  }, [userChars, sortCharacters])
 
   const filteredCharacters = allCharacters.filter((character) => {
     const matchesSearch = !search || character.fullName.toLocaleLowerCase().includes(search)

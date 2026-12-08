@@ -4,25 +4,25 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { CalendarDaysIcon, CircleCheckBigIcon, ShieldExclamationPointIcon } from 'lucide-react'
 import { Controller, type Control } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { GENSHIN_DOMAINS, getTrialName, getTrialNames, type GenshinDomainTrial } from '../../../data'
+import { GENSHIN_DOMAINS, getTrialName, getTrialNames } from '../../../data'
+import { type DomainTrialData } from '../../../state/types'
 import { useUserAssetsStore } from '../../../state/use-user-assets'
 import { formatTime, isTimerFailed, parseTime } from '../../../utils/various'
 import { ElementIcon } from '../../element-icon/element-icon'
 
 export interface TrialItemProps extends ReactProps {
-  trial: GenshinDomainTrial
+  trial: DomainTrialData
   control: Control<Record<string, string>>
-  time?: number
   editing?: boolean
   search?: string
   className?: string
 }
 
 export const TrialItem = (props: TrialItemProps) => {
-  const { trial, time, editing, control, search, className } = props
+  const { trial, editing, control, search, className } = props
   const { t } = useTranslation()
   const { getDomainImages } = useUserAssetsStore()
-  const domain = GENSHIN_DOMAINS.find((item) => item.trials.some(({ id }) => id === trial.id))
+  const domain = GENSHIN_DOMAINS.find((item) => item.id === trial.domainId)
   const trialName = getTrialName(trial)
   const trialNames = getTrialNames(trial)
   const numeral = trialName.match(/\s+([IVXLCDM]+|\d+)$/i)?.[1]
@@ -67,13 +67,13 @@ export const TrialItem = (props: TrialItemProps) => {
 
         {/* ENEMY */}
         <span className="text-color-text-subtle gap-xs-2 text-size-xs flex items-center">
-          <span>{trial.enemy.count}x</span>
+          <span className="font-weight-md">{trial.enemy.count}x</span>
           {sortedDmgTypes.map((type) => (
             <ElementIcon
               key={type}
               element={type}
               shielded={trial.enemy.resTypes.includes(type) || trial.enemy.tough}
-              className="size-xs-5"
+              className="size-xs-5 cursor-help"
             />
           ))}
           {trial.enemy.tough && (
@@ -81,7 +81,7 @@ export const TrialItem = (props: TrialItemProps) => {
               role="img"
               aria-label={t('game.stats.highRes')}
               title={t('game.stats.highRes')}
-              className="size-xs-5 relative block"
+              className="size-xs-5 relative block cursor-help"
             >
               <ShieldExclamationPointIcon aria-hidden className="size-xs-7 absolute inset-0 m-auto" />
             </span>
@@ -89,10 +89,11 @@ export const TrialItem = (props: TrialItemProps) => {
         </span>
       </span>
 
+      {/* STICKER */}
       <span className="flex-center pointer-events-none absolute inset-y-0 right-0 flex overflow-hidden">
         {!editing &&
-          time !== undefined &&
-          (isTimerFailed(time) ? (
+          trial.time !== undefined &&
+          (isTimerFailed(trial.time) ? (
             <FontAwesomeIcon
               icon={faSkull}
               aria-hidden
@@ -107,6 +108,7 @@ export const TrialItem = (props: TrialItemProps) => {
           ))}
       </span>
 
+      {/* TIME VALUE */}
       {editing ? (
         <Controller
           control={control}
@@ -134,12 +136,12 @@ export const TrialItem = (props: TrialItemProps) => {
         />
       ) : (
         <span className="m-xs-5 text-size-xs font-family-mono relative">
-          {time === undefined ? (
+          {trial.time === undefined ? (
             '--'
-          ) : isTimerFailed(time) ? (
+          ) : isTimerFailed(trial.time) ? (
             <span className="text-size-xs font-family-sans font-weight-sm">{t('general.label.failed')}</span>
           ) : (
-            formatTime(time)
+            formatTime(trial.time)
           )}
         </span>
       )}

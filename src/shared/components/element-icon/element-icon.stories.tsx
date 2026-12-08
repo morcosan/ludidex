@@ -24,10 +24,17 @@ const Types: StoryObj<typeof ElementIcon> = {
   render() {
     return (
       <DocsPage type="component">
-        <div className="gap-xs-3 flex flex-wrap">
-          {GENSHIN_ELEMENT_TYPES.map((type) => (
-            <ElementIcon key={type} element={type} className="size-sm-3" />
-          ))}
+        <div className="gap-xs-9 flex flex-col">
+          <div className="gap-xs-5 flex flex-wrap">
+            {GENSHIN_ELEMENT_TYPES.map((type) => (
+              <ElementIcon key={type} element={type} className="size-sm-3" />
+            ))}
+          </div>
+          <div className="gap-xs-5 flex flex-wrap">
+            {GENSHIN_ELEMENT_TYPES.map((type) => (
+              <ElementIcon key={type} element={type} className="size-sm-3" shielded />
+            ))}
+          </div>
         </div>
       </DocsPage>
     )

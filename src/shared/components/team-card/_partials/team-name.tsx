@@ -16,14 +16,14 @@ interface TeamNameProps {
 export const TeamName = (props: TeamNameProps) => {
   const { editing, team, control } = props
   const { t } = useTranslation()
-  const teams = useUserDataStore((state) => state.userData?.genshin?.teams)
+  const userTeams = useUserDataStore((state) => state.userData?.genshin?.teams)
   const { field, fieldState } = useController({
     control,
     name: 'name',
     rules: {
       validate: (value) => {
         const name = parseUserInput(value).toLowerCase()
-        const isDuplicate = Object.entries(teams ?? {}).some(
+        const isDuplicate = Object.entries(userTeams ?? {}).some(
           ([otherId, otherTeam]) => otherId !== team.id && parseUserInput(otherTeam.name).toLowerCase() === name,
         )
         return name.length > 0 && !isDuplicate

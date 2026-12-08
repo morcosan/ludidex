@@ -41,20 +41,22 @@ const TierListVariants = () => {
 
   return (
     <DocsPage type="component">
-      <div className="gap-y-xs-4 gap-x-sm-9 p-xs-8 grid grid-cols-2">
+      <div className="gap-y-xs-4 gap-x-sm-1 p-xs-8 grid grid-cols-3">
         <h3 className="text-size-lg font-weight-lg pb-xs-3">Editable</h3>
-        <h3 className="text-size-lg font-weight-lg pb-xs-3">Readonly</h3>
+        <h3 className="text-size-lg font-weight-lg pb-xs-3 text-right">Readonly</h3>
+        <h3 className="text-size-lg font-weight-lg pb-xs-3">Right/Left</h3>
         {tiers.map((tier, index) => (
           <Fragment key={tier ?? 'no-tier'}>
             <TierListField
               value={values[index]}
               labels={TIER_LIST_LABELS}
-              className="w-md-5"
+              className="w-md-6"
               onChange={(value) =>
                 setValues((state) => state.map((item, itemIndex) => (itemIndex === index ? value : item)))
               }
             />
-            <TierListField value={tier} labels={TIER_LIST_LABELS} readonly />
+            <TierListField value={tier} labels={TIER_LIST_LABELS} iconPos="right" readonly />
+            <TierListField value={tier} labels={TIER_LIST_LABELS} iconPos="left" readonly />
           </Fragment>
         ))}
       </div>

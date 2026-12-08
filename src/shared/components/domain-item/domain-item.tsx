@@ -6,16 +6,22 @@ import { useUserAssetsStore } from '../../state/use-user-assets'
 export interface DomainItemProps extends ReactProps<HTMLDivElement | HTMLButtonElement | HTMLAnchorElement> {
   domain: DomainData
   selected?: boolean
+  labelTop?: string | null
   search?: string
   className?: string
   onClick?: (domain: DomainData) => void
 }
 
 export const DomainItem = (props: DomainItemProps) => {
-  const { domain, selected, search, className, children, onClick, ref } = props
+  const { domain, selected, labelTop, search, className, children, onClick, ref } = props
   const { getDomainImages } = useUserAssetsStore()
 
   const sizeClass = cx('w-lg-2')
+  const labelRootClass = cx('right-xs-1 absolute left-px z-10 flex')
+  const labelTextClass = cx(
+    'px-xs-1 py-xs-0 bg-color-white-alpha-15 max-w-full rounded-xs',
+    'text-size-xxs font-weight-md truncate leading-1',
+  )
 
   return (
     <Card
@@ -32,13 +38,14 @@ export const DomainItem = (props: DomainItemProps) => {
       <span className={cx(sizeClass, 'bg-color-grey-3 relative aspect-2/1 overflow-hidden rounded-md')}>
         <Image srcs={getDomainImages(domain.id)} className="size-full object-cover" />
 
-        <span className="right-xs-1 absolute bottom-px left-px z-10 flex">
-          <span
-            className={cx(
-              'px-xs-2 py-xs-0 flex items-center rounded-xs rounded-bl-sm!',
-              'text-size-xs font-weight-md bg-color-white-alpha-15 leading-1',
-            )}
-          >
+        {labelTop && (
+          <span className={cx('top-px', labelRootClass)}>
+            <span className={cx(labelTextClass, 'rounded-tl-sm!')}>{labelTop}</span>
+          </span>
+        )}
+
+        <span className={cx('bottom-px', labelRootClass)}>
+          <span className={cx(labelTextClass, 'flex items-center rounded-bl-sm!')}>
             {domain.trials.length}
             <SwordsIcon aria-hidden className="size-xs-6 ml-xs-1" />
           </span>

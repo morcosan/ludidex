@@ -7,17 +7,17 @@ import { unpackTeamId } from '../state/utils'
 import { sortByName } from './various'
 
 export const useTeamListing = (filters: Filters) => {
-  const teamData = useUserDataStore((state) => state.userData?.genshin?.teams)
-  const charData = useUserDataStore((state) => state.userData?.genshin?.characters)
+  const userTeams = useUserDataStore((state) => state.userData?.genshin?.teams)
+  const userChars = useUserDataStore((state) => state.userData?.genshin?.characters)
 
   const sortTeams = (teams: TeamData[]) => [...teams].sort(sortByName)
 
   const allTeams = useMemo((): TeamData[] => {
-    const teams = Object.entries(teamData ?? {}).map(([id, team]): TeamData => {
+    const teams = Object.entries(userTeams ?? {}).map(([id, team]): TeamData => {
       return { ...team, id, charIds: unpackTeamId(id) }
     })
     return sortTeams(teams)
-  }, [teamData])
+  }, [userTeams])
 
   const search = filters.search?.trim().toLocaleLowerCase()
 
@@ -28,7 +28,7 @@ export const useTeamListing = (filters: Filters) => {
       team.name.toLocaleLowerCase().includes(search) ||
       members.some((member) => member.fullName.toLocaleLowerCase().includes(search))
     const matchesFilters =
-      (filters.statuses ?? []).every((status) => members.some((member) => charData?.[member.id]?.status === status)) &&
+      (filters.statuses ?? []).every((status) => members.some((member) => userChars?.[member.id]?.status === status)) &&
       (filters.elements ?? []).every((element) => members.some((member) => member.element === element)) &&
       (filters.nations ?? []).every((nation) => members.some((member) => member.nation === nation)) &&
       (filters.weaponTypes ?? []).every((weapon) => members.some((member) => member.weapon === weapon)) &&
@@ -36,7 +36,7 @@ export const useTeamListing = (filters: Filters) => {
         filters.teamSizes.some((teamSize) => TEAM_SIZES.indexOf(teamSize) + 1 === team.charIds.length)) &&
       (!filters.tags?.length ||
         filters.tags.every(
-          (tag) => team.tags?.includes(tag) || members.some((member) => charData?.[member.id]?.tags?.includes(tag)),
+          (tag) => team.tags?.includes(tag) || members.some((member) => userChars?.[member.id]?.tags?.includes(tag)),
         ))
 
     return matchesSearch && matchesFilters

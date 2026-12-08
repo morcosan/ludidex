@@ -44,9 +44,9 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
   } = props
   const [draggedItem, setDraggedItem] = useState<T | null>(null)
   const { t } = useTranslation()
-  const preferences = useUserDataStore((state) => state.userData?.preferences)
-  const ratingLabels = { ...RATING_LABELS, ...preferences?.ratingLabels }
-  const tierListLabels = { ...TIER_LIST_LABELS, ...preferences?.tierListLabels }
+  const userPrefs = useUserDataStore((state) => state.userData?.preferences)
+  const ratingLabels = { ...RATING_LABELS, ...userPrefs?.ratingLabels }
+  const tierListLabels = { ...TIER_LIST_LABELS, ...userPrefs?.tierListLabels }
 
   const getNoTierData = (key: string): RankingGroupData<T> => ({
     key,

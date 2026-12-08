@@ -21,11 +21,11 @@ interface SelectionSlotsProps {
 export const SelectionSlots = (props: SelectionSlotsProps) => {
   const { selection, onPickSlot, onClearSlot, onSwapSlots } = props
   const { t } = useTranslation()
-  const characters = useUserDataStore((state) => state.userData?.genshin?.characters)
+  const userChars = useUserDataStore((state) => state.userData?.genshin?.characters)
 
   const isSlotSelected = (slotIndex: number) => selection.index === slotIndex
   const getSlotTooltip = (char: GenshinCharacter | null, slotIndex: number) => {
-    return t('game.format.memberSlot', {
+    return t('general.format.memberSlot', {
       count: slotIndex + 1,
       ordinal: true,
       value: char?.name ?? t('general.label.empty'),
@@ -60,12 +60,7 @@ export const SelectionSlots = (props: SelectionSlotsProps) => {
             <CharacterSlot
               index={index}
               avatar={
-                slot && (
-                  <CharacterAvatar
-                    character={{ ...slot, ...characters?.[slot.id] }}
-                    className="size-full"
-                  />
-                )
+                slot && <CharacterAvatar character={{ ...slot, ...userChars?.[slot.id] }} className="size-full" />
               }
               selected={isSlotSelected(index)}
               tooltip={getSlotTooltip(slot, index)}

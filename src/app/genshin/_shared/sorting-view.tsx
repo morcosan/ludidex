@@ -22,6 +22,7 @@ interface SortingViewProps<T> {
   getItemId: (item: T) => string
   getItemValue: (item: T) => number | undefined
   renderItem: (item: T) => ReactNode
+  renderLabel?: (value: number) => ReactNode
   sortOrder?: 'asc' | 'desc'
   classNames?: ListingClassNames
 }
@@ -35,6 +36,7 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
     getItemId,
     getItemValue,
     renderItem,
+    renderLabel,
     sortOrder = 'desc',
     classNames,
   } = props
@@ -79,11 +81,13 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
   const rowClass = cx('flex items-start items-stretch', classNames?.row)
   const listClass = cx('flex h-fit flex-1 flex-wrap', classNames?.list)
 
-  const renderLabel = (value?: number, label?: ReactNode, isStatic = false) => (
+  const renderGroupLabel = (value?: number, label?: ReactNode, isStatic = false) => (
     <div className={cx('pr-xs-6 relative flex items-center justify-end', labelWrapperClass)}>
       <span className={cx('pr-xs-0', isStatic ? 'text-size-xs' : 'text-size-sm')}>
         {value === undefined ? (
           label
+        ) : renderLabel ? (
+          renderLabel(value)
         ) : (
           <span className="font-family-mono">
             {type === 'timer' ? formatTime(value) : formatInteger(value, valueStep >= 1_000)}
@@ -97,8 +101,8 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
 
   return (
     <div className="flex h-fit flex-col">
-      {hasItemGroups && sortOrder === 'asc' && renderLabel(itemGroups[0].value - valueStep)}
-      {hasItemGroups && sortOrder === 'desc' && renderLabel(itemGroups[0].value)}
+      {hasItemGroups && sortOrder === 'asc' && renderGroupLabel(itemGroups[0].value - valueStep)}
+      {hasItemGroups && sortOrder === 'desc' && renderGroupLabel(itemGroups[0].value)}
 
       {itemGroups.map(({ key, items: groupItems }, index) => (
         <Fragment key={key}>
@@ -111,15 +115,15 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
             </ul>
           </div>
           {sortOrder === 'asc'
-            ? renderLabel(itemGroups[index].value)
-            : renderLabel(itemGroups[index + 1]?.value ?? endValue)}
+            ? renderGroupLabel(itemGroups[index].value)
+            : renderGroupLabel(itemGroups[index + 1]?.value ?? endValue)}
         </Fragment>
       ))}
 
       {failedItems.length > 0 && (
         <>
           {hasItemGroups && <div className={cx('h-md-3', labelWrapperClass)} />}
-          {renderLabel(undefined, t('general.label.failed'), true)}
+          {renderGroupLabel(undefined, t('general.label.failed'), true)}
           <div className={rowClass}>
             <div className={labelWrapperClass} />
             <ul className={listClass}>
@@ -134,7 +138,7 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
       {emptyItems.length > 0 && (
         <>
           {(hasItemGroups || failedItems.length > 0) && <div className={cx('h-md-3', labelWrapperClass)} />}
-          {renderLabel(undefined, t('general.label.empty'), true)}
+          {renderGroupLabel(undefined, t('general.label.empty'), true)}
           <div className={rowClass}>
             <div className={labelWrapperClass} />
             <ul className={listClass}>

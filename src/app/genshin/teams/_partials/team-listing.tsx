@@ -70,7 +70,7 @@ export const TeamListing = (props: TeamListingProps) => {
     let count = 0
     if (viewType === 'sort-trials-done') count = getDoneTrialCount(team)
     if (viewType === 'sort-trials-failed') count = getFailedTrialCount(team)
-    if (count > 0) return t('game.format.trialCount', { count })
+    if (count > 0) return t('general.format.trialCount', { count })
 
     if (isDomainView && selectedTrialId) {
       const trialTime = team.trials?.[selectedTrialId]

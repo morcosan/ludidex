@@ -17,9 +17,9 @@ import { QueryProvider } from './api'
 import { I18nProvider, initClientI18n } from './i18n'
 
 initClientI18n()
-useUserDataStore.getState().loadUserData()
-useUserSettingsStore.getState().loadUserSettings()
-useUserAssetsStore.getState().loadUserAssets()
+useUserDataStore.getState().initUserData()
+useUserSettingsStore.getState().initUserSettings()
+useUserAssetsStore.getState().initUserAssets()
 
 const RouterProvider = ({ children }: ReactProps) => {
   const navigate = useNavigate()

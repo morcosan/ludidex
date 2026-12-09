@@ -6,7 +6,7 @@ import { argTypesEnhancers, getDocsConfig, getStoryConfig, mockNavigate, toolbar
 import './styles/index.css'
 
 initClientI18n()
-useUserAssetsStore.getState().loadUserAssets()
+useUserAssetsStore.getState().initUserAssets()
 
 const hoc = HocComposer.hoc
 const resolveHref = (path: string) => path

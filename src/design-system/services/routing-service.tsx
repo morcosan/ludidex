@@ -4,11 +4,14 @@ import { createContext, useContext, useMemo } from 'react'
  * Context
  */
 type NavigateFn = (path: string) => void
+type ResolveHrefFn = (path: string) => string
 type Store = {
   navigate: NavigateFn
+  resolveHref: ResolveHrefFn
 }
 const Context = createContext<Store>({
   navigate: () => {},
+  resolveHref: (path) => path,
 })
 const useRoutingService = () => useContext(Context)
 
@@ -17,14 +20,16 @@ const useRoutingService = () => useContext(Context)
  */
 interface Props extends ReactProps {
   navigate: NavigateFn
+  resolveHref: ResolveHrefFn
 }
 
-const RoutingService = ({ navigate, children }: Props) => {
+const RoutingService = ({ navigate, resolveHref, children }: Props) => {
   const store: Store = useMemo(
     () => ({
       navigate,
+      resolveHref,
     }),
-    [navigate],
+    [navigate, resolveHref],
   )
 
   return <Context.Provider value={store}>{children}</Context.Provider>

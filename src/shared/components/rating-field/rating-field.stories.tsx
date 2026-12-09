@@ -1,7 +1,8 @@
 import { defineMeta, DocsPage } from '@storybook-docs'
 import { type Meta, type StoryObj } from '@storybook/react-vite'
 import { Fragment, useEffect, useState } from 'react'
-import { RATING_LABELS, RATING_VALUES, type RatingValue } from '../../data'
+import { RATING_VALUES, type RatingValue } from '../../data'
+import { useRankingLabels } from '../../utils/use-ranking-labels'
 import { RatingField, type RatingFieldProps } from './rating-field'
 
 const meta: Meta = {
@@ -9,13 +10,14 @@ const meta: Meta = {
   ...defineMeta(RatingField, {
     props: {
       value: 10,
-      labels: RATING_LABELS,
       readonly: false,
       className: '',
     },
     events: ['onChange'],
 
     render: (props: RatingFieldProps) => {
+      // eslint-disable-next-line react-hooks/rules-of-hooks
+      const { ratingLabels } = useRankingLabels()
       // eslint-disable-next-line react-hooks/rules-of-hooks
       const [value, setValue] = useState<RatingValue | undefined>(props.value)
 
@@ -24,7 +26,7 @@ const meta: Meta = {
         setValue(props.value)
       }, [props.value])
 
-      return <RatingField {...props} value={value} onChange={setValue} />
+      return <RatingField {...props} labels={ratingLabels} value={value} onChange={setValue} />
     },
   }),
 }
@@ -34,6 +36,7 @@ const Default: StoryObj<typeof RatingField> = {
 }
 
 const RatingVariants = () => {
+  const { ratingLabels } = useRankingLabels()
   const ratings: (RatingValue | undefined)[] = [...RATING_VALUES, undefined]
   const [values, setValues] = useState<(RatingValue | undefined)[]>(ratings)
 
@@ -46,13 +49,13 @@ const RatingVariants = () => {
           <Fragment key={rating ?? 'no-rating'}>
             <RatingField
               value={values[index]}
-              labels={RATING_LABELS}
+              labels={ratingLabels}
               className="w-md-6"
               onChange={(value) =>
                 setValues((state) => state.map((item, itemIndex) => (itemIndex === index ? value : item)))
               }
             />
-            <RatingField value={rating} labels={RATING_LABELS} readonly />
+            <RatingField value={rating} labels={ratingLabels} readonly />
           </Fragment>
         ))}
       </div>

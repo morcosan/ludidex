@@ -1,6 +1,5 @@
 import { z } from 'zod'
 import { create } from 'zustand'
-import { RATING_LABELS, TIER_LIST_LABELS } from '../data'
 import {
   type GenshinCharacterUserData,
   type GenshinDomainUserData,
@@ -10,7 +9,7 @@ import {
   type TierListLabels,
   type UserData,
 } from './types'
-import { getLabelOverrides, parseUserData } from './user-data/utils'
+import { parseUserData } from './user-data/utils'
 import { EMPTY_USER_DATA } from './utils'
 
 const USER_DATA_COOKIE_KEY = 'app-user-data'
@@ -63,7 +62,7 @@ const useUserDataStore = create<UserDataStore>((set, get) => ({
       return {
         userData: {
           ...userData,
-          preferences: { ...userData.preferences, ratingLabels: getLabelOverrides(labels, RATING_LABELS) },
+          preferences: { ...userData.preferences, ratingLabels: labels },
         },
       }
     })
@@ -76,7 +75,7 @@ const useUserDataStore = create<UserDataStore>((set, get) => ({
       return {
         userData: {
           ...userData,
-          preferences: { ...userData.preferences, tierListLabels: getLabelOverrides(labels, TIER_LIST_LABELS) },
+          preferences: { ...userData.preferences, tierListLabels: labels },
         },
       }
     })

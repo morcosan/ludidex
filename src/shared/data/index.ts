@@ -14,18 +14,6 @@ const GAMES: Game[] = [
 
 type RatingValue = 10 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1
 const RATING_VALUES: RatingValue[] = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1] as const
-const RATING_LABELS = {
-  10: 'Favorite',
-  9: 'Amazing',
-  8: 'Lovely',
-  7: 'Great',
-  6: 'Good',
-  5: 'Decent',
-  4: 'So-so',
-  3: 'Flawed',
-  2: 'Lame',
-  1: 'Awful',
-} as const
 const RATING_COLORS = {
   10: '#F2456B',
   9: '#E5484D',
@@ -41,16 +29,6 @@ const RATING_COLORS = {
 
 type TierListValue = 'SS' | 'S' | 'A' | 'B' | 'C' | 'D' | 'E' | 'F'
 const TIER_LIST_VALUES: TierListValue[] = ['SS', 'S', 'A', 'B', 'C', 'D', 'E', 'F'] as const
-const TIER_LIST_LABELS = {
-  SS: 'Amazing',
-  S: 'Lovely',
-  A: 'Great',
-  B: 'Good',
-  C: 'Decent',
-  D: 'So-so',
-  E: 'Weak',
-  F: 'Lame',
-} as const
 const TIER_LIST_COLORS = {
   SS: '#F0478F',
   S: '#E5484D',
@@ -126,14 +104,12 @@ export {
   GAMES,
   MAX_TEAM_SIZE,
   RATING_COLORS,
-  RATING_LABELS,
   RATING_VALUES,
   STATUS_COLORS,
   TAG_COLORS,
   TAG_STYLES,
   TEAM_SIZES,
   TIER_LIST_COLORS,
-  TIER_LIST_LABELS,
   TIER_LIST_VALUES,
   TRIAL_STATES,
   type CharacterStatus,

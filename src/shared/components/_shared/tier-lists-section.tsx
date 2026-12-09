@@ -1,7 +1,8 @@
 import { Controller, type Control, type FieldPath, type FieldValues } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { TIER_LIST_LABELS, type TierListValue } from '../../data'
+import { type TierListValue } from '../../data'
 import { useUserDataStore } from '../../state/use-user-data'
+import { useRankingLabels } from '../../utils/use-ranking-labels'
 import { TierListField } from '../tier-list-field/tier-list-field'
 import { CardSection, type SectionItem } from './card-section'
 
@@ -20,7 +21,7 @@ export const TierListsSection = <T extends FieldValues>(props: TierListsSectionP
   const { editing, control, rows } = props
   const { t } = useTranslation()
   const userPrefs = useUserDataStore((state) => state.userData?.preferences)
-  const tierListLabels = { ...TIER_LIST_LABELS, ...userPrefs?.tierListLabels }
+  const { tierListLabels } = useRankingLabels(userPrefs)
 
   return (
     <CardSection

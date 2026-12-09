@@ -4,15 +4,6 @@ import { migrate_vn1_to_v0 } from './migrate_vn1_to_v0'
 import { UserDataSchema_v0 } from './v0'
 import { UserDataSchema_vn1 } from './vn1'
 
-const getLabelOverrides = <K extends PropertyKey>(labels: Partial<Record<K, string>>, defaults: Record<K, string>) => {
-  const overrides: Partial<Record<K, string>> = {}
-  for (const key of Object.keys(defaults) as K[]) {
-    const label = labels[key]
-    if (label && label !== defaults[key]) overrides[key] = label
-  }
-  return overrides
-}
-
 const parseUserData = (data: unknown): UserData | never => {
   const versions = [
     { schema: UserDataSchema_v0, migrate: (v: unknown) => v },
@@ -37,4 +28,4 @@ const parseUserData = (data: unknown): UserData | never => {
   throw result ? new Error(z.prettifyError(result.error)) : null
 }
 
-export { getLabelOverrides, parseUserData }
+export { parseUserData }

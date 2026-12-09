@@ -13,7 +13,7 @@ export interface ClickableProps {
 
 export const useClickable = (props: ClickableProps) => {
   const { linkHref, linkType, state, onClick } = props
-  const { navigate } = useRoutingService()
+  const { navigate, resolveHref } = useRoutingService()
   const [pressing, setPressing] = useState(false)
 
   const linkTarget = linkType === 'internal' ? '_self' : '_blank'
@@ -75,7 +75,7 @@ export const useClickable = (props: ClickableProps) => {
       onKeyUp: handleKeyUp,
     }
     if (linkHref) {
-      bindings.href = linkHref
+      bindings.href = resolveHref(linkHref)
       bindings.target = linkTarget
       bindings.rel = 'noopener noreferrer'
     }

@@ -1,6 +1,7 @@
 import { RatingField, TierListField } from '@app-shared/components'
-import { RATING_LABELS, RATING_VALUES, TIER_LIST_LABELS, TIER_LIST_VALUES, type TierListValue } from '@app-shared/data'
+import { RATING_VALUES, TIER_LIST_VALUES, type TierListValue } from '@app-shared/data'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
+import { useRankingLabels } from '@app-shared/utils/use-ranking-labels'
 import { Button, Modal, TextField } from '@design-system'
 import { type ReactNode, useEffect } from 'react'
 import { Controller, useForm } from 'react-hook-form'
@@ -15,7 +16,6 @@ const TIER_LIST_KEYS = [...TIER_LIST_VALUES]
 interface ModalConfig {
   title: string
   keys: string[]
-  defaultLabels: Record<string, string>
   labels?: LabelValues
   renderLabel: (key: string) => ReactNode
   setLabels: (labels: LabelValues) => void
@@ -30,6 +30,7 @@ interface LabelsModalProps {
 export const LabelsModal = (props: LabelsModalProps) => {
   const { opened, variant, onClose } = props
   const { t } = useTranslation()
+  const { ratingLabels: defaultRatingLabels, tierListLabels: defaultTierListLabels } = useRankingLabels()
   const ratingLabels = useUserDataStore((state) => state.userData?.preferences?.ratingLabels)
   const tierListLabels = useUserDataStore((state) => state.userData?.preferences?.tierListLabels)
   const setRatingLabels = useUserDataStore((state) => state.setRatingLabels)
@@ -44,26 +45,28 @@ export const LabelsModal = (props: LabelsModalProps) => {
       ? {
           title: t('general.label.ratingLabels'),
           keys: RATING_KEYS,
-          defaultLabels: RATING_LABELS,
           labels: ratingLabels,
           setLabels: setRatingLabels,
           renderLabel: (key: string) => (
-            <RatingField value={RATING_VALUES.find((value) => String(value) === key)} labels={RATING_LABELS} readonly />
+            <RatingField
+              value={RATING_VALUES.find((value) => String(value) === key)}
+              labels={defaultRatingLabels}
+              readonly
+            />
           ),
         }
       : {
           title: t('general.label.tierListLabels'),
           keys: TIER_LIST_KEYS,
-          defaultLabels: TIER_LIST_LABELS,
           labels: tierListLabels,
           setLabels: setTierListLabels,
           renderLabel: (key: string) => {
             const value = key as TierListValue
-            return <TierListField value={value} labels={TIER_LIST_LABELS} readonly />
+            return <TierListField value={value} labels={defaultTierListLabels} readonly />
           },
         }
 
-  const { title, keys, defaultLabels, labels, renderLabel, setLabels } = variantConfig
+  const { title, keys, labels, renderLabel, setLabels } = variantConfig
   const { control, formState, handleSubmit, reset } = useForm<LabelValues>({
     defaultValues: getDefaultValues(keys, labels),
   })
@@ -72,7 +75,7 @@ export const LabelsModal = (props: LabelsModalProps) => {
     const overrides: Record<string, string> = {}
     for (const key of keys) {
       const label = draft[key]
-      if (label && label !== defaultLabels[key]) overrides[key] = label
+      if (label) overrides[key] = label
     }
     setLabels(overrides)
     onClose()

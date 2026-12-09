@@ -1,13 +1,14 @@
 import { useTranslation } from 'react-i18next'
-import { RATING_LABELS, type RatingValue } from '../data'
+import { type RatingValue } from '../data'
 import { type CharacterData, type CharacterLabel } from '../state/types'
 import { useUserDataStore } from '../state/use-user-data'
+import { useRankingLabels } from './use-ranking-labels'
 import { formatInteger, formatPercent } from './various'
 
 export const useCharacterLabel = () => {
   const userPrefs = useUserDataStore((state) => state.userData?.preferences)
   const { t } = useTranslation()
-  const ratingLabels = { ...RATING_LABELS, ...userPrefs?.ratingLabels }
+  const { ratingLabels } = useRankingLabels(userPrefs)
 
   const getCharLabel = (character: CharacterData, label: CharacterLabel | null): string | undefined => {
     if (!label) return undefined

@@ -9,9 +9,10 @@ initClientI18n()
 useUserAssetsStore.getState().loadUserAssets()
 
 const hoc = HocComposer.hoc
+const resolveHref = (path: string) => path
 const providers = [
   hoc(I18nProvider, {}),
-  hoc(RoutingService, { navigate: mockNavigate }),
+  hoc(RoutingService, { navigate: mockNavigate, resolveHref }),
   //
 ]
 

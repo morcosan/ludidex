@@ -1,8 +1,8 @@
 import { Card } from '@design-system'
 import { useRef, type ReactNode } from 'react'
 import { Controller, type Control, type FieldPath, type FieldValues } from 'react-hook-form'
-import { RATING_LABELS } from '../../data'
 import { useUserDataStore } from '../../state/use-user-data'
+import { useRankingLabels } from '../../utils/use-ranking-labels'
 import { useStickyOnTop } from '../../utils/use-sticky-on-top'
 import { RatingField } from '../rating-field/rating-field'
 import { StatusField } from '../status-field/status-field'
@@ -33,7 +33,7 @@ export const CardTemplate = <T extends FieldValues>(props: CardTemplateProps<T>)
     titleIcon,
   } = props
   const userPrefs = useUserDataStore((state) => state.userData?.preferences)
-  const ratingLabels = { ...RATING_LABELS, ...userPrefs?.ratingLabels }
+  const { ratingLabels } = useRankingLabels(userPrefs)
   const scrollRef = useRef<HTMLDivElement>(null)
   const titleRef = useRef<HTMLDivElement>(null)
   const isTitleSticky = useStickyOnTop({ scrollRef, stickyRef: titleRef })

@@ -1,7 +1,8 @@
 import { defineMeta, DocsPage } from '@storybook-docs'
 import { type Meta, type StoryObj } from '@storybook/react-vite'
 import { Fragment, useEffect, useState } from 'react'
-import { TIER_LIST_LABELS, TIER_LIST_VALUES, type TierListValue } from '../../data'
+import { TIER_LIST_VALUES, type TierListValue } from '../../data'
+import { useRankingLabels } from '../../utils/use-ranking-labels'
 import { TierListField, type TierListFieldProps } from './tier-list-field'
 
 const meta: Meta = {
@@ -9,7 +10,6 @@ const meta: Meta = {
   ...defineMeta(TierListField, {
     props: {
       value: 'S',
-      labels: TIER_LIST_LABELS,
       iconPos: 'left',
       readonly: false,
       className: '',
@@ -19,6 +19,8 @@ const meta: Meta = {
 
     render: (props: TierListFieldProps) => {
       // eslint-disable-next-line react-hooks/rules-of-hooks
+      const { tierListLabels } = useRankingLabels()
+      // eslint-disable-next-line react-hooks/rules-of-hooks
       const [value, setValue] = useState<TierListValue | undefined>(props.value)
 
       // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -26,7 +28,7 @@ const meta: Meta = {
         setValue(props.value)
       }, [props.value])
 
-      return <TierListField {...props} value={value} onChange={setValue} />
+      return <TierListField {...props} labels={tierListLabels} value={value} onChange={setValue} />
     },
   }),
 }
@@ -36,6 +38,7 @@ const Default: StoryObj<typeof TierListField> = {
 }
 
 const TierListVariants = () => {
+  const { tierListLabels } = useRankingLabels()
   const tiers: (TierListValue | undefined)[] = [...TIER_LIST_VALUES, undefined]
   const [values, setValues] = useState<(TierListValue | undefined)[]>(tiers)
 
@@ -49,14 +52,14 @@ const TierListVariants = () => {
           <Fragment key={tier ?? 'no-tier'}>
             <TierListField
               value={values[index]}
-              labels={TIER_LIST_LABELS}
+              labels={tierListLabels}
               className="w-md-6"
               onChange={(value) =>
                 setValues((state) => state.map((item, itemIndex) => (itemIndex === index ? value : item)))
               }
             />
-            <TierListField value={tier} labels={TIER_LIST_LABELS} iconPos="right" readonly />
-            <TierListField value={tier} labels={TIER_LIST_LABELS} iconPos="left" readonly />
+            <TierListField value={tier} labels={tierListLabels} iconPos="right" readonly />
+            <TierListField value={tier} labels={tierListLabels} iconPos="left" readonly />
           </Fragment>
         ))}
       </div>

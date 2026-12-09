@@ -2,14 +2,13 @@ import { RatingIcon, StatusIcon } from '@app-shared/components'
 import {
   CHARACTER_STATUSES,
   RATING_COLORS,
-  RATING_LABELS,
   RATING_VALUES,
   STATUS_COLORS,
   TIER_LIST_COLORS,
-  TIER_LIST_LABELS,
   TIER_LIST_VALUES,
 } from '@app-shared/data'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
+import { useRankingLabels } from '@app-shared/utils/use-ranking-labels'
 import { type ViewType } from '@app-shared/utils/use-view-options'
 import { DND_SENSORS, withAlpha } from '@app-shared/utils/various'
 import { DragDropProvider, type DragEndEvent } from '@dnd-kit/react'
@@ -45,8 +44,7 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
   const [draggedItem, setDraggedItem] = useState<T | null>(null)
   const { t } = useTranslation()
   const userPrefs = useUserDataStore((state) => state.userData?.preferences)
-  const ratingLabels = { ...RATING_LABELS, ...userPrefs?.ratingLabels }
-  const tierListLabels = { ...TIER_LIST_LABELS, ...userPrefs?.tierListLabels }
+  const { ratingLabels, tierListLabels } = useRankingLabels(userPrefs)
 
   const getNoTierData = (key: string): RankingGroupData<T> => ({
     key,

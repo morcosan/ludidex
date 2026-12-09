@@ -23,7 +23,25 @@ useUserAssetsStore.getState().loadUserAssets()
 
 const RouterProvider = ({ children }: ReactProps) => {
   const navigate = useNavigate()
-  return <RoutingService navigate={navigate}>{children}</RoutingService>
+
+  const resolveHref = (path: string) => {
+    const basePath = import.meta.env.BASE_URL.replace(/\/$/, '')
+    const hasBasePath =
+      !basePath ||
+      !path.startsWith('/') ||
+      path === basePath ||
+      path.startsWith(`${basePath}/`) ||
+      path.startsWith(`${basePath}?`) ||
+      path.startsWith(`${basePath}#`)
+
+    return hasBasePath ? path : `${basePath}${path}`
+  }
+
+  return (
+    <RoutingService navigate={navigate} resolveHref={resolveHref}>
+      {children}
+    </RoutingService>
+  )
 }
 
 const hoc = HocComposer.hoc

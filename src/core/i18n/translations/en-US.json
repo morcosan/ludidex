@@ -256,6 +256,18 @@
       "mastery": "Mastery",
       "onetime": "One-Time"
     },
+    "ranking": {
+      "amazing": "Amazing",
+      "awful": "Awful",
+      "decent": "Decent",
+      "favorite": "Favorite",
+      "flawed": "Flawed",
+      "good": "Good",
+      "great": "Great",
+      "lame": "Lame",
+      "lovely": "Lovely",
+      "soso": "So-so"
+    },
     "stats": {
       "atk": "ATK",
       "baseAttackLv10": "Base Attack (Lv. 10)",

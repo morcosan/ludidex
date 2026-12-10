@@ -12,7 +12,7 @@ const STAT_FIELDS = [
   ...['level', 'hp', 'atk', 'def', 'critDmg', 'critRate', 'elemDmg', 'em', 'er'],
 ] as const satisfies readonly (keyof GenshinStats)[]
 
-const TALENT_FIELDS = ['conLv', 'attackLv', 'skillLv', 'burstLv'] as const satisfies readonly (keyof GenshinTalents)[]
+const TALENT_FIELDS = ['constLv', 'attackLv', 'skillLv', 'burstLv'] as const satisfies readonly (keyof GenshinTalents)[]
 
 // In react-hook-form, undefined = default value, null = empty value
 export interface CharacterDraft {

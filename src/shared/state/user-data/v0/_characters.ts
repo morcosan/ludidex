@@ -32,7 +32,7 @@ const GenshinCharacterSchema_v0 = z.object({
     .optional(),
   talents: z
     .object({
-      conLv: z.number().optional(),
+      constLv: z.number().optional(),
       attackLv: z.number().optional(),
       skillLv: z.number().optional(),
       burstLv: z.number().optional(),

@@ -30,7 +30,7 @@ const CHARACTER: GenshinCharacterUserData = {
     er: 130,
   },
   talents: {
-    conLv: 6,
+    constLv: 6,
     attackLv: 10,
     skillLv: 10,
     burstLv: 10,

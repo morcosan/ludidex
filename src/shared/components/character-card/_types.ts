@@ -16,6 +16,7 @@ export interface DataRow<T = string> {
   label: string
   value?: string
   percent?: boolean
+  format?: (value: string) => string
 }
 
 export interface DataSection {

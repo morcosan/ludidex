@@ -110,7 +110,7 @@ export const DomainListing = (props: DomainListingProps) => {
           getItemId={(domain) => domain.id}
           getItemValue={(domain) => teamCounts?.[domain.id] || undefined}
           renderItem={(domain) => renderItem({ item: domain })}
-          renderLabel={(value: number) => t('general.format.teamCount', { count: value })}
+          renderAxis={(value: number) => t('general.format.teamCount', { count: value })}
           classNames={classNames}
         />
       ) : (

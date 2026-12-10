@@ -18,8 +18,9 @@ export const useDataRows = (props: CharacterCardProps) => {
   }
 
   const buildStatRows = <T extends object>(data: T, fields: DataRow<Extract<keyof T, string>>[]): DataRow[] => {
-    return fields.map(({ name, label, percent }): DataRow => {
-      return { name, label, percent, value: formatValue(data[name]) }
+    return fields.map(({ name, label, percent, format }): DataRow => {
+      const value = format && data[name] !== undefined ? format(formatValue(data[name])) : formatValue(data[name])
+      return { name, label, percent, value }
     })
   }
 
@@ -33,11 +34,14 @@ export const useDataRows = (props: CharacterCardProps) => {
     { name: 'personality', label: t('game.label.personality') },
   ]
 
+  const formatConst = (value: string) => t('game.format.constellation', { value })
+  const formatLevel = (value: string) => t('game.format.level', { value })
+
   const talentRows: DataRow<keyof GenshinTalents>[] = [
-    { name: 'conLv', label: t('game.stats.constellation') },
-    { name: 'attackLv', label: t('game.stats.normalAttack') },
-    { name: 'skillLv', label: t('game.stats.elemSkill') },
-    { name: 'burstLv', label: t('game.stats.elemBurst') },
+    { name: 'constLv', label: t('game.label.constellations'), format: formatConst },
+    { name: 'attackLv', label: t('game.stats.normalAttack'), format: formatLevel },
+    { name: 'skillLv', label: t('game.stats.elemSkill'), format: formatLevel },
+    { name: 'burstLv', label: t('game.stats.elemBurst'), format: formatLevel },
   ]
   const statRows: DataRow<keyof GenshinStats>[] = [
     { name: 'level', label: t('game.label.level') },
@@ -59,7 +63,6 @@ export const useDataRows = (props: CharacterCardProps) => {
       label: t('game.label.talents'),
       rows: buildStatRows(character.talents || {}, talentRows),
       path: 'talents',
-      mono: true,
     },
     {
       label: t('game.label.stats'),

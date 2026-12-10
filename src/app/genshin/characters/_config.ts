@@ -19,6 +19,8 @@ const CHAR_VIEW_TYPES = [
   'tier-aesthetic',
   'tier-personality',
   'sort-level',
+  'sort-consts',
+  'sort-talents',
   'sort-hp',
   'sort-atk',
   'sort-def',
@@ -33,15 +35,23 @@ const getStatValueFn = (stat: CharStatKey) => {
   return (character: CharacterData) => character.stats?.[stat]
 }
 
+const getTalentsValue = (character: CharacterData) => {
+  const { attackLv = 0, skillLv = 0, burstLv = 0 } = character.talents ?? {}
+  return attackLv + skillLv + burstLv || undefined
+}
+
 interface ViewConfig {
   step: number
   getValue: (character: CharacterData) => number | undefined
   type: 'default' | 'percent'
   label?: CharacterLabel
+  maxValue?: number
 }
 
 const CHAR_VIEW_CONFIGS: Record<CharSortViewType, ViewConfig> = {
   'sort-level': { step: 5, getValue: getStatValueFn('level'), label: 'level', type: 'default' },
+  'sort-consts': { step: 1, getValue: (char: CharacterData) => char.talents?.constLv, type: 'default', maxValue: 6 },
+  'sort-talents': { step: 3, getValue: getTalentsValue, type: 'default' },
   'sort-hp': { step: 5000, getValue: getStatValueFn('hp'), label: 'hp', type: 'default' },
   'sort-atk': { step: 100, getValue: getStatValueFn('atk'), label: 'atk', type: 'default' },
   'sort-def': { step: 100, getValue: getStatValueFn('def'), label: 'def', type: 'default' },
@@ -49,7 +59,7 @@ const CHAR_VIEW_CONFIGS: Record<CharSortViewType, ViewConfig> = {
   'sort-er': { step: 10, getValue: getStatValueFn('er'), type: 'percent', label: 'er' },
   'sort-crit-rate': { step: 10, getValue: getStatValueFn('critRate'), type: 'percent', label: 'critRate' },
   'sort-crit-dmg': { step: 10, getValue: getStatValueFn('critDmg'), type: 'percent', label: 'critDmg' },
-  'sort-base-attack': { step: 10, getValue: (character: CharacterData) => character.na1HitDmg[1] || undefined, type: 'percent' },
+  'sort-base-attack': { step: 10, getValue: (char: CharacterData) => char.na1HitDmg[1] || undefined, type: 'percent' },
 }
 
 const CHAR_TIER_KEYS_BY_VIEW = {

@@ -65,6 +65,11 @@ export const CharacterListing = (props: CharacterListingProps) => {
 
     const formattedValue = `${formatInteger(value, config.step >= 1_000)}${config.type === 'percent' ? '%' : ''}`
     if (viewType === 'sort-level') return t('game.format.level', { value: formattedValue })
+    if (viewType === 'sort-consts') return t('game.format.constellation', { value: formattedValue })
+    if (viewType === 'sort-talents') {
+      const { attackLv, skillLv, burstLv } = character.talents ?? {}
+      return t('game.format.talents', { v1: attackLv ?? '--', v2: skillLv ?? '--', v3: burstLv ?? '--' })
+    }
     if (viewType === 'sort-hp') return t('game.format.hp', { value: formattedValue })
     if (viewType === 'sort-atk') return t('game.format.atk', { value: formattedValue })
     if (viewType === 'sort-def') return t('game.format.def', { value: formattedValue })
@@ -122,6 +127,23 @@ export const CharacterListing = (props: CharacterListingProps) => {
     </CharacterItem>
   )
 
+  const getRenderAxisFn = () => {
+    if (viewType === 'sort-level') {
+      return (value: number) => t('game.format.level', { value: formatInteger(value) })
+    }
+    if (viewType === 'sort-consts') {
+      return (value: number) => (
+        <span className="font-family-mono">{t('game.format.constellation', { value: formatInteger(value) })}</span>
+      )
+    }
+    if (viewType === 'sort-talents') {
+      return (value: number) => (
+        <span className="font-family-mono">{t('game.format.talentsAxis', { v: formatInteger(value / 3) })}</span>
+      )
+    }
+    return undefined
+  }
+
   return (
     <ScrollArea className={cx('flex flex-1', className)}>
       {characters.length === 0 ? (
@@ -144,9 +166,11 @@ export const CharacterListing = (props: CharacterListingProps) => {
           items={characters}
           itemsPool={charactersPool}
           valueStep={sortingConfig.step}
+          maxValue={sortingConfig.maxValue}
           getItemId={(character) => character.id}
           getItemValue={(character) => sortingConfig.getValue(character)}
           renderItem={(character) => renderItem({ item: character })}
+          renderAxis={getRenderAxisFn()}
           classNames={classNames}
         />
       ) : (

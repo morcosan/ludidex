@@ -1,7 +1,7 @@
 import { z } from 'zod'
-import { GENSHIN_DOMAIN_IDS, GENSHIN_DOMAIN_TRIAL_IDS } from '../../../data'
+import { GENSHIN_CHARACTER_IDS, GENSHIN_DOMAIN_IDS, GENSHIN_DOMAIN_TRIAL_IDS } from '../../../data'
 import {
-  GenshinCharactersSchema_v0,
+  GenshinCharacterSchema_v0,
   GenshinDomainSchema_v0,
   GenshinTeamSchema_v0,
   refineTeam_v0,
@@ -129,6 +129,18 @@ const TRIAL_ID_MIGRATIONS: Record<string, string> = Object.fromEntries(
   OLD_GENSHIN_DOMAIN_TRIAL_IDS.map((oldId, index) => [oldId, GENSHIN_DOMAIN_TRIAL_IDS[index]]),
 )
 
+const GenshinCharacterSchema_vn1 = GenshinCharacterSchema_v0.extend({
+  talents: z
+    .object({
+      conLv: z.number().optional(),
+      attackLv: z.number().optional(),
+      skillLv: z.number().optional(),
+      burstLv: z.number().optional(),
+    })
+    .optional(),
+})
+const GenshinCharactersSchema_vn1 = z.partialRecord(z.enum(GENSHIN_CHARACTER_IDS), GenshinCharacterSchema_vn1)
+
 const GenshinDomainsSchema_vn1 = z.partialRecord(z.enum(OLD_GENSHIN_DOMAIN_IDS), GenshinDomainSchema_v0)
 const GenshinTeamSchema_vn1 = GenshinTeamSchema_v0.extend({
   trials: z.partialRecord(z.enum(OLD_GENSHIN_DOMAIN_TRIAL_IDS), z.number()).optional(),
@@ -139,7 +151,7 @@ const UserDataSchema_vn1 = z.object({
   version: z.literal(USER_DATA_VERSION_VN1),
   genshin: z
     .object({
-      characters: GenshinCharactersSchema_v0.optional(),
+      characters: GenshinCharactersSchema_vn1.optional(),
       domains: GenshinDomainsSchema_vn1.optional(),
       teams: GenshinTeamsSchema_vn1.optional(),
     })
@@ -147,6 +159,13 @@ const UserDataSchema_vn1 = z.object({
   preferences: UserPreferencesSchema_v0.optional(),
 })
 
+type GenshinCharacter_vn1 = z.infer<typeof GenshinCharacterSchema_vn1>
 type UserData_vn1 = z.infer<typeof UserDataSchema_vn1>
 
-export { DOMAIN_ID_MIGRATIONS, TRIAL_ID_MIGRATIONS, UserDataSchema_vn1, type UserData_vn1 }
+export {
+  DOMAIN_ID_MIGRATIONS,
+  TRIAL_ID_MIGRATIONS,
+  UserDataSchema_vn1,
+  type GenshinCharacter_vn1,
+  type UserData_vn1,
+}

@@ -3,7 +3,7 @@ import { useUserDataStore } from '@app-shared/state/use-user-data'
 import { EMPTY_USER_DATA } from '@app-shared/state/utils'
 import { formatFileSize, getDataSize } from '@app-shared/utils/various'
 import { Button, Modal } from '@design-system'
-import { ArrowDownRightIcon, ArrowUpRightIcon, EqualApproximatelyIcon } from 'lucide-react'
+import { ArrowDownRightIcon, ArrowUpRightIcon, EqualIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 interface DataImportModalProps {
@@ -72,7 +72,7 @@ export const ImportModal = (props: DataImportModalProps) => {
     if (diff < 0) {
       return <ArrowDownRightIcon strokeWidth={3} aria-hidden className="h-xs-6 text-color-button-caution-text" />
     }
-    return <EqualApproximatelyIcon aria-hidden className="h-xs-6 text-color-text-subtle" />
+    return <EqualIcon aria-hidden className="h-xs-6 text-color-text-subtle" />
   }
 
   return (

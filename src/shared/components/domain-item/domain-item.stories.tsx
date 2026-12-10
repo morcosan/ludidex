@@ -7,7 +7,7 @@ const meta: Meta = {
   title: 'App / Components / Domain Item',
   ...defineMeta(DomainItem, {
     props: {
-      domain: GENSHIN_DOMAINS.find((domain) => domain.id === 'midsummer'),
+      domain: GENSHIN_DOMAINS.find((domain) => domain.id === 'mc'),
       selected: false,
       labelTop: '',
       className: '',

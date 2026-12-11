@@ -19,7 +19,7 @@ export const TagsSection = <T extends TagsControl>(props: TagsSectionProps<T>) =
   const { getTagStyle, sortTags, tagOptions } = useUserTags()
 
   return (
-    <CardSection title={t('game.label.tags')} classNames={{ body: 'min-h-field-h-sm' }}>
+    <CardSection title={t('general.label.tags')} classNames={{ body: 'min-h-field-h-sm' }}>
       {editing ? (
         <Controller
           control={control as unknown as Control<TagsControl>}

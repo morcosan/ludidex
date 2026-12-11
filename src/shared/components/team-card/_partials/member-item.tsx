@@ -41,18 +41,18 @@ export const MemberItem = ({ character, status, editing, onClick }: MemberItemPr
 
               <span className="gap-xs-9 text-color-text-subtle text-size-xs flex items-center">
                 <CharacterTrait
-                  label={t(`game.elements.${character.element}`)}
+                  label={t(`genshin.element.${character.element}`)}
                   iconSrcs={elementIcons[character.element]}
                   small
                 />
                 <CharacterTrait
-                  label={t(`game.weapons.${character.weapon}`)}
+                  label={t(`genshin.weapon.${character.weapon}`)}
                   iconSrcs={weaponIcons[character.weapon]}
                   classNames={{ icon: 'brightness-90' }}
                   small
                 />
                 <CharacterTrait
-                  label={t(`game.nations.${character.nation}`)}
+                  label={t(`genshin.nation.${character.nation}`)}
                   icon={
                     character.nation === 'other' ? (
                       <GlobeIcon aria-hidden className="h-xs-5 w-xs-5 text-color-text-subtle" />

@@ -8,7 +8,7 @@ type Game = {
 const GAMES: Game[] = [
   {
     id: 'genshin',
-    nameKey: 'game.label.genshin',
+    nameKey: 'genshin.label.genshin',
   },
 ] as const
 

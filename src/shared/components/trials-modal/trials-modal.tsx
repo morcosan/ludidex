@@ -99,7 +99,7 @@ export const TrialsModal = (props: TrialsModalProps) => {
       title={
         <ModalTitle
           title={title}
-          subtitle={t('game.label.domainTrials')}
+          subtitle={t('genshin.label.domainTrials')}
           members={teamMembers}
           className="w-character-card"
         />
@@ -129,7 +129,7 @@ export const TrialsModal = (props: TrialsModalProps) => {
       {/* RIGHT SIDE */}
       <div className="relative flex-1">
         <ListHeader
-          title={t('game.label.trials')}
+          title={t('genshin.label.trials')}
           itemCount={listedTrials.length}
           filterCount={filterCount}
           search={filters.search}
@@ -139,7 +139,7 @@ export const TrialsModal = (props: TrialsModalProps) => {
 
         <ScrollArea className="pr-xs-5! h-full overflow-y-scroll!">
           {listedTrials.length === 0 ? (
-            <p className="text-size-sm text-color-text-subtle">{t('game.notice.noTrials')}</p>
+            <p className="text-size-sm text-color-text-subtle">{t('genshin.notice.noTrials')}</p>
           ) : (
             <ul className="gap-xs-5 py-xs-0 flex flex-wrap">
               {listedTrials.map((trial) => (

@@ -3,12 +3,12 @@ import { type Filters } from '../components'
 import { CHARACTER_STATUSES, GENSHIN_CHARACTERS } from '../data'
 import { type CharacterData } from '../state/types'
 import { useUserDataStore } from '../state/use-user-data'
-import { useUserSettingsStore } from '../state/use-user-settings'
+import { useUserLocalPrefsStore } from '../state/use-user-local-prefs'
 import { sortByName } from './various'
 
 export const useCharacterListing = (filters: Filters) => {
   const userChars = useUserDataStore((state) => state.userData?.genshin?.characters)
-  const charSorting = useUserSettingsStore((state) => state.userSettings.charSorting)
+  const charSorting = useUserLocalPrefsStore((state) => state.userSettings.charSorting)
 
   const search = filters.search?.trim().toLocaleLowerCase()
 
@@ -17,16 +17,12 @@ export const useCharacterListing = (filters: Filters) => {
       const sortedCharacters = [...characters].sort(sortByName)
       if (charSorting === 'name') return sortedCharacters
 
-      return sortedCharacters.sort((characterA, characterB) => {
-        if (charSorting === 'level') return (characterB.stats?.level ?? 0) - (characterA.stats?.level ?? 0)
-        if (charSorting === 'rating') return (characterB.rating ?? 0) - (characterA.rating ?? 0)
-
-        const statusRankA = characterA.status
-          ? CHARACTER_STATUSES.indexOf(characterA.status)
-          : CHARACTER_STATUSES.length
-        const statusRankB = characterB.status
-          ? CHARACTER_STATUSES.indexOf(characterB.status)
-          : CHARACTER_STATUSES.length
+      return sortedCharacters.sort((charA, charB) => {
+        if (charSorting === 'level') return (charB.stats?.level ?? 0) - (charA.stats?.level ?? 0)
+        if (charSorting === 'const') return (charB.stats?.constLv ?? -1) - (charA.stats?.constLv ?? -1)
+        if (charSorting === 'rating') return (charB.rating ?? 0) - (charA.rating ?? 0)
+        const statusRankA = charA.status ? CHARACTER_STATUSES.indexOf(charA.status) : CHARACTER_STATUSES.length
+        const statusRankB = charB.status ? CHARACTER_STATUSES.indexOf(charB.status) : CHARACTER_STATUSES.length
         return statusRankA - statusRankB
       })
     },
@@ -34,22 +30,19 @@ export const useCharacterListing = (filters: Filters) => {
   )
 
   const allCharacters = useMemo((): CharacterData[] => {
-    const characters = GENSHIN_CHARACTERS.map((character): CharacterData => ({
-      ...character,
-      ...userChars?.[character.id],
-    }))
+    const characters = GENSHIN_CHARACTERS.map((char): CharacterData => ({ ...char, ...userChars?.[char.id] }))
     return sortCharacters(characters)
   }, [userChars, sortCharacters])
 
-  const filteredCharacters = allCharacters.filter((character) => {
-    const matchesSearch = !search || character.fullName.toLocaleLowerCase().includes(search)
+  const filteredCharacters = allCharacters.filter((char) => {
+    const matchesSearch = !search || char.fullName.toLocaleLowerCase().includes(search)
     return (
       matchesSearch &&
-      (!filters.elements?.length || filters.elements.includes(character.element)) &&
-      (!filters.statuses?.length || (character.status !== undefined && filters.statuses.includes(character.status))) &&
-      (!filters.nations?.length || filters.nations.includes(character.nation)) &&
-      (!filters.weaponTypes?.length || filters.weaponTypes.includes(character.weapon)) &&
-      (!filters.tags?.length || filters.tags.every((tag) => character.tags?.includes(tag)))
+      (!filters.elements?.length || filters.elements.includes(char.element)) &&
+      (!filters.statuses?.length || (char.status !== undefined && filters.statuses.includes(char.status))) &&
+      (!filters.nations?.length || filters.nations.includes(char.nation)) &&
+      (!filters.weaponTypes?.length || filters.weaponTypes.includes(char.weapon)) &&
+      (!filters.tags?.length || filters.tags.every((tag) => char.tags?.includes(tag)))
     )
   })
 

@@ -1,7 +1,7 @@
 import { SelectField, type SelectOption } from '@design-system'
 import { useTranslation } from 'react-i18next'
-import { type CharacterLabel, type CharacterSorting, type ItemSize } from '../../state/types'
-import { useUserSettingsStore } from '../../state/use-user-settings'
+import { type CharacterLabelKey, type CharacterSorting, type ItemSize } from '../../state/types'
+import { useUserLocalPrefsStore } from '../../state/use-user-local-prefs'
 import { PageSection } from '../page-section/page-section'
 
 export interface AppearanceSectionProps extends ReactProps {
@@ -11,8 +11,8 @@ export interface AppearanceSectionProps extends ReactProps {
 export const AppearanceSection = (props: AppearanceSectionProps) => {
   const { type, className } = props
   const { t } = useTranslation()
-  const userSettings = useUserSettingsStore((state) => state.userSettings)
-  const updateUserSettings = useUserSettingsStore((state) => state.updateUserSettings)
+  const userSettings = useUserLocalPrefsStore((state) => state.userSettings)
+  const updateUserSettings = useUserLocalPrefsStore((state) => state.updateUserSettings)
 
   const itemSizeOptions: SelectOption<ItemSize>[] = [
     { value: 'sm', label: t('general.label.small') },
@@ -22,23 +22,25 @@ export const AppearanceSection = (props: AppearanceSectionProps) => {
 
   const charSortingOptions: SelectOption<CharacterSorting>[] = [
     { value: 'name', label: t('general.label.name') },
-    { value: 'level', label: t('game.label.level') },
+    { value: 'level', label: t('general.label.level') },
+    { value: 'const', label: t('genshin.label.constellation') },
     { value: 'rating', label: t('general.label.rating') },
     { value: 'status', label: t('general.label.status') },
   ]
 
-  const charLabelOptions: SelectOption<CharacterLabel | ''>[] = [
+  const charLabelOptions: SelectOption<CharacterLabelKey | ''>[] = [
     { value: '', label: '--' },
     { value: 'rating', label: t('general.label.rating') },
     { value: 'status', label: t('general.label.status') },
-    { value: 'level', label: t('game.label.level') },
-    { value: 'hp', label: t('game.stats.hp') },
-    { value: 'atk', label: t('game.stats.atk') },
-    { value: 'def', label: t('game.stats.def') },
-    { value: 'em', label: t('game.stats.em') },
-    { value: 'er', label: t('game.stats.er') },
-    { value: 'critRate', label: t('game.stats.critRate') },
-    { value: 'critDmg', label: t('game.stats.critDmg') },
+    { value: 'level', label: t('general.label.level') },
+    { value: 'const', label: t('genshin.label.constellation') },
+    { value: 'hp', label: t('genshin.stats.hp') },
+    { value: 'atk', label: t('genshin.stats.atk') },
+    { value: 'def', label: t('genshin.stats.def') },
+    { value: 'em', label: t('genshin.stats.em') },
+    { value: 'er', label: t('genshin.stats.er') },
+    { value: 'critRate', label: t('genshin.stats.critRate') },
+    { value: 'critDmg', label: t('genshin.stats.critDmg') },
   ]
 
   const rowClass = cx('gap-xs-2 flex items-center justify-between')
@@ -72,7 +74,7 @@ export const AppearanceSection = (props: AppearanceSectionProps) => {
               clearable={Boolean(userSettings.charLabelTop)}
               className={fieldClass}
               classNames={fieldClassNames}
-              onChange={(value) => updateUserSettings({ charLabelTop: value ? (value as CharacterLabel) : null })}
+              onChange={(value) => updateUserSettings({ charLabelTop: value ? (value as CharacterLabelKey) : null })}
             />
           </div>
           <div className={rowClass}>
@@ -85,7 +87,7 @@ export const AppearanceSection = (props: AppearanceSectionProps) => {
               clearable={Boolean(userSettings.charLabelBottom)}
               className={fieldClass}
               classNames={fieldClassNames}
-              onChange={(value) => updateUserSettings({ charLabelBottom: value ? (value as CharacterLabel) : null })}
+              onChange={(value) => updateUserSettings({ charLabelBottom: value ? (value as CharacterLabelKey) : null })}
             />
           </div>
           <div className={rowClass}>

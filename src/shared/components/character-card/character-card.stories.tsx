@@ -20,6 +20,10 @@ const CHARACTER: GenshinCharacterUserData = {
   },
   stats: {
     level: 90,
+    constLv: 6,
+    attackLv: 10,
+    skillLv: 10,
+    burstLv: 10,
     hp: 18000,
     atk: 1200,
     def: 800,
@@ -28,12 +32,6 @@ const CHARACTER: GenshinCharacterUserData = {
     elemDmg: 46.6,
     em: 120,
     er: 130,
-  },
-  talents: {
-    constLv: 6,
-    attackLv: 10,
-    skillLv: 10,
-    burstLv: 10,
   },
   tags: ['DPS', 'Main'],
   notes: 'A dependable choice for exploration and challenging content',

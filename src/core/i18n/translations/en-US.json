@@ -38,11 +38,14 @@
       "upload": "Upload"
     },
     "label": {
+      "aesthetic": "Aesthetic",
+      "affinity": "Affinity",
       "appTitle": "LudiDex",
       "appearance": "Appearance",
       "background": "Background",
       "characters": "Characters",
       "color": "Color",
+      "completed": "Completed",
       "current": "Current",
       "dataExportImport": "Data export / import",
       "dataSize": "Data size",
@@ -51,9 +54,11 @@
       "deleted": "Deleted",
       "domains": "Domains",
       "empty": "Empty",
+      "enemies": "Enemies",
       "exportData": "Export data",
       "filters": "Filters",
       "failed": "Failed",
+      "growth": "Growth",
       "home": "Home",
       "importData": "Import data",
       "invalid": "Invalid",
@@ -61,6 +66,7 @@
       "labelOnBottom": "Label on bottom",
       "labelOnTop": "Label on top",
       "large": "Large",
+      "level": "Level",
       "listing": "Listing",
       "max": "Max",
       "medium": "Medium",
@@ -71,17 +77,27 @@
       "noActiveFilters": "No active filters",
       "noColor": "No color",
       "none": "None",
+      "notes": "Notes",
+      "pending": "Pending",
+      "personality": "Personality",
       "preferences": "Preferences",
       "rating": "Rating",
       "ratingLabels": "Rating labels",
       "settings": "Settings",
       "small": "Small",
       "sorting": "Sorting",
+      "stats": "Stats",
       "status": "Status",
+      "story": "Story",
+      "synergy": "Synergy",
       "tag": "Tag",
       "tags": "Tags",
       "teams": "Teams",
+      "teamMembers": "Team members",
+      "teamSize": "Team size",
+      "tierList": "Tier list",
       "tierListLabels": "Tier list labels",
+      "tierLists": "Tier lists",
       "uniqueCharacters": "Unique characters",
       "uniqueDomains": "Unique domains",
       "uniqueTags": "Unique tags",
@@ -140,65 +156,43 @@
       "blue": "Blue",
       "purple": "Purple",
       "pink": "Pink"
+    },
+    "teamSize": {
+      "duo": "Duo",
+      "quad": "Quad",
+      "solo": "Solo",
+      "trio": "Trio"
     }
   },
-  "game": {
+  "genshin": {
     "action": {
       "editDomainTrials": "Edit domain trials",
       "searchDomainTrials": "Search domain trials"
     },
     "label": {
-      "aesthetic": "Aesthetic",
-      "affinity": "Affinity",
       "artifacts": "Artifacts",
       "baseStats": "Base stats",
-      "benched": "Benched",
       "bosses": "Bosses",
-      "building": "Building",
-      "completed": "Completed",
       "completedTrials": "Completed trials",
+      "constellation": "Constellation",
       "constellations": "Constellations",
       "domainTrials": "Domain trials",
       "domainType": "Domain type",
-      "duo": "Duo",
       "dungeons": "Dungeons",
       "element": "Element",
-      "enemies": "Enemies",
       "exploration": "Exploration",
       "genshin": "Genshin Impact",
-      "failed": "Failed",
       "failedTrials": "Failed trials",
-      "ignored": "Ignored",
-      "level": "Level",
       "mainDps": "Main DPS",
-      "main": "Main",
-      "maxed": "Maxed",
-      "missing": "Missing",
       "nation": "Nation",
-      "pending": "Pending",
-      "personality": "Personality",
-      "pulling": "Pulling",
-      "quad": "Quad",
-      "solo": "Solo",
-      "stats": "Stats",
-      "story": "Story",
       "subDps": "Sub DPS",
       "support": "Support",
-      "synergy": "Synergy",
-      "tags": "Tags",
       "talents": "Talents",
       "teamFailurePartial": "Team partial failure",
-      "teamMembers": "Team members",
-      "teamSize": "Team size",
       "teamSuccessFull": "Team 100% success",
       "teamSuccessPartial": "Team partial success",
-      "notes": "Notes",
-      "tierList": "Tier list",
-      "tierLists": "Tier lists",
       "trialState": "Trial state",
       "trials": "Trials",
-      "trio": "Trio",
-      "unused": "Unused",
       "weapon": "Weapon",
       "weapons": "Weapons"
     },
@@ -223,10 +217,7 @@
     "notice": {
       "noTrials": "No trials match the selected filters"
     },
-    "placeholder": {
-      "tags": "Tag, tag..."
-    },
-    "elements": {
+    "element": {
       "anemo": "Anemo",
       "cryo": "Cryo",
       "dendro": "Dendro",
@@ -237,14 +228,14 @@
       "physical": "Physical",
       "pyro": "Pyro"
     },
-    "weapons": {
+    "weapon": {
       "bow": "Bow",
       "catalyst": "Catalyst",
       "claymore": "Claymore",
       "polearm": "Polearm",
       "sword": "Sword"
     },
-    "nations": {
+    "nation": {
       "fontaine": "Fontaine",
       "inazuma": "Inazuma",
       "liyue": "Liyue",
@@ -255,7 +246,7 @@
       "snezhnaya": "Snezhnaya",
       "sumeru": "Sumeru"
     },
-    "domains": {
+    "domain": {
       "trounce": "Trounce",
       "blessing": "Blessing",
       "forgery": "Forgery",
@@ -273,6 +264,16 @@
       "lame": "Lame",
       "lovely": "Lovely",
       "soso": "So-so"
+    },
+    "status": {
+      "benched": "Benched",
+      "building": "Building",
+      "ignored": "Ignored",
+      "main": "Main",
+      "maxed": "Maxed",
+      "missing": "Missing",
+      "pulling": "Pulling",
+      "unused": "Unused"
     },
     "stats": {
       "atk": "ATK",

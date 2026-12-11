@@ -2,17 +2,33 @@ import { RATING_VALUES, type CharacterStatus, type RatingValue, type TierListVal
 import { type CharacterData } from '../../../state/types'
 import { useUserTags } from '../../../utils/use-user-tags'
 import { toNumber } from '../../../utils/various'
-import { type GenshinStats, type GenshinTalents, type GenshinTierLists } from '../_types'
+import { type GenshinStats, type GenshinTierLists } from '../_types'
 
 const TIER_LIST_FIELDS = [
-  ...['mainDps', 'subDps', 'support', 'exploration', 'story', 'aesthetic', 'personality'],
+  'mainDps',
+  'subDps',
+  'support',
+  'exploration',
+  'story',
+  'aesthetic',
+  'personality',
 ] as const satisfies readonly (keyof GenshinTierLists)[]
 
 const STAT_FIELDS = [
-  ...['level', 'hp', 'atk', 'def', 'critDmg', 'critRate', 'elemDmg', 'em', 'er'],
+  'level',
+  'constLv',
+  'attackLv',
+  'skillLv',
+  'burstLv',
+  'hp',
+  'atk',
+  'def',
+  'critDmg',
+  'critRate',
+  'elemDmg',
+  'em',
+  'er',
 ] as const satisfies readonly (keyof GenshinStats)[]
-
-const TALENT_FIELDS = ['constLv', 'attackLv', 'skillLv', 'burstLv'] as const satisfies readonly (keyof GenshinTalents)[]
 
 // In react-hook-form, undefined = default value, null = empty value
 export interface CharacterDraft {
@@ -22,7 +38,6 @@ export interface CharacterDraft {
   notes: string
   tierLists: Record<keyof GenshinTierLists, TierListValue | null>
   stats: Record<keyof GenshinStats, string>
-  talents: Record<keyof GenshinTalents, string>
 }
 
 export const useDraftUtils = () => {
@@ -75,7 +90,6 @@ export const useDraftUtils = () => {
       tags: sortTags(character.tags ?? []),
       notes: character.notes ?? '',
       stats: createNumberDraft(STAT_FIELDS, character.stats),
-      talents: createNumberDraft(TALENT_FIELDS, character.talents),
     }
   }
 
@@ -83,7 +97,6 @@ export const useDraftUtils = () => {
     const tags = [...new Set(draft.tags.filter(Boolean))]
     const tierLists = buildTierLists(draft.tierLists)
     const stats = buildNumberRecord(STAT_FIELDS, draft.stats)
-    const talents = buildNumberRecord(TALENT_FIELDS, draft.talents)
 
     return {
       ...character,
@@ -93,7 +106,6 @@ export const useDraftUtils = () => {
       notes: draft.notes || undefined,
       tierLists: Object.keys(tierLists).length ? tierLists : undefined,
       stats: Object.keys(stats).length ? stats : undefined,
-      talents: Object.keys(talents).length ? talents : undefined,
     }
   }
 

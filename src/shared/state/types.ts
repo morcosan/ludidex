@@ -9,9 +9,14 @@ import {
 } from '../data'
 import { type UserAssets_v0, type UserAssetsGroup_v0 } from './user-assets/v0'
 import { UserDataSchema_v0, type GenshinCharacter_v0, type GenshinDomain_v0, type GenshinTeam_v0 } from './user-data/v0'
-import { CharacterLabelSchema, CharacterSortingSchema, ItemSizeSchema, UserSettingsSchema } from './user-settings'
+import {
+  CharacterLabelKeySchema,
+  CharacterSortingSchema,
+  ItemSizeSchema,
+  UserLocalPrefsSchema,
+} from './user-local-prefs'
 
-type CharacterLabel = z.infer<typeof CharacterLabelSchema>
+type CharacterLabelKey = z.infer<typeof CharacterLabelKeySchema>
 type CharacterSorting = z.infer<typeof CharacterSortingSchema>
 type GenshinCharacterUserData = GenshinCharacter_v0
 type GenshinDomainUserData = GenshinDomain_v0
@@ -23,7 +28,7 @@ type TierListLabels = Record<TierListValue, string>
 type UserAssets = UserAssets_v0
 type UserAssetsGroup = UserAssetsGroup_v0
 type UserData = z.infer<typeof UserDataSchema_v0>
-type UserSettings = z.infer<typeof UserSettingsSchema>
+type UserLocalPrefs = z.infer<typeof UserLocalPrefsSchema>
 
 interface CharacterData extends GenshinCharacter, GenshinCharacterUserData {
   ghostly?: boolean
@@ -44,7 +49,7 @@ interface DomainTrialData extends GenshinDomainTrial {
 
 export {
   type CharacterData,
-  type CharacterLabel,
+  type CharacterLabelKey,
   type CharacterSorting,
   type DomainData,
   type DomainTrialData,
@@ -59,5 +64,5 @@ export {
   type UserAssets,
   type UserAssetsGroup,
   type UserData,
-  type UserSettings,
+  type UserLocalPrefs,
 }

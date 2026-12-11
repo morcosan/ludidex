@@ -25,7 +25,7 @@ export const TierListsSection = <T extends FieldValues>(props: TierListsSectionP
 
   return (
     <CardSection
-      title={t('game.label.tierLists')}
+      title={t('general.label.tierLists')}
       items={rows.map(({ name, label }): SectionItem => {
         return {
           key: name,

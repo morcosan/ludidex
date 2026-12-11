@@ -9,7 +9,7 @@ const meta: Meta = {
     props: {
       domain: GENSHIN_DOMAINS.find((domain) => domain.id === 'mc'),
       selected: false,
-      labelTop: '',
+      sortLabel: '',
       className: '',
     },
     events: ['onClick'],

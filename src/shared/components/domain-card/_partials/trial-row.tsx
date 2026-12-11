@@ -36,7 +36,7 @@ export const TrialRow = ({ trial }: TrialRowProps) => {
   }, [userTeams, trial.id])
 
   const statsTooltip = [
-    t('game.format.bestTime', { time: formatTime(bestTime) ?? t('general.label.none') }),
+    t('genshin.format.bestTime', { time: formatTime(bestTime) ?? t('general.label.none') }),
     t('general.format.completedBy', { count: doneCount }),
     t('general.format.failedBy', { count: failCount }),
   ].join('; ')
@@ -72,7 +72,7 @@ export const TrialRow = ({ trial }: TrialRowProps) => {
             otherNames.length ? 'mt-xs-4' : 'mt-xs-2',
           )}
         >
-          <span className="text-size-xxs">{t('game.label.enemies')}:</span>
+          <span className="text-size-xxs">{t('general.label.enemies')}:</span>
           <span className="gap-xs-2 flex items-center">
             <span className="font-weight-md leading-1">{trial.enemy.count}x</span>
             {sortedDmgTypes.map((type) => (
@@ -86,8 +86,8 @@ export const TrialRow = ({ trial }: TrialRowProps) => {
             {trial.enemy.tough && (
               <span
                 role="img"
-                aria-label={t('game.stats.highRes')}
-                title={t('game.stats.highRes')}
+                aria-label={t('genshin.stats.highRes')}
+                title={t('genshin.stats.highRes')}
                 className="size-xs-6 relative block cursor-help"
               >
                 <ShieldExclamationPointIcon aria-hidden className="size-xs-8 absolute inset-0 m-auto" />

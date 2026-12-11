@@ -87,6 +87,7 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
   const axisClass = cx('w-md-3 border-color-border-on-glass border-r')
   const rowClass = cx('flex items-start items-stretch', classNames?.row)
   const listClass = cx('flex h-fit flex-1 flex-wrap', classNames?.list)
+  const itemClass = cx('pt-xs-7')
 
   const renderGroupAxis = (value?: number, label?: ReactNode) => (
     <div className={cx('pr-xs-6 relative flex items-center justify-end', axisClass)}>
@@ -119,7 +120,9 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
             <div className={axisClass} />
             <ul className={listClass}>
               {groupItems.map((item) => (
-                <li key={getItemId(item)}>{renderItem(item)}</li>
+                <li key={getItemId(item)} className={itemClass}>
+                  {renderItem(item)}
+                </li>
               ))}
             </ul>
           </div>
@@ -137,7 +140,9 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
             <div className={axisClass} />
             <ul className={listClass}>
               {failedItems.map((item) => (
-                <li key={getItemId(item)}>{renderItem(item)}</li>
+                <li key={getItemId(item)} className={itemClass}>
+                  {renderItem(item)}
+                </li>
               ))}
             </ul>
           </div>

@@ -69,14 +69,14 @@ export const CharacterCard = (props: CharacterCardProps) => {
     >
       {/* TRAITS */}
       <div className="gap-x-xs-5 gap-y-xs-2 mt-xs-3 flex flex-wrap items-center justify-between">
-        <CharacterTrait label={t(`game.elements.${character.element}`)} iconSrcs={elementIcons[character.element]} />
+        <CharacterTrait label={t(`genshin.element.${character.element}`)} iconSrcs={elementIcons[character.element]} />
         <CharacterTrait
-          label={t(`game.weapons.${character.weapon}`)}
+          label={t(`genshin.weapon.${character.weapon}`)}
           iconSrcs={weaponIcons[character.weapon]}
           classNames={{ icon: 'brightness-90' }}
         />
         <CharacterTrait
-          label={t(`game.nations.${character.nation}`)}
+          label={t(`genshin.nation.${character.nation}`)}
           iconSrcs={nationIcons[character.nation]}
           icon={
             character.nation === 'other' ? (
@@ -101,7 +101,7 @@ export const CharacterCard = (props: CharacterCardProps) => {
         <CardSection
           key={sectionLabel}
           title={sectionLabel}
-          items={rows.map(({ name, label, value, percent }): SectionItem => ({
+          items={rows.map(({ name, label, value, percent, format }): SectionItem => ({
             key: name ?? label,
             label,
             value:
@@ -114,6 +114,11 @@ export const CharacterCard = (props: CharacterCardProps) => {
                       id={`character-card-${path}-${name}`}
                       size="xs"
                       value={statField.value ?? undefined}
+                      prefix={
+                        format && (
+                          <span className="text-size-xs text-color-text-placeholder ml-xs-2 w-xs-6">{format('')}</span>
+                        )
+                      }
                       suffix={percent && <span className="text-size-xs text-color-text-placeholder mr-xs-2">%</span>}
                       className="w-md-1"
                       classNames={{ input: 'font-family-mono' }}

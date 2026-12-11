@@ -15,8 +15,8 @@ export const ElementIcon = (props: ElementIconProps) => {
   const { getElementIcons } = useUserAssetsStore()
   const elementIcons = getElementIcons()
   const label = shielded
-    ? t('game.format.withRes', { element: t(`game.elements.${element}`) })
-    : t(`game.elements.${element}`)
+    ? t('genshin.format.withRes', { element: t(`genshin.element.${element}`) })
+    : t(`genshin.element.${element}`)
   const opacityClass = (() => {
     if (element === 'anemo') return 'opacity-85'
     if (element === 'geo') return 'opacity-90'

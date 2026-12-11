@@ -70,7 +70,10 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
   const getStatusGroups = () => [
     ...CHARACTER_STATUSES.map((status): RankingGroupData<T> => ({
       key: status,
-      label: renderLabel(<StatusIcon value={status} large className="text-color-white!" />, t(`game.label.${status}`)),
+      label: renderLabel(
+        <StatusIcon value={status} large className="text-color-white!" />,
+        t(`genshin.status.${status}`),
+      ),
       value: status,
       items: items.filter((item) => getItemValue(item, 'status') === status),
       bgColor: withAlpha(STATUS_COLORS[status], 0.6),

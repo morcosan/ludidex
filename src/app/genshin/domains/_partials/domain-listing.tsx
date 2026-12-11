@@ -71,7 +71,7 @@ export const DomainListing = (props: DomainListingProps) => {
     <DomainItem
       ref={ref}
       domain={item}
-      labelTop={
+      sortLabel={
         isSortingView && teamCounts?.[item.id]
           ? t('general.format.teamCount', { count: teamCounts[item.id] })
           : undefined

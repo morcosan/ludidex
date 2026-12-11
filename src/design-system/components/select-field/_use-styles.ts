@@ -4,7 +4,7 @@ import { useFieldStyles } from '../_shared/use-field-styles'
 import { type SelectFieldProps } from './_types'
 
 export const useStyles = (props: SelectFieldProps) => {
-  const { size } = props
+  const { size, clearable } = props
   const { cssBaseVars } = useFieldStyles({ size })
   const { tokens } = useThemeService()
 
@@ -38,6 +38,7 @@ export const useStyles = (props: SelectFieldProps) => {
     minWidth: 0,
     height: '100%',
     padding: `0 ${cssBaseVars.textPaddingX}`,
+    paddingRight: clearable ? 0 : undefined,
     border: 0,
     outline: 0,
     background: 'transparent',

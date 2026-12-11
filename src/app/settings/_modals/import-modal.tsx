@@ -112,31 +112,31 @@ export const ImportModal = (props: DataImportModalProps) => {
               <td className="py-xs-2">{importSummary.values}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('general.format.totalValues', { category: t('game.label.tags') })}</td>
+              <td className="py-xs-2">{t('general.format.totalValues', { category: t('general.label.tags') })}</td>
               <td className="py-xs-2">{currentSummary.tagValues}</td>
               <td className="py-xs-2">{renderArrow(importSummary.tagValues - currentSummary.tagValues)}</td>
               <td className="py-xs-2">{importSummary.tagValues}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('general.format.totalValues', { category: t('game.label.notes') })}</td>
+              <td className="py-xs-2">{t('general.format.totalValues', { category: t('general.label.notes') })}</td>
               <td className="py-xs-2">{currentSummary.notesValues}</td>
               <td className="py-xs-2">{renderArrow(importSummary.notesValues - currentSummary.notesValues)}</td>
               <td className="py-xs-2">{importSummary.notesValues}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('general.format.totalValues', { category: t('game.label.tierLists') })}</td>
+              <td className="py-xs-2">{t('general.format.totalValues', { category: t('general.label.tierLists') })}</td>
               <td className="py-xs-2">{currentSummary.tierListValues}</td>
               <td className="py-xs-2">{renderArrow(importSummary.tierListValues - currentSummary.tierListValues)}</td>
               <td className="py-xs-2">{importSummary.tierListValues}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('general.format.totalValues', { category: t('game.label.stats') })}</td>
+              <td className="py-xs-2">{t('general.format.totalValues', { category: t('general.label.stats') })}</td>
               <td className="py-xs-2">{currentSummary.statsValues}</td>
               <td className="py-xs-2">{renderArrow(importSummary.statsValues - currentSummary.statsValues)}</td>
               <td className="py-xs-2">{importSummary.statsValues}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('general.format.totalValues', { category: t('game.label.trials') })}</td>
+              <td className="py-xs-2">{t('general.format.totalValues', { category: t('genshin.label.trials') })}</td>
               <td className="py-xs-2">{currentSummary.trialValues}</td>
               <td className="py-xs-2">{renderArrow(importSummary.trialValues - currentSummary.trialValues)}</td>
               <td className="py-xs-2">{importSummary.trialValues}</td>

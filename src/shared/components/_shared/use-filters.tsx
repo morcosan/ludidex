@@ -108,7 +108,7 @@ export const useFilters = (props: FiltersProps) => {
       if (type === 'characters') return t('general.action.searchCharacters')
       if (type === 'teams') return t('general.action.searchTeams')
       if (type === 'domains') return t('general.action.searchDomains')
-      if (type === 'trials') return t('game.action.searchDomainTrials')
+      if (type === 'trials') return t('genshin.action.searchDomainTrials')
       return ''
     })()
     return filters.search !== undefined ? (
@@ -132,8 +132,8 @@ export const useFilters = (props: FiltersProps) => {
         selection={filters.elements}
         order={order}
         surface={surface}
-        ariaLabel={t('game.label.element')}
-        renderLabel={(element) => t(`game.elements.${element}`)}
+        ariaLabel={t('genshin.label.element')}
+        renderLabel={(element) => t(`genshin.element.${element}`)}
         renderIcon={(element) => <ElementIcon element={element} className="size-xs-8 mr-xs-1" />}
         className={className}
         onToggle={(element) => onChange?.({ ...filters, elements: toggleFilter(filters.elements!, element) })}
@@ -149,7 +149,7 @@ export const useFilters = (props: FiltersProps) => {
         order={order}
         surface={surface}
         ariaLabel={t('general.label.status')}
-        renderLabel={(status) => t(`game.label.${status}`)}
+        renderLabel={(status) => t(`genshin.status.${status}`)}
         renderIcon={(status) => <StatusIcon value={status} className="mr-xs-1" />}
         className={className}
         onToggle={(status) => onChange?.({ ...filters, statuses: toggleFilter(filters.statuses!, status) })}
@@ -164,8 +164,8 @@ export const useFilters = (props: FiltersProps) => {
         selection={filters.weaponTypes}
         order={order}
         surface={surface}
-        ariaLabel={t('game.label.weapon')}
-        renderLabel={(weapon) => t(`game.weapons.${weapon}`)}
+        ariaLabel={t('genshin.label.weapon')}
+        renderLabel={(weapon) => t(`genshin.weapon.${weapon}`)}
         renderIcon={(weapon) => (
           <img src={weaponIcons[weapon][0]} alt="" className="h-xs-9 w-xs-9 mr-xs-1 brightness-90" />
         )}
@@ -182,8 +182,8 @@ export const useFilters = (props: FiltersProps) => {
         selection={filters.nations}
         order={order}
         surface={surface}
-        ariaLabel={t('game.label.nation')}
-        renderLabel={(nation) => t(`game.nations.${nation}`)}
+        ariaLabel={t('genshin.label.nation')}
+        renderLabel={(nation) => t(`genshin.nation.${nation}`)}
         renderIcon={(nation) =>
           nation === 'other' ? (
             <GlobeIcon aria-hidden className="h-xs-7 w-xs-7 mr-xs-1 text-color-text-subtle" />
@@ -210,8 +210,8 @@ export const useFilters = (props: FiltersProps) => {
         items={DOMAIN_TYPES}
         selection={filters.domainTypes}
         surface={surface}
-        ariaLabel={t('game.label.domainType')}
-        renderLabel={(domainType) => t(`game.domains.${domainType}`)}
+        ariaLabel={t('genshin.label.domainType')}
+        renderLabel={(domainType) => t(`genshin.domain.${domainType}`)}
         renderIcon={(domainType) => (
           <FontAwesomeIcon icon={icons[domainType]} aria-hidden className="ml-xs-0 mr-xs-1 text-size-xs" />
         )}
@@ -229,8 +229,8 @@ export const useFilters = (props: FiltersProps) => {
         items={TEAM_SIZES}
         selection={filters.teamSizes}
         surface={surface}
-        ariaLabel={t('game.label.teamSize')}
-        renderLabel={(teamSize) => t(`game.label.${teamSize}`)}
+        ariaLabel={t('general.label.teamSize')}
+        renderLabel={(teamSize) => t(`general.teamSize.${teamSize}`)}
         renderIcon={(teamSize) => (
           <FontAwesomeIcon icon={icons[teamSize]} aria-hidden className="ml-xs-0 mr-xs-1 text-size-xs" />
         )}
@@ -246,8 +246,8 @@ export const useFilters = (props: FiltersProps) => {
         items={TRIAL_STATES}
         selection={filters.trialStates}
         surface={surface}
-        ariaLabel={t('game.label.trialState')}
-        renderLabel={(trialState) => t(`game.label.${trialState}`)}
+        ariaLabel={t('genshin.label.trialState')}
+        renderLabel={(trialState) => t(`general.label.${trialState}`)}
         renderIcon={(state) => {
           if (state === 'completed') return <CircleCheckBigIcon strokeWidth={3} aria-hidden className={iconClass} />
           if (state === 'failed') return <FontAwesomeIcon icon={faSkullCrossbones} aria-hidden className={iconClass} />
@@ -275,7 +275,7 @@ export const useFilters = (props: FiltersProps) => {
         ]}
         selection={filters.tags}
         surface={surface}
-        ariaLabel={t('game.label.tags')}
+        ariaLabel={t('general.label.tags')}
         renderItem={(tag) => <Tag value={tag} size="xs" style={getTagStyle(tag)} />}
         footer={
           isCollapsible ? (

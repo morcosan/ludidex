@@ -79,8 +79,8 @@ export const TrialItem = (props: TrialItemProps) => {
           {trial.enemy.tough && (
             <span
               role="img"
-              aria-label={t('game.stats.highRes')}
-              title={t('game.stats.highRes')}
+              aria-label={t('genshin.stats.highRes')}
+              title={t('genshin.stats.highRes')}
               className="size-xs-5 relative block cursor-help"
             >
               <ShieldExclamationPointIcon aria-hidden className="size-xs-7 absolute inset-0 m-auto" />

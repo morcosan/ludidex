@@ -2,7 +2,7 @@ import { TeamItem } from '@app-shared/components'
 import { GENSHIN_DOMAIN_IDS, RATING_VALUES, TIER_LIST_VALUES } from '@app-shared/data'
 import { type ItemSize, type TeamData } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
-import { useUserSettingsStore } from '@app-shared/state/use-user-settings'
+import { useUserLocalPrefsStore } from '@app-shared/state/use-user-local-prefs'
 import { type ViewType } from '@app-shared/utils/use-view-options'
 import { formatTime, isTimerFailed } from '@app-shared/utils/various'
 import { ScrollArea } from '@design-system'
@@ -36,7 +36,7 @@ export const TeamListing = (props: TeamListingProps) => {
   const { onClickItem } = props
   const { t } = useTranslation()
   const setGenshinTeam = useUserDataStore((state) => state.setGenshinTeam)
-  const userSettings = useUserSettingsStore((state) => state.userSettings)
+  const userSettings = useUserLocalPrefsStore((state) => state.userSettings)
 
   const classNamesBySize: Record<ItemSize, ListingClassNames> = {
     sm: { list: 'gap-xs-4 p-xs-4', row: 'min-h-sm-9' },
@@ -66,7 +66,7 @@ export const TeamListing = (props: TeamListingProps) => {
     return Object.values(team.trials ?? {}).filter((time) => !isTimerFailed(time)).length
   }
 
-  const getLabelTop = (team: TeamData) => {
+  const computeSortLabel = (team: TeamData) => {
     let count = 0
     if (viewType === 'sort-trials-done') count = getDoneTrialCount(team)
     if (viewType === 'sort-trials-failed') count = getFailedTrialCount(team)
@@ -74,7 +74,7 @@ export const TeamListing = (props: TeamListingProps) => {
 
     if (isDomainView && selectedTrialId) {
       const trialTime = team.trials?.[selectedTrialId]
-      if (trialTime !== undefined) return isTimerFailed(trialTime) ? t('game.label.failed') : formatTime(trialTime)
+      if (trialTime !== undefined) return isTimerFailed(trialTime) ? t('general.label.failed') : formatTime(trialTime)
     }
     return undefined
   }
@@ -104,7 +104,7 @@ export const TeamListing = (props: TeamListingProps) => {
       team={item}
       selected={item.id === selectedTeamId}
       size={userSettings.teamItemSize}
-      labelTop={getLabelTop(item)}
+      sortLabel={computeSortLabel(item)}
       search={search}
       className={className}
       onClick={onClickItem}

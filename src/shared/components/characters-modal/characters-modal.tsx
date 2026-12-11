@@ -2,7 +2,7 @@ import { Modal, ScrollArea } from '@design-system'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type CharacterData } from '../../state/types'
-import { useUserSettingsStore } from '../../state/use-user-settings'
+import { useUserLocalPrefsStore } from '../../state/use-user-local-prefs'
 import { useCharacterLabel } from '../../utils/use-character-label'
 import { useCharacterListing } from '../../utils/use-character-listing'
 import { countFilters } from '../../utils/various'
@@ -31,7 +31,7 @@ export const CharactersModal = (props: CharactersModalProps) => {
   const { opened, title, selection } = props
   const { onSelect, onPickSlot, onSwapSlots, onClose } = props
   const { t } = useTranslation()
-  const userSettings = useUserSettingsStore((state) => state.userSettings)
+  const userSettings = useUserLocalPrefsStore((state) => state.userSettings)
   const [filters, setFilters] = useState<Filters>({
     elements: [],
     statuses: [],
@@ -40,7 +40,7 @@ export const CharactersModal = (props: CharactersModalProps) => {
     tags: [],
     search: '',
   })
-  const { getCharLabel } = useCharacterLabel()
+  const { computeLabel } = useCharacterLabel()
   const { listedCharacters } = useCharacterListing(filters)
 
   const getCharSlotIndex = (character: CharacterData) =>
@@ -67,7 +67,7 @@ export const CharactersModal = (props: CharactersModalProps) => {
       title={
         <ModalTitle
           title={title}
-          subtitle={t('game.label.teamMembers')}
+          subtitle={t('general.label.teamMembers')}
           members={selection?.slots.flatMap((character) => character ?? [])}
           className="w-character-card"
         />
@@ -120,10 +120,8 @@ export const CharactersModal = (props: CharactersModalProps) => {
                       character={character}
                       selected={slotIndex > -1}
                       size={userSettings.charItemSize}
-                      labelTop={userSettings.charLabelTop && getCharLabel(character, userSettings.charLabelTop)}
-                      labelBottom={
-                        userSettings.charLabelBottom && getCharLabel(character, userSettings.charLabelBottom)
-                      }
+                      topLabel={userSettings.charLabelTop && computeLabel(character, userSettings.charLabelTop)}
+                      botLabel={userSettings.charLabelBottom && computeLabel(character, userSettings.charLabelBottom)}
                       onClick={onClickCharacter}
                     >
                       {slotIndex > -1 && <SlotCorner digit={String(slotIndex + 1)} selected />}

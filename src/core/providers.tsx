@@ -1,7 +1,7 @@
 import LogoIcon from '@app-shared/assets/logo-icon.svg?react'
 import { useUserAssetsStore } from '@app-shared/state/use-user-assets'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
-import { useUserSettingsStore } from '@app-shared/state/use-user-settings'
+import { useUserLocalPrefsStore } from '@app-shared/state/use-user-local-prefs'
 import {
   A11yService,
   ConfigService,
@@ -18,7 +18,7 @@ import { I18nProvider, initClientI18n } from './i18n'
 
 initClientI18n()
 useUserDataStore.getState().initUserData()
-useUserSettingsStore.getState().initUserSettings()
+useUserLocalPrefsStore.getState().initUserSettings()
 useUserAssetsStore.getState().initUserAssets()
 
 const RouterProvider = ({ children }: ReactProps) => {

@@ -5,26 +5,26 @@ export const useRankingLabels = (props?: UserData['preferences']) => {
   const { t } = useTranslation()
 
   const defaultRatingLabels: RatingLabels = {
-    10: t('game.ranking.favorite'),
-    9: t('game.ranking.amazing'),
-    8: t('game.ranking.lovely'),
-    7: t('game.ranking.great'),
-    6: t('game.ranking.good'),
-    5: t('game.ranking.decent'),
-    4: t('game.ranking.soso'),
-    3: t('game.ranking.flawed'),
-    2: t('game.ranking.lame'),
-    1: t('game.ranking.awful'),
+    10: t('genshin.ranking.favorite'),
+    9: t('genshin.ranking.amazing'),
+    8: t('genshin.ranking.lovely'),
+    7: t('genshin.ranking.great'),
+    6: t('genshin.ranking.good'),
+    5: t('genshin.ranking.decent'),
+    4: t('genshin.ranking.soso'),
+    3: t('genshin.ranking.flawed'),
+    2: t('genshin.ranking.lame'),
+    1: t('genshin.ranking.awful'),
   }
   const defaultTierListLabels: TierListLabels = {
-    SS: t('game.ranking.amazing'),
-    S: t('game.ranking.lovely'),
-    A: t('game.ranking.great'),
-    B: t('game.ranking.good'),
-    C: t('game.ranking.decent'),
-    D: t('game.ranking.soso'),
-    E: t('game.ranking.flawed'),
-    F: t('game.ranking.lame'),
+    SS: t('genshin.ranking.amazing'),
+    S: t('genshin.ranking.lovely'),
+    A: t('genshin.ranking.great'),
+    B: t('genshin.ranking.good'),
+    C: t('genshin.ranking.decent'),
+    D: t('genshin.ranking.soso'),
+    E: t('genshin.ranking.flawed'),
+    F: t('genshin.ranking.lame'),
   }
 
   const ratingLabels = { ...defaultRatingLabels, ...props?.ratingLabels }

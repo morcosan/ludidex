@@ -20,6 +20,10 @@ const GenshinCharacterSchema_v0 = z.object({
   stats: z
     .object({
       level: z.number().optional(),
+      constLv: z.number().optional(),
+      attackLv: z.number().optional(),
+      skillLv: z.number().optional(),
+      burstLv: z.number().optional(),
       hp: z.number().optional(),
       atk: z.number().optional(),
       def: z.number().optional(),
@@ -28,14 +32,6 @@ const GenshinCharacterSchema_v0 = z.object({
       elemDmg: z.number().optional(),
       em: z.number().optional(),
       er: z.number().optional(),
-    })
-    .optional(),
-  talents: z
-    .object({
-      constLv: z.number().optional(),
-      attackLv: z.number().optional(),
-      skillLv: z.number().optional(),
-      burstLv: z.number().optional(),
     })
     .optional(),
 })

@@ -20,7 +20,7 @@ export const StatusField = (props: StatusFieldProps) => {
     values: CHARACTER_STATUSES,
     readonly,
     className,
-    getLabel: (status) => t(`game.label.${status}`),
+    getLabel: (status) => t(`genshin.status.${status}`),
     renderIcon: (status, iconClassName) => <StatusIcon value={status} className={iconClassName} />,
     onChange,
   })

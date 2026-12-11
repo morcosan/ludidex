@@ -1,4 +1,4 @@
-import { type CharacterData, type CharacterLabel } from '@app-shared/state/types'
+import { type CharacterData } from '@app-shared/state/types'
 import { type ViewType } from '@app-shared/utils/use-view-options'
 
 type CharViewType = (typeof CHAR_VIEW_TYPES)[number]
@@ -36,29 +36,28 @@ const getStatValueFn = (stat: CharStatKey) => {
 }
 
 const getTalentsValue = (character: CharacterData) => {
-  const { attackLv = 0, skillLv = 0, burstLv = 0 } = character.talents ?? {}
+  const { attackLv = 0, skillLv = 0, burstLv = 0 } = character.stats ?? {}
   return attackLv + skillLv + burstLv || undefined
 }
 
 interface ViewConfig {
   step: number
   getValue: (character: CharacterData) => number | undefined
-  type: 'default' | 'percent'
-  label?: CharacterLabel
+  type?: 'default' | 'percent'
   maxValue?: number
 }
 
 const CHAR_VIEW_CONFIGS: Record<CharSortViewType, ViewConfig> = {
-  'sort-level': { step: 5, getValue: getStatValueFn('level'), label: 'level', type: 'default' },
-  'sort-consts': { step: 1, getValue: (char: CharacterData) => char.talents?.constLv, type: 'default', maxValue: 6 },
-  'sort-talents': { step: 3, getValue: getTalentsValue, type: 'default' },
-  'sort-hp': { step: 5000, getValue: getStatValueFn('hp'), label: 'hp', type: 'default' },
-  'sort-atk': { step: 100, getValue: getStatValueFn('atk'), label: 'atk', type: 'default' },
-  'sort-def': { step: 100, getValue: getStatValueFn('def'), label: 'def', type: 'default' },
-  'sort-em': { step: 100, getValue: getStatValueFn('em'), label: 'em', type: 'default' },
-  'sort-er': { step: 10, getValue: getStatValueFn('er'), type: 'percent', label: 'er' },
-  'sort-crit-rate': { step: 10, getValue: getStatValueFn('critRate'), type: 'percent', label: 'critRate' },
-  'sort-crit-dmg': { step: 10, getValue: getStatValueFn('critDmg'), type: 'percent', label: 'critDmg' },
+  'sort-level': { step: 5, getValue: getStatValueFn('level') },
+  'sort-consts': { step: 1, getValue: (char: CharacterData) => char.stats?.constLv, maxValue: 6 },
+  'sort-talents': { step: 3, getValue: getTalentsValue },
+  'sort-hp': { step: 5000, getValue: getStatValueFn('hp') },
+  'sort-atk': { step: 100, getValue: getStatValueFn('atk') },
+  'sort-def': { step: 100, getValue: getStatValueFn('def') },
+  'sort-em': { step: 100, getValue: getStatValueFn('em') },
+  'sort-er': { step: 10, getValue: getStatValueFn('er'), type: 'percent' },
+  'sort-crit-rate': { step: 10, getValue: getStatValueFn('critRate'), type: 'percent' },
+  'sort-crit-dmg': { step: 10, getValue: getStatValueFn('critDmg'), type: 'percent' },
   'sort-base-attack': { step: 10, getValue: (char: CharacterData) => char.na1HitDmg[1] || undefined, type: 'percent' },
 }
 

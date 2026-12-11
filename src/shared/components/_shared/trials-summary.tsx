@@ -30,7 +30,7 @@ export const TrialsSummary = (props: TrialsSummaryProps) => {
       label: (
         <>
           <CircleCheckBigIcon strokeWidth={3} aria-hidden className={iconClass} />
-          {t('game.label.completed')}
+          {t('general.label.completed')}
         </>
       ),
       value: completedTrials,
@@ -42,7 +42,7 @@ export const TrialsSummary = (props: TrialsSummaryProps) => {
           <span className={iconClass}>
             <FontAwesomeIcon icon={faSkull} aria-hidden />
           </span>
-          {t('game.label.failed')}
+          {t('general.label.failed')}
         </>
       ),
       value: failedTrials,
@@ -52,7 +52,7 @@ export const TrialsSummary = (props: TrialsSummaryProps) => {
       label: (
         <>
           <SwordsIcon strokeWidth={2.5} aria-hidden className={iconClass} />
-          {t('game.label.pending')}
+          {t('general.label.pending')}
         </>
       ),
       value: pendingTrials,
@@ -88,7 +88,7 @@ export const TrialsSummary = (props: TrialsSummaryProps) => {
 
   return variant === 'section' ? (
     <CardSection
-      title={t('game.label.domainTrials')}
+      title={t('genshin.label.domainTrials')}
       items={items}
       className={className}
       classNames={{

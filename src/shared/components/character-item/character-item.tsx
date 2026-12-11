@@ -1,5 +1,6 @@
 import { Card, TextHighlight } from '@design-system'
 import { type CharacterData } from '../../state/types'
+import { useItemBase } from '../_shared/use-item-base'
 import { CharacterAvatar } from '../character-avatar/character-avatar'
 
 interface ClassNames {
@@ -13,8 +14,9 @@ export interface CharacterItemProps extends ReactProps<HTMLDivElement | HTMLButt
   selected?: boolean
   disabled?: boolean
   tooltip?: string
-  labelTop?: string | null
-  labelBottom?: string | null
+  topLabel?: string | null
+  botLabel?: string | null
+  sortLabel?: string | null
   search?: string
   className?: string
   onClick?: (character: CharacterData) => void
@@ -27,14 +29,16 @@ export const CharacterItem = (props: CharacterItemProps) => {
     selected,
     disabled,
     tooltip,
-    labelTop,
-    labelBottom,
+    topLabel,
+    botLabel,
+    sortLabel,
     search,
     className,
     children,
     onClick,
     ref,
   } = props
+  const { renderTopLabel, renderBotLabel, renderSortLabel } = useItemBase()
   const hasName = size !== 'sm'
 
   const classNames = ((): ClassNames => {
@@ -43,12 +47,6 @@ export const CharacterItem = (props: CharacterItemProps) => {
     if (size === 'lg') return { size: 'w-md-4', name: 'py-xs-0' }
     return { size: '', name: '' }
   })()
-
-  const labelRootClass = cx('right-xs-1 absolute left-px z-10 flex')
-  const labelTextClass = cx(
-    'px-xs-1 py-xs-0 bg-color-white-alpha-15 max-w-full rounded-xs',
-    'text-size-xxs font-weight-md truncate leading-1',
-  )
 
   return (
     <Card
@@ -64,19 +62,10 @@ export const CharacterItem = (props: CharacterItemProps) => {
       onClick={() => onClick?.(character)}
     >
       <span className="relative">
-        {labelTop && (
-          <span className={cx('top-px', labelRootClass)}>
-            <span className={cx(labelTextClass, 'rounded-tl-sm!')}>{labelTop}</span>
-          </span>
-        )}
-
         <CharacterAvatar character={character} className={classNames.size} />
-
-        {labelBottom && (
-          <span className={cx('bottom-px', labelRootClass)}>
-            <span className={cx(labelTextClass, 'rounded-bl-sm!')}>{labelBottom}</span>
-          </span>
-        )}
+        {renderSortLabel(sortLabel)}
+        {renderTopLabel(topLabel)}
+        {renderBotLabel(botLabel)}
       </span>
 
       {hasName && (

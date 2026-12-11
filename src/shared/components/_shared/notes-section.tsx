@@ -18,7 +18,7 @@ export const NotesSection = <T extends NotesControl>(props: NotesSectionProps<T>
   const { t } = useTranslation()
 
   return (
-    <CardSection title={t('game.label.notes')}>
+    <CardSection title={t('general.label.notes')}>
       {editing ? (
         <Controller
           control={control}

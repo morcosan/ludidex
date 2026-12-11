@@ -64,7 +64,7 @@ export const DomainCard = (props: DomainCardProps) => {
     >
       {/* TRAITS */}
       <CharacterTrait
-        label={t(`game.nations.${domain.nation}`)}
+        label={t(`genshin.nation.${domain.nation}`)}
         iconSrcs={nationIcons[domain.nation]}
         icon={
           domain.nation === 'other' ? (
@@ -79,7 +79,7 @@ export const DomainCard = (props: DomainCardProps) => {
 
       {/* TRIALS */}
       <CardSection
-        title={t('game.label.trials')}
+        title={t('genshin.label.trials')}
         items={domain.trials.map((trial) => ({
           key: trial.id,
           label: <TrialRow trial={trial} />,

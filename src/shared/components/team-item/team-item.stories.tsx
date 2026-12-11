@@ -15,7 +15,7 @@ const meta: Meta = {
       },
       size: 'md',
       selected: false,
-      labelTop: '',
+      sortLabel: '',
     },
     events: ['onClick'],
     inlineRadios: ['size'],

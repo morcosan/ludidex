@@ -2,6 +2,7 @@ import { Card, TextHighlight } from '@design-system'
 import { useTranslation } from 'react-i18next'
 import { GENSHIN_CHARACTERS_BY_ID, type GenshinCharacter } from '../../data'
 import { type TeamData } from '../../state/types'
+import { useItemBase } from '../_shared/use-item-base'
 import { CharacterAvatar } from '../character-avatar/character-avatar'
 
 interface ClassNames {
@@ -14,15 +15,16 @@ export interface TeamItemProps extends ReactProps<HTMLDivElement | HTMLButtonEle
   team: TeamData
   size?: 'sm' | 'md' | 'lg'
   selected?: boolean
-  labelTop?: string | null
+  sortLabel?: string | null
   search?: string
   className?: string
   onClick?: (team: TeamData) => void
 }
 
 export const TeamItem = (props: TeamItemProps) => {
-  const { team, size = 'md', selected, labelTop, search, className, children, onClick, ref } = props
+  const { team, size = 'md', selected, sortLabel, search, className, children, onClick, ref } = props
   const { t } = useTranslation()
+  const { renderSortLabel } = useItemBase()
 
   const classNames = ((): ClassNames => {
     if (size === 'sm') return { size: 'w-lg-1', list: 'gap-xs-0 p-xs-0', label: 'py-xs-0' }
@@ -40,23 +42,11 @@ export const TeamItem = (props: TeamItemProps) => {
       ref={ref}
       state={selected ? 'selected' : 'active'}
       className={cx(classNames.size, className)}
-      classNames={{ surface: 'p-xs-0!', content: 'flex w-full flex-col' }}
+      classNames={{ surface: 'p-xs-0!', content: 'relative flex w-full flex-col' }}
       data-team-item
       onClick={() => onClick?.(team)}
     >
       <span className={cx('bg-color-grey-3 flex flex-col rounded-sm')}>
-        {labelTop && (
-          <span
-            className={cx(
-              'px-xs-1 py-xs-0 mt-xs-0 ml-xs-0 w-fit max-w-full',
-              'bg-color-white-alpha-15 rounded-xs',
-              'text-size-xxs font-weight-md truncate leading-1',
-            )}
-          >
-            {labelTop}
-          </span>
-        )}
-
         <span className={cx('flex', classNames.list)}>
           {Array.from({ length: 4 }, (_, index) => {
             const character = characters[index]
@@ -67,6 +57,8 @@ export const TeamItem = (props: TeamItemProps) => {
             )
           })}
         </span>
+
+        {renderSortLabel(sortLabel)}
       </span>
 
       <span

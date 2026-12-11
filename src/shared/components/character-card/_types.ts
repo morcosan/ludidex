@@ -8,9 +8,6 @@ export interface CharacterCardProps extends ReactProps {
   onClose?: () => void
 }
 
-export type DataBasePath = 'stats' | 'talents'
-export type DataFieldName = `stats.${keyof GenshinStats}` | `talents.${keyof GenshinTalents}`
-
 export interface DataRow<T = string> {
   name: T
   label: string
@@ -22,10 +19,11 @@ export interface DataRow<T = string> {
 export interface DataSection {
   label: string
   rows: DataRow[]
-  path?: DataBasePath
+  path?: 'stats'
   mono?: boolean
 }
 
+export type DataFieldName = `stats.${keyof GenshinStats}`
+
 export type GenshinStats = NonNullable<CharacterData['stats']>
-export type GenshinTalents = NonNullable<CharacterData['talents']>
 export type GenshinTierLists = NonNullable<CharacterData['tierLists']>

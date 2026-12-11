@@ -26,10 +26,10 @@ export const TeamCard = (props: TeamCardProps) => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
   const getTeamName = () => parseUserInput(getValues('name'))
   const tierListRows: { name: keyof GenshinTierLists; label: string }[] = [
-    { name: 'synergy', label: t('game.label.synergy') },
-    { name: 'story', label: t('game.label.story') },
-    { name: 'aesthetic', label: t('game.label.aesthetic') },
-    { name: 'affinity', label: t('game.label.affinity') },
+    { name: 'synergy', label: t('general.label.synergy') },
+    { name: 'story', label: t('general.label.story') },
+    { name: 'aesthetic', label: t('general.label.aesthetic') },
+    { name: 'affinity', label: t('general.label.affinity') },
   ]
 
   useEffect(() => {

@@ -144,11 +144,11 @@ const useUserDataStore = create<UserDataStore>((set, get) => ({
     set((state) => {
       const userData = state.userData ?? EMPTY_USER_DATA
       const characters = { ...userData.genshin?.characters }
-      const { rating, status, tierLists, stats, talents, tags, notes } = { ...data }
-      const hasData = [rating, status, tierLists, stats, talents, tags, notes].some((value) => value !== undefined)
+      const { rating, status, tierLists, stats, tags, notes } = { ...data }
+      const hasData = [rating, status, tierLists, stats, tags, notes].some((value) => value !== undefined)
 
       if (hasData) {
-        characters[characterId] = { rating, status, tierLists, stats, talents, tags, notes }
+        characters[characterId] = { rating, status, tierLists, stats, tags, notes }
       } else {
         delete characters[characterId]
       }

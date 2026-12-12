@@ -5,7 +5,7 @@ import { useUserLocalPrefsStore } from '../../state/use-user-local-prefs'
 import { PageSection } from '../page-section/page-section'
 
 export interface AppearanceSectionProps extends ReactProps {
-  type: 'characters' | 'teams' | 'domains'
+  type: 'characters' | 'teams' | 'domains' | 'bosses'
 }
 
 export const AppearanceSection = (props: AppearanceSectionProps) => {
@@ -47,7 +47,7 @@ export const AppearanceSection = (props: AppearanceSectionProps) => {
   const fieldClass = cx('w-md-8')
   const fieldClassNames = { option: 'text-size-xs!' }
 
-  if (type === 'domains') return null
+  if (type === 'domains' || type === 'bosses') return null
   return (
     <PageSection title={t('general.label.appearance')} className={className} classNames={{ body: 'gap-xs-3' }}>
       {type === 'characters' && (

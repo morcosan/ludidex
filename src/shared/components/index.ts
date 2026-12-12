@@ -1,5 +1,6 @@
 export * from './appearance-section/appearance-section'
 export * from './avatar-aura/avatar-aura'
+export * from './boss-item/boss-item'
 export * from './breadcrumb/breadcrumb'
 export * from './character-avatar/character-avatar'
 export * from './character-card/character-card'

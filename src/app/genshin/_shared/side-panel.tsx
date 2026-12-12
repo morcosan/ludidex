@@ -3,7 +3,7 @@ import { type ViewOption, type ViewType } from '@app-shared/utils/use-view-optio
 import { ViewsSection } from './views-section'
 
 interface SidePanelProps<T extends ViewType> extends ReactProps {
-  type: 'characters' | 'teams' | 'domains'
+  type: 'characters' | 'teams' | 'domains' | 'bosses'
   filters: Filters
   otherFilters?: Filters
   viewType?: T

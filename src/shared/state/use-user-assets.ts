@@ -4,6 +4,7 @@ import { type GenshinElementType, type GenshinNation, type GenshinWeaponType } f
 import { type UserAssets } from './types'
 import { USER_ASSETS } from './user-assets/assets'
 import {
+  getBossImages,
   getCharacterBanners,
   getCharacterIcons,
   getDomainImages,
@@ -30,6 +31,7 @@ interface UserAssetsStore {
   getCharacterIcons: (characterId: string) => string[]
   getCharacterBanners: (characterId: string) => string[]
   getDomainImages: (domainId: string) => string[]
+  getBossImages: (bossId: string) => string[]
 }
 
 const useUserAssetsStore = create<UserAssetsStore>((set, get) => ({
@@ -54,6 +56,7 @@ const useUserAssetsStore = create<UserAssetsStore>((set, get) => ({
   getCharacterIcons: (charId) => getCharacterIcons(charId, get().userAssets),
   getCharacterBanners: (charId) => getCharacterBanners(charId, get().userAssets),
   getDomainImages: (domainId) => getDomainImages(domainId, get().userAssets),
+  getBossImages: (bossId) => getBossImages(bossId, get().userAssets),
 }))
 
 export { useUserAssetsStore }

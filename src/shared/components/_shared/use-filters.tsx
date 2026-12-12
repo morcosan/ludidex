@@ -50,7 +50,7 @@ export interface Filters {
 }
 
 export interface FiltersProps extends ReactProps {
-  type: 'characters' | 'teams' | 'domains' | 'trials'
+  type: 'characters' | 'teams' | 'domains' | 'bosses' | 'trials'
   filters: Filters
   otherFilters?: Filters
   surface?: 'glass' | 'paper'
@@ -108,6 +108,7 @@ export const useFilters = (props: FiltersProps) => {
       if (type === 'characters') return t('general.action.searchCharacters')
       if (type === 'teams') return t('general.action.searchTeams')
       if (type === 'domains') return t('general.action.searchDomains')
+      if (type === 'bosses') return t('general.action.searchBosses')
       if (type === 'trials') return t('genshin.action.searchDomainTrials')
       return ''
     })()

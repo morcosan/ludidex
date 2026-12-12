@@ -5,7 +5,7 @@ import { type ReactNode } from 'react'
 import { SidePanel } from './side-panel'
 
 interface PageTemplateProps<T extends ViewType> extends ReactProps {
-  type: 'characters' | 'teams' | 'domains'
+  type: 'characters' | 'teams' | 'domains' | 'bosses'
   title: string
   itemCount: number
   filterCount: number

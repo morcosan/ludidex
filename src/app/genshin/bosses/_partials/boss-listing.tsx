@@ -7,17 +7,25 @@ import { type ListingClassNames, type RenderItemParam } from '../../_shared/type
 interface BossListingProps extends ReactProps {
   bosses: GenshinBoss[]
   search?: string
+  selectedItemId?: string
   onClickItem?: (boss: GenshinBoss) => void
 }
 
 export const BossListing = (props: BossListingProps) => {
-  const { bosses, search, className, onClickItem } = props
+  const { bosses, search, selectedItemId, className, onClickItem } = props
   const { t } = useTranslation()
 
   const classNames = { list: 'gap-xs-5 p-xs-5', row: 'min-h-md-6' } satisfies ListingClassNames
 
   const renderItem = ({ item, ref, className, children }: RenderItemParam<GenshinBoss>) => (
-    <BossItem ref={ref} boss={item} search={search} className={className} onClick={onClickItem}>
+    <BossItem
+      ref={ref}
+      boss={item}
+      search={search}
+      selected={selectedItemId === item.id}
+      className={className}
+      onClick={onClickItem}
+    >
       {children}
     </BossItem>
   )

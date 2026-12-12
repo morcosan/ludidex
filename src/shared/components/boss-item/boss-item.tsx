@@ -17,7 +17,7 @@ export const BossItem = (props: BossItemProps) => {
   const { getBossImages } = useUserAssetsStore()
   const { renderSortLabel } = useItemBase()
 
-  const sizeClass = cx('w-lg-2')
+  const sizeClass = cx('w-lg-1')
 
   return (
     <Card
@@ -28,8 +28,8 @@ export const BossItem = (props: BossItemProps) => {
       data-boss-item
       onClick={() => onClick?.(boss)}
     >
-      <span className={cx(sizeClass, 'bg-color-grey-3 relative aspect-square rounded-md')}>
-        <Image srcs={getBossImages(boss.id)} className="size-full rounded-md object-cover" />
+      <span className={cx(sizeClass, 'bg-color-grey-3 relative aspect-5/4 rounded-md')}>
+        <Image srcs={getBossImages(boss.id)} className="aspect-5/4 size-full rounded-md object-cover" />
         {renderSortLabel(sortLabel)}
       </span>
 

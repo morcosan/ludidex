@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import {
+  GENSHIN_BOSS_IDS,
   GENSHIN_CHARACTER_IDS,
   GENSHIN_DOMAIN_IDS,
   GENSHIN_ELEMENT_TYPES,
@@ -36,6 +37,7 @@ const UserAssetsSchema_v0 = z.object({
       banners: GroupSchema_v0(z.enum(GENSHIN_CHARACTER_IDS)),
     }),
     domains: GroupSchema_v0(z.enum(GENSHIN_DOMAIN_IDS)),
+    bosses: GroupSchema_v0(z.enum(GENSHIN_BOSS_IDS)),
   }),
 })
 

@@ -93,6 +93,7 @@ type TrialState = 'completed' | 'failed' | 'pending'
 const TRIAL_STATES: TrialState[] = ['completed', 'failed', 'pending'] as const
 
 export * from './genshin/_artifacts'
+export * from './genshin/_bosses'
 export * from './genshin/_characters'
 export * from './genshin/_core'
 export * from './genshin/_domains'

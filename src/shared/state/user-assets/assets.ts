@@ -1245,5 +1245,11 @@ export const USER_ASSETS: UserAssets_v0 = {
         ww: ['/a/ad/Domain_Denouement_of_Sin.png'],
       },
     },
+    bosses: {
+      hosts: ['https://static.wikia.nocookie.net/gensin-impact/images'],
+      paths: {
+        ah: ['/3/37/Enemy_Anemo_Hypostasis.png'],
+      },
+    },
   },
 } as const

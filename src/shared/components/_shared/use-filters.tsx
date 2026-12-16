@@ -11,7 +11,7 @@ import {
   faUsers,
 } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { CircleCheckBigIcon, GlobeIcon, SwordsIcon } from 'lucide-react'
+import { CircleCheckBigIcon, SwordsIcon } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
@@ -30,11 +30,12 @@ import {
   type TeamSize,
   type TrialState,
 } from '../../data'
-import { useUserAssetsStore } from '../../state/use-user-assets'
 import { useUserTags } from '../../utils/use-user-tags'
-import { ElementIcon } from '../element-icon/element-icon'
+import { ElementLabel } from '../element-label/element-label'
+import { NationLabel } from '../nation-label/nation-label'
 import { SearchField } from '../search-field/search-field'
 import { StatusIcon } from '../status-icon/status-icon'
+import { WeaponLabel } from '../weapon-label/weapon-label'
 import { FilterGroup, type FilterGroupOrder } from './filter-group'
 
 export interface Filters {
@@ -60,9 +61,6 @@ export interface FiltersProps extends ReactProps {
 export const useFilters = (props: FiltersProps) => {
   const { type, filters, otherFilters, surface = 'glass', onChange } = props
   const { t } = useTranslation()
-  const { getWeaponIcons, getNationIcons } = useUserAssetsStore()
-  const weaponIcons = getWeaponIcons()
-  const nationIcons = getNationIcons()
   const { getTagStyle, tagOptions, tagOptionsWithColor, tagOptionsWithoutColor } = useUserTags()
   const [remountKey, setRemountKey] = useState(0) // To handle clear value while debouncing
   const [showMoreTags, setShowMoreTags] = useState(false)
@@ -105,9 +103,9 @@ export const useFilters = (props: FiltersProps) => {
 
   const renderSearch = () => {
     const searchLabel = (() => {
-      if (type === 'characters') return t('general.action.searchCharacters')
-      if (type === 'teams') return t('general.action.searchTeams')
-      if (type === 'domains') return t('general.action.searchDomains')
+      if (type === 'characters') return t('genshin.action.searchCharacters')
+      if (type === 'teams') return t('genshin.action.searchTeams')
+      if (type === 'domains') return t('genshin.action.searchDomains')
       if (type === 'trials') return t('genshin.action.searchDomainTrials')
       return ''
     })()
@@ -133,8 +131,7 @@ export const useFilters = (props: FiltersProps) => {
         order={order}
         surface={surface}
         ariaLabel={t('genshin.label.element')}
-        renderLabel={(element) => t(`genshin.element.${element}`)}
-        renderIcon={(element) => <ElementIcon element={element} className="size-xs-8 mr-xs-1" />}
+        renderItem={(element) => <ElementLabel element={element} />}
         className={className}
         onToggle={(element) => onChange?.({ ...filters, elements: toggleFilter(filters.elements!, element) })}
       />
@@ -165,10 +162,7 @@ export const useFilters = (props: FiltersProps) => {
         order={order}
         surface={surface}
         ariaLabel={t('genshin.label.weapon')}
-        renderLabel={(weapon) => t(`genshin.weapon.${weapon}`)}
-        renderIcon={(weapon) => (
-          <img src={weaponIcons[weapon][0]} alt="" className="h-xs-9 w-xs-9 mr-xs-1 brightness-90" />
-        )}
+        renderItem={(weapon) => <WeaponLabel weapon={weapon} />}
         className={className}
         onToggle={(weapon) => onChange?.({ ...filters, weaponTypes: toggleFilter(filters.weaponTypes!, weapon) })}
       />
@@ -183,14 +177,7 @@ export const useFilters = (props: FiltersProps) => {
         order={order}
         surface={surface}
         ariaLabel={t('genshin.label.nation')}
-        renderLabel={(nation) => t(`genshin.nation.${nation}`)}
-        renderIcon={(nation) =>
-          nation === 'other' ? (
-            <GlobeIcon aria-hidden className="h-xs-7 w-xs-7 mr-xs-1 text-color-text-subtle" />
-          ) : (
-            <img src={nationIcons[nation][0]} alt="" className="h-xs-9 w-xs-9 mr-xs-1 brightness-40" />
-          )
-        }
+        renderItem={(nation) => <NationLabel nation={nation} />}
         className={className}
         onToggle={(nation) => onChange?.({ ...filters, nations: toggleFilter(filters.nations!, nation) })}
       />
@@ -198,13 +185,13 @@ export const useFilters = (props: FiltersProps) => {
   }
 
   const renderDomainTypes = () => {
-    const icons = {
+    const icons: FontIcons<DomainType> = {
       trounce: faDragon,
       blessing: faFeatherPointed,
       forgery: faHammer,
       mastery: faBook,
       onetime: faDice,
-    } as const
+    }
     return filters.domainTypes ? (
       <FilterGroup
         items={DOMAIN_TYPES}
@@ -229,8 +216,8 @@ export const useFilters = (props: FiltersProps) => {
         items={TEAM_SIZES}
         selection={filters.teamSizes}
         surface={surface}
-        ariaLabel={t('general.label.teamSize')}
-        renderLabel={(teamSize) => t(`general.teamSize.${teamSize}`)}
+        ariaLabel={t('genshin.label.teamSize')}
+        renderLabel={(teamSize) => t(`genshin.teamSize.${teamSize}`)}
         renderIcon={(teamSize) => (
           <FontAwesomeIcon icon={icons[teamSize]} aria-hidden className="ml-xs-0 mr-xs-1 text-size-xs" />
         )}
@@ -277,6 +264,7 @@ export const useFilters = (props: FiltersProps) => {
         surface={surface}
         ariaLabel={t('general.label.tags')}
         renderItem={(tag) => <Tag value={tag} size="xs" style={getTagStyle(tag)} />}
+        classNames={{ button: 'px-xs-1!' }}
         footer={
           isCollapsible ? (
             <Button size="xs" variant="optional" onClick={() => setShowMoreTags((expanded) => !expanded)}>

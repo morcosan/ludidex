@@ -1,14 +1,15 @@
 import { Card, Image, TextField, TextHighlight } from '@design-system'
 import { faSkull } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { CalendarDaysIcon, CircleCheckBigIcon, ShieldExclamationPointIcon } from 'lucide-react'
+import { CalendarDaysIcon, CircleCheckBigIcon } from 'lucide-react'
 import { Controller, type Control } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { GENSHIN_DOMAINS, getTrialName, getTrialNames } from '../../../data'
 import { type DomainTrialData } from '../../../state/types'
 import { useUserAssetsStore } from '../../../state/use-user-assets'
 import { formatTime, isTimerFailed, parseTime } from '../../../utils/various'
-import { ElementIcon } from '../../element-icon/element-icon'
+import { useEnemyElements } from '../../_shared/use-enemy-elements'
+import { ElementLabel } from '../../element-label/element-label'
 
 export interface TrialItemProps extends ReactProps {
   trial: DomainTrialData
@@ -22,14 +23,11 @@ export const TrialItem = (props: TrialItemProps) => {
   const { trial, editing, control, search, className } = props
   const { t } = useTranslation()
   const { getDomainImages } = useUserAssetsStore()
+  const { enemyLabelProps } = useEnemyElements(trial.enemy)
   const domain = GENSHIN_DOMAINS.find((item) => item.id === trial.domainId)
   const trialName = getTrialName(trial)
   const trialNames = getTrialNames(trial)
   const numeral = trialName.match(/\s+([IVXLCDM]+|\d+)$/i)?.[1]
-
-  const sortedDmgTypes = [...trial.enemy.dmgTypes].sort((typeA, typeB) => {
-    return Number(trial.enemy.resTypes.includes(typeB)) - Number(trial.enemy.resTypes.includes(typeA))
-  })
 
   return (
     <Card
@@ -54,7 +52,7 @@ export const TrialItem = (props: TrialItemProps) => {
         <span className="text-size-sm font-weight-md max-h-sm-2 line-clamp-2 flex items-center">
           <TextHighlight text={trialName} keyword={search} />
           {trialNames.length > 1 && (
-            <span title={t('general.notice.nameChangesDaily')}>
+            <span title={t('genshin.notice.nameChangesDaily')}>
               <CalendarDaysIcon strokeWidth={1.5} aria-hidden className="ml-xs-3 size-xs-6 text-color-text-subtle" />
             </span>
           )}
@@ -66,26 +64,11 @@ export const TrialItem = (props: TrialItemProps) => {
         />
 
         {/* ENEMY */}
-        <span className="text-color-text-subtle gap-xs-2 text-size-xs flex items-center">
+        <span className="text-color-text-subtle gap-xs-1 text-size-xs flex items-center">
           <span className="font-weight-md">{trial.enemy.count}x</span>
-          {sortedDmgTypes.map((type) => (
-            <ElementIcon
-              key={type}
-              element={type}
-              shielded={trial.enemy.resTypes.includes(type) || trial.enemy.tough}
-              className="size-xs-5 cursor-help"
-            />
+          {enemyLabelProps.map(({ key, ...labelProps }) => (
+            <ElementLabel key={key} size="xs" {...labelProps} />
           ))}
-          {trial.enemy.tough && (
-            <span
-              role="img"
-              aria-label={t('genshin.stats.highRes')}
-              title={t('genshin.stats.highRes')}
-              className="size-xs-5 relative block cursor-help"
-            >
-              <ShieldExclamationPointIcon aria-hidden className="size-xs-7 absolute inset-0 m-auto" />
-            </span>
-          )}
         </span>
       </span>
 

@@ -70,7 +70,7 @@ export const TeamListing = (props: TeamListingProps) => {
     let count = 0
     if (viewType === 'sort-trials-done') count = getDoneTrialCount(team)
     if (viewType === 'sort-trials-failed') count = getFailedTrialCount(team)
-    if (count > 0) return t('general.format.trialCount', { count })
+    if (count > 0) return t('genshin.format.trialCount', { count })
 
     if (isDomainView && selectedTrialId) {
       const trialTime = team.trials?.[selectedTrialId]
@@ -116,7 +116,7 @@ export const TeamListing = (props: TeamListingProps) => {
   return (
     <ScrollArea ref={scrollRef} className={cx('flex flex-1', className)}>
       {teams.length === 0 ? (
-        <p className="text-size-sm text-color-text-subtle">{t('general.notice.noTeams')}</p>
+        <p className="text-size-sm text-color-text-subtle">{t('genshin.notice.noTeams')}</p>
       ) : isRankingView ? (
         <RankingView
           items={teams}

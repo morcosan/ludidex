@@ -68,7 +68,7 @@ export default function Page() {
   return (
     <PageTemplate
       type="domains"
-      title={t('general.label.domains')}
+      title={t('genshin.label.domains')}
       itemCount={listedDomains.length}
       filterCount={filterCount}
       topBarFilters={topBarFilters}

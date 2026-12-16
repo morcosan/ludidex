@@ -142,19 +142,19 @@ export const ImportModal = (props: DataImportModalProps) => {
               <td className="py-xs-2">{importSummary.trialValues}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('general.label.uniqueCharacters')}</td>
+              <td className="py-xs-2">{t('genshin.label.uniqueCharacters')}</td>
               <td className="py-xs-2">{currentSummary.uniqueChars}</td>
               <td className="py-xs-2">{renderArrow(importSummary.uniqueChars - currentSummary.uniqueChars)}</td>
               <td className="py-xs-2">{importSummary.uniqueChars}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('general.label.uniqueTeams')}</td>
+              <td className="py-xs-2">{t('genshin.label.uniqueTeams')}</td>
               <td className="py-xs-2">{currentSummary.uniqueTeams}</td>
               <td className="py-xs-2">{renderArrow(importSummary.uniqueTeams - currentSummary.uniqueTeams)}</td>
               <td className="py-xs-2">{importSummary.uniqueTeams}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('general.label.uniqueDomains')}</td>
+              <td className="py-xs-2">{t('genshin.label.uniqueDomains')}</td>
               <td className="py-xs-2">{currentSummary.uniqueDomains}</td>
               <td className="py-xs-2">{renderArrow(importSummary.uniqueDomains - currentSummary.uniqueDomains)}</td>
               <td className="py-xs-2">{importSummary.uniqueDomains}</td>

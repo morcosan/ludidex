@@ -40,18 +40,18 @@ export const TeamName = (props: TeamNameProps) => {
           size="lg"
           value={field.value}
           invalid={invalid}
-          placeholder={t('general.label.newTeam')}
+          placeholder={t('genshin.label.newTeam')}
           ariaDescribedBy={invalid ? 'team-card-name-error' : undefined}
           onChange={field.onChange}
           onBlur={field.onBlur}
         />
       ) : (
         <h3 className={cx('line-clamp-2', !team.name && 'text-color-text-placeholder')}>
-          {team.name || t('general.label.newTeam')}
+          {team.name || t('genshin.label.newTeam')}
         </h3>
       )}
       {editing && invalid && (
-        <ErrorNotice id="team-card-name-error" text={t('general.notice.invalidTeamName')} className="mt-xs-1" />
+        <ErrorNotice id="team-card-name-error" text={t('genshin.notice.invalidTeamName')} className="mt-xs-1" />
       )}
     </>
   )

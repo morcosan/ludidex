@@ -138,7 +138,7 @@ export const CharacterListing = (props: CharacterListingProps) => {
   return (
     <ScrollArea className={cx('flex flex-1', className)}>
       {characters.length === 0 ? (
-        <p className="text-size-sm text-color-text-subtle">{t('general.notice.noCharacters')}</p>
+        <p className="text-size-sm text-color-text-subtle">{t('genshin.notice.noCharacters')}</p>
       ) : isRankingView ? (
         <RankingView
           items={characters}

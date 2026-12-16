@@ -53,7 +53,7 @@ export const CardActions = ({ editing, onDiscard, onClose, onSave, onEdit, onDel
 
       {editing && onDelete && (
         <IconButton
-          tooltip={t('general.action.deleteTeam')}
+          tooltip={t('genshin.action.deleteTeam')}
           variant="caution"
           size="md"
           floating

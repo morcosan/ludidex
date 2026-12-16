@@ -13,6 +13,82 @@ export type GenshinElementType =
   'anemo' | 'geo' | 'electro' | 'dendro' | 'hydro' | 'pyro' | 'cryo' | 'physical' | 'dynamic'
 export const GENSHIN_ELEMENT_TYPES: GenshinElementType[] = [...GENSHIN_ELEMENTS, 'physical', 'dynamic'] as const
 
+export type GenshinElementReaction =
+  | 'aggravate'
+  | 'bloom'
+  | 'burgeon'
+  | 'burning'
+  | 'crystallize'
+  | 'electrocharge'
+  | 'freeze'
+  | 'hyperbloom'
+  | 'lunar'
+  | 'lunarbloom'
+  | 'lunarcharge'
+  | 'lunarcrystallize'
+  | 'melt'
+  | 'overload'
+  | 'quicken'
+  | 'shatter'
+  | 'spread'
+  | 'stellar'
+  | 'stellarconduct'
+  | 'stellarswirl'
+  | 'superconduct'
+  | 'swirl'
+  | 'vaporize'
+export const GENSHIN_ELEMENT_REACTIONS: GenshinElementReaction[] = [
+  'aggravate',
+  'bloom',
+  'burgeon',
+  'burning',
+  'crystallize',
+  'electrocharge',
+  'freeze',
+  'hyperbloom',
+  'lunar',
+  'lunarbloom',
+  'lunarcharge',
+  'lunarcrystallize',
+  'melt',
+  'overload',
+  'quicken',
+  'shatter',
+  'spread',
+  'stellar',
+  'stellarconduct',
+  'stellarswirl',
+  'superconduct',
+  'swirl',
+  'vaporize',
+] as const
+
+export const GENSHIN_REACTION_ELEMENTS: Record<GenshinElementReaction, GenshinElement[]> = {
+  aggravate: ['dendro', 'electro'],
+  bloom: ['dendro', 'hydro'],
+  burgeon: ['hydro', 'dendro', 'pyro'],
+  burning: ['dendro', 'pyro'],
+  crystallize: ['electro', 'hydro', 'pyro', 'cryo', 'geo'],
+  electrocharge: ['hydro', 'electro'],
+  freeze: ['hydro', 'cryo'],
+  hyperbloom: ['hydro', 'dendro', 'electro'],
+  lunar: ['hydro', 'dendro', 'electro', 'geo'],
+  lunarbloom: ['hydro', 'dendro'],
+  lunarcharge: ['hydro', 'electro'],
+  lunarcrystallize: ['hydro', 'geo'],
+  melt: ['cryo', 'pyro'],
+  overload: ['electro', 'pyro'],
+  quicken: ['electro', 'dendro'],
+  shatter: ['hydro', 'cryo', 'geo'],
+  spread: ['electro', 'dendro'],
+  stellar: ['cryo', 'electro', 'anemo'],
+  stellarconduct: ['cryo', 'electro'],
+  stellarswirl: ['cryo', 'anemo'],
+  superconduct: ['electro', 'cryo'],
+  swirl: ['electro', 'hydro', 'pyro', 'cryo', 'anemo'],
+  vaporize: ['pyro', 'hydro'],
+}
+
 export type GenshinWeaponType = 'sword' | 'claymore' | 'polearm' | 'catalyst' | 'bow'
 export const GENSHIN_WEAPON_TYPES: GenshinWeaponType[] = ['sword', 'claymore', 'polearm', 'catalyst', 'bow'] as const
 
@@ -28,6 +104,20 @@ export const GENSHIN_NATIONS: GenshinNation[] = [
   'nodkrai',
   'snezhnaya',
   'other',
+] as const
+
+export type GenshinEnemyMovement =
+  'walking' | 'floating' | 'flying' | 'walkflying' | 'floatflying' | 'burrowing' | 'burrowflying' | 'swimming' | 'none'
+export const GENSHIN_ENEMY_MOVEMENTS: GenshinEnemyMovement[] = [
+  'walking',
+  'floating',
+  'flying',
+  'walkflying',
+  'floatflying',
+  'burrowing',
+  'burrowflying',
+  'swimming',
+  'none',
 ] as const
 
 // prettier-ignore

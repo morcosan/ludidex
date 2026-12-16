@@ -35,7 +35,7 @@ export const MemberSelector = (props: MemberSelectorProps) => {
       },
     },
   })
-  const errorText = fieldState.error ? t('general.notice.invalidTeamId') : undefined
+  const errorText = fieldState.error ? t('genshin.notice.invalidTeamId') : undefined
   const charIds = field.value
   const members = charIds.map((id) => GENSHIN_CHARACTERS_BY_ID[id || ''] || null)
   const selection = { slots: members, index: memberIndex }
@@ -48,7 +48,7 @@ export const MemberSelector = (props: MemberSelectorProps) => {
   }
 
   const handleClickMember = (index: number) => {
-    setModalTitle(getTeamName() || t('general.label.newTeam'))
+    setModalTitle(getTeamName() || t('genshin.label.newTeam'))
     setMemberIndex(index)
     setIsModalOpen(true)
   }

@@ -14,6 +14,9 @@ interface FilterGroupProps<T extends string> {
   renderItem?: (item: T) => ReactNode
   footer?: ReactNode
   className?: string
+  classNames?: {
+    button?: string
+  }
   onToggle?: (item: T) => void
 }
 
@@ -29,6 +32,7 @@ export const FilterGroup = <T extends string>(props: FilterGroupProps<T>) => {
     renderItem,
     footer,
     className,
+    classNames,
     onToggle,
   } = props
 
@@ -64,7 +68,9 @@ export const FilterGroup = <T extends string>(props: FilterGroupProps<T>) => {
             variant="menu-default"
             size="sm"
             className="rounded-xl!"
-            classNames={{ surface: cx(renderItem ? 'px-xs-1!' : 'pl-xs-2! pr-xs-3!', 'rounded-xl!') }}
+            classNames={{
+              surface: cx(classNames?.button ?? 'pl-xs-2! pr-xs-3!', 'rounded-xl!'),
+            }}
             onClick={() => onToggle?.(item)}
           >
             {renderItem ? (

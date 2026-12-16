@@ -67,7 +67,7 @@ export const CharactersModal = (props: CharactersModalProps) => {
       title={
         <ModalTitle
           title={title}
-          subtitle={t('general.label.teamMembers')}
+          subtitle={t('genshin.label.teamMembers')}
           members={selection?.slots.flatMap((character) => character ?? [])}
           className="w-character-card"
         />
@@ -99,7 +99,7 @@ export const CharactersModal = (props: CharactersModalProps) => {
       {/* RIGHT SIDE */}
       <div className="relative flex-1">
         <ListHeader
-          title={t('general.label.characters')}
+          title={t('genshin.label.characters')}
           itemCount={listedCharacters.length}
           filterCount={countFilters(filters)}
           search={filters.search}
@@ -109,7 +109,7 @@ export const CharactersModal = (props: CharactersModalProps) => {
 
         <ScrollArea className="h-full">
           {listedCharacters.length === 0 ? (
-            <p className="text-size-sm text-color-text-subtle">{t('general.notice.noCharacters')}</p>
+            <p className="text-size-sm text-color-text-subtle">{t('genshin.notice.noCharacters')}</p>
           ) : (
             <ul className="gap-xs-3 py-xs-0 flex flex-wrap">
               {listedCharacters.map((character) => {

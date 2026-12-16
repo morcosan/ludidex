@@ -1,17 +1,16 @@
 import { TextField } from '@design-system'
-import { GlobeIcon } from 'lucide-react'
 import { useEffect } from 'react'
 import { Controller } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
-import { useUserAssetsStore } from '../../state/use-user-assets'
 import { CardActions } from '../_shared/card-actions'
 import { CardSection, type SectionItem } from '../_shared/card-section'
 import { CardTemplate } from '../_shared/card-template'
-import { CharacterTrait } from '../_shared/character-trait'
 import { NotesSection } from '../_shared/notes-section'
 import { TagsSection } from '../_shared/tags-section'
 import { TierListsSection } from '../_shared/tier-lists-section'
 import { CharacterAvatar } from '../character-avatar/character-avatar'
+import { ElementLabel } from '../element-label/element-label'
+import { NationLabel } from '../nation-label/nation-label'
+import { WeaponLabel } from '../weapon-label/weapon-label'
 import { BannerImage } from './_partials/banner-image'
 import { useDataRows } from './_partials/use-data-rows'
 import { useDraft } from './_partials/use-draft'
@@ -22,11 +21,6 @@ export { type CharacterCardProps }
 
 export const CharacterCard = (props: CharacterCardProps) => {
   const { character, opened = true, className, onClose } = props
-  const { t } = useTranslation()
-  const { getElementIcons, getWeaponIcons, getNationIcons } = useUserAssetsStore()
-  const elementIcons = getElementIcons()
-  const weaponIcons = getWeaponIcons()
-  const nationIcons = getNationIcons()
   const { dataSections, tierListRows } = useDataRows(props)
   const { control, hasChanges, isEditing, handleClickDiscard, handleClickEdit, handleClickSave } = useDraft(props)
 
@@ -69,28 +63,15 @@ export const CharacterCard = (props: CharacterCardProps) => {
     >
       {/* TRAITS */}
       <div className="gap-x-xs-5 gap-y-xs-2 mt-xs-3 flex flex-wrap items-center justify-between">
-        <CharacterTrait label={t(`genshin.element.${character.element}`)} iconSrcs={elementIcons[character.element]} />
-        <CharacterTrait
-          label={t(`genshin.weapon.${character.weapon}`)}
-          iconSrcs={weaponIcons[character.weapon]}
-          classNames={{ icon: 'brightness-90' }}
-        />
-        <CharacterTrait
-          label={t(`genshin.nation.${character.nation}`)}
-          iconSrcs={nationIcons[character.nation]}
-          icon={
-            character.nation === 'other' ? (
-              <GlobeIcon aria-hidden className="h-xs-7 w-xs-7 text-color-text-subtle" />
-            ) : undefined
-          }
-          classNames={{ icon: 'brightness-40' }}
-        />
+        <ElementLabel element={character.element} />
+        <WeaponLabel weapon={character.weapon} />
+        <NationLabel nation={character.nation} />
       </div>
 
       {/* TAGS */}
       <TagsSection editing={isEditing} control={control} tags={character.tags} />
 
-      {/* THOUGHTS */}
+      {/* NOTES */}
       <NotesSection editing={isEditing} control={control} notes={character.notes} />
 
       {/* TIER LISTS */}
@@ -127,7 +108,7 @@ export const CharacterCard = (props: CharacterCardProps) => {
                   )}
                 />
               ) : (
-                <span className="text-size-sm font-weight-md pr-xs-0">
+                <span className="font-weight-md pr-xs-0">
                   <span className={cx(mono && value !== '--' && 'font-family-mono')}>{value}</span>
                   {percent && value !== '--' && <span className="ml-px">%</span>}
                 </span>

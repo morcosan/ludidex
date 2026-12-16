@@ -24,7 +24,7 @@ export const useDomainListing = (filters: Filters) => {
       domain.trials.some((trial) => getTrialNames(trial).some((name) => name.toLocaleLowerCase().includes(search)))
     const matchesElements =
       !elements.length ||
-      elements.every((element) => domain.trials.some((trial) => trial.enemy.dmgTypes.includes(element)))
+      elements.every((element) => domain.trials.some((trial) => trial.enemy.damageTypes.includes(element)))
     const matchesNations = !filters.nations?.length || filters.nations.includes(domain.nation)
     const matchesDomainTypes = !filters.domainTypes?.length || filters.domainTypes.includes(domain.type)
 

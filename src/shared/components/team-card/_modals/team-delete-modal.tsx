@@ -20,7 +20,7 @@ export const TeamDeleteModal = (props: TeamDeleteModalProps) => {
   return (
     <Modal
       opened={opened}
-      title={t('general.action.deleteTeam')}
+      title={t('genshin.action.deleteTeam')}
       width="sm"
       actions={
         <Button variant="danger" onClick={onConfirm}>

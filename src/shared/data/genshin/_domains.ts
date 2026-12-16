@@ -7,6 +7,7 @@ import {
   type DomainType,
   type GenshinDomain,
   type GenshinDomainTrial,
+  type GenshinDomainTrialEnemy,
 } from './_domain-utils'
 
 const GENSHIN_DOMAINS: GenshinDomain[] = [
@@ -18,12 +19,12 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'mondstadt',
     type: 'trounce',
     trials: toTrials('cs', 'Storming Terror', [
-      { count: 1, dmgTypes: ['anemo', 'physical'], resTypes: [] },
-      { count: 1, dmgTypes: ['anemo', 'physical'], resTypes: [] },
-      { count: 1, dmgTypes: ['anemo', 'physical'], resTypes: [] },
-      { count: 1, dmgTypes: ['anemo', 'physical'], resTypes: [] },
-      { count: 1, dmgTypes: ['anemo', 'physical'], resTypes: [] },
-      { count: 1, dmgTypes: ['anemo', 'physical'], resTypes: [] },
+      { count: 1, damageTypes: ['anemo', 'physical'] },
+      { count: 1, damageTypes: ['anemo', 'physical'] },
+      { count: 1, damageTypes: ['anemo', 'physical'] },
+      { count: 1, damageTypes: ['anemo', 'physical'] },
+      { count: 1, damageTypes: ['anemo', 'physical'] },
+      { count: 1, damageTypes: ['anemo', 'physical'] },
     ]),
   },
   {
@@ -32,10 +33,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'mondstadt',
     type: 'trounce',
     trials: toTrials('ucg', 'Wager With the Mages', [
-      { count: 4, dmgTypes: ['pyro', 'electro', 'hydro'], resTypes: ['pyro', 'electro', 'hydro'] },
-      { count: 4, dmgTypes: ['pyro', 'electro', 'hydro'], resTypes: ['pyro', 'electro', 'hydro'] },
-      { count: 4, dmgTypes: ['pyro', 'electro', 'hydro'], resTypes: ['pyro', 'electro', 'hydro'] },
-      { count: 4, dmgTypes: ['pyro', 'electro', 'hydro'], resTypes: ['pyro', 'electro', 'hydro'] },
+      { count: 4, damageTypes: ['pyro', 'electro', 'hydro'], resistTypes: ['pyro', 'electro', 'hydro'] },
+      { count: 4, damageTypes: ['pyro', 'electro', 'hydro'], resistTypes: ['pyro', 'electro', 'hydro'] },
+      { count: 4, damageTypes: ['pyro', 'electro', 'hydro'], resistTypes: ['pyro', 'electro', 'hydro'] },
+      { count: 4, damageTypes: ['pyro', 'electro', 'hydro'], resistTypes: ['pyro', 'electro', 'hydro'] },
     ]),
   },
   {
@@ -44,10 +45,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'liyue',
     type: 'trounce',
     trials: toTrials('etgh', 'The Golden Shadow', [
-      { count: 3, dmgTypes: ['hydro', 'electro'], resTypes: ['hydro', 'electro'] },
-      { count: 3, dmgTypes: ['hydro', 'electro'], resTypes: ['hydro', 'electro'] },
-      { count: 3, dmgTypes: ['hydro', 'electro'], resTypes: ['hydro', 'electro'] },
-      { count: 3, dmgTypes: ['hydro', 'electro'], resTypes: ['hydro', 'electro'] },
+      { count: 3, damageTypes: ['hydro', 'electro'], resistTypes: ['hydro', 'electro'] },
+      { count: 3, damageTypes: ['hydro', 'electro'], resistTypes: ['hydro', 'electro'] },
+      { count: 3, damageTypes: ['hydro', 'electro'], resistTypes: ['hydro', 'electro'] },
+      { count: 3, damageTypes: ['hydro', 'electro'], resistTypes: ['hydro', 'electro'] },
     ]),
   },
   {
@@ -56,10 +57,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'liyue',
     type: 'trounce',
     trials: toTrials('btdq', 'Earthshaking Dragon', [
-      { count: 1, dmgTypes: ['geo', 'dynamic'], resTypes: ['geo'] },
-      { count: 1, dmgTypes: ['geo', 'dynamic'], resTypes: ['geo'] },
-      { count: 1, dmgTypes: ['geo', 'dynamic'], resTypes: ['geo'] },
-      { count: 1, dmgTypes: ['geo', 'dynamic'], resTypes: ['geo'] },
+      { count: 1, damageTypes: ['geo', 'dynamic'], resistTypes: ['geo'] },
+      { count: 1, damageTypes: ['geo', 'dynamic'], resistTypes: ['geo'] },
+      { count: 1, damageTypes: ['geo', 'dynamic'], resistTypes: ['geo'] },
+      { count: 1, damageTypes: ['geo', 'dynamic'], resistTypes: ['geo'] },
     ]),
   },
   {
@@ -68,10 +69,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'inazuma',
     type: 'trounce',
     trials: toTrials('nit', 'Duel to the Fiery Death', [
-      { count: 2, dmgTypes: ['cryo', 'pyro'], resTypes: ['cryo', 'pyro'] },
-      { count: 2, dmgTypes: ['cryo', 'pyro'], resTypes: ['cryo', 'pyro'] },
-      { count: 2, dmgTypes: ['cryo', 'pyro'], resTypes: ['cryo', 'pyro'] },
-      { count: 2, dmgTypes: ['cryo', 'pyro'], resTypes: ['cryo', 'pyro'] },
+      { count: 2, damageTypes: ['cryo', 'pyro'], resistTypes: ['cryo', 'pyro'], shieldTypes: ['cryo'] },
+      { count: 2, damageTypes: ['cryo', 'pyro'], resistTypes: ['cryo', 'pyro'], shieldTypes: ['cryo'] },
+      { count: 2, damageTypes: ['cryo', 'pyro'], resistTypes: ['cryo', 'pyro'], shieldTypes: ['cryo'] },
+      { count: 2, damageTypes: ['cryo', 'pyro'], resistTypes: ['cryo', 'pyro'], shieldTypes: ['cryo'] },
     ]),
   },
   {
@@ -80,10 +81,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'inazuma',
     type: 'trounce',
     trials: toTrials('eooe', 'Guardian of Eternity', [
-      { count: 1, dmgTypes: ['electro'], resTypes: ['electro'] },
-      { count: 1, dmgTypes: ['electro'], resTypes: ['electro'] },
-      { count: 1, dmgTypes: ['electro'], resTypes: ['electro'] },
-      { count: 1, dmgTypes: ['electro'], resTypes: ['electro'] },
+      { count: 1, damageTypes: ['electro'], shieldTypes: ['electro'] },
+      { count: 1, damageTypes: ['electro'], shieldTypes: ['electro'] },
+      { count: 1, damageTypes: ['electro'], shieldTypes: ['electro'] },
+      { count: 1, damageTypes: ['electro'], shieldTypes: ['electro'] },
     ]),
   },
   {
@@ -92,10 +93,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'sumeru',
     type: 'trounce',
     trials: toTrials('jw', 'Lucent Altar of the Everlasting', [
-      { count: 2, dmgTypes: ['electro', 'cryo', 'pyro', 'anemo', 'hydro'], resTypes: ['electro'] },
-      { count: 2, dmgTypes: ['electro', 'cryo', 'pyro', 'anemo', 'hydro'], resTypes: ['electro'] },
-      { count: 2, dmgTypes: ['electro', 'cryo', 'pyro', 'anemo', 'hydro'], resTypes: ['electro'] },
-      { count: 2, dmgTypes: ['electro', 'cryo', 'pyro', 'anemo', 'hydro'], resTypes: ['electro'] },
+      { count: 2, damageTypes: ['electro', 'cryo', 'pyro', 'anemo', 'hydro'], resistTypes: ['electro'] },
+      { count: 2, damageTypes: ['electro', 'cryo', 'pyro', 'anemo', 'hydro'], resistTypes: ['electro'] },
+      { count: 2, damageTypes: ['electro', 'cryo', 'pyro', 'anemo', 'hydro'], resistTypes: ['electro'] },
+      { count: 2, damageTypes: ['electro', 'cryo', 'pyro', 'anemo', 'hydro'], resistTypes: ['electro'] },
     ]),
   },
   {
@@ -104,10 +105,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'sumeru',
     type: 'trounce',
     trials: toTrials('trob', '"They" Too Were Once Flawless', [
-      { count: 3, dmgTypes: ['dendro', 'physical'], resTypes: ['dendro'] },
-      { count: 3, dmgTypes: ['dendro', 'physical'], resTypes: ['dendro'] },
-      { count: 3, dmgTypes: ['dendro', 'physical'], resTypes: ['dendro'] },
-      { count: 3, dmgTypes: ['dendro', 'physical'], resTypes: ['dendro'] },
+      { count: 3, damageTypes: ['dendro', 'physical'], resistTypes: ['dendro'] },
+      { count: 3, damageTypes: ['dendro', 'physical'], resistTypes: ['dendro'] },
+      { count: 3, damageTypes: ['dendro', 'physical'], resistTypes: ['dendro'] },
+      { count: 3, damageTypes: ['dendro', 'physical'], resistTypes: ['dendro'] },
     ]),
   },
   {
@@ -116,10 +117,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'sumeru',
     type: 'trounce',
     trials: toTrials('bfun', 'A Deluded Thought', [
-      { count: 2, dmgTypes: ['pyro', 'electro', 'cryo', 'physical'], resTypes: [] },
-      { count: 2, dmgTypes: ['pyro', 'electro', 'cryo', 'physical'], resTypes: [] },
-      { count: 2, dmgTypes: ['pyro', 'electro', 'cryo', 'physical'], resTypes: [] },
-      { count: 2, dmgTypes: ['pyro', 'electro', 'cryo', 'physical'], resTypes: [] },
+      { count: 2, damageTypes: ['pyro', 'electro', 'cryo', 'physical'] },
+      { count: 2, damageTypes: ['pyro', 'electro', 'cryo', 'physical'] },
+      { count: 2, damageTypes: ['pyro', 'electro', 'cryo', 'physical'] },
+      { count: 2, damageTypes: ['pyro', 'electro', 'cryo', 'physical'] },
     ]),
   },
   {
@@ -128,10 +129,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'fontaine',
     type: 'trounce',
     trials: toTrials('soaw', 'The Titan Amidst the Stars', [
-      { count: 2, dmgTypes: ['hydro', 'electro'], resTypes: ['hydro', 'electro'] },
-      { count: 2, dmgTypes: ['hydro', 'electro'], resTypes: ['hydro', 'electro'] },
-      { count: 2, dmgTypes: ['hydro', 'electro'], resTypes: ['hydro', 'electro'] },
-      { count: 2, dmgTypes: ['hydro', 'electro'], resTypes: ['hydro', 'electro'] },
+      { count: 2, damageTypes: ['hydro', 'electro'], resistTypes: ['hydro', 'electro'] },
+      { count: 2, damageTypes: ['hydro', 'electro'], resistTypes: ['hydro', 'electro'] },
+      { count: 2, damageTypes: ['hydro', 'electro'], resistTypes: ['hydro', 'electro'] },
+      { count: 2, damageTypes: ['hydro', 'electro'], resistTypes: ['hydro', 'electro'] },
     ]),
   },
   {
@@ -140,10 +141,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'fontaine',
     type: 'trounce',
     trials: toTrials('sr', 'Parting of Light and Shadow', [
-      { count: 2, dmgTypes: ['pyro'], resTypes: ['pyro'] },
-      { count: 2, dmgTypes: ['pyro'], resTypes: ['pyro'] },
-      { count: 2, dmgTypes: ['pyro'], resTypes: ['pyro'] },
-      { count: 2, dmgTypes: ['pyro'], resTypes: ['pyro'] },
+      { count: 2, damageTypes: ['pyro'], resistTypes: ['pyro'] },
+      { count: 2, damageTypes: ['pyro'], resistTypes: ['pyro'] },
+      { count: 2, damageTypes: ['pyro'], resistTypes: ['pyro'] },
+      { count: 2, damageTypes: ['pyro'], resistTypes: ['pyro'] },
     ]),
   },
   {
@@ -152,10 +153,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'natlan',
     type: 'trounce',
     trials: toTrials('ssr', 'The Deep, Transient Void', [
-      { count: 1, dmgTypes: ['pyro', 'physical'], resTypes: [] },
-      { count: 1, dmgTypes: ['pyro', 'physical'], resTypes: [] },
-      { count: 1, dmgTypes: ['pyro', 'physical'], resTypes: [] },
-      { count: 1, dmgTypes: ['pyro', 'physical'], resTypes: [] },
+      { count: 1, damageTypes: ['pyro', 'physical'] },
+      { count: 1, damageTypes: ['pyro', 'physical'] },
+      { count: 1, damageTypes: ['pyro', 'physical'] },
+      { count: 1, damageTypes: ['pyro', 'physical'] },
     ]),
   },
   {
@@ -164,10 +165,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'nodkrai',
     type: 'trounce',
     trials: toTrials('fmi', 'Twilight of the Heretic', [
-      { count: 1, dmgTypes: ['cryo', 'hydro', 'electro', 'physical'], resTypes: [] },
-      { count: 1, dmgTypes: ['cryo', 'hydro', 'electro', 'physical'], resTypes: [] },
-      { count: 1, dmgTypes: ['cryo', 'hydro', 'electro', 'physical'], resTypes: [] },
-      { count: 1, dmgTypes: ['cryo', 'hydro', 'electro', 'physical'], resTypes: [] },
+      { count: 1, damageTypes: ['cryo', 'hydro', 'electro', 'physical'] },
+      { count: 1, damageTypes: ['cryo', 'hydro', 'electro', 'physical'] },
+      { count: 1, damageTypes: ['cryo', 'hydro', 'electro', 'physical'] },
+      { count: 1, damageTypes: ['cryo', 'hydro', 'electro', 'physical'] },
     ]),
   },
 
@@ -179,12 +180,12 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'mondstadt',
     type: 'blessing',
     trials: toTrials('mc', 'Fires of Purification', [
-      { count: 26, dmgTypes: ['cryo', 'hydro', 'physical'], resTypes: ['cryo', 'hydro'] },
-      { count: 12, dmgTypes: ['electro'], resTypes: ['electro'] },
-      { count: 14, dmgTypes: ['cryo'], resTypes: ['cryo'] },
-      { count: 15, dmgTypes: ['hydro'], resTypes: ['hydro'] },
-      { count: 5, dmgTypes: ['cryo'], resTypes: ['cryo'] },
-      { count: 7, dmgTypes: ['electro'], resTypes: ['electro'] },
+      { count: 26, damageTypes: ['cryo', 'hydro', 'physical'], resistTypes: ['cryo', 'hydro'], shieldTypes: ['cryo'] },
+      { count: 12, damageTypes: ['electro'], resistTypes: ['electro'] },
+      { count: 14, damageTypes: ['cryo'], resistTypes: ['cryo'], shieldTypes: ['cryo'] },
+      { count: 15, damageTypes: ['hydro'], resistTypes: ['hydro'], shieldTypes: ['hydro'] },
+      { count: 5, damageTypes: ['cryo'], resistTypes: ['cryo'], shieldTypes: ['cryo'] },
+      { count: 7, damageTypes: ['electro'], resistTypes: ['electro'] },
     ]),
   },
   {
@@ -193,11 +194,11 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'mondstadt',
     type: 'blessing',
     trials: toTrials('vor', 'Dance of Steel', [
-      { count: 23, dmgTypes: ['cryo', 'physical'], resTypes: [] },
-      { count: 16, dmgTypes: ['pyro', 'hydro', 'physical'], resTypes: ['pyro'] },
-      { count: 20, dmgTypes: ['pyro', 'electro', 'physical'], resTypes: ['pyro', 'electro'] },
-      { count: 7, dmgTypes: ['pyro', 'hydro', 'electro', 'cryo', 'physical'], resTypes: ['pyro', 'electro'] },
-      { count: 5, dmgTypes: ['pyro', 'electro', 'cryo'], resTypes: ['pyro', 'electro'] },
+      { count: 23, damageTypes: ['cryo', 'physical'] },
+      { count: 16, damageTypes: ['pyro', 'hydro', 'physical'], resistTypes: ['pyro'] },
+      { count: 20, damageTypes: ['pyro', 'electro', 'physical'], resistTypes: ['pyro', 'electro'] },
+      { count: 7, damageTypes: ['pyro', 'hydro', 'electro', 'cryo', 'physical'], resistTypes: ['pyro', 'electro'] },
+      { count: 5, damageTypes: ['pyro', 'electro', 'cryo'], resistTypes: ['pyro', 'electro'] },
     ]),
   },
   {
@@ -206,10 +207,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'mondstadt',
     type: 'blessing',
     trials: toTrials('pov', 'Elegiac Rime', [
-      { count: 15, dmgTypes: ['cryo'], resTypes: ['cryo'] },
-      { count: 10, dmgTypes: ['cryo', 'physical'], resTypes: ['cryo'] },
-      { count: 7, dmgTypes: ['cryo', 'physical'], resTypes: ['cryo'] },
-      { count: 1, dmgTypes: ['cryo', 'physical'], resTypes: ['cryo'] },
+      { count: 15, damageTypes: ['cryo'], resistTypes: ['cryo'], shieldTypes: ['cryo'] },
+      { count: 10, damageTypes: ['cryo', 'physical'], resistTypes: ['cryo'], shieldTypes: ['cryo'] },
+      { count: 7, damageTypes: ['cryo', 'physical'], resistTypes: ['cryo'], shieldTypes: ['cryo'] },
+      { count: 1, damageTypes: ['cryo', 'physical'], resistTypes: ['cryo'], shieldTypes: ['cryo'] },
     ]),
   },
   {
@@ -218,10 +219,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'mondstadt',
     type: 'blessing',
     trials: toTrials('tcmw', 'Thorny Crown of the Mountain Wind', [
-      { count: 3, dmgTypes: ['pyro', 'hydro', 'physical'], resTypes: ['hydro'] },
-      { count: 1, dmgTypes: ['geo', 'physical'], resTypes: ['physical', 'geo'] },
-      { count: 1, dmgTypes: ['dynamic', 'physical'], resTypes: ['physical', 'dynamic'] },
-      { count: 2, dmgTypes: ['geo', 'dynamic'], resTypes: ['dynamic'] },
+      { count: 3, damageTypes: ['pyro', 'hydro', 'physical'], resistTypes: ['hydro'] },
+      { count: 1, damageTypes: ['geo', 'physical'], resistTypes: ['physical', 'geo'], shieldTypes: ['geo'] },
+      { count: 1, damageTypes: ['dynamic', 'physical'], resistTypes: ['physical', 'dynamic'] },
+      { count: 2, damageTypes: ['geo', 'dynamic'], resistTypes: ['dynamic'] },
     ]),
   },
   {
@@ -230,12 +231,17 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'liyue',
     type: 'blessing',
     trials: toTrials('dog', 'Spring', [
-      { count: 28, dmgTypes: ['hydro'], resTypes: ['hydro'] },
-      { count: 22, dmgTypes: ['pyro'], resTypes: ['pyro'] },
-      { count: 20, dmgTypes: ['cryo', 'pyro', 'physical'], resTypes: ['cryo', 'pyro'] },
-      { count: 20, dmgTypes: ['hydro', 'physical'], resTypes: ['hydro'] },
-      { count: 1, dmgTypes: ['physical'], resTypes: ['physical'] },
-      { count: 3, dmgTypes: ['hydro', 'electro', 'physical'], resTypes: ['hydro', 'electro', 'physical'] },
+      { count: 28, damageTypes: ['hydro'], resistTypes: ['hydro'] },
+      { count: 22, damageTypes: ['pyro'], resistTypes: ['pyro'] },
+      { count: 20, damageTypes: ['cryo', 'pyro', 'physical'], resistTypes: ['cryo', 'pyro'], shieldTypes: ['cryo'] },
+      { count: 20, damageTypes: ['hydro', 'physical'], resistTypes: ['hydro'], shieldTypes: ['hydro'] },
+      { count: 1, damageTypes: ['physical'], resistTypes: ['physical'] },
+      {
+        count: 3,
+        damageTypes: ['hydro', 'electro', 'physical'],
+        resistTypes: ['physical'],
+        shieldTypes: ['hydro', 'electro'],
+      },
     ]),
   },
   {
@@ -244,9 +250,9 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'liyue',
     type: 'blessing',
     trials: toTrials('cpmc', 'Stone Chamber', [
-      { count: 12, dmgTypes: ['physical'], resTypes: [] },
-      { count: 10, dmgTypes: ['physical'], resTypes: [] },
-      { count: 1, dmgTypes: ['physical'], resTypes: ['physical'] },
+      { count: 12, damageTypes: ['physical'] },
+      { count: 10, damageTypes: ['physical'] },
+      { count: 1, damageTypes: ['physical'], resistTypes: ['physical'] },
     ]),
   },
   {
@@ -255,10 +261,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'liyue',
     type: 'blessing',
     trials: toTrials('hpzf', 'Roaring Fire', [
-      { count: 20, dmgTypes: ['pyro'], resTypes: ['pyro'] },
-      { count: 6, dmgTypes: ['pyro', 'physical'], resTypes: [] },
-      { count: 10, dmgTypes: ['pyro', 'physical'], resTypes: [] },
-      { count: 4, dmgTypes: ['pyro', 'physical', 'dendro'], resTypes: ['pyro'] },
+      { count: 20, damageTypes: ['pyro'], resistTypes: ['pyro'] },
+      { count: 6, damageTypes: ['pyro', 'physical'] },
+      { count: 10, damageTypes: ['pyro', 'physical'] },
+      { count: 4, damageTypes: ['pyro', 'physical', 'dendro'], resistTypes: ['dendro'], shieldTypes: ['pyro'] },
     ]),
   },
   {
@@ -267,10 +273,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'liyue',
     type: 'blessing',
     trials: toTrials('rw', 'Unyielding', [
-      { count: 10, dmgTypes: ['pyro', 'physical'], resTypes: ['pyro'] },
-      { count: 8, dmgTypes: ['pyro', 'physical'], resTypes: ['pyro'] },
-      { count: 10, dmgTypes: ['pyro', 'physical'], resTypes: ['pyro'] },
-      { count: 2, dmgTypes: ['geo', 'hydro', 'electro'], resTypes: [] },
+      { count: 10, damageTypes: ['pyro', 'physical'], resistTypes: ['pyro'] },
+      { count: 8, damageTypes: ['pyro', 'physical'], resistTypes: ['pyro'] },
+      { count: 10, damageTypes: ['pyro', 'physical'], resistTypes: ['pyro'], shieldTypes: ['geo'] },
+      { count: 2, damageTypes: ['geo', 'hydro', 'electro'] },
     ]),
   },
   {
@@ -279,10 +285,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'liyue',
     type: 'blessing',
     trials: toTrials('tlv', 'Machine Nest', [
-      { count: 2, dmgTypes: ['physical'], resTypes: ['physical'] },
-      { count: 4, dmgTypes: ['physical'], resTypes: ['physical'] },
-      { count: 5, dmgTypes: ['physical'], resTypes: ['physical'] },
-      { count: 3, dmgTypes: ['physical'], resTypes: ['physical'] },
+      { count: 2, damageTypes: ['physical'], resistTypes: ['physical'] },
+      { count: 4, damageTypes: ['physical'], resistTypes: ['physical'] },
+      { count: 5, damageTypes: ['physical'], resistTypes: ['physical'] },
+      { count: 3, damageTypes: ['physical'], resistTypes: ['physical'] },
     ]),
   },
   {
@@ -291,10 +297,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'inazuma',
     type: 'blessing',
     trials: toTrials('mdc', 'Autumn Hunt', [
-      { count: 13, dmgTypes: ['electro', 'pyro', 'physical'], resTypes: ['electro'] },
-      { count: 9, dmgTypes: ['electro', 'physical'], resTypes: ['electro'] },
-      { count: 7, dmgTypes: ['electro'], resTypes: ['electro'] },
-      { count: 4, dmgTypes: ['electro'], resTypes: ['electro'] },
+      { count: 13, damageTypes: ['electro', 'pyro', 'physical'], resistTypes: ['electro'] },
+      { count: 9, damageTypes: ['electro', 'physical'], resistTypes: ['electro'] },
+      { count: 7, damageTypes: ['electro'], resistTypes: ['electro'], shieldTypes: ['electro'] },
+      { count: 4, damageTypes: ['electro'], resistTypes: ['electro'], shieldTypes: ['electro'] },
     ]),
   },
   {
@@ -303,10 +309,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'inazuma',
     type: 'blessing',
     trials: toTrials('sc', 'Necropolis', [
-      { count: 10, dmgTypes: ['hydro', 'electro', 'physical'], resTypes: ['hydro'] },
-      { count: 13, dmgTypes: ['hydro', 'electro', 'pyro', 'physical'], resTypes: ['hydro'] },
-      { count: 7, dmgTypes: ['electro'], resTypes: [] },
-      { count: 9, dmgTypes: ['electro', 'physical'], resTypes: [] },
+      { count: 10, damageTypes: ['hydro', 'electro', 'physical'], resistTypes: ['hydro'] },
+      { count: 13, damageTypes: ['hydro', 'electro', 'pyro', 'physical'], resistTypes: ['hydro'] },
+      { count: 7, damageTypes: ['electro'] },
+      { count: 9, damageTypes: ['electro', 'physical'] },
     ]),
   },
   {
@@ -315,10 +321,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'sumeru',
     type: 'blessing',
     trials: toTrials('sose', 'Seven Senses', [
-      { count: 8, dmgTypes: ['dendro', 'cryo', 'physical'], resTypes: [] },
-      { count: 11, dmgTypes: ['dendro', 'hydro', 'electro', 'physical'], resTypes: [] },
-      { count: 7, dmgTypes: ['dendro', 'hydro', 'electro', 'cryo', 'physical'], resTypes: [] },
-      { count: 3, dmgTypes: ['hydro', 'electro', 'cryo'], resTypes: [] },
+      { count: 8, damageTypes: ['dendro', 'cryo', 'physical'] },
+      { count: 11, damageTypes: ['dendro', 'hydro', 'electro', 'physical'] },
+      { count: 7, damageTypes: ['dendro', 'hydro', 'electro', 'cryo', 'physical'] },
+      { count: 3, damageTypes: ['hydro', 'electro', 'cryo'] },
     ]),
   },
   {
@@ -329,12 +335,18 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     trials: toTrials('cog', 'Desert Citadel', [
       {
         count: 12,
-        dmgTypes: ['hydro', 'pyro', 'cryo', 'electro', 'physical'],
-        resTypes: ['hydro', 'pyro', 'cryo', 'electro'],
+        damageTypes: ['hydro', 'pyro', 'cryo', 'electro', 'physical'],
+        resistTypes: ['hydro', 'pyro', 'cryo', 'electro'],
+        shieldTypes: ['cryo'],
       },
-      { count: 12, dmgTypes: ['pyro', 'cryo', 'electro', 'physical'], resTypes: ['pyro', 'cryo'] },
-      { count: 7, dmgTypes: ['pyro', 'hydro', 'geo', 'physical'], resTypes: ['pyro', 'hydro'] },
-      { count: 8, dmgTypes: ['pyro', 'hydro', 'cryo', 'geo', 'physical'], resTypes: ['pyro', 'hydro'] },
+      {
+        count: 12,
+        damageTypes: ['pyro', 'cryo', 'electro', 'physical'],
+        resistTypes: ['pyro', 'cryo'],
+        shieldTypes: ['cryo'],
+      },
+      { count: 7, damageTypes: ['pyro', 'hydro', 'geo', 'physical'], resistTypes: ['pyro', 'hydro'] },
+      { count: 8, damageTypes: ['pyro', 'hydro', 'cryo', 'geo', 'physical'], resistTypes: ['pyro', 'hydro'] },
     ]),
   },
   {
@@ -343,10 +355,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'sumeru',
     type: 'blessing',
     trials: toTrials('mif', 'Forsaken Rampart', [
-      { count: 12, dmgTypes: ['pyro', 'hydro', 'physical'], resTypes: ['hydro'] },
-      { count: 9, dmgTypes: ['pyro', 'hydro', 'anemo', 'physical'], resTypes: ['hydro', 'anemo'] },
-      { count: 7, dmgTypes: ['pyro', 'hydro', 'physical'], resTypes: ['hydro'] },
-      { count: 4, dmgTypes: ['pyro', 'anemo', 'hydro', 'physical'], resTypes: ['anemo', 'hydro'] },
+      { count: 12, damageTypes: ['pyro', 'hydro', 'physical'], resistTypes: ['hydro'] },
+      { count: 9, damageTypes: ['pyro', 'hydro', 'anemo', 'physical'], resistTypes: ['hydro', 'anemo'] },
+      { count: 7, damageTypes: ['pyro', 'hydro', 'physical'], resistTypes: ['hydro'] },
+      { count: 4, damageTypes: ['pyro', 'anemo', 'hydro', 'physical'], resistTypes: ['anemo', 'hydro'] },
     ]),
   },
   {
@@ -355,10 +367,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'fontaine',
     type: 'blessing',
     trials: toTrials('dos', 'Harmony', [
-      { count: 5, dmgTypes: ['electro', 'physical'], resTypes: [] },
-      { count: 6, dmgTypes: ['electro', 'pyro', 'physical'], resTypes: [] },
-      { count: 6, dmgTypes: ['electro', 'pyro', 'geo', 'cryo', 'physical'], resTypes: [] },
-      { count: 5, dmgTypes: ['hydro', 'pyro', 'geo', 'cryo', 'physical'], resTypes: [] },
+      { count: 5, damageTypes: ['electro', 'physical'] },
+      { count: 6, damageTypes: ['electro', 'pyro', 'physical'] },
+      { count: 6, damageTypes: ['electro', 'pyro', 'geo', 'cryo', 'physical'] },
+      { count: 5, damageTypes: ['hydro', 'pyro', 'geo', 'cryo', 'physical'] },
     ]),
   },
   {
@@ -369,12 +381,28 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     trials: toTrials('ww', 'Crumbling Assembly', [
       {
         count: 15,
-        dmgTypes: ['hydro', 'pyro', 'electro', 'cryo', 'physical'],
-        resTypes: ['hydro', 'pyro', 'electro', 'cryo'],
+        damageTypes: ['hydro', 'pyro', 'electro', 'cryo', 'physical'],
+        resistTypes: ['hydro', 'pyro', 'electro', 'cryo'],
+        shieldTypes: ['pyro', 'cryo'],
       },
-      { count: 15, dmgTypes: ['hydro', 'pyro', 'electro'], resTypes: ['hydro', 'pyro', 'electro'] },
-      { count: 6, dmgTypes: ['pyro', 'electro', 'cryo', 'hydro', 'physical'], resTypes: ['pyro', 'electro', 'cryo'] },
-      { count: 6, dmgTypes: ['pyro', 'electro', 'cryo', 'hydro', 'physical'], resTypes: ['pyro', 'electro', 'cryo'] },
+      {
+        count: 15,
+        damageTypes: ['hydro', 'pyro', 'electro'],
+        resistTypes: ['hydro', 'pyro', 'electro'],
+        shieldTypes: ['electro'],
+      },
+      {
+        count: 6,
+        damageTypes: ['pyro', 'electro', 'cryo', 'hydro', 'physical'],
+        resistTypes: ['pyro', 'electro', 'cryo'],
+        shieldTypes: ['cryo'],
+      },
+      {
+        count: 6,
+        damageTypes: ['pyro', 'electro', 'cryo', 'hydro', 'physical'],
+        resistTypes: ['pyro', 'electro', 'cryo'],
+        shieldTypes: ['pyro', 'cryo', 'electro'],
+      },
     ]),
   },
   {
@@ -383,10 +411,20 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'fontaine',
     type: 'blessing',
     trials: toTrials('ft', 'Variation', [
-      { count: 15, dmgTypes: ['hydro', 'cryo', 'physical'], resTypes: ['hydro', 'cryo'] },
-      { count: 10, dmgTypes: ['pyro', 'physical'], resTypes: [] },
-      { count: 5, dmgTypes: ['pyro', 'electro', 'cryo'], resTypes: ['electro', 'cryo', 'geo', 'physical'] },
-      { count: 5, dmgTypes: ['pyro', 'physical'], resTypes: ['geo', 'physical'] },
+      {
+        count: 15,
+        damageTypes: ['hydro', 'cryo', 'physical'],
+        resistTypes: ['hydro', 'cryo'],
+        shieldTypes: ['cryo', 'geo'],
+      },
+      { count: 10, damageTypes: ['pyro', 'physical'], shieldTypes: ['geo'] },
+      {
+        count: 5,
+        damageTypes: ['pyro', 'electro', 'cryo'],
+        resistTypes: ['electro', 'cryo'],
+        shieldTypes: ['cryo', 'geo'],
+      },
+      { count: 5, damageTypes: ['pyro', 'physical'], shieldTypes: ['geo'] },
     ]),
   },
   {
@@ -395,10 +433,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'natlan',
     type: 'blessing',
     trials: toTrials('sors', 'The Burning Gauntlet', [
-      { count: 7, dmgTypes: ['hydro', 'physical'], resTypes: ['hydro'] },
-      { count: 7, dmgTypes: ['hydro', 'cryo', 'physical'], resTypes: [] },
-      { count: 6, dmgTypes: ['hydro', 'cryo', 'physical'], resTypes: [] },
-      { count: 3, dmgTypes: ['geo'], resTypes: [] },
+      { count: 7, damageTypes: ['hydro', 'physical'], resistTypes: ['hydro'] },
+      { count: 7, damageTypes: ['hydro', 'cryo', 'physical'] },
+      { count: 6, damageTypes: ['hydro', 'cryo', 'physical'] },
+      { count: 3, damageTypes: ['geo'] },
     ]),
   },
   {
@@ -407,10 +445,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'natlan',
     type: 'blessing',
     trials: toTrials('dmd', 'Deepfire Construct', [
-      { count: 6, dmgTypes: ['electro'], resTypes: ['electro'] },
-      { count: 6, dmgTypes: ['electro', 'physical'], resTypes: [] },
-      { count: 6, dmgTypes: ['electro', 'physical'], resTypes: [] },
-      { count: 1, dmgTypes: ['pyro'], resTypes: ['pyro'] },
+      { count: 6, damageTypes: ['electro'], resistTypes: ['electro'] },
+      { count: 6, damageTypes: ['electro', 'physical'] },
+      { count: 6, damageTypes: ['electro', 'physical'] },
+      { count: 1, damageTypes: ['pyro'], resistTypes: ['pyro'] },
     ]),
   },
   {
@@ -419,10 +457,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'nodkrai',
     type: 'blessing',
     trials: toTrials('fm', 'Derivations from the Deep', [
-      { count: 7, dmgTypes: ['pyro', 'hydro', 'anemo', 'physical'], resTypes: [] },
-      { count: 7, dmgTypes: ['pyro', 'hydro', 'anemo', 'physical'], resTypes: [] },
-      { count: 2, dmgTypes: ['physical'], resTypes: [] },
-      { count: 1, dmgTypes: ['physical'], resTypes: [] },
+      { count: 7, damageTypes: ['pyro', 'hydro', 'anemo', 'physical'] },
+      { count: 7, damageTypes: ['pyro', 'hydro', 'anemo', 'physical'] },
+      { count: 2, damageTypes: ['physical'] },
+      { count: 1, damageTypes: ['physical'] },
     ]),
   },
   {
@@ -431,10 +469,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'nodkrai',
     type: 'blessing',
     trials: toTrials('mt', 'Sacred Vault', [
-      { count: 7, dmgTypes: ['electro', 'dendro', 'pyro', 'anemo', 'physical'], resTypes: [] },
-      { count: 7, dmgTypes: ['electro', 'dendro', 'pyro', 'anemo', 'physical'], resTypes: [] },
-      { count: 7, dmgTypes: ['electro', 'dendro', 'pyro', 'anemo', 'physical'], resTypes: [] },
-      { count: 6, dmgTypes: ['electro'], resTypes: [] },
+      { count: 7, damageTypes: ['electro', 'dendro', 'pyro', 'anemo', 'physical'] },
+      { count: 7, damageTypes: ['electro', 'dendro', 'pyro', 'anemo', 'physical'] },
+      { count: 7, damageTypes: ['electro', 'dendro', 'pyro', 'anemo', 'physical'] },
+      { count: 6, damageTypes: ['electro'] },
     ]),
   },
   {
@@ -443,10 +481,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'snezhnaya',
     type: 'blessing',
     trials: toTrials('ig', 'Sacred Vault', [
-      { count: 4, dmgTypes: ['cryo', 'physical'], resTypes: [] },
-      { count: 5, dmgTypes: ['cryo', 'anemo'], resTypes: [] },
-      { count: 7, dmgTypes: ['electro', 'geo', 'pyro', 'physical'], resTypes: [] },
-      { count: 4, dmgTypes: ['cryo', 'pyro', 'geo'], resTypes: ['cryo'] },
+      { count: 4, damageTypes: ['cryo', 'physical'] },
+      { count: 5, damageTypes: ['cryo', 'anemo'] },
+      { count: 7, damageTypes: ['electro', 'geo', 'pyro', 'physical'] },
+      { count: 4, damageTypes: ['cryo', 'pyro', 'geo'], shieldTypes: ['cryo'] },
     ]),
   },
 
@@ -458,10 +496,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'mondstadt',
     type: 'forgery',
     trials: toTrials('cg', toWeekday('City of Reflections', 'Submerged Valley', 'Ruins of Thirsting Capital'), [
-      { count: 20, dmgTypes: ['hydro'], resTypes: ['hydro'] },
-      { count: 23, dmgTypes: ['hydro', 'physical'], resTypes: ['hydro'] },
-      { count: 22, dmgTypes: ['hydro', 'physical'], resTypes: ['hydro'] },
-      { count: 10, dmgTypes: ['hydro', 'pyro'], resTypes: ['hydro', 'pyro'] },
+      { count: 20, damageTypes: ['hydro'], resistTypes: ['hydro'] },
+      { count: 23, damageTypes: ['hydro', 'physical'], resistTypes: ['hydro'] },
+      { count: 22, damageTypes: ['hydro', 'physical'], resistTypes: ['hydro'], shieldTypes: ['hydro'] },
+      { count: 10, damageTypes: ['hydro', 'pyro'], resistTypes: ['hydro', 'pyro'] },
     ]),
   },
   {
@@ -470,10 +508,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'liyue',
     type: 'forgery',
     trials: toTrials('hplf', toWeekday('Thundercloud', 'Thundering Ruins', 'Trial Grounds of Thunder'), [
-      { count: 20, dmgTypes: ['electro'], resTypes: ['electro'] },
-      { count: 16, dmgTypes: ['electro'], resTypes: ['electro'] },
-      { count: 10, dmgTypes: ['electro'], resTypes: ['electro'] },
-      { count: 8, dmgTypes: ['electro'], resTypes: ['electro'] },
+      { count: 20, damageTypes: ['electro'], resistTypes: ['electro'] },
+      { count: 16, damageTypes: ['electro'], resistTypes: ['electro'] },
+      { count: 10, damageTypes: ['electro'], resistTypes: ['electro'] },
+      { count: 8, damageTypes: ['electro'], resistTypes: ['electro'] },
     ]),
   },
   {
@@ -482,10 +520,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'inazuma',
     type: 'forgery',
     trials: toTrials('cofs', toWeekday('Sunken Sands', 'Altar of Sands', 'Sand Burial'), [
-      { count: 18, dmgTypes: ['hydro', 'pyro'], resTypes: ['hydro', 'pyro'] },
-      { count: 10, dmgTypes: ['hydro', 'pyro'], resTypes: ['hydro', 'pyro'] },
-      { count: 8, dmgTypes: ['hydro', 'pyro'], resTypes: ['hydro', 'pyro'] },
-      { count: 12, dmgTypes: ['electro', 'physical'], resTypes: ['electro'] },
+      { count: 18, damageTypes: ['hydro', 'pyro'], resistTypes: ['hydro', 'pyro'] },
+      { count: 10, damageTypes: ['hydro', 'pyro'], resistTypes: ['hydro', 'pyro'] },
+      { count: 8, damageTypes: ['hydro', 'pyro'], resistTypes: ['hydro', 'pyro'], shieldTypes: ['hydro', 'pyro'] },
+      { count: 12, damageTypes: ['electro', 'physical'], resistTypes: ['electro'] },
     ]),
   },
   {
@@ -494,10 +532,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'sumeru',
     type: 'forgery',
     trials: toTrials('toap', toWeekday('Tainted Clouds', 'Obsession', 'Leading Karma'), [
-      { count: 12, dmgTypes: ['dendro', 'hydro', 'electro', 'physical'], resTypes: [] },
-      { count: 16, dmgTypes: ['dendro', 'cryo', 'electro', 'physical'], resTypes: [] },
-      { count: 10, dmgTypes: ['dendro', 'hydro', 'cryo', 'electro', 'physical'], resTypes: ['dendro'] },
-      { count: 9, dmgTypes: ['dendro', 'hydro', 'physical'], resTypes: ['dendro'] },
+      { count: 12, damageTypes: ['dendro', 'hydro', 'electro', 'physical'] },
+      { count: 16, damageTypes: ['dendro', 'cryo', 'electro', 'physical'] },
+      { count: 10, damageTypes: ['dendro', 'hydro', 'cryo', 'electro', 'physical'], resistTypes: ['dendro'] },
+      { count: 9, damageTypes: ['dendro', 'hydro', 'physical'], resistTypes: ['dendro'] },
     ]),
   },
   {
@@ -506,10 +544,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'fontaine',
     type: 'forgery',
     trials: toTrials('eodt', toWeekday('Robotic Ruse', 'Artisanship', 'Curious Contraptions'), [
-      { count: 6, dmgTypes: ['electro', 'hydro', 'physical'], resTypes: [] },
-      { count: 7, dmgTypes: ['hydro', 'pyro', 'physical'], resTypes: [] },
-      { count: 5, dmgTypes: ['pyro', 'electro', 'physical'], resTypes: ['pyro', 'electro'] },
-      { count: 5, dmgTypes: ['hydro', 'pyro', 'electro', 'physical'], resTypes: ['pyro'] },
+      { count: 6, damageTypes: ['electro', 'hydro', 'physical'] },
+      { count: 7, damageTypes: ['hydro', 'pyro', 'physical'] },
+      { count: 5, damageTypes: ['pyro', 'electro', 'physical'], resistTypes: ['pyro', 'electro'] },
+      { count: 5, damageTypes: ['hydro', 'pyro', 'electro', 'physical'], resistTypes: ['pyro'] },
     ]),
   },
   {
@@ -518,10 +556,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'natlan',
     type: 'forgery',
     trials: toTrials('aw', toWeekday('Scrying Shadows', 'Attentive Observation', 'Estimation'), [
-      { count: 7, dmgTypes: ['dendro'], resTypes: ['dendro'] },
-      { count: 7, dmgTypes: ['dendro', 'physical'], resTypes: [] },
-      { count: 6, dmgTypes: ['dendro', 'physical'], resTypes: ['dendro'] },
-      { count: 1, dmgTypes: ['pyro'], resTypes: [], tough: true },
+      { count: 7, damageTypes: ['dendro'], resistTypes: ['dendro'] },
+      { count: 7, damageTypes: ['dendro', 'physical'] },
+      { count: 6, damageTypes: ['dendro', 'physical'], resistTypes: ['dendro'] },
+      { count: 1, damageTypes: ['pyro'] },
     ]),
   },
   {
@@ -530,10 +568,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'nodkrai',
     type: 'forgery',
     trials: toTrials('lm', toWeekday('Radiant Splendor', 'Prayers Sung', 'Lunar Oblation'), [
-      { count: 7, dmgTypes: ['cryo', 'hydro', 'electro', 'physical'], resTypes: [] },
-      { count: 7, dmgTypes: ['cryo', 'hydro', 'electro', 'physical'], resTypes: [] },
-      { count: 7, dmgTypes: ['cryo', 'hydro', 'electro', 'physical'], resTypes: [] },
-      { count: 2, dmgTypes: ['electro'], resTypes: [] },
+      { count: 7, damageTypes: ['cryo', 'hydro', 'electro', 'physical'] },
+      { count: 7, damageTypes: ['cryo', 'hydro', 'electro', 'physical'] },
+      { count: 7, damageTypes: ['cryo', 'hydro', 'electro', 'physical'] },
+      { count: 2, damageTypes: ['electro'] },
     ]),
   },
   {
@@ -542,10 +580,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'snezhnaya',
     type: 'forgery',
     trials: toTrials('soco', toWeekday('Cast Iron', 'Chain Track', 'Severed Steel'), [
-      { count: 5, dmgTypes: ['dendro', 'anemo', 'geo', 'physical'], resTypes: [] },
-      { count: 5, dmgTypes: ['dendro', 'anemo', 'cryo', 'physical'], resTypes: [] },
-      { count: 4, dmgTypes: ['dendro', 'anemo', 'hydro', 'cryo', 'physical'], resTypes: [] },
-      { count: 2, dmgTypes: ['cryo', 'pyro'], resTypes: [] },
+      { count: 5, damageTypes: ['dendro', 'anemo', 'geo', 'physical'] },
+      { count: 5, damageTypes: ['dendro', 'anemo', 'cryo', 'physical'] },
+      { count: 4, damageTypes: ['dendro', 'anemo', 'hydro', 'cryo', 'physical'] },
+      { count: 2, damageTypes: ['cryo', 'pyro'] },
     ]),
   },
 
@@ -557,10 +595,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'mondstadt',
     type: 'mastery',
     trials: toTrials('fr', toWeekday('Frosted Altar', 'Frozen Abyss', 'Realm of Slumber'), [
-      { count: 18, dmgTypes: ['cryo'], resTypes: ['cryo'] },
-      { count: 20, dmgTypes: ['cryo', 'physical'], resTypes: ['cryo'] },
-      { count: 8, dmgTypes: ['cryo'], resTypes: ['cryo'] },
-      { count: 8, dmgTypes: ['cryo'], resTypes: ['cryo'] },
+      { count: 18, damageTypes: ['cryo'], resistTypes: ['cryo'], shieldTypes: ['cryo'] },
+      { count: 20, damageTypes: ['cryo', 'physical'], resistTypes: ['cryo'], shieldTypes: ['cryo'] },
+      { count: 8, damageTypes: ['cryo'], resistTypes: ['cryo'], shieldTypes: ['cryo'] },
+      { count: 8, damageTypes: ['cryo'], resistTypes: ['cryo'], shieldTypes: ['cryo'] },
     ]),
   },
   {
@@ -569,10 +607,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'liyue',
     type: 'mastery',
     trials: toTrials('tm', toWeekday('Altar of Flames', 'Heart of the Flames', 'Circle of Embers'), [
-      { count: 20, dmgTypes: ['pyro'], resTypes: ['pyro'] },
-      { count: 12, dmgTypes: ['pyro'], resTypes: ['pyro'] },
-      { count: 8, dmgTypes: ['pyro'], resTypes: ['pyro'] },
-      { count: 4, dmgTypes: ['pyro', 'physical'], resTypes: ['pyro'] },
+      { count: 20, damageTypes: ['pyro'], resistTypes: ['pyro'] },
+      { count: 12, damageTypes: ['pyro'], resistTypes: ['pyro'] },
+      { count: 8, damageTypes: ['pyro'], resistTypes: ['pyro'] },
+      { count: 4, damageTypes: ['pyro', 'physical'], resistTypes: ['pyro'] },
     ]),
   },
   {
@@ -581,10 +619,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'inazuma',
     type: 'mastery',
     trials: toTrials('vc', toWeekday('Reign of Violet', 'Thundering Valley', 'Vine-Infested Ruins'), [
-      { count: 10, dmgTypes: ['electro', 'physical'], resTypes: [] },
-      { count: 8, dmgTypes: ['pyro', 'electro', 'physical'], resTypes: [] },
-      { count: 10, dmgTypes: ['pyro', 'electro', 'physical'], resTypes: [] },
-      { count: 8, dmgTypes: ['cryo', 'pyro', 'electro', 'physical'], resTypes: [] },
+      { count: 10, damageTypes: ['electro', 'physical'] },
+      { count: 8, damageTypes: ['pyro', 'electro', 'physical'] },
+      { count: 10, damageTypes: ['pyro', 'electro', 'physical'] },
+      { count: 8, damageTypes: ['cryo', 'pyro', 'electro', 'physical'] },
     ]),
   },
   {
@@ -593,10 +631,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'sumeru',
     type: 'mastery',
     trials: toTrials('soi', toWeekday('Full Moon', 'Witticism', 'Basket of Discipline'), [
-      { count: 2, dmgTypes: ['physical', 'dynamic'], resTypes: ['physical'] },
-      { count: 3, dmgTypes: ['physical', 'dynamic'], resTypes: ['physical'] },
-      { count: 2, dmgTypes: ['physical', 'dynamic'], resTypes: ['physical'] },
-      { count: 2, dmgTypes: ['physical', 'dynamic'], resTypes: ['physical'] },
+      { count: 2, damageTypes: ['physical', 'dynamic'], resistTypes: ['physical'] },
+      { count: 3, damageTypes: ['physical', 'dynamic'], resistTypes: ['physical'] },
+      { count: 2, damageTypes: ['physical', 'dynamic'], resistTypes: ['physical'] },
+      { count: 2, damageTypes: ['physical', 'dynamic'], resistTypes: ['physical'] },
     ]),
   },
   {
@@ -605,10 +643,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'fontaine',
     type: 'mastery',
     trials: toTrials('pfg', toWeekday('Rhyming Rhythm', 'Admonishing Engraving', 'Chiming Recitation'), [
-      { count: 3, dmgTypes: ['geo', 'physical'], resTypes: ['geo'] },
-      { count: 4, dmgTypes: ['dendro', 'physical'], resTypes: ['dendro'] },
-      { count: 2, dmgTypes: ['geo', 'physical'], resTypes: ['geo'] },
-      { count: 2, dmgTypes: ['dendro', 'physical'], resTypes: ['dendro'] },
+      { count: 3, damageTypes: ['physical'], shieldTypes: ['geo'] },
+      { count: 4, damageTypes: ['physical'], shieldTypes: ['dendro'] },
+      { count: 2, damageTypes: ['physical'], shieldTypes: ['geo'] },
+      { count: 2, damageTypes: ['physical'], shieldTypes: ['dendro'] },
     ]),
   },
   {
@@ -617,10 +655,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'natlan',
     type: 'mastery',
     trials: toTrials('br', toWeekday('Sublime Turning', 'Myriad Illusions', 'Return'), [
-      { count: 7, dmgTypes: ['geo'], resTypes: ['geo'] },
-      { count: 7, dmgTypes: ['geo', 'physical'], resTypes: [] },
-      { count: 6, dmgTypes: ['geo', 'physical'], resTypes: ['geo'] },
-      { count: 2, dmgTypes: ['pyro'], resTypes: ['pyro'] },
+      { count: 7, damageTypes: ['geo'], resistTypes: ['geo'] },
+      { count: 7, damageTypes: ['geo', 'physical'] },
+      { count: 6, damageTypes: ['geo', 'physical'], resistTypes: ['geo'] },
+      { count: 2, damageTypes: ['pyro'], resistTypes: ['pyro'] },
     ]),
   },
   {
@@ -629,10 +667,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'nodkrai',
     type: 'mastery',
     trials: toTrials('lc', toWeekday('Fallen City', 'Shadowed Legacy', 'Overturned Roost'), [
-      { count: 7, dmgTypes: ['cryo', 'electro', 'physical'], resTypes: [] },
-      { count: 7, dmgTypes: ['cryo', 'electro', 'physical'], resTypes: [] },
-      { count: 7, dmgTypes: ['cryo', 'electro', 'physical'], resTypes: [] },
-      { count: 3, dmgTypes: ['pyro', 'cryo'], resTypes: [] },
+      { count: 7, damageTypes: ['cryo', 'electro', 'physical'] },
+      { count: 7, damageTypes: ['cryo', 'electro', 'physical'] },
+      { count: 7, damageTypes: ['cryo', 'electro', 'physical'] },
+      { count: 3, damageTypes: ['pyro', 'cryo'] },
     ]),
   },
   {
@@ -641,10 +679,10 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
     nation: 'snezhnaya',
     type: 'mastery',
     trials: toTrials('rofg', toWeekday('Contemplation', 'Hermitage', 'Shared Vision'), [
-      { count: 6, dmgTypes: ['dendro', 'anemo', 'geo', 'physical'], resTypes: [] },
-      { count: 5, dmgTypes: ['anemo'], resTypes: [] },
-      { count: 9, dmgTypes: ['geo'], resTypes: [] },
-      { count: 6, dmgTypes: ['geo', 'physical'], resTypes: [] },
+      { count: 6, damageTypes: ['dendro', 'anemo', 'geo', 'physical'] },
+      { count: 5, damageTypes: ['anemo'] },
+      { count: 9, damageTypes: ['geo'] },
+      { count: 6, damageTypes: ['geo', 'physical'] },
     ]),
   },
 
@@ -661,8 +699,9 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
         name: 'Windy Cliff',
         enemy: {
           count: 11,
-          dmgTypes: ['cryo', 'hydro', 'electro', 'pyro', 'physical'],
-          resTypes: ['cryo', 'hydro', 'electro'],
+          damageTypes: ['cryo', 'hydro', 'electro', 'pyro', 'physical'],
+          resistTypes: ['cryo', 'hydro', 'electro'],
+          shieldTypes: ['cryo'],
         },
       },
     ],
@@ -676,7 +715,12 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'totw_sfrl',
         name: 'Scorching Fire and Raging Lightning',
-        enemy: { count: 29, dmgTypes: ['pyro', 'cryo', 'electro', 'physical'], resTypes: ['pyro', 'cryo', 'electro'] },
+        enemy: {
+          count: 29,
+          damageTypes: ['pyro', 'cryo', 'electro', 'physical'],
+          resistTypes: ['pyro', 'cryo', 'electro'],
+          shieldTypes: ['cryo', 'pyro'],
+        },
       },
     ],
   },
@@ -689,7 +733,12 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'totl_sh',
         name: 'Secret Hideout',
-        enemy: { count: 27, dmgTypes: ['cryo', 'hydro'], resTypes: ['cryo', 'hydro'] },
+        enemy: {
+          count: 27,
+          damageTypes: ['cryo', 'hydro'],
+          resistTypes: ['cryo', 'hydro'],
+          shieldTypes: ['cryo', 'hydro'],
+        },
       },
     ],
   },
@@ -702,7 +751,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'eg_ff',
         name: 'Fallen Fortress',
-        enemy: { count: 5, dmgTypes: ['pyro', 'electro', 'physical'], resTypes: [] },
+        enemy: { count: 5, damageTypes: ['pyro', 'electro', 'physical'] },
       },
     ],
   },
@@ -715,7 +764,12 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'dofr_leic',
         name: 'Lucky Encounter in the Clouds',
-        enemy: { count: 3, dmgTypes: ['geo', 'pyro', 'physical'], resTypes: ['geo', 'pyro'] },
+        enemy: {
+          count: 3,
+          damageTypes: ['geo', 'pyro', 'physical'],
+          resistTypes: ['geo', 'pyro'],
+          shieldTypes: ['geo', 'pyro'],
+        },
       },
     ],
   },
@@ -728,7 +782,12 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'dowp_tapb',
         name: 'Tarry Among the Peach Blossoms',
-        enemy: { count: 16, dmgTypes: ['pyro', 'cryo', 'electro', 'geo', 'anemo', 'physical'], resTypes: ['geo'] },
+        enemy: {
+          count: 16,
+          damageTypes: ['pyro', 'cryo', 'electro', 'geo', 'anemo', 'physical'],
+          resistTypes: ['geo'],
+          shieldTypes: ['geo'],
+        },
       },
     ],
   },
@@ -741,12 +800,12 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'hpgf_vtss',
         name: 'Voyage to the Sanguine Sky',
-        enemy: { count: 3, dmgTypes: ['physical'], resTypes: ['physical'] },
+        enemy: { count: 3, damageTypes: ['physical'], resistTypes: ['physical'] },
       },
       {
         id: 'hpgf_tomv',
         name: 'Travels of the Moonlit Venturer',
-        enemy: { count: 24, dmgTypes: ['pyro', 'hydro', 'cryo', 'electro'], resTypes: ['pyro'] },
+        enemy: { count: 24, damageTypes: ['pyro', 'hydro', 'cryo', 'electro'], resistTypes: ['pyro'] },
       },
     ],
   },
@@ -759,7 +818,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'ebtg_ats',
         name: 'A Thousand Scrolls',
-        enemy: { count: 2, dmgTypes: ['electro', 'pyro', 'physical'], resTypes: [] },
+        enemy: { count: 2, damageTypes: ['electro', 'pyro', 'physical'] },
       },
     ],
   },
@@ -772,7 +831,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'sp_cos',
         name: 'Castle of Scrolls',
-        enemy: { count: 6, dmgTypes: ['pyro', 'hydro', 'physical'], resTypes: ['pyro', 'hydro'] },
+        enemy: { count: 6, damageTypes: ['pyro', 'hydro', 'physical'], resistTypes: ['pyro', 'hydro'] },
       },
     ],
   },
@@ -785,7 +844,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'fe_kot',
         name: 'King of Thieves',
-        enemy: { count: 10, dmgTypes: ['electro', 'pyro', 'hydro', 'physical'], resTypes: [] },
+        enemy: { count: 10, damageTypes: ['electro', 'pyro', 'hydro', 'physical'] },
       },
     ],
   },
@@ -798,7 +857,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'piap_um',
         name: "Umigozen's Mansion",
-        enemy: { count: 8, dmgTypes: ['pyro', 'hydro', 'cryo', 'physical'], resTypes: ['hydro'] },
+        enemy: { count: 8, damageTypes: ['pyro', 'hydro', 'cryo', 'physical'], resistTypes: ['hydro'] },
       },
     ],
   },
@@ -811,7 +870,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'mk_nboa',
         name: 'Nest-Bed of Ambition',
-        enemy: { count: 22, dmgTypes: ['electro', 'geo', 'pyro', 'physical'], resTypes: [] },
+        enemy: { count: 22, damageTypes: ['electro', 'geo', 'pyro', 'physical'] },
       },
     ],
   },
@@ -824,7 +883,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'utus_tuf',
         name: 'The Universal Fungus',
-        enemy: { count: 23, dmgTypes: ['hydro', 'dendro', 'cryo', 'electro', 'anemo', 'physical'], resTypes: [] },
+        enemy: { count: 23, damageTypes: ['hydro', 'dendro', 'cryo', 'electro', 'anemo', 'physical'] },
       },
     ],
   },
@@ -839,8 +898,8 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
         name: 'The Jungle of Inverted Dreams',
         enemy: {
           count: 17,
-          dmgTypes: ['cryo', 'electro', 'anemo', 'dendro', 'dynamic', 'physical'],
-          resTypes: ['physical'],
+          damageTypes: ['cryo', 'electro', 'anemo', 'dendro', 'dynamic', 'physical'],
+          resistTypes: ['physical'],
         },
       },
     ],
@@ -854,7 +913,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'goep_dv',
         name: 'Desert Vivarium',
-        enemy: { count: 14, dmgTypes: ['dendro', 'cryo', 'hydro', 'electro', 'physical'], resTypes: [] },
+        enemy: { count: 14, damageTypes: ['dendro', 'cryo', 'hydro', 'electro', 'physical'] },
       },
     ],
   },
@@ -867,11 +926,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'aom_btic',
         name: 'Behind the Illusory Curtain',
-        enemy: {
-          count: 18,
-          dmgTypes: ['dendro', 'cryo', 'hydro', 'geo', 'anemo', 'electro', 'physical'],
-          resTypes: [],
-        },
+        enemy: { count: 18, damageTypes: ['dendro', 'cryo', 'hydro', 'geo', 'anemo', 'electro', 'physical'] },
       },
     ],
   },
@@ -884,7 +939,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'fop_fr',
         name: 'Fading Rumination',
-        enemy: { count: 12, dmgTypes: ['dendro', 'hydro', 'electro', 'anemo', 'physical'], resTypes: [] },
+        enemy: { count: 12, damageTypes: ['dendro', 'hydro', 'electro', 'anemo', 'physical'] },
       },
     ],
   },
@@ -897,7 +952,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'tdv_tsth',
         name: "The Spirit Tree's Hall",
-        enemy: { count: 20, dmgTypes: ['cryo', 'electro', 'hydro', 'physical'], resTypes: [] },
+        enemy: { count: 20, damageTypes: ['cryo', 'electro', 'hydro', 'physical'] },
       },
     ],
   },
@@ -912,8 +967,8 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
         name: 'Suspiration of the Deceased',
         enemy: {
           count: 43,
-          dmgTypes: ['electro', 'hydro', 'pyro', 'dendro', 'geo', 'physical'],
-          resTypes: ['electro', 'hydro', 'pyro'],
+          damageTypes: ['electro', 'hydro', 'pyro', 'dendro', 'geo', 'physical'],
+          resistTypes: ['electro', 'hydro', 'pyro'],
         },
       },
     ],
@@ -927,7 +982,12 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'rdt_eote',
         name: 'Edge of the End',
-        enemy: { count: 6, dmgTypes: ['pyro', 'dendro', 'geo', 'electro', 'physical'], resTypes: ['geo', 'electro'] },
+        enemy: {
+          count: 6,
+          damageTypes: ['pyro', 'dendro', 'geo', 'electro', 'physical'],
+          resistTypes: ['geo', 'electro'],
+          shieldTypes: ['geo', 'electro'],
+        },
       },
     ],
   },
@@ -940,7 +1000,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'cosr_nosr',
         name: 'The Nature of Sun and Rain',
-        enemy: { count: 10, dmgTypes: ['hydro', 'cryo', 'electro', 'physical'], resTypes: ['hydro'] },
+        enemy: { count: 10, damageTypes: ['hydro', 'cryo', 'electro', 'physical'], resistTypes: ['hydro'] },
       },
     ],
   },
@@ -953,7 +1013,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'ps_sos',
         name: 'Sanctuary of Solemnity',
-        enemy: { count: 2, dmgTypes: ['dendro', 'hydro'], resTypes: [] },
+        enemy: { count: 2, damageTypes: ['dendro', 'hydro'] },
       },
     ],
   },
@@ -966,7 +1026,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       {
         id: 'sis_mt',
         name: 'Mare Terrae',
-        enemy: { count: 8, dmgTypes: ['electro', 'dendro', 'geo', 'anemo', 'hydro', 'physical'], resTypes: [] },
+        enemy: { count: 8, damageTypes: ['electro', 'dendro', 'geo', 'anemo', 'hydro', 'physical'] },
       },
     ],
   },
@@ -991,4 +1051,5 @@ export {
   type DomainType,
   type GenshinDomain,
   type GenshinDomainTrial,
+  type GenshinDomainTrialEnemy,
 }

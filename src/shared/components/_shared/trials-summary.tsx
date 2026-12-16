@@ -93,7 +93,7 @@ export const TrialsSummary = (props: TrialsSummaryProps) => {
       className={className}
       classNames={{
         label: 'gap-xs-2 text-color-text-subtle flex items-center leading-1',
-        value: 'text-size-sm font-weight-md pr-xs-0',
+        value: 'font-weight-md pr-xs-0',
       }}
     >
       {progressBar}

@@ -28,8 +28,8 @@ interface UserDataStore {
   setTierListLabels: (tierListLabels: Partial<TierListLabels>) => void
   updateTags: (tagColors: TagColors, renamedTags: Record<string, string>) => void
   setGenshinCharacter: (characterId: string, data: GenshinCharacterUserData | null) => void
-  setGenshinDomain: (domainId: string, data: GenshinDomainUserData | null) => void
   setGenshinTeam: (teamId: string, data: GenshinTeamUserData | null) => void
+  setGenshinDomain: (domainId: string, data: GenshinDomainUserData | null) => void
 }
 
 const useUserDataStore = create<UserDataStore>((set, get) => ({
@@ -158,24 +158,6 @@ const useUserDataStore = create<UserDataStore>((set, get) => ({
     get().saveUserData()
   },
 
-  setGenshinDomain(domainId: string, data: GenshinDomainUserData | null) {
-    set((state) => {
-      const userData = state.userData ?? EMPTY_USER_DATA
-      const domains = { ...userData.genshin?.domains }
-      const { rating, notes } = { ...data }
-      const hasData = [rating, notes].some((value) => value !== undefined)
-
-      if (hasData) {
-        domains[domainId] = { rating, notes }
-      } else {
-        delete domains[domainId]
-      }
-
-      return { userData: { ...userData, genshin: { ...userData.genshin, domains } } }
-    })
-    get().saveUserData()
-  },
-
   setGenshinTeam(teamId: string, data: GenshinTeamUserData | null) {
     set((state) => {
       const userData = state.userData ?? EMPTY_USER_DATA
@@ -190,6 +172,24 @@ const useUserDataStore = create<UserDataStore>((set, get) => ({
       }
 
       return { userData: { ...userData, genshin: { ...userData.genshin, teams } } }
+    })
+    get().saveUserData()
+  },
+
+  setGenshinDomain(domainId: string, data: GenshinDomainUserData | null) {
+    set((state) => {
+      const userData = state.userData ?? EMPTY_USER_DATA
+      const domains = { ...userData.genshin?.domains }
+      const { rating, notes } = { ...data }
+      const hasData = [rating, notes].some((value) => value !== undefined)
+
+      if (hasData) {
+        domains[domainId] = { rating, notes }
+      } else {
+        delete domains[domainId]
+      }
+
+      return { userData: { ...userData, genshin: { ...userData.genshin, domains } } }
     })
     get().saveUserData()
   },

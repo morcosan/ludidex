@@ -71,7 +71,7 @@ export const TeamItem = (props: TeamItemProps) => {
         {team.name ? (
           <TextHighlight text={team.name} keyword={search} />
         ) : (
-          <span className="text-color-text-placeholder">{t('general.label.newTeam')}</span>
+          <span className="text-color-text-placeholder">{t('genshin.label.newTeam')}</span>
         )}
       </span>
 

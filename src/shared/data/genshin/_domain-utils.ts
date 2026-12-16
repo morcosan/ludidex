@@ -19,9 +19,9 @@ interface GenshinDomainTrial {
 }
 interface GenshinDomainTrialEnemy {
   count: number
-  dmgTypes: GenshinElementType[]
-  resTypes: GenshinElementType[]
-  tough?: boolean
+  damageTypes: GenshinElementType[]
+  resistTypes?: GenshinElementType[]
+  shieldTypes?: GenshinElementType[]
 }
 
 const toWeekday = (monThu: string, tueFri: string, wedSat: string): WeekdayName => {
@@ -72,4 +72,5 @@ export {
   type DomainType,
   type GenshinDomain,
   type GenshinDomainTrial,
+  type GenshinDomainTrialEnemy,
 }

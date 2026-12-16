@@ -69,7 +69,7 @@ export const useTrialListing = (props: UseTrialListingProps) => {
       const domain = GENSHIN_DOMAIN_BY_TRIAL[trial.id]
       return (
         matchesSearch(getTrialNames(trial), domain?.name) &&
-        matchesElements(trial.enemy.dmgTypes) &&
+        matchesElements(trial.enemy.damageTypes) &&
         matchesNation(domain?.nation) &&
         matchesTrialState(trial.time) &&
         matchesDomainType(domain?.type)

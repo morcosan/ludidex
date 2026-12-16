@@ -1,10 +1,10 @@
 import { Card } from '@design-system'
-import { GlobeIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { type CharacterStatus, type GenshinCharacter } from '../../../data'
-import { useUserAssetsStore } from '../../../state/use-user-assets'
-import { CharacterTrait } from '../../_shared/character-trait'
 import { CharacterAvatar } from '../../character-avatar/character-avatar'
+import { ElementLabel } from '../../element-label/element-label'
+import { NationLabel } from '../../nation-label/nation-label'
+import { WeaponLabel } from '../../weapon-label/weapon-label'
 
 interface MemberItemProps {
   character?: GenshinCharacter
@@ -15,16 +15,12 @@ interface MemberItemProps {
 
 export const MemberItem = ({ character, status, editing, onClick }: MemberItemProps) => {
   const { t } = useTranslation()
-  const { getElementIcons, getWeaponIcons, getNationIcons } = useUserAssetsStore()
-  const elementIcons = getElementIcons()
-  const weaponIcons = getWeaponIcons()
-  const nationIcons = getNationIcons()
 
   return (
     <li className="py-xs-0 flex">
       <Card
         state={editing ? 'active' : 'static'}
-        tooltip={editing ? t('general.action.selectTeamMembers') : undefined}
+        tooltip={editing ? t('genshin.action.selectTeamMembers') : undefined}
         className="h-fit! min-h-fit! w-full"
         classNames={{
           surface: cx('p-0!', !editing && 'border-transparent! shadow-none!'),
@@ -40,28 +36,9 @@ export const MemberItem = ({ character, status, editing, onClick }: MemberItemPr
               <span className="text-size-md font-weight-lg truncate leading-1">{character.name}</span>
 
               <span className="gap-xs-9 text-color-text-subtle text-size-xs flex items-center">
-                <CharacterTrait
-                  label={t(`genshin.element.${character.element}`)}
-                  iconSrcs={elementIcons[character.element]}
-                  small
-                />
-                <CharacterTrait
-                  label={t(`genshin.weapon.${character.weapon}`)}
-                  iconSrcs={weaponIcons[character.weapon]}
-                  classNames={{ icon: 'brightness-90' }}
-                  small
-                />
-                <CharacterTrait
-                  label={t(`genshin.nation.${character.nation}`)}
-                  icon={
-                    character.nation === 'other' ? (
-                      <GlobeIcon aria-hidden className="h-xs-5 w-xs-5 text-color-text-subtle" />
-                    ) : undefined
-                  }
-                  iconSrcs={nationIcons[character.nation]}
-                  classNames={{ icon: 'brightness-40' }}
-                  small
-                />
+                <ElementLabel element={character.element} size="sm" />
+                <WeaponLabel weapon={character.weapon} size="sm" />
+                <NationLabel nation={character.nation} size="sm" />
               </span>
             </span>
           </>

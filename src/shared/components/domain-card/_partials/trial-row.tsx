@@ -1,12 +1,13 @@
 import { faSkull } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { CircleCheckBigIcon, CrownIcon, ShieldExclamationPointIcon, SwordsIcon } from 'lucide-react'
+import { CircleCheckBigIcon, CrownIcon, SwordsIcon } from 'lucide-react'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getTrialName, getTrialNames, type GenshinDomainTrial } from '../../../data'
 import { useUserDataStore } from '../../../state/use-user-data'
 import { formatTime, isTimerFailed } from '../../../utils/various'
-import { ElementIcon } from '../../element-icon/element-icon'
+import { useEnemyElements } from '../../_shared/use-enemy-elements'
+import { ElementLabel } from '../../element-label/element-label'
 
 type TrialRowProps = {
   trial: GenshinDomainTrial
@@ -16,6 +17,7 @@ export const TrialRow = ({ trial }: TrialRowProps) => {
   const { t } = useTranslation()
   const userTeams = useUserDataStore((state) => state.userData?.genshin?.teams)
   const currentName = getTrialName(trial)
+  const { enemyLabelProps } = useEnemyElements(trial.enemy)
   const otherNames = [...new Set(getTrialNames(trial))].filter((name) => name !== currentName)
 
   const [bestTime, doneCount, failCount] = useMemo(() => {
@@ -37,16 +39,12 @@ export const TrialRow = ({ trial }: TrialRowProps) => {
 
   const statsTooltip = [
     t('genshin.format.bestTime', { time: formatTime(bestTime) ?? t('general.label.none') }),
-    t('general.format.completedBy', { count: doneCount }),
-    t('general.format.failedBy', { count: failCount }),
+    t('genshin.format.completedBy', { count: doneCount }),
+    t('genshin.format.failedBy', { count: failCount }),
   ].join('; ')
 
-  const sortedDmgTypes = [...trial.enemy.dmgTypes].sort((typeA, typeB) => {
-    return Number(trial.enemy.resTypes.includes(typeB)) - Number(trial.enemy.resTypes.includes(typeA))
-  })
-
   return (
-    <span className="gap-xs-7 py-xs-2 flex min-w-0">
+    <span className="gap-xs-7 py-xs-2 flex w-full">
       {/* LEFT */}
       <span className="ml-xs-7 pl-xs-2 flex min-w-0 flex-1 flex-col pt-px">
         {/* NAME */}
@@ -72,27 +70,12 @@ export const TrialRow = ({ trial }: TrialRowProps) => {
             otherNames.length ? 'mt-xs-4' : 'mt-xs-2',
           )}
         >
-          <span className="text-size-xxs">{t('general.label.enemies')}:</span>
+          <span className="text-size-xxs">{t('genshin.label.enemies')}:</span>
           <span className="gap-xs-2 flex items-center">
             <span className="font-weight-md leading-1">{trial.enemy.count}x</span>
-            {sortedDmgTypes.map((type) => (
-              <ElementIcon
-                key={type}
-                element={type}
-                shielded={trial.enemy.resTypes.includes(type) || trial.enemy.tough}
-                className="size-xs-6 cursor-help"
-              />
+            {enemyLabelProps.map(({ key, ...labelProps }) => (
+              <ElementLabel key={key} size="sm" {...labelProps} />
             ))}
-            {trial.enemy.tough && (
-              <span
-                role="img"
-                aria-label={t('genshin.stats.highRes')}
-                title={t('genshin.stats.highRes')}
-                className="size-xs-6 relative block cursor-help"
-              >
-                <ShieldExclamationPointIcon aria-hidden className="size-xs-8 absolute inset-0 m-auto" />
-              </span>
-            )}
           </span>
         </span>
       </span>

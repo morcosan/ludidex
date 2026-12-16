@@ -126,7 +126,7 @@ export default function Page() {
   return (
     <PageTemplate
       type="teams"
-      title={t('general.label.teams')}
+      title={t('genshin.label.teams')}
       itemCount={currTeams.length}
       filterCount={filterCount}
       topBarFilters={topBarFilters}
@@ -153,7 +153,7 @@ export default function Page() {
           />
 
           <IconButton
-            tooltip={t('general.action.createNewTeam')}
+            tooltip={t('genshin.action.createNewTeam')}
             variant="primary"
             size="xl"
             floating

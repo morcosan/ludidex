@@ -74,7 +74,7 @@ export default function Page() {
   return (
     <PageTemplate
       type="characters"
-      title={t('general.label.characters')}
+      title={t('genshin.label.characters')}
       itemCount={listedCharacters.length}
       filterCount={filterCount}
       topBarFilters={topBarFilters}

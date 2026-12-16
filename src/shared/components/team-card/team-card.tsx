@@ -83,7 +83,7 @@ export const TeamCard = (props: TeamCardProps) => {
       {/* TAGS */}
       <TagsSection editing={isEditing} control={control} tags={team.tags} />
 
-      {/* THOUGHTS */}
+      {/* NOTES */}
       <NotesSection editing={isEditing} control={control} notes={team.notes} />
 
       {/* TIER LISTS */}

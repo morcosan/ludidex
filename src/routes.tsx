@@ -17,9 +17,9 @@ interface AppRoute {
 
 const appRoutes: AppRoute[] = [
   { to: '/', labelKey: 'general.label.home', element: <HomePage /> },
-  { to: '/genshin/characters', labelKey: 'general.label.characters', element: <CharactersPage /> },
-  { to: '/genshin/teams', labelKey: 'general.label.teams', element: <TeamsPage /> },
-  { to: '/genshin/domains', labelKey: 'general.label.domains', element: <DomainsPage /> },
+  { to: '/genshin/characters', labelKey: 'genshin.label.characters', element: <CharactersPage /> },
+  { to: '/genshin/teams', labelKey: 'genshin.label.teams', element: <TeamsPage /> },
+  { to: '/genshin/domains', labelKey: 'genshin.label.domains', element: <DomainsPage /> },
   { to: '/settings', labelKey: 'general.label.settings', element: <SettingsPage /> },
 ]
 

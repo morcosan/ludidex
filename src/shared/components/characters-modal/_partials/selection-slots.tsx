@@ -25,7 +25,7 @@ export const SelectionSlots = (props: SelectionSlotsProps) => {
 
   const isSlotSelected = (slotIndex: number) => selection.index === slotIndex
   const getSlotTooltip = (char: GenshinCharacter | null, slotIndex: number) => {
-    return t('general.format.memberSlot', {
+    return t('genshin.format.memberSlot', {
       count: slotIndex + 1,
       ordinal: true,
       value: char?.name ?? t('general.label.empty'),

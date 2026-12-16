@@ -73,7 +73,7 @@ export const DomainListing = (props: DomainListingProps) => {
       domain={item}
       sortLabel={
         isSortingView && teamCounts?.[item.id]
-          ? t('general.format.teamCount', { count: teamCounts[item.id] })
+          ? t('genshin.format.teamCount', { count: teamCounts[item.id] })
           : undefined
       }
       search={search}
@@ -88,7 +88,7 @@ export const DomainListing = (props: DomainListingProps) => {
   return (
     <ScrollArea className={cx('flex flex-1', className)}>
       {domains.length === 0 ? (
-        <p className="text-size-sm text-color-text-subtle">{t('general.notice.noDomains')}</p>
+        <p className="text-size-sm text-color-text-subtle">{t('genshin.notice.noDomains')}</p>
       ) : isRankingView ? (
         <RankingView
           items={domains}
@@ -110,7 +110,7 @@ export const DomainListing = (props: DomainListingProps) => {
           getItemId={(domain) => domain.id}
           getItemValue={(domain) => teamCounts?.[domain.id] || undefined}
           renderItem={(domain) => renderItem({ item: domain })}
-          renderAxis={(value: number) => t('general.format.teamCount', { count: value })}
+          renderAxis={(value: number) => t('genshin.format.teamCount', { count: value })}
           classNames={classNames}
         />
       ) : (

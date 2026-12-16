@@ -41,7 +41,7 @@ export const NotesSection = <T extends NotesControl>(props: NotesSectionProps<T>
           <p className="text-size-sm min-h-[3lh] whitespace-pre-wrap">{notes}</p>
         </div>
       ) : (
-        <div className="text-size-sm whitespace-pre-wrap">{'--'}</div>
+        <span className="text-size-sm">--</span>
       )}
     </CardSection>
   )

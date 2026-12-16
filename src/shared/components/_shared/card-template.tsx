@@ -101,7 +101,7 @@ export const CardTemplate = <T extends FieldValues>(props: CardTemplateProps<T>)
                 {titleIcon}
               </div>
             </div>
-            <div className="flex-1">{title}</div>
+            <div className="min-w-0 flex-1">{title}</div>
           </div>
         </div>
 

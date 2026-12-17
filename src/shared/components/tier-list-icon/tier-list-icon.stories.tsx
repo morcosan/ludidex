@@ -10,7 +10,8 @@ const meta: Meta = {
       value: 'S',
       className: '',
     },
-    inlineRadios: ['value'],
+    inlineRadios: [['value', TIER_LIST_VALUES]],
+    clearDefaults: ['value'],
   }),
 }
 

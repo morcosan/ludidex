@@ -3,7 +3,6 @@ import type { CharacterData } from '../../state/types'
 export interface CharacterCardProps extends ReactProps {
   character: CharacterData
   opened?: boolean
-  className?: string
   onSave?: (character: CharacterData) => void
   onClose?: () => void
 }

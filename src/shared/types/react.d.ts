@@ -31,13 +31,13 @@ declare global {
   type ReactDropData<T> = { value: T }
 
   interface ReactProps<T = any> extends HtmlDataProps {
-    ref?: Ref<T>
     id?: string
     className?: string
     style?: CSSProperties
     children?: ReactNode
     onFocus?: (event: ReactFocusEvent) => void
     onBlur?: (event: ReactFocusEvent) => void
+    ref?: Ref<T>
   }
 
   interface HtmlDataProps {

@@ -20,6 +20,7 @@ import {
 type ArgType = {
   type?: {
     name?: string
+    raw?: string
     value?: { name: string; value?: string }[]
   }
   control?: { type: string }
@@ -31,15 +32,25 @@ type ArgType = {
     [key: string]: unknown
   }
 }
+
 const argTypesEnhancers = [
-  ({ argTypes }: StoryContext<any, ArgType>) => {
+  ({ argTypes, initialArgs = {}, parameters }: StoryContext<any, ArgType>) => {
     Object.keys(argTypes).forEach((key: string) => {
       const arg = argTypes[key]
       const type = arg.type
 
       // Force all props of type string to be displayed as single line textarea
-      if (type?.name === 'union' && type.value?.some((t: any) => t.name === 'string')) {
+      if (type?.name === 'union' && Array.isArray(type.value) && type.value.some((t: any) => t.name === 'string')) {
         arg.control = { type: 'text' }
+      }
+
+      // Show raw TS type if docgen cannot resolve type
+      const typeName = arg.table?.type?.summary
+      if (typeof typeName === 'string' && typeName.startsWith('unknown[') && typeof type?.raw === 'string') {
+        arg.table = {
+          ...arg.table,
+          type: { ...arg.table?.type, summary: type.raw },
+        }
       }
 
       // Show object types with one member per line
@@ -51,8 +62,26 @@ const argTypesEnhancers = [
           type: { summary: `{\n  ${body}\n}` },
         }
       }
+
+      // Prevent Storybook from moving untyped args to the top
+      if (!arg.type && key in initialArgs) {
+        const type = typeof initialArgs[key]
+        const name = Array.isArray(initialArgs[key])
+          ? 'array'
+          : ['string', 'number', 'boolean', 'function'].includes(type)
+            ? type
+            : 'object'
+        arg.type = { name }
+      }
     })
-    return argTypes
+
+    const order = parameters.argOrder
+    return order
+      ? Object.fromEntries([
+          ...order.filter((key) => key in argTypes).map((key) => [key, argTypes[key]]),
+          ...Object.entries(argTypes).filter(([key]) => !order.includes(key)),
+        ])
+      : argTypes
   },
 ]
 

@@ -14,7 +14,8 @@ const meta: Meta = {
       className: '',
       style: {},
     },
-    inlineRadios: ['reaction', 'labelPos', 'size'],
+    inlineRadios: [['reaction', GENSHIN_ELEMENT_REACTIONS], 'labelPos', 'size'],
+    clearDefaults: ['reaction'],
   }),
 }
 
@@ -29,12 +30,12 @@ const ReactionLabelVariants = () => {
   return (
     <DocsPage type="component">
       <div className="gap-y-sm-7 py-xs-9 flex flex-col">
-        <div className="gap-y-xs-3 flex flex-col">
+        <div className="gap-y-xs-9 flex flex-col">
           <h2>Sizes:</h2>
           {sizes.map((size) => (
             <div key={size} className="gap-xs-9 flex">
               <span className="text-size-xs text-color-text-subtle w-fit">{size}</span>
-              <div className="gap-xs-5 grid grid-cols-6 items-center">
+              <div className="gap-xs-5 grid grid-cols-12 items-center">
                 {GENSHIN_ELEMENT_REACTIONS.map((reaction) => (
                   <ReactionLabel
                     key={reaction}

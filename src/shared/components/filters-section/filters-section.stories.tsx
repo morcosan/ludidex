@@ -21,6 +21,7 @@ const meta: Meta = {
       className: '',
     },
     events: ['onChange'],
+    inlineRadios: ['type', 'surface'],
     clearDefaults: ['type', 'filters', 'otherFilters', 'surface'],
 
     render: (props: FiltersSectionProps) => {
@@ -41,9 +42,5 @@ const Default: StoryObj<typeof FiltersSection> = {
   tags: ['autodocs', 'controls'],
 }
 
-const Domains: StoryObj<typeof FiltersSection> = {
-  args: { type: 'domains', filters: { domainTypes: [], nations: [] } },
-}
-
 export default meta
-export { Default, Domains }
+export { Default }

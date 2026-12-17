@@ -18,7 +18,6 @@ export interface CharacterItemProps extends ReactProps<HTMLDivElement | HTMLButt
   botLabel?: string | null
   sortLabel?: string | null
   search?: string
-  className?: string
   onClick?: (character: CharacterData) => void
 }
 

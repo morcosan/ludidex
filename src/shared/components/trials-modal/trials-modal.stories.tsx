@@ -17,7 +17,7 @@ const meta: Meta = {
       teamId: TEAM_ID,
     },
     events: ['onClose'],
-    clearDefaults: ['title'],
+    clearDefaults: ['title', 'teamId'],
 
     render: (props: TrialsModalProps) => {
       // eslint-disable-next-line react-hooks/rules-of-hooks

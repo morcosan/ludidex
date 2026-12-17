@@ -1,43 +1,7 @@
-export type GenshinElement = 'anemo' | 'geo' | 'electro' | 'dendro' | 'hydro' | 'pyro' | 'cryo'
-export const GENSHIN_ELEMENTS: GenshinElement[] = [
-  'anemo',
-  'geo',
-  'electro',
-  'dendro',
-  'hydro',
-  'pyro',
-  'cryo',
-] as const
+const GENSHIN_ELEMENTS = ['anemo', 'geo', 'electro', 'dendro', 'hydro', 'pyro', 'cryo'] as const
+const GENSHIN_ELEMENT_TYPES = [...GENSHIN_ELEMENTS, 'physical', 'dynamic'] as const
 
-export type GenshinElementType =
-  'anemo' | 'geo' | 'electro' | 'dendro' | 'hydro' | 'pyro' | 'cryo' | 'physical' | 'dynamic'
-export const GENSHIN_ELEMENT_TYPES: GenshinElementType[] = [...GENSHIN_ELEMENTS, 'physical', 'dynamic'] as const
-
-export type GenshinElementReaction =
-  | 'aggravate'
-  | 'bloom'
-  | 'burgeon'
-  | 'burning'
-  | 'crystallize'
-  | 'electrocharge'
-  | 'freeze'
-  | 'hyperbloom'
-  | 'lunar'
-  | 'lunarbloom'
-  | 'lunarcharge'
-  | 'lunarcrystallize'
-  | 'melt'
-  | 'overload'
-  | 'quicken'
-  | 'shatter'
-  | 'spread'
-  | 'stellar'
-  | 'stellarconduct'
-  | 'stellarswirl'
-  | 'superconduct'
-  | 'swirl'
-  | 'vaporize'
-export const GENSHIN_ELEMENT_REACTIONS: GenshinElementReaction[] = [
+const GENSHIN_ELEMENT_REACTIONS = [
   'aggravate',
   'bloom',
   'burgeon',
@@ -63,7 +27,7 @@ export const GENSHIN_ELEMENT_REACTIONS: GenshinElementReaction[] = [
   'vaporize',
 ] as const
 
-export const GENSHIN_REACTION_ELEMENTS: Record<GenshinElementReaction, GenshinElement[]> = {
+const GENSHIN_REACTION_ELEMENTS: Record<GenshinElementReaction, GenshinElement[]> = {
   aggravate: ['dendro', 'electro'],
   bloom: ['dendro', 'hydro'],
   burgeon: ['hydro', 'dendro', 'pyro'],
@@ -89,12 +53,9 @@ export const GENSHIN_REACTION_ELEMENTS: Record<GenshinElementReaction, GenshinEl
   vaporize: ['pyro', 'hydro'],
 }
 
-export type GenshinWeaponType = 'sword' | 'claymore' | 'polearm' | 'catalyst' | 'bow'
-export const GENSHIN_WEAPON_TYPES: GenshinWeaponType[] = ['sword', 'claymore', 'polearm', 'catalyst', 'bow'] as const
+const GENSHIN_WEAPON_TYPES = ['sword', 'claymore', 'polearm', 'catalyst', 'bow'] as const
 
-export type GenshinNation =
-  'mondstadt' | 'liyue' | 'inazuma' | 'sumeru' | 'fontaine' | 'natlan' | 'nodkrai' | 'snezhnaya' | 'other'
-export const GENSHIN_NATIONS: GenshinNation[] = [
+const GENSHIN_NATIONS = [
   'mondstadt',
   'liyue',
   'inazuma',
@@ -106,9 +67,7 @@ export const GENSHIN_NATIONS: GenshinNation[] = [
   'other',
 ] as const
 
-export type GenshinEnemyMovement =
-  'walking' | 'floating' | 'flying' | 'walkflying' | 'floatflying' | 'burrowing' | 'burrowflying' | 'swimming' | 'none'
-export const GENSHIN_ENEMY_MOVEMENTS: GenshinEnemyMovement[] = [
+const GENSHIN_ENEMY_MOVEMENTS = [
   'walking',
   'floating',
   'flying',
@@ -120,8 +79,17 @@ export const GENSHIN_ENEMY_MOVEMENTS: GenshinEnemyMovement[] = [
   'none',
 ] as const
 
+const GENSHIN_ENEMY_WEAKNESSES = [
+  ...GENSHIN_ELEMENTS,
+  ...GENSHIN_ELEMENT_REACTIONS,
+  ...GENSHIN_WEAPON_TYPES,
+  'plunge',
+  'shield',
+  'heal',
+] as const
+
 // prettier-ignore
-export const GENSHIN_ELEMENT_COLORS: Record<GenshinElementType, { bg: string; fg: string }> = {
+const GENSHIN_ELEMENT_COLORS: Record<GenshinElementType, { bg: string; fg: string }> = {
   anemo:    { bg: 'oklch(75.8% 0.104 178)', fg: 'oklch(74% 0.180 165)' },
   geo:      { bg: 'oklch(79.9% 0.145 85)',  fg: 'oklch(78% 0.180 75)'  },
   electro:  { bg: 'oklch(69.0% 0.104 304)', fg: 'oklch(66% 0.270 312)' },
@@ -132,3 +100,30 @@ export const GENSHIN_ELEMENT_COLORS: Record<GenshinElementType, { bg: string; fg
   physical: { bg: 'oklch(70% 0.010 260)',   fg: 'oklch(60% 0.020 260)' },
   dynamic:  { bg: 'oklch(74% 0.130 355)',   fg: 'oklch(68% 0.250 355)' },
 } as const
+
+type GenshinElement = (typeof GENSHIN_ELEMENTS)[number]
+type GenshinElementType = (typeof GENSHIN_ELEMENT_TYPES)[number]
+type GenshinElementReaction = (typeof GENSHIN_ELEMENT_REACTIONS)[number]
+type GenshinWeaponType = (typeof GENSHIN_WEAPON_TYPES)[number]
+type GenshinNation = (typeof GENSHIN_NATIONS)[number]
+type GenshinEnemyMovement = (typeof GENSHIN_ENEMY_MOVEMENTS)[number]
+type GenshinEnemyWeakness = (typeof GENSHIN_ENEMY_WEAKNESSES)[number]
+
+export {
+  GENSHIN_ELEMENTS,
+  GENSHIN_ELEMENT_COLORS,
+  GENSHIN_ELEMENT_REACTIONS,
+  GENSHIN_ELEMENT_TYPES,
+  GENSHIN_ENEMY_MOVEMENTS,
+  GENSHIN_ENEMY_WEAKNESSES,
+  GENSHIN_NATIONS,
+  GENSHIN_REACTION_ELEMENTS,
+  GENSHIN_WEAPON_TYPES,
+  type GenshinElement,
+  type GenshinElementReaction,
+  type GenshinElementType,
+  type GenshinEnemyMovement,
+  type GenshinEnemyWeakness,
+  type GenshinNation,
+  type GenshinWeaponType,
+}

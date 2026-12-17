@@ -17,6 +17,7 @@ const meta: Meta = {
       className: '',
     },
     events: ['onChange'],
+    inlineRadios: ['type', 'surface'],
     clearDefaults: ['type', 'filters', 'otherFilters', 'surface'],
 
     render: (props: FiltersBarProps) => {

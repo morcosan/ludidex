@@ -9,7 +9,6 @@ export interface DomainItemProps extends ReactProps<HTMLDivElement | HTMLButtonE
   selected?: boolean
   sortLabel?: string | null
   search?: string
-  className?: string
   onClick?: (domain: DomainData) => void
 }
 

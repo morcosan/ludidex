@@ -1,18 +1,12 @@
 import { Image } from '@design-system'
 import { GlobeIcon } from 'lucide-react'
-import { type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type GenshinNation } from '../../data'
 import { useUserAssetsStore } from '../../state/use-user-assets'
-import { IconLabel } from '../icon-label/icon-label'
+import { IconLabel, type IconLabelBaseProps } from '../icon-label/icon-label'
 
-export interface NationLabelProps {
+export interface NationLabelProps extends IconLabelBaseProps {
   nation: GenshinNation
-  size?: 'xs' | 'sm' | 'md'
-  labelPos?: 'left' | 'right' | 'none'
-  tooltip?: string
-  className?: string
-  style?: CSSProperties
 }
 
 export const NationLabel = (props: NationLabelProps) => {
@@ -29,7 +23,7 @@ export const NationLabel = (props: NationLabelProps) => {
         nation === 'other' ? (
           <GlobeIcon strokeWidth={1.8} aria-hidden className="text-color-text-subtle size-[80%]" />
         ) : (
-          <Image srcs={nationIcons[nation]} className="size-full brightness-40" />
+          <Image srcs={nationIcons[nation]} className="size-full brightness-20" />
         )
       }
       label={label}

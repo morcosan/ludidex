@@ -9,13 +9,15 @@ const meta: Meta = {
   title: 'App / Components / Tier List Field',
   ...defineMeta(TierListField, {
     props: {
+      labels: undefined,
       value: 'S',
       iconPos: 'left',
       readonly: false,
       className: '',
     },
     events: ['onChange'],
-    inlineRadios: ['iconPos'],
+    inlineRadios: [['value', TIER_LIST_VALUES], 'iconPos'],
+    clearDefaults: ['value'],
 
     render: (props: TierListFieldProps) => {
       // eslint-disable-next-line react-hooks/rules-of-hooks

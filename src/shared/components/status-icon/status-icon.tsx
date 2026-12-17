@@ -15,7 +15,6 @@ import { STATUS_COLORS, type CharacterStatus } from '../../data'
 export interface StatusIconProps extends ReactProps {
   value: CharacterStatus
   large?: boolean
-  className?: string
 }
 
 export const StatusIcon = (props: StatusIconProps) => {

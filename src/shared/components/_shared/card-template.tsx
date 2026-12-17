@@ -15,7 +15,6 @@ interface CardTemplateProps<T extends FieldValues> extends ReactProps {
   editing?: boolean
   fieldNames?: (keyof T & ('rating' | 'status'))[]
   actions?: ReactNode
-  className?: string
   classNames?: { content?: string }
 }
 

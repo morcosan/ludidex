@@ -10,6 +10,7 @@ const meta: Meta = {
       dragging: true,
     },
     inlineRadios: ['direction'],
+    clearDefaults: ['dragging'],
 
     render: (props: DragIndicatorProps) => (
       <div className="relative">

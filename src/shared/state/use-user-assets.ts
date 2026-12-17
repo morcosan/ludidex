@@ -1,4 +1,3 @@
-import { logError } from '@app-shared/state/utils'
 import { create } from 'zustand'
 import { type GenshinElementType, type GenshinNation, type GenshinWeaponType } from '../data'
 import { type UserAssets } from './types'
@@ -15,6 +14,7 @@ import {
   getWeaponIcons,
 } from './user-assets/utils'
 import { UserAssetsSchema_v0 } from './user-assets/v0'
+import { logError } from './utils'
 
 const DEV_PARSING_ERROR = `Failed parsing user assets`
 

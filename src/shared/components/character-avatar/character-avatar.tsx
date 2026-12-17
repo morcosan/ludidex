@@ -1,5 +1,4 @@
 import { Image } from '@design-system'
-import { type Ref } from 'react'
 import { GENSHIN_ELEMENT_COLORS, type CharacterStatus } from '../../data'
 import { type CharacterData } from '../../state/types'
 import { useUserAssetsStore } from '../../state/use-user-assets'
@@ -11,10 +10,8 @@ interface ClassNames {
   img: string
 }
 
-export interface CharacterAvatarProps extends ReactProps {
+export interface CharacterAvatarProps extends ReactProps<HTMLSpanElement> {
   character: CharacterData
-  className?: string
-  ref?: Ref<HTMLSpanElement>
 }
 
 export const CharacterAvatar = (props: CharacterAvatarProps) => {

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Breadcrumb, type BreadcrumbProps } from '../breadcrumb/breadcrumb'
+import { Breadcrumb } from '../breadcrumb/breadcrumb'
 
 export interface ListHeaderProps extends ReactProps {
   title: string
@@ -7,8 +7,7 @@ export interface ListHeaderProps extends ReactProps {
   viewLabel?: string
   filterCount?: number
   search?: string
-  surface?: BreadcrumbProps['surface']
-  className?: string
+  surface?: 'glass' | 'paper'
 }
 
 export const ListHeader = (props: ListHeaderProps) => {

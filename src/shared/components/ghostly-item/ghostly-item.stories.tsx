@@ -10,7 +10,7 @@ const meta: Meta = {
       children: 'Ghostly content',
     },
     props: {
-      duration: 3000,
+      duration: 5000,
       className: 'bg-color-bg-card p-xs-5',
     },
     events: ['onTimeout'],

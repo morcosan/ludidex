@@ -6,16 +6,19 @@ import { IconLabel } from './icon-label'
 const meta: Meta = {
   title: 'App / Components / Icon Label',
   ...defineMeta(IconLabel, {
-    props: {
+    slots: {
       label: 'Sample',
-      icon: <SparklesIcon aria-hidden className="size-[90%]" />,
-      tooltip: 'A helpful tooltip',
+      icon: '❤️',
+    },
+    props: {
       size: 'md',
       labelPos: 'right',
+      tooltip: 'Tooltip',
       className: '',
       style: {},
     },
     inlineRadios: ['labelPos', 'size'],
+    clearDefaults: ['label', 'icon', 'tooltip'],
   }),
 }
 
@@ -33,7 +36,7 @@ const IconLabelVariants = () => {
         <div className="gap-y-xs-3 flex flex-col">
           <h2>Sizes:</h2>
           {sizes.map((size) => (
-            <div key={size} className="grid grid-cols-[2rem_auto] items-center gap-xs-5">
+            <div key={size} className="gap-xs-5 grid grid-cols-[2rem_auto] items-center">
               <span className="text-size-xs text-color-text-subtle">{size}</span>
               <IconLabel
                 label="Sample"

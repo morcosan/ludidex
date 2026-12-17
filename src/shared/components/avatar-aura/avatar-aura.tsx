@@ -9,7 +9,6 @@ const COLOR_CORE_OUTER = 'rgba(255,226,120,.4)'
 
 export interface AvatarAuraProps extends ReactProps {
   scale?: number
-  className?: string
 }
 
 export const AvatarAura = (props: AvatarAuraProps) => {

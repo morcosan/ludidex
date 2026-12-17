@@ -14,7 +14,8 @@ const meta: Meta = {
       className: '',
       style: {},
     },
-    inlineRadios: ['nation', 'labelPos', 'size'],
+    inlineRadios: [['nation', GENSHIN_NATIONS], 'labelPos', 'size'],
+    clearDefaults: ['nation'],
   }),
 }
 

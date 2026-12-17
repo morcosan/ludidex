@@ -2,7 +2,6 @@ import { TIER_LIST_COLORS, type TierListValue } from '../../data'
 
 export interface TierListIconProps extends ReactProps {
   value: TierListValue
-  className?: string
 }
 
 export const TierListIcon = (props: TierListIconProps) => {

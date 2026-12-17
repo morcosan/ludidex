@@ -9,11 +9,14 @@ const meta: Meta = {
   title: 'App / Components / Rating Field',
   ...defineMeta(RatingField, {
     props: {
+      labels: undefined,
       value: 10,
       readonly: false,
       className: '',
     },
     events: ['onChange'],
+    inlineRadios: [['value', RATING_VALUES]],
+    clearDefaults: ['value'],
 
     render: (props: RatingFieldProps) => {
       // eslint-disable-next-line react-hooks/rules-of-hooks

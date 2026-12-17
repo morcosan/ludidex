@@ -13,6 +13,7 @@ const meta: Meta = {
       className: '',
     },
     events: ['onChange'],
+    inlineRadios: [['value', CHARACTER_STATUSES]],
 
     render: (props: StatusFieldProps) => {
       // eslint-disable-next-line react-hooks/rules-of-hooks

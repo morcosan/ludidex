@@ -1,7 +1,7 @@
-import { logError } from '@app-shared/state/utils'
 import { create } from 'zustand'
 import { type UserLocalPrefs } from './types'
 import { UserLocalPrefsSchema } from './user-local-prefs'
+import { logError } from './utils'
 
 const COOKIE_KEY = 'app-user-local-prefs'
 const DEV_PARSING_ERROR = `Failed parsing '${COOKIE_KEY}' from local storage`

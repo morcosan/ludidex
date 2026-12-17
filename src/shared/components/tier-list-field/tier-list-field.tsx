@@ -8,7 +8,6 @@ export interface TierListFieldProps extends ReactProps {
   labels: TierListLabels
   readonly?: boolean
   iconPos?: 'left' | 'right'
-  className?: string
   onChange?: (value: TierListValue | undefined) => void
 }
 

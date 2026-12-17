@@ -11,7 +11,8 @@ const meta: Meta = {
       large: false,
       className: '',
     },
-    inlineRadios: ['value'],
+    inlineRadios: [['value', CHARACTER_STATUSES]],
+    clearDefaults: ['value'],
   }),
 }
 

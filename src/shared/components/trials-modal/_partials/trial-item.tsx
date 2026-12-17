@@ -16,7 +16,6 @@ export interface TrialItemProps extends ReactProps {
   control: Control<Record<string, string>>
   editing?: boolean
   search?: string
-  className?: string
 }
 
 export const TrialItem = (props: TrialItemProps) => {

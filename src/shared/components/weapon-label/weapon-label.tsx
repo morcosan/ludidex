@@ -1,17 +1,11 @@
 import { Image } from '@design-system'
-import { type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type GenshinWeaponType } from '../../data'
 import { useUserAssetsStore } from '../../state/use-user-assets'
-import { IconLabel } from '../icon-label/icon-label'
+import { IconLabel, type IconLabelBaseProps } from '../icon-label/icon-label'
 
-export interface WeaponLabelProps {
+export interface WeaponLabelProps extends IconLabelBaseProps {
   weapon: GenshinWeaponType
-  size?: 'xs' | 'sm' | 'md'
-  labelPos?: 'left' | 'right' | 'none'
-  tooltip?: string
-  className?: string
-  style?: CSSProperties
 }
 
 export const WeaponLabel = (props: WeaponLabelProps) => {

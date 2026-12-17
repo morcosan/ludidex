@@ -18,6 +18,7 @@ const meta: Meta = {
       className: 'w-xl-0 h-xl-0',
     },
     events: ['onLoading'],
+    clearDefaults: ['srcs', 'interval', 'transition'],
     hasRef: true,
   }),
 }

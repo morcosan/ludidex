@@ -1,20 +1,18 @@
-import type { ParseKeys } from 'i18next'
-
-type GameId = 'genshin'
-type Game = {
-  id: GameId
-  nameKey: ParseKeys
+type TagStyle = {
+  bg: string
+  text: string
+  border: string
 }
-const GAMES: Game[] = [
+
+const GAMES = [
   {
     id: 'genshin',
     nameKey: 'genshin.label.genshin',
   },
 ] as const
 
-type RatingValue = 10 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1
-const RATING_VALUES: RatingValue[] = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1] as const
-const RATING_COLORS = {
+const RATING_VALUES = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1] as const
+const RATING_COLORS: Record<RatingValue, string> = {
   10: '#F2456B',
   9: '#E5484D',
   8: '#D23A3A',
@@ -27,9 +25,8 @@ const RATING_COLORS = {
   1: '#220606',
 } as const
 
-type TierListValue = 'SS' | 'S' | 'A' | 'B' | 'C' | 'D' | 'E' | 'F'
-const TIER_LIST_VALUES: TierListValue[] = ['SS', 'S', 'A', 'B', 'C', 'D', 'E', 'F'] as const
-const TIER_LIST_COLORS = {
+const TIER_LIST_VALUES = ['SS', 'S', 'A', 'B', 'C', 'D', 'E', 'F'] as const
+const TIER_LIST_COLORS: Record<TierListValue, string> = {
   SS: '#F0478F',
   S: '#E5484D',
   A: '#FF9A1F',
@@ -43,18 +40,8 @@ const TIER_LIST_COLORS = {
 const BACKGROUND_SWAP_INTERVAL = 15_000
 const BACKGROUND_SWAP_DURATION = 3_000
 
-type CharacterStatus = 'maxed' | 'main' | 'building' | 'benched' | 'unused' | 'pulling' | 'missing' | 'ignored'
-const CHARACTER_STATUSES: CharacterStatus[] = [
-  'maxed',
-  'main',
-  'building',
-  'benched',
-  'unused',
-  'pulling',
-  'missing',
-  'ignored',
-] as const
-const STATUS_COLORS = {
+const CHARACTER_STATUSES = ['maxed', 'main', 'building', 'benched', 'unused', 'pulling', 'missing', 'ignored'] as const
+const STATUS_COLORS: Record<CharacterStatus, string> = {
   maxed: '#F0478F',
   main: '#3DBE5C',
   building: '#2BA8E0',
@@ -67,13 +54,7 @@ const STATUS_COLORS = {
 
 const MAX_TEAM_SIZE = 4
 
-type TagStyle = {
-  bg: string
-  text: string
-  border: string
-}
-type TagColor = 'red' | 'orange' | 'yellow' | 'lime' | 'green' | 'cyan' | 'blue' | 'purple' | 'pink'
-const TAG_COLORS: TagColor[] = ['red', 'orange', 'yellow', 'lime', 'green', 'cyan', 'blue', 'purple', 'pink'] as const
+const TAG_COLORS = ['red', 'orange', 'yellow', 'lime', 'green', 'cyan', 'blue', 'purple', 'pink'] as const
 const TAG_STYLES: Record<TagColor, TagStyle> = {
   red: { bg: '#FEE2E2', text: '#991B1B', border: '#EF4444' },
   orange: { bg: '#FFEDD5', text: '#9A3412', border: '#FB923C' },
@@ -86,11 +67,18 @@ const TAG_STYLES: Record<TagColor, TagStyle> = {
   pink: { bg: '#FBE4F6', text: '#9D174D', border: '#F062D8' },
 }
 
-type TeamSize = 'solo' | 'duo' | 'trio' | 'quad'
-const TEAM_SIZES: TeamSize[] = ['solo', 'duo', 'trio', 'quad'] as const
+const TEAM_SIZES = ['solo', 'duo', 'trio', 'quad'] as const
 
-type TrialState = 'completed' | 'failed' | 'pending'
-const TRIAL_STATES: TrialState[] = ['completed', 'failed', 'pending'] as const
+const TRIAL_STATES = ['completed', 'failed', 'pending'] as const
+
+type Game = (typeof GAMES)[number]
+type GameId = Game['id']
+type RatingValue = (typeof RATING_VALUES)[number]
+type TierListValue = (typeof TIER_LIST_VALUES)[number]
+type CharacterStatus = (typeof CHARACTER_STATUSES)[number]
+type TagColor = (typeof TAG_COLORS)[number]
+type TeamSize = (typeof TEAM_SIZES)[number]
+type TrialState = (typeof TRIAL_STATES)[number]
 
 export * from './genshin/_artifacts'
 export * from './genshin/_characters'

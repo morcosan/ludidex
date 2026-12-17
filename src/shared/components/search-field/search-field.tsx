@@ -2,25 +2,16 @@ import { IconButton, type IconButtonSize, TextField, type TextFieldSize } from '
 import { faMagnifyingGlass, faXmark } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { debounce } from 'lodash-es'
-import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
 export interface SearchFieldProps extends ReactProps {
-  /**
-   * Props
-   */
   id: string
   value: string
   label: string
   size?: TextFieldSize
   rounded?: boolean
   disabled?: boolean
-  className?: string
-  style?: CSSProperties
-
-  /**
-   * Events
-   */
   onChange?: (value: string) => void
   onBlur?: () => void
 }

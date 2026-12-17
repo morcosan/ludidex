@@ -7,6 +7,7 @@ import {
   ThemeService,
   ViewportService,
 } from '@design-system'
+import { type StoryShortcut } from '@storybook-docs'
 import { type ComponentType, type ReactNode, StrictMode } from 'react'
 import { type DocsCanvasBg, DocsCanvasService } from '../docs/services/docs-canvas-service'
 
@@ -42,9 +43,14 @@ interface StoryContext<C = any, A = any> {
   tags: string[]
   viewMode: 'docs' | 'story'
   args: C
+  initialArgs?: Record<string, unknown>
   argTypes: Record<string, A>
   children?: ReactNode
-  parameters: Record<string, any>
+  parameters: {
+    argOrder?: string[]
+    shortcuts?: StoryShortcut[]
+    [key: string]: any
+  }
 }
 interface DocsContainerProps {
   children: ReactNode

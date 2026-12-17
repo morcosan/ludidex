@@ -1,20 +1,9 @@
-import { type CSSProperties, type ReactNode } from 'react'
 import { Arrow } from './_arrow'
 
 export interface BreadcrumbProps extends ReactProps {
-  /**
-   * Slots
-   */
-  children?: ReactNode
-
-  /**
-   * Props
-   */
   surface?: 'glass' | 'paper'
   first?: boolean
   large?: boolean
-  className?: string
-  style?: CSSProperties
 }
 
 export const Breadcrumb = (props: BreadcrumbProps) => {

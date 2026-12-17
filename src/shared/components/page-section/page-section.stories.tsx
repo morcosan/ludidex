@@ -10,6 +10,7 @@ const meta: Meta = {
       actions: 'Actions',
     },
     props: {
+      id: 'example-id',
       title: 'Title',
       surface: 'glass',
       className: 'w-lg-9',

@@ -1,19 +1,13 @@
 import { Image } from '@design-system'
 import { AxeIcon, LoaderPinwheelIcon, ShieldIcon } from 'lucide-react'
-import { type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { GENSHIN_ELEMENT_COLORS, type GenshinElementType } from '../../data'
 import { useUserAssetsStore } from '../../state/use-user-assets'
-import { IconLabel } from '../icon-label/icon-label'
+import { IconLabel, type IconLabelBaseProps } from '../icon-label/icon-label'
 
-export interface ElementLabelProps {
+export interface ElementLabelProps extends IconLabelBaseProps {
   element: GenshinElementType
   shielded?: boolean
-  size?: 'xs' | 'sm' | 'md'
-  labelPos?: 'left' | 'right' | 'none'
-  tooltip?: string
-  className?: string
-  style?: CSSProperties
 }
 
 export const ElementLabel = (props: ElementLabelProps) => {

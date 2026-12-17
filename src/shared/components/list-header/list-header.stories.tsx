@@ -14,6 +14,8 @@ const meta: Meta = {
       surface: 'glass',
       className: '',
     },
+    inlineRadios: ['surface'],
+    clearDefaults: ['title', 'itemCount', 'viewLabel', 'filterCount', 'search', 'surface'],
   }),
 }
 
@@ -21,13 +23,5 @@ const Default: StoryObj<typeof ListHeader> = {
   tags: ['autodocs', 'controls'],
 }
 
-const PaperEmpty: StoryObj<typeof ListHeader> = {
-  args: { itemCount: 0, surface: 'paper' },
-}
-
-const NoCount: StoryObj<typeof ListHeader> = {
-  args: { itemCount: undefined },
-}
-
 export default meta
-export { Default, NoCount, PaperEmpty }
+export { Default }

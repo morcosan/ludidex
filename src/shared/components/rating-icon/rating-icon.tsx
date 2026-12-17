@@ -4,7 +4,6 @@ import { type RatingValue } from '../../data'
 export interface RatingIconProps extends ReactProps {
   value: RatingValue
   large?: boolean
-  className?: string
 }
 
 export const RatingIcon = (props: RatingIconProps) => {

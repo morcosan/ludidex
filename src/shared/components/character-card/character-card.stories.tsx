@@ -46,6 +46,7 @@ const meta: Meta = {
       className: 'h-xl-8',
     },
     events: ['onClose', 'onSave'],
+    clearDefaults: ['character'],
   }),
   beforeEach: () => {
     useUserDataStore.setState({

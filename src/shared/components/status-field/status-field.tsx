@@ -6,7 +6,6 @@ import { StatusIcon } from '../status-icon/status-icon'
 export interface StatusFieldProps extends ReactProps {
   value?: CharacterStatus
   readonly?: boolean
-  className?: string
   onChange?: (value: CharacterStatus | undefined) => void
 }
 

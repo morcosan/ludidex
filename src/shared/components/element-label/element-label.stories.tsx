@@ -15,7 +15,8 @@ const meta: Meta = {
       className: '',
       style: {},
     },
-    inlineRadios: ['element', 'labelPos', 'size'],
+    inlineRadios: [['element', GENSHIN_ELEMENT_TYPES], 'labelPos', 'size'],
+    clearDefaults: ['element'],
   }),
 }
 

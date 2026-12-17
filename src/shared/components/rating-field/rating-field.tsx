@@ -7,7 +7,6 @@ export interface RatingFieldProps extends ReactProps {
   value?: RatingValue
   labels: RatingLabels
   readonly?: boolean
-  className?: string
   onChange?: (value: RatingValue | undefined) => void
 }
 

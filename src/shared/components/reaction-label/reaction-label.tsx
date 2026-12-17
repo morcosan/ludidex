@@ -8,15 +8,10 @@ import {
   type GenshinElementReaction,
 } from '../../data'
 import { useUserAssetsStore } from '../../state/use-user-assets'
-import { IconLabel } from '../icon-label/icon-label'
+import { IconLabel, type IconLabelBaseProps } from '../icon-label/icon-label'
 
-export interface ReactionLabelProps {
+export interface ReactionLabelProps extends IconLabelBaseProps {
   reaction: GenshinElementReaction
-  size?: 'xs' | 'sm' | 'md'
-  labelPos?: 'left' | 'right' | 'none'
-  tooltip?: string
-  className?: string
-  style?: CSSProperties
 }
 
 export const ReactionLabel = (props: ReactionLabelProps) => {

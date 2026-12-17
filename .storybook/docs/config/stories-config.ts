@@ -32,11 +32,12 @@ type ControlType =
   | false
 
 type Defaults<C> = Partial<JsxProps<C>>
+type InlineRadio<C> = keyof JsxProps<C> | [key: keyof JsxProps<C>, options: readonly (string | number)[]]
 type ArgsConfig<C> = {
   slots?: Defaults<C>
   props?: Defaults<C>
   events?: PropKeys<C>
-  inlineRadios?: PropKeys<C>
+  inlineRadios?: InlineRadio<C>[]
   clearDefaults?: PropKeys<C>
   hasRef?: boolean
   shortcuts?: StoryShortcut[]
@@ -46,12 +47,14 @@ type ArgsConfig<C> = {
 type ControlParam = {
   header: string
   control?: ControlType
+  options?: (string | number)[]
   value?: unknown
 }
 
 const defineArgDefault = (value: unknown): string => (typeof value === 'string' ? `'${value}'` : String(value))
-const defineArgType = ({ control, header, value }: ControlParam): InputType => ({
+const defineArgType = ({ control, header, options, value }: ControlParam): InputType => ({
   control,
+  options,
   table: {
     category: header,
     defaultValue: value ? { summary: defineArgDefault(value) } : undefined,
@@ -69,9 +72,12 @@ const defineArgs = <C>(args: ArgsConfig<C>) => {
   Object.entries(props || {}).forEach(([key, value]: [string, unknown]) => {
     const cKey = key as keyof JsxProps<C>
     const isText = typeof value === 'string'
+    const radio = inlineRadios?.find((item) => (Array.isArray(item) ? item[0] === cKey : item === cKey))
+    const radioOptions = Array.isArray(radio) ? [...radio[1]] : undefined
     argTypes[key] = defineArgType({
       header: 'Props',
-      control: inlineRadios?.includes(cKey) ? 'inline-radio' : isText ? 'text' : undefined,
+      control: radio ? 'inline-radio' : isText ? 'text' : undefined,
+      options: radioOptions,
       value: clearDefaultsKeys.includes(cKey) ? undefined : value,
     })
   })
@@ -85,7 +91,7 @@ const defineArgs = <C>(args: ArgsConfig<C>) => {
       ...(props || {}),
       ...events?.reduce((acc, event) => ({ ...acc, [event]: fn() }), {}),
     },
-    parameters: { shortcuts },
+    parameters: { shortcuts, argOrder: Object.keys(argTypes) },
     render,
   }
 }

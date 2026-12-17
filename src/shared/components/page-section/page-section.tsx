@@ -1,25 +1,15 @@
-import { type CSSProperties, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 
 export interface PageSectionProps extends ReactProps {
-  /**
-   * Slots
-   */
-  children?: ReactNode
-  /** Content displayed on the right side of the title */
-  actions?: ReactNode
-
-  /**
-   * Props
-   */
   title: ReactNode
   id?: string
   surface?: 'glass' | 'paper'
-  className?: string
+  /** Content displayed on the right side of the title */
+  actions?: ReactNode
   classNames?: {
     header?: string
     body?: string
   }
-  style?: CSSProperties
 }
 
 export const PageSection = (props: PageSectionProps) => {

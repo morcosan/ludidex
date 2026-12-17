@@ -1,11 +1,9 @@
-import { type CSSProperties, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 
 export interface IconLabelBaseProps extends ReactProps {
   size?: 'xs' | 'sm' | 'md'
   labelPos?: 'left' | 'right' | 'none'
   tooltip?: string
-  className?: string
-  style?: CSSProperties
 }
 
 export interface IconLabelProps extends IconLabelBaseProps {
@@ -14,8 +12,6 @@ export interface IconLabelProps extends IconLabelBaseProps {
   size?: 'xs' | 'sm' | 'md'
   labelPos?: 'left' | 'right' | 'none'
   tooltip?: string
-  className?: string
-  style?: CSSProperties
 }
 
 export const IconLabel = (props: IconLabelProps) => {

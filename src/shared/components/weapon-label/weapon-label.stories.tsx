@@ -14,7 +14,8 @@ const meta: Meta = {
       className: '',
       style: {},
     },
-    inlineRadios: ['weapon', 'labelPos', 'size'],
+    inlineRadios: [['weapon', GENSHIN_WEAPON_TYPES], 'labelPos', 'size'],
+    clearDefaults: ['weapon'],
   }),
 }
 

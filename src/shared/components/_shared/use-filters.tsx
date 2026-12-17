@@ -200,7 +200,11 @@ export const useFilters = (props: FiltersProps) => {
         ariaLabel={t('genshin.label.domainType')}
         renderLabel={(domainType) => t(`genshin.domain.${domainType}`)}
         renderIcon={(domainType) => (
-          <FontAwesomeIcon icon={icons[domainType]} aria-hidden className="ml-xs-0 mr-xs-1 text-size-xs" />
+          <FontAwesomeIcon
+            icon={icons[domainType]}
+            aria-hidden
+            className="ml-xs-0 mr-xs-1 text-size-xs text-color-text-subtle"
+          />
         )}
         onToggle={(domainType) =>
           onChange?.({ ...filters, domainTypes: toggleFilter(filters.domainTypes!, domainType) })
@@ -219,7 +223,11 @@ export const useFilters = (props: FiltersProps) => {
         ariaLabel={t('genshin.label.teamSize')}
         renderLabel={(teamSize) => t(`genshin.teamSize.${teamSize}`)}
         renderIcon={(teamSize) => (
-          <FontAwesomeIcon icon={icons[teamSize]} aria-hidden className="ml-xs-0 mr-xs-1 text-size-xs" />
+          <FontAwesomeIcon
+            icon={icons[teamSize]}
+            aria-hidden
+            className="ml-xs-0 mr-xs-1 text-size-xs text-color-text-subtle"
+          />
         )}
         onToggle={(teamSize) => onChange?.({ ...filters, teamSizes: toggleFilter(filters.teamSizes!, teamSize) })}
       />

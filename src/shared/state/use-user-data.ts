@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { getDateAsYYYYMMDD, getTimeAsHHMMSS } from '../utils/various'
 import {
+  type GenshinBossUserData,
   type GenshinCharacterUserData,
   type GenshinDomainUserData,
   type GenshinTeamUserData,
@@ -29,6 +30,7 @@ interface UserDataStore {
   updateTags: (tagColors: TagColors, renamedTags: Record<string, string>) => void
   setGenshinCharacter: (characterId: string, data: GenshinCharacterUserData | null) => void
   setGenshinTeam: (teamId: string, data: GenshinTeamUserData | null) => void
+  setGenshinBoss: (bossId: string, data: GenshinBossUserData | null) => void
   setGenshinDomain: (domainId: string, data: GenshinDomainUserData | null) => void
 }
 
@@ -172,6 +174,24 @@ const useUserDataStore = create<UserDataStore>((set, get) => ({
       }
 
       return { userData: { ...userData, genshin: { ...userData.genshin, teams } } }
+    })
+    get().saveUserData()
+  },
+
+  setGenshinBoss(bossId: string, data: GenshinBossUserData | null) {
+    set((state) => {
+      const userData = state.userData ?? EMPTY_USER_DATA
+      const bosses = { ...userData.genshin?.bosses }
+      const { rating, notes } = { ...data }
+      const hasData = [rating, notes].some((value) => value !== undefined)
+
+      if (hasData) {
+        bosses[bossId] = { rating, notes }
+      } else {
+        delete bosses[bossId]
+      }
+
+      return { userData: { ...userData, genshin: { ...userData.genshin, bosses } } }
     })
     get().saveUserData()
   },

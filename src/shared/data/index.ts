@@ -81,6 +81,7 @@ type TeamSize = (typeof TEAM_SIZES)[number]
 type TrialState = (typeof TRIAL_STATES)[number]
 
 export * from './genshin/_artifacts'
+export * from './genshin/_bosses'
 export * from './genshin/_characters'
 export * from './genshin/_core'
 export * from './genshin/_domains'

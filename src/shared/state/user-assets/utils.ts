@@ -65,7 +65,12 @@ const getDomainImages = (domainId: string, userAssets?: UserAssets | null): stri
   return getAssetSrcs(userAssets?.genshin?.domains, domainId)
 }
 
+const getBossImages = (bossId: string, userAssets?: UserAssets | null): string[] => {
+  return getAssetSrcs(userAssets?.genshin?.bosses, bossId)
+}
+
 export {
+  getBossImages,
   getCharacterBanners,
   getCharacterIcons,
   getDomainImages,

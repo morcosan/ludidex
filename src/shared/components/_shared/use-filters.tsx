@@ -17,6 +17,7 @@ import { useTranslation } from 'react-i18next'
 import {
   CHARACTER_STATUSES,
   DOMAIN_TYPES,
+  GENSHIN_BOSS_TYPES,
   GENSHIN_ELEMENTS,
   GENSHIN_NATIONS,
   GENSHIN_WEAPON_TYPES,
@@ -24,6 +25,7 @@ import {
   TRIAL_STATES,
   type CharacterStatus,
   type DomainType,
+  type GenshinBossType,
   type GenshinElement,
   type GenshinNation,
   type GenshinWeaponType,
@@ -41,6 +43,7 @@ import { FilterGroup, type FilterGroupOrder } from './filter-group'
 export interface Filters {
   elements?: GenshinElement[]
   statuses?: CharacterStatus[]
+  bossTypes?: GenshinBossType[]
   nations?: GenshinNation[]
   weaponTypes?: GenshinWeaponType[]
   domainTypes?: DomainType[]
@@ -51,7 +54,7 @@ export interface Filters {
 }
 
 export interface FiltersProps extends ReactProps {
-  type: 'characters' | 'teams' | 'domains' | 'trials'
+  type: 'characters' | 'teams' | 'domains' | 'bosses' | 'trials'
   filters: Filters
   otherFilters?: Filters
   surface?: 'glass' | 'paper'
@@ -72,6 +75,7 @@ export const useFilters = (props: FiltersProps) => {
       Boolean(filters?.nations?.length) ||
       Boolean(filters?.weaponTypes?.length) ||
       Boolean(filters?.domainTypes?.length) ||
+      Boolean(filters?.bossTypes?.length) ||
       Boolean(filters?.teamSizes?.length) ||
       Boolean(filters?.trialStates?.length) ||
       Boolean(filters?.tags?.length) ||
@@ -93,6 +97,7 @@ export const useFilters = (props: FiltersProps) => {
       ...(availableFilters.nations !== undefined && { nations: [] }),
       ...(availableFilters.weaponTypes !== undefined && { weaponTypes: [] }),
       ...(availableFilters.domainTypes !== undefined && { domainTypes: [] }),
+      ...(availableFilters.bossTypes !== undefined && { bossTypes: [] }),
       ...(availableFilters.teamSizes !== undefined && { teamSizes: [] }),
       ...(availableFilters.trialStates !== undefined && { trialStates: [] }),
       ...(availableFilters.tags !== undefined && { tags: [] }),
@@ -105,6 +110,7 @@ export const useFilters = (props: FiltersProps) => {
     const searchLabel = (() => {
       if (type === 'characters') return t('genshin.action.searchCharacters')
       if (type === 'teams') return t('genshin.action.searchTeams')
+      if (type === 'bosses') return t('genshin.action.searchBosses')
       if (type === 'domains') return t('genshin.action.searchDomains')
       if (type === 'trials') return t('genshin.action.searchDomainTrials')
       return ''
@@ -172,7 +178,11 @@ export const useFilters = (props: FiltersProps) => {
   const renderNations = (order?: FilterGroupOrder, className?: string) => {
     return filters.nations ? (
       <FilterGroup
-        items={GENSHIN_NATIONS}
+        items={
+          type === 'characters' || type === 'teams'
+            ? GENSHIN_NATIONS
+            : GENSHIN_NATIONS.filter((nation) => nation !== 'other')
+        }
         selection={filters.nations}
         order={order}
         surface={surface}
@@ -209,6 +219,32 @@ export const useFilters = (props: FiltersProps) => {
         onToggle={(domainType) =>
           onChange?.({ ...filters, domainTypes: toggleFilter(filters.domainTypes!, domainType) })
         }
+      />
+    ) : null
+  }
+
+  const renderBossTypes = (order?: FilterGroupOrder, className?: string) => {
+    const icons: FontIcons<GenshinBossType> = {
+      normal: faDragon,
+      legend: faSkullCrossbones,
+    }
+    return filters.bossTypes ? (
+      <FilterGroup
+        items={GENSHIN_BOSS_TYPES}
+        selection={filters.bossTypes}
+        order={order}
+        surface={surface}
+        ariaLabel={t('genshin.label.bossType')}
+        renderLabel={(bossType) => t(`genshin.bossType.${bossType}`)}
+        renderIcon={(bossType) => (
+          <FontAwesomeIcon
+            icon={icons[bossType]}
+            aria-hidden
+            className={cx('ml-xs-0 text-size-xs text-color-text-subtle', bossType === 'normal' ? 'mr-xs-2' : 'mr-xs-1')}
+          />
+        )}
+        className={className}
+        onToggle={(bossType) => onChange?.({ ...filters, bossTypes: toggleFilter(filters.bossTypes!, bossType) })}
       />
     ) : null
   }
@@ -289,6 +325,7 @@ export const useFilters = (props: FiltersProps) => {
   return {
     hasFilters,
     handleClearFilters,
+    renderBossTypes,
     renderDomainTypes,
     renderElements,
     renderNations,

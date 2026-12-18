@@ -129,6 +129,7 @@
       "createNewTeam": "Create new team",
       "deleteTeam": "Delete team",
       "editDomainTrials": "Edit domain trials",
+      "searchBosses": "Search bosses",
       "searchCharacters": "Search characters",
       "searchDomains": "Search domains",
       "searchDomainTrials": "Search domain trials",
@@ -138,6 +139,8 @@
     "label": {
       "artifacts": "Artifacts",
       "baseStats": "Base stats",
+      "bossType": "Boss type",
+      "bosses": "Bosses",
       "characters": "Characters",
       "completedTrials": "Completed trials",
       "constellation": "Constellation",
@@ -159,6 +162,7 @@
       "nation": "Nation",
       "newTeam": "New team",
       "plunge": "Plunge",
+      "projectiles": "Projectiles",
       "resistance": "Resistance",
       "required": "Required",
       "shield": "Shield",
@@ -173,6 +177,7 @@
       "teamSuccessPartial": "Team partial success",
       "trialState": "Trial state",
       "trials": "Trials",
+      "uniqueBosses": "Unique bosses",
       "uniqueCharacters": "Unique characters",
       "uniqueDomains": "Unique domains",
       "uniqueTeams": "Unique teams",
@@ -216,6 +221,7 @@
       "invalidTeamId": "Team must be unique and have at least one member",
       "invalidTeamName": "Team name must be unique and not empty",
       "nameChangesDaily": "Name changes daily",
+      "noBosses": "No bosses match the selected filters",
       "noCharacters": "No characters match the selected filters",
       "noDomains": "No domains match the selected filters",
       "noTeams": "No teams match the selected filters",
@@ -268,6 +274,10 @@
       "mastery": "Mastery",
       "onetime": "One-Time"
     },
+    "bossType": {
+      "normal": "Normal Boss",
+      "legend": "Local Legend"
+    },
     "ranking": {
       "amazing": "Amazing",
       "awful": "Awful",
@@ -303,6 +313,10 @@
       "stellarswirl": "Stellar Swirl",
       "superconduct": "Superconduct",
       "swirl": "Swirl",
+      "swirlcryo": "Cryo Swirl",
+      "swirlelectro": "Electro Swirl",
+      "swirlhydro": "Hydro Swirl",
+      "swirlpyro": "Pyro Swirl",
       "vaporize": "Vaporize"
     },
     "status": {

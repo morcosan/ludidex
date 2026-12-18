@@ -1,6 +1,6 @@
 import { faExplosion } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { HeartPlusIcon, ShieldCheckIcon } from 'lucide-react'
+import { HeartPlusIcon, RocketIcon, ShieldCheckIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import {
   GENSHIN_ELEMENT_REACTIONS,
@@ -40,9 +40,11 @@ export const WeaknessLabel = (props: WeaknessLabelProps) => {
     return GENSHIN_ELEMENT_REACTIONS.includes(value as GenshinElementReaction)
   }
   const renderIcon = () => {
+    if (weakness === 'plunge') return <FontAwesomeIcon icon={faExplosion} aria-hidden className={sizeClasses[size]} />
+    if (weakness === 'projectiles') return <RocketIcon strokeWidth={2.2} aria-hidden className={sizeClasses[size]} />
     if (weakness === 'shield') return <ShieldCheckIcon strokeWidth={2.2} aria-hidden className={sizeClasses[size]} />
     if (weakness === 'heal') return <HeartPlusIcon strokeWidth={2.2} aria-hidden className={sizeClasses[size]} />
-    return <FontAwesomeIcon icon={faExplosion} aria-hidden className={sizeClasses[size]} />
+    return null
   }
 
   if (isElement(weakness)) return <ElementLabel {...innerProps} element={weakness} />

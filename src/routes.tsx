@@ -2,6 +2,7 @@ import { type GameId } from '@app-shared/data'
 import { type ParseKeys } from 'i18next'
 import { type ReactElement } from 'react'
 import { type RouteObject } from 'react-router'
+import BossesPage from './app/genshin/bosses/page'
 import CharactersPage from './app/genshin/characters/page'
 import DomainsPage from './app/genshin/domains/page'
 import TeamsPage from './app/genshin/teams/page'
@@ -19,6 +20,7 @@ const appRoutes: AppRoute[] = [
   { to: '/', labelKey: 'general.label.home', element: <HomePage /> },
   { to: '/genshin/characters', labelKey: 'genshin.label.characters', element: <CharactersPage /> },
   { to: '/genshin/teams', labelKey: 'genshin.label.teams', element: <TeamsPage /> },
+  { to: '/genshin/bosses', labelKey: 'genshin.label.bosses', element: <BossesPage /> },
   { to: '/genshin/domains', labelKey: 'genshin.label.domains', element: <DomainsPage /> },
   { to: '/settings', labelKey: 'general.label.settings', element: <SettingsPage /> },
 ]

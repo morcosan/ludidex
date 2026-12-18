@@ -24,6 +24,10 @@ const GENSHIN_ELEMENT_REACTIONS = [
   'stellarswirl',
   'superconduct',
   'swirl',
+  'swirlcryo',
+  'swirlelectro',
+  'swirlhydro',
+  'swirlpyro',
   'vaporize',
 ] as const
 
@@ -50,6 +54,10 @@ const GENSHIN_REACTION_ELEMENTS: Record<GenshinElementReaction, GenshinElement[]
   stellarswirl: ['cryo', 'anemo'],
   superconduct: ['electro', 'cryo'],
   swirl: ['electro', 'hydro', 'pyro', 'cryo', 'anemo'],
+  swirlcryo: ['cryo', 'anemo'],
+  swirlelectro: ['electro', 'anemo'],
+  swirlhydro: ['hydro', 'anemo'],
+  swirlpyro: ['pyro', 'anemo'],
   vaporize: ['pyro', 'hydro'],
 }
 
@@ -84,6 +92,7 @@ const GENSHIN_ENEMY_WEAKNESSES = [
   ...GENSHIN_ELEMENT_REACTIONS,
   ...GENSHIN_WEAPON_TYPES,
   'plunge',
+  'projectiles',
   'shield',
   'heal',
 ] as const

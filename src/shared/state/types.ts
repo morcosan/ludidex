@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import {
+  type GenshinBoss,
   type GenshinCharacter,
   type GenshinDomain,
   type GenshinDomainTrial,
@@ -8,7 +9,13 @@ import {
   type TierListValue,
 } from '../data'
 import { type UserAssets_v0, type UserAssetsGroup_v0 } from './user-assets/v0'
-import { UserDataSchema_v0, type GenshinCharacter_v0, type GenshinDomain_v0, type GenshinTeam_v0 } from './user-data/v0'
+import {
+  UserDataSchema_v0,
+  type GenshinBoss_v0,
+  type GenshinCharacter_v0,
+  type GenshinDomain_v0,
+  type GenshinTeam_v0,
+} from './user-data/v0'
 import {
   CharacterLabelKeySchema,
   CharacterSortingSchema,
@@ -18,6 +25,7 @@ import {
 
 type CharacterLabelKey = z.infer<typeof CharacterLabelKeySchema>
 type CharacterSorting = z.infer<typeof CharacterSortingSchema>
+type GenshinBossUserData = GenshinBoss_v0
 type GenshinCharacterUserData = GenshinCharacter_v0
 type GenshinDomainUserData = GenshinDomain_v0
 type GenshinTeamUserData = GenshinTeam_v0
@@ -46,13 +54,18 @@ interface DomainTrialData extends GenshinDomainTrial {
   time?: number
   ghostly?: boolean
 }
+interface BossData extends GenshinBoss, GenshinBossUserData {
+  ghostly?: boolean
+}
 
 export {
+  type BossData,
   type CharacterData,
   type CharacterLabelKey,
   type CharacterSorting,
   type DomainData,
   type DomainTrialData,
+  type GenshinBossUserData,
   type GenshinCharacterUserData,
   type GenshinDomainUserData,
   type GenshinTeamUserData,

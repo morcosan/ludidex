@@ -32,6 +32,7 @@ const getTagValues = (data: UserData): string[] => {
 const getDataSummary = (data: UserData) => {
   const characters = Object.values(data.genshin?.characters ?? {}).filter((char) => char !== undefined)
   const teams = Object.values(data.genshin?.teams ?? {}).filter((team) => team !== undefined)
+  const bosses = Object.values(data.genshin?.bosses ?? {}).filter((boss) => boss !== undefined)
   const domains = Object.values(data.genshin?.domains ?? {}).filter((domain) => domain !== undefined)
   const tagValues = getTagValues(data)
 
@@ -42,6 +43,7 @@ const getDataSummary = (data: UserData) => {
     notesValues: countDataValues([
       ...characters.map((char) => char.notes),
       ...teams.map((team) => team.notes),
+      ...bosses.map((boss) => boss.notes),
       ...domains.map((domain) => domain.notes),
     ]),
     tierListValues: countDataValues([
@@ -52,6 +54,7 @@ const getDataSummary = (data: UserData) => {
     trialValues: countDataValues(teams.map((team) => team.trials)),
     uniqueChars: characters.filter((char) => countDataValues(char) > 0).length,
     uniqueTeams: teams.length,
+    uniqueBosses: bosses.length,
     uniqueDomains: domains.length,
     uniqueTags: new Set(tagValues).size,
     preferences: countDataValues(data.preferences),
@@ -152,6 +155,12 @@ export const ImportModal = (props: DataImportModalProps) => {
               <td className="py-xs-2">{currentSummary.uniqueTeams}</td>
               <td className="py-xs-2">{renderArrow(importSummary.uniqueTeams - currentSummary.uniqueTeams)}</td>
               <td className="py-xs-2">{importSummary.uniqueTeams}</td>
+            </tr>
+            <tr>
+              <td className="py-xs-2">{t('genshin.label.uniqueBosses')}</td>
+              <td className="py-xs-2">{currentSummary.uniqueBosses}</td>
+              <td className="py-xs-2">{renderArrow(importSummary.uniqueBosses - currentSummary.uniqueBosses)}</td>
+              <td className="py-xs-2">{importSummary.uniqueBosses}</td>
             </tr>
             <tr>
               <td className="py-xs-2">{t('genshin.label.uniqueDomains')}</td>

@@ -13,6 +13,7 @@ export const FiltersSection = (props: FiltersSectionProps) => {
   const {
     hasFilters,
     handleClearFilters,
+    renderBossTypes,
     renderDomainTypes,
     renderElements,
     renderNations,
@@ -49,6 +50,7 @@ export const FiltersSection = (props: FiltersSectionProps) => {
       {renderStatuses()}
       {renderWeaponTypes()}
       {renderDomainTypes()}
+      {renderBossTypes()}
       {renderNations()}
     </PageSection>
   )

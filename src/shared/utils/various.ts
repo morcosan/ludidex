@@ -100,6 +100,7 @@ const countFilters = (filters: Filters) => {
     (filters.nations?.length ?? 0) +
     (filters.weaponTypes?.length ?? 0) +
     (filters.domainTypes?.length ?? 0) +
+    (filters.bossTypes?.length ?? 0) +
     (filters.teamSizes?.length ?? 0) +
     (filters.trialStates?.length ?? 0) +
     (filters.tags?.length ?? 0)

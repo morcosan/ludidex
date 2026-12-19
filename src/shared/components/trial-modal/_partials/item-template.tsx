@@ -36,7 +36,8 @@ export const ItemTemplate = (props: ItemTemplateProps) => {
         content: 'relative flex w-full items-center',
       }}
     >
-      {banner}
+      {/* BANNER */}
+      <span className="size-md-1 aspect-square overflow-hidden rounded-md">{banner}</span>
 
       <span className="gap-xs-2 ml-xs-3 flex min-w-0 flex-1 flex-col leading-1">
         {/* TITLE */}

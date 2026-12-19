@@ -2,7 +2,7 @@ import { Image, TextHighlight } from '@design-system'
 import { CalendarDaysIcon } from 'lucide-react'
 import { type Control } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { GENSHIN_DOMAINS, getTrialName, getTrialNames } from '../../../data'
+import { GENSHIN_DOMAIN_BY_TRIAL, getTrialName, getTrialNames } from '../../../data'
 import { type DomainTrialData } from '../../../state/types'
 import { useUserAssetsStore } from '../../../state/use-user-assets'
 import { useEnemyElements } from '../../_shared/use-enemy-elements'
@@ -23,7 +23,7 @@ export const DomainTrialItem = (props: TrialItemProps) => {
   const { t } = useTranslation()
   const { getDomainImages } = useUserAssetsStore()
   const { enemyLabelProps } = useEnemyElements(trial.enemy)
-  const domain = GENSHIN_DOMAINS.find((item) => item.id === trial.domainId)
+  const domain = GENSHIN_DOMAIN_BY_TRIAL[trial.id]
   const trialName = getTrialName(trial)
   const trialNames = getTrialNames(trial)
   const numeral = trialName.match(/\s+([IVXLCDM]+|\d+)$/i)?.[1]
@@ -35,7 +35,7 @@ export const DomainTrialItem = (props: TrialItemProps) => {
       control={control}
       editing={editing}
       banner={
-        <span className="bg-color-grey-4 size-md-1 relative aspect-square overflow-hidden rounded-md">
+        <span className="bg-color-grey-4 flex-center relative flex size-full">
           <Image srcs={getDomainImages(domain?.id || '')} className="size-full object-cover" />
           {numeral && (
             <span className="text-size-xl text-color-white flex-center font-weight-md absolute inset-0 text-shadow-md">

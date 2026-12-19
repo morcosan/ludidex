@@ -29,8 +29,8 @@ export const BossFightItem = (props: BossFightItemProps) => {
       control={control}
       editing={editing}
       banner={
-        <span className="bg-color-grey-4 size-md-1 relative aspect-square overflow-hidden rounded-md">
-          <Image srcs={getBossImages(boss.id)} className="size-full object-cover" />
+        <span className="bg-color-blue-16 flex size-full justify-center">
+          <Image srcs={getBossImages(boss.id)} className="h-full object-cover" />
         </span>
       }
       title={<TextHighlight text={boss.name} keyword={search} />}

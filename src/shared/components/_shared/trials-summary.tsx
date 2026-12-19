@@ -2,23 +2,25 @@ import { faSkull } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { CircleCheckBigIcon, SwordsIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { GENSHIN_DOMAIN_TRIALS } from '../../data'
+import { GENSHIN_BOSSES, GENSHIN_DOMAIN_TRIALS } from '../../data'
 import { type TeamData } from '../../state/types'
 import { isTimerFailed } from '../../utils/various'
 import { CardSection, type SectionItem } from './card-section'
 
 interface TrialsSummaryProps extends ReactProps {
-  trials: TeamData['domainTrials']
+  type: 'domain' | 'boss'
+  trials: TeamData['domainTrials'] | TeamData['bossFights']
   variant: 'section' | 'header'
 }
 
 export const TrialsSummary = (props: TrialsSummaryProps) => {
-  const { trials, variant, children, className } = props
+  const { type, trials, variant, children, className } = props
   const { t } = useTranslation()
   const trialTimes = Object.values(trials ?? {})
   const completedTrials = trialTimes.filter((time) => !isTimerFailed(time)).length
   const failedTrials = trialTimes.filter(isTimerFailed).length
-  const pendingTrials = GENSHIN_DOMAIN_TRIALS.length - completedTrials - failedTrials
+  const totalTrials = type === 'domain' ? GENSHIN_DOMAIN_TRIALS.length : GENSHIN_BOSSES.length
+  const pendingTrials = totalTrials - completedTrials - failedTrials
 
   const iconClass = cx(
     'text-color-text-subtle',
@@ -78,7 +80,7 @@ export const TrialsSummary = (props: TrialsSummaryProps) => {
           <div
             key={key}
             className={cx('flex-center text-size-xxs min-w-fit leading-0 text-shadow-md', className)}
-            style={{ width: `${(count / GENSHIN_DOMAIN_TRIALS.length) * 100}%` }}
+            style={{ width: `${(count / totalTrials) * 100}%` }}
           >
             {count}
           </div>
@@ -88,7 +90,7 @@ export const TrialsSummary = (props: TrialsSummaryProps) => {
 
   return variant === 'section' ? (
     <CardSection
-      title={t('genshin.label.domainTrials')}
+      title={t(type === 'domain' ? 'genshin.label.domainTrials' : 'genshin.label.bossFights')}
       items={items}
       className={className}
       classNames={{

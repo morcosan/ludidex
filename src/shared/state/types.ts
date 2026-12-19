@@ -57,9 +57,14 @@ interface DomainTrialData extends GenshinDomainTrial {
 interface BossData extends GenshinBoss, GenshinBossUserData {
   ghostly?: boolean
 }
+interface BossFightData extends GenshinBoss, GenshinBossUserData {
+  time?: number
+  ghostly?: boolean
+}
 
 export {
   type BossData,
+  type BossFightData,
   type CharacterData,
   type CharacterLabelKey,
   type CharacterSorting,

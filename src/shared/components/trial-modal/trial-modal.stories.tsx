@@ -56,6 +56,7 @@ const meta: Meta = {
           teams: {
             [TEAM_ID]: {
               name: 'Stellar Sandrone DPS',
+              bossFights: { ah: 120, ch: 155 },
               domainTrials: { purification1: 120, danceofsteel1: 155 },
             },
           },

@@ -26,7 +26,7 @@ export interface UseTrialListingProps {
   ghostTrials: Record<string, TrialHistory>
 }
 
-export const useTrialListing = (props: UseTrialListingProps) => {
+export const useDomainTrialListing = (props: UseTrialListingProps) => {
   const { teamId, filters, ghostTrials } = props
   const userTrials = useUserDataStore((state) => state.userData?.genshin?.teams?.[teamId]?.domainTrials)
 

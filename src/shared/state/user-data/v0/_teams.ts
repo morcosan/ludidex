@@ -32,8 +32,8 @@ const GenshinTeamSchema_v0 = z.object({
       affinity: z.enum(TIER_LIST_VALUES).optional(),
     })
     .optional(),
-  bossFights: z.partialRecord(z.enum(GENSHIN_BOSS_IDS), z.number()).optional(),
-  domainTrials: z.partialRecord(z.enum(GENSHIN_DOMAIN_TRIAL_IDS), z.number()).optional(),
+  bossFights: z.partialRecord(z.enum(GENSHIN_BOSS_IDS), z.number().nonnegative()).optional(),
+  domainTrials: z.partialRecord(z.enum(GENSHIN_DOMAIN_TRIAL_IDS), z.number().nonnegative()).optional(),
 })
 
 const GenshinTeamsSchema_v0 = z.record(z.string(), GenshinTeamSchema_v0).superRefine(refineTeam_v0)

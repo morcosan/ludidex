@@ -11,7 +11,15 @@ const migrate_vn1_to_v0 = (data: UserData_vn1): UserData_v0 => {
             ? Object.fromEntries(
                 Object.entries(data.genshin.teams).map(([teamId, team]) => {
                   const { trials, ...rest } = team
-                  return [teamId, { ...rest, domainTrials: trials }]
+                  const domainTrials =
+                    trials &&
+                    Object.fromEntries(
+                      Object.entries(trials).map(([trialId, time]) => [
+                        trialId,
+                        time === undefined ? undefined : Math.max(time, 0),
+                      ]),
+                    )
+                  return [teamId, { ...rest, domainTrials }]
                 }),
               )
             : undefined,

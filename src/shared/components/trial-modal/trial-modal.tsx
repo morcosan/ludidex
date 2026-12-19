@@ -12,7 +12,6 @@ import { countFilters, formatTime, parseTime } from '../../utils/various'
 import { ModalTitle } from '../_shared/modal-title'
 import { TrialsSummary } from '../_shared/trials-summary'
 import { FiltersSection, type Filters } from '../filters-section/filters-section'
-import { GhostlyItem } from '../ghostly-item/ghostly-item'
 import { ListHeader } from '../list-header/list-header'
 import { BossFightItem } from './_partials/boss-fight-item'
 import { DomainTrialItem } from './_partials/domain-trial-item'
@@ -81,22 +80,23 @@ export const TrialModal = (props: TrialModalProps) => {
         return time === undefined ? [] : [[trialId, time]]
       }),
     )
+
     if (type === 'domain') {
       const editedTrials = allDomainTrials
         .filter((trial) => trial.time !== parsedTimes[trial.id])
         .map((prev): DomainTrialHistory => ({ prev, next: { ...prev, time: parsedTimes[prev.id], ghostly: true } }))
       setGenshinTeam(teamId, { ...currentTeam, domainTrials: parsedTimes })
       setGhostTrialItems(Object.fromEntries(editedTrials.map(({ prev, next }) => [prev.id, { prev, next }])))
-    } else {
-      const editedBossFights = allBossFights
-        .filter((boss) => boss.time !== parsedTimes[boss.id])
-        .map((prev): BossFightHistory => ({
-          prev,
-          next: { ...prev, time: parsedTimes[prev.id], ghostly: true },
-        }))
-      setGenshinTeam(teamId, { ...currentTeam, bossFights: parsedTimes })
-      setGhostFightItems(Object.fromEntries(editedBossFights.map(({ prev, next }) => [prev.id, { prev, next }])))
     }
+
+    if (type === 'boss') {
+      const editedFights = allBossFights
+        .filter((boss) => boss.time !== parsedTimes[boss.id])
+        .map((prev): BossFightHistory => ({ prev, next: { ...prev, time: parsedTimes[prev.id], ghostly: true } }))
+      setGenshinTeam(teamId, { ...currentTeam, bossFights: parsedTimes })
+      setGhostFightItems(Object.fromEntries(editedFights.map(({ prev, next }) => [prev.id, { prev, next }])))
+    }
+
     reset(values)
     setEditing(false)
   })
@@ -121,26 +121,18 @@ export const TrialModal = (props: TrialModalProps) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [opened])
 
-  const renderDomainTrial = (trial: DomainTrialData) => {
-    return (
-      <li key={trial.id}>
-        {trial.ghostly ? (
-          <GhostlyItem onTimeout={() => setGhostTrialItems({})}>
-            <DomainTrialItem trial={trial} control={control} search={filters.search} className="w-xl-0" />
-          </GhostlyItem>
-        ) : (
-          <DomainTrialItem
-            trial={trial}
-            control={control}
-            editing={editing}
-            search={filters.search}
-            className="w-xl-0"
-          />
-        )}
-      </li>
-    )
-  }
-
+  const renderDomainTrial = (trial: DomainTrialData) => (
+    <li key={trial.id}>
+      <DomainTrialItem
+        trial={trial}
+        control={control}
+        editing={trial.ghostly ? false : editing}
+        search={filters.search}
+        className="w-xl-0"
+        onTimeout={() => setGhostTrialItems({})}
+      />
+    </li>
+  )
   const renderBossFight = (boss: BossFightData) => (
     <li key={boss.id}>
       <BossFightItem

@@ -7,6 +7,7 @@ import { type DomainTrialData } from '../../../state/types'
 import { useUserAssetsStore } from '../../../state/use-user-assets'
 import { useEnemyElements } from '../../_shared/use-enemy-elements'
 import { ElementLabel } from '../../element-label/element-label'
+import { GhostlyItem } from '../../ghostly-item/ghostly-item'
 import { ItemTemplate } from './item-template'
 
 export interface TrialItemProps extends ReactProps {
@@ -14,10 +15,11 @@ export interface TrialItemProps extends ReactProps {
   control: Control<Record<string, string>>
   editing?: boolean
   search?: string
+  onTimeout?: () => void
 }
 
 export const DomainTrialItem = (props: TrialItemProps) => {
-  const { trial, editing, control, search, className } = props
+  const { trial, editing, control, search, className, onTimeout } = props
   const { t } = useTranslation()
   const { getDomainImages } = useUserAssetsStore()
   const { enemyLabelProps } = useEnemyElements(trial.enemy)
@@ -26,7 +28,7 @@ export const DomainTrialItem = (props: TrialItemProps) => {
   const trialNames = getTrialNames(trial)
   const numeral = trialName.match(/\s+([IVXLCDM]+|\d+)$/i)?.[1]
 
-  return (
+  const item = (
     <ItemTemplate
       id={trial.id}
       time={trial.time}
@@ -71,4 +73,6 @@ export const DomainTrialItem = (props: TrialItemProps) => {
       className={className}
     />
   )
+
+  return trial.ghostly ? <GhostlyItem onTimeout={onTimeout}>{item}</GhostlyItem> : item
 }

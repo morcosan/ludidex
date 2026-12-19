@@ -18,7 +18,7 @@ export interface TrialItemProps extends ReactProps {
   search?: string
 }
 
-export const TrialItem = (props: TrialItemProps) => {
+export const DomainTrialItem = (props: TrialItemProps) => {
   const { trial, editing, control, search, className } = props
   const { t } = useTranslation()
   const { getDomainImages } = useUserAssetsStore()

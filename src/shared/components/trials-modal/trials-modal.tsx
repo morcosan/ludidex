@@ -12,7 +12,7 @@ import { TrialsSummary } from '../_shared/trials-summary'
 import { FiltersSection, type Filters } from '../filters-section/filters-section'
 import { GhostlyItem } from '../ghostly-item/ghostly-item'
 import { ListHeader } from '../list-header/list-header'
-import { TrialItem } from './_partials/trial-item'
+import { DomainTrialItem } from './_partials/domain-trial-item'
 
 export interface TrialsModalProps {
   opened: boolean
@@ -146,10 +146,10 @@ export const TrialsModal = (props: TrialsModalProps) => {
                 <li key={trial.id}>
                   {trial.ghostly ? (
                     <GhostlyItem className="w-xl-0" onTimeout={() => setGhostTrials({})}>
-                      <TrialItem trial={trial} control={control} editing={false} search={filters.search} />
+                      <DomainTrialItem trial={trial} control={control} editing={false} search={filters.search} />
                     </GhostlyItem>
                   ) : (
-                    <TrialItem
+                    <DomainTrialItem
                       trial={trial}
                       control={control}
                       editing={editing}

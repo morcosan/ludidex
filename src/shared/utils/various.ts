@@ -61,27 +61,22 @@ const formatTime = (value?: number) => {
   return `${minutes.toString().padStart(2, '0')}:${seconds}`
 }
 
+// TODO: this needs unit testing
 const parseTime = (value: string) => {
-  const intRegex = /^\d+$/
-  const floatRegex = /^\d+(?:\.\d+)?$/
   const trimmed = value.trim()
   if (!trimmed) return undefined
 
-  if (!trimmed.includes(':')) {
-    const parsed = Number(trimmed)
-    return Number.isFinite(parsed) ? parsed : undefined
-  }
+  const parts = (trimmed.match(/\d+/g) ?? []).map(Number)
+  const hasPrefix = /^\D/.test(trimmed)
+  const hasSuffix = /\D$/.test(trimmed)
+  if (hasPrefix) parts.unshift(0)
+  if (hasSuffix) parts.push(0)
+  if (!parts.length || parts.length > 3) return undefined
 
-  const parts = (trimmed.startsWith(':') ? `0${trimmed}` : trimmed).split(':')
-  if (parts.length !== 2 && parts.length !== 3) return undefined
-  if (parts.some((part, index) => (index === parts.length - 1 ? !floatRegex.test(part) : !intRegex.test(part)))) {
-    return undefined
-  }
+  const [hh, mm, ss] = parts.length === 1 ? [0, 0, parts[0]] : parts.length === 2 ? [0, parts[0], parts[1]] : parts
+  const time = hh * 3600 + mm * 60 + ss
 
-  const values = parts.map(Number)
-  const [hours, minutes, seconds] = values.length === 2 ? [0, values[0], values[1]] : [values[0], values[1], values[2]]
-
-  return hours * 3600 + minutes * 60 + seconds
+  return Number.isFinite(time) ? time : undefined
 }
 
 const isTimerFailed = (time?: number) => time !== undefined && time < 1 // 1 sec

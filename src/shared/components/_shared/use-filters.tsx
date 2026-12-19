@@ -54,7 +54,7 @@ export interface Filters {
 }
 
 export interface FiltersProps extends ReactProps {
-  type: 'characters' | 'teams' | 'domains' | 'bosses' | 'trials'
+  type: 'characters' | 'teams' | 'bosses' | 'domains' | 'trials'
   filters: Filters
   otherFilters?: Filters
   surface?: 'glass' | 'paper'

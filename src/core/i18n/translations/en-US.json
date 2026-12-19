@@ -224,10 +224,11 @@
       "invalidTeamName": "Team name must be unique and not empty",
       "nameChangesDaily": "Name changes daily",
       "noBosses": "No bosses match the selected filters",
+      "noBossFights": "No boss fights match the selected filters",
       "noCharacters": "No characters match the selected filters",
       "noDomains": "No domains match the selected filters",
-      "noTeams": "No teams match the selected filters",
-      "noTrials": "No trials match the selected filters"
+      "noDomainTrials": "No domain trials match the selected filters",
+      "noTeams": "No teams match the selected filters"
     },
     "element": {
       "anemo": "Anemo",

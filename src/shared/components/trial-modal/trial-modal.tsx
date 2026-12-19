@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { GENSHIN_CHARACTERS_BY_ID } from '../../data'
+import { type BossFightData, type DomainTrialData } from '../../state/types'
 import { useUserDataStore } from '../../state/use-user-data'
 import { unpackTeamId } from '../../state/utils'
 import { useBossFightListing, type BossFightHistory } from '../../utils/use-boss-fight-listing'
@@ -53,6 +54,7 @@ export const TrialModal = (props: TrialsModalProps) => {
     ghostItems: ghostTrialItems,
   })
   const { allBossFights, listedBossFights } = useBossFightListing({ filters, teamId, ghostItems: ghostFightItems })
+  const itemCount = type === 'domain' ? listedDomainTrials.length : listedBossFights.length
   const filterCount = countFilters(filters)
   const teamMembers = unpackTeamId(teamId).flatMap((id) => GENSHIN_CHARACTERS_BY_ID[id] ?? [])
 
@@ -115,6 +117,46 @@ export const TrialModal = (props: TrialsModalProps) => {
     setEditing(false)
   })
 
+  const renderDomainTrial = (trial: DomainTrialData) => {
+    return (
+      <li key={trial.id}>
+        {trial.ghostly ? (
+          <GhostlyItem className="w-xl-0" onTimeout={() => setGhostTrialItems({})}>
+            <DomainTrialItem trial={trial} control={control} search={filters.search} />
+          </GhostlyItem>
+        ) : (
+          <DomainTrialItem
+            trial={trial}
+            control={control}
+            editing={editing}
+            search={filters.search}
+            className="w-xl-0"
+          />
+        )}
+      </li>
+    )
+  }
+
+  const renderBossFight = (boss: BossFightData) => {
+    return (
+      <li key={boss.id}>
+        {boss.ghostly ? (
+          <GhostlyItem className="w-xl-0" onTimeout={() => setGhostFightItems({})}>
+            <BossFightItem boss={boss} control={control} search={filters.search} />
+          </GhostlyItem>
+        ) : (
+          <BossFightItem
+            boss={boss}
+            control={control}
+            editing={editing}
+            search={filters.search}
+            className="w-xl-0"
+          />
+        )}
+      </li>
+    )
+  }
+
   useEffect(() => {
     if (!opened) return
     setEditing(false)
@@ -167,8 +209,8 @@ export const TrialModal = (props: TrialsModalProps) => {
       {/* RIGHT SIDE */}
       <div className="relative flex-1">
         <ListHeader
-          title={t(type === 'domain' ? 'genshin.label.trials' : 'genshin.label.bosses')}
-          itemCount={type === 'domain' ? listedDomainTrials.length : listedBossFights.length}
+          title={t(type === 'domain' ? 'genshin.label.domainTrials' : 'genshin.label.bossFights')}
+          itemCount={itemCount}
           filterCount={filterCount}
           search={filters.search}
           surface="paper"
@@ -176,47 +218,15 @@ export const TrialModal = (props: TrialsModalProps) => {
         />
 
         <ScrollArea className="pr-xs-5! h-full overflow-y-scroll!">
-          {(type === 'domain' ? listedDomainTrials.length : listedBossFights.length) === 0 ? (
+          {itemCount === 0 ? (
             <p className="text-size-sm text-color-text-subtle">
-              {t(type === 'domain' ? 'genshin.notice.noTrials' : 'genshin.notice.noBosses')}
+              {t(type === 'domain' ? 'genshin.notice.noDomainTrials' : 'genshin.notice.noBossFights')}
             </p>
           ) : (
             <ul className="gap-xs-5 py-xs-0 flex flex-wrap">
               {type === 'domain'
-                ? listedDomainTrials.map((trial) => (
-                    <li key={trial.id}>
-                      {trial.ghostly ? (
-                        <GhostlyItem className="w-xl-0" onTimeout={() => setGhostTrialItems({})}>
-                          <DomainTrialItem trial={trial} control={control} search={filters.search} />
-                        </GhostlyItem>
-                      ) : (
-                        <DomainTrialItem
-                          trial={trial}
-                          control={control}
-                          editing={editing}
-                          search={filters.search}
-                          className="w-xl-0"
-                        />
-                      )}
-                    </li>
-                  ))
-                : listedBossFights.map((boss) => (
-                    <li key={boss.id}>
-                      {boss.ghostly ? (
-                        <GhostlyItem className="w-xl-0" onTimeout={() => setGhostFightItems({})}>
-                          <BossFightItem boss={boss} control={control} search={filters.search} />
-                        </GhostlyItem>
-                      ) : (
-                        <BossFightItem
-                          boss={boss}
-                          control={control}
-                          editing={editing}
-                          search={filters.search}
-                          className="w-xl-0"
-                        />
-                      )}
-                    </li>
-                  ))}
+                ? listedDomainTrials.map(renderDomainTrial)
+                : listedBossFights.map(renderBossFight)}
             </ul>
           )}
         </ScrollArea>

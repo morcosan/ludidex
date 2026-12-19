@@ -125,8 +125,8 @@ export const TrialModal = (props: TrialModalProps) => {
     return (
       <li key={trial.id}>
         {trial.ghostly ? (
-          <GhostlyItem className="w-xl-0" onTimeout={() => setGhostTrialItems({})}>
-            <DomainTrialItem trial={trial} control={control} search={filters.search} />
+          <GhostlyItem onTimeout={() => setGhostTrialItems({})}>
+            <DomainTrialItem trial={trial} control={control} search={filters.search} className="w-xl-0" />
           </GhostlyItem>
         ) : (
           <DomainTrialItem
@@ -145,8 +145,8 @@ export const TrialModal = (props: TrialModalProps) => {
     return (
       <li key={boss.id}>
         {boss.ghostly ? (
-          <GhostlyItem className="w-xl-0" onTimeout={() => setGhostFightItems({})}>
-            <BossFightItem boss={boss} control={control} search={filters.search} />
+          <GhostlyItem onTimeout={() => setGhostFightItems({})}>
+            <BossFightItem boss={boss} control={control} search={filters.search} className="w-xl-0" />
           </GhostlyItem>
         ) : (
           <BossFightItem boss={boss} control={control} editing={editing} search={filters.search} className="w-xl-0" />

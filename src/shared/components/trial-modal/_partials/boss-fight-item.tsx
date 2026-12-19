@@ -1,6 +1,5 @@
 import { Image, TextHighlight } from '@design-system'
 import { type Control } from 'react-hook-form'
-import { useTranslation } from 'react-i18next'
 import { type BossFightData } from '../../../state/types'
 import { useUserAssetsStore } from '../../../state/use-user-assets'
 import { useEnemyElements } from '../../_shared/use-enemy-elements'
@@ -18,9 +17,10 @@ export interface BossFightItemProps extends ReactProps {
 
 export const BossFightItem = (props: BossFightItemProps) => {
   const { boss, editing, control, search, className, onTimeout } = props
-  const { t } = useTranslation()
   const { getBossImages } = useUserAssetsStore()
   const { enemyLabelProps } = useEnemyElements(boss)
+  const isNameAbbrev = /^(?:[a-z]\.)+$/i.test(boss.name)
+  const fullNameIndex = boss.fullNames[0] === boss.name || isNameAbbrev ? 1 : 0
 
   const item = (
     <ItemTemplate
@@ -34,7 +34,7 @@ export const BossFightItem = (props: BossFightItemProps) => {
         </span>
       }
       title={<TextHighlight text={boss.name} keyword={search} />}
-      subtitle={boss.type === 'normal' ? t('genshin.bossType.normal') : t('genshin.bossType.legend')}
+      subtitle={boss.fullNames[fullNameIndex] || boss.fullNames[0]}
       details={
         <>
           <span className="font-weight-md">{boss.count}x</span>

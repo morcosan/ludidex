@@ -12,12 +12,14 @@ export interface ItemTemplateProps extends ReactProps {
   time: number | undefined
   control: Control<Record<string, string>>
   banner: ReactNode
-  content: ReactNode
+  title: ReactNode
+  subtitle: ReactNode
+  details: ReactNode
   editing?: boolean
 }
 
 export const ItemTemplate = (props: ItemTemplateProps) => {
-  const { id, time, control, editing, banner, content, className, children, ...cardProps } = props
+  const { id, time, control, editing, banner, title, subtitle, details, className, children } = props
   const { t } = useTranslation()
 
   const formatValue = (value: string, onChange: (value: string) => void) => {
@@ -28,7 +30,6 @@ export const ItemTemplate = (props: ItemTemplateProps) => {
 
   return (
     <Card
-      {...cardProps}
       className={className}
       classNames={{
         surface: 'p-px!',
@@ -36,8 +37,17 @@ export const ItemTemplate = (props: ItemTemplateProps) => {
       }}
     >
       {banner}
-      {content}
 
+      <span className="gap-xs-2 ml-xs-3 flex min-w-0 flex-1 flex-col leading-1">
+        {/* TITLE */}
+        <span className="text-size-sm font-weight-md max-h-sm-2 line-clamp-2 flex items-center">{title}</span>
+        {/* SUBTITLE */}
+        <span className="text-size-xs text-color-text-subtle truncate">{subtitle}</span>
+        {/* DETAILS */}
+        <span className="text-color-text-subtle gap-xs-1 text-size-xs flex items-center">{details}</span>
+      </span>
+
+      {/* TIME STICKER */}
       <span className="flex-center pointer-events-none absolute inset-y-0 right-0 flex overflow-hidden">
         {!editing &&
           time !== undefined &&
@@ -56,6 +66,7 @@ export const ItemTemplate = (props: ItemTemplateProps) => {
           ))}
       </span>
 
+      {/* TIME */}
       {editing ? (
         <Controller
           control={control}

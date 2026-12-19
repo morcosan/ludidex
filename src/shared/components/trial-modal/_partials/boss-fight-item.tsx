@@ -33,21 +33,15 @@ export const BossFightItem = (props: BossFightItemProps) => {
           <Image srcs={getBossImages(boss.id)} className="size-full object-cover" />
         </span>
       }
-      content={
-        <span className="gap-xs-2 ml-xs-3 flex min-w-0 flex-1 flex-col leading-1">
-          <span className="text-size-sm font-weight-md max-h-sm-2 line-clamp-2 flex items-center">
-            <TextHighlight text={boss.name} keyword={search} />
-          </span>
-          <span className="text-size-xs text-color-text-subtle truncate">
-            {boss.type === 'normal' ? t('genshin.bossType.normal') : t('genshin.bossType.legend')}
-          </span>
-          <span className="text-color-text-subtle gap-xs-1 text-size-xs flex items-center">
-            <span className="font-weight-md">{boss.count}x</span>
-            {enemyLabelProps.map(({ key, ...labelProps }) => (
-              <ElementLabel key={key} size="xs" {...labelProps} />
-            ))}
-          </span>
-        </span>
+      title={<TextHighlight text={boss.name} keyword={search} />}
+      subtitle={boss.type === 'normal' ? t('genshin.bossType.normal') : t('genshin.bossType.legend')}
+      details={
+        <>
+          <span className="font-weight-md">{boss.count}x</span>
+          {enemyLabelProps.map(({ key, ...labelProps }) => (
+            <ElementLabel key={key} size="xs" {...labelProps} />
+          ))}
+        </>
       }
       className={className}
     />

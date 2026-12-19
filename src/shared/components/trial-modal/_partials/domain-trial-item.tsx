@@ -44,31 +44,24 @@ export const DomainTrialItem = (props: TrialItemProps) => {
           )}
         </span>
       }
-      content={
-        <span className="gap-xs-2 ml-xs-3 flex min-w-0 flex-1 flex-col leading-1">
-          {/* NAME */}
-          <span className="text-size-sm font-weight-md max-h-sm-2 line-clamp-2 flex items-center">
-            <TextHighlight text={trialName} keyword={search} />
-            {trialNames.length > 1 && (
-              <span title={t('genshin.notice.nameChangesDaily')}>
-                <CalendarDaysIcon strokeWidth={1.5} aria-hidden className="ml-xs-3 size-xs-6 text-color-text-subtle" />
-              </span>
-            )}
-          </span>
-          <TextHighlight
-            text={domain?.name || ''}
-            keyword={search}
-            className="text-size-xs text-color-text-subtle truncate"
-          />
-
-          {/* ENEMIES */}
-          <span className="text-color-text-subtle gap-xs-1 text-size-xs flex items-center">
-            <span className="font-weight-md">{trial.enemy.count}x</span>
-            {enemyLabelProps.map(({ key, ...labelProps }) => (
-              <ElementLabel key={key} size="xs" {...labelProps} />
-            ))}
-          </span>
-        </span>
+      title={
+        <>
+          <TextHighlight text={trialName} keyword={search} />
+          {trialNames.length > 1 && (
+            <span title={t('genshin.notice.nameChangesDaily')}>
+              <CalendarDaysIcon strokeWidth={1.5} aria-hidden className="ml-xs-3 size-xs-6 text-color-text-subtle" />
+            </span>
+          )}
+        </>
+      }
+      subtitle={<TextHighlight text={domain?.name || ''} keyword={search} />}
+      details={
+        <>
+          <span className="font-weight-md">{trial.enemy.count}x</span>
+          {enemyLabelProps.map(({ key, ...labelProps }) => (
+            <ElementLabel key={key} size="xs" {...labelProps} />
+          ))}
+        </>
       }
       className={className}
     />

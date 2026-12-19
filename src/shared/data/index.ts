@@ -85,6 +85,7 @@ export * from './genshin/_bosses'
 export * from './genshin/_characters'
 export * from './genshin/_core'
 export * from './genshin/_domains'
+export * from './genshin/_enemy'
 export * from './genshin/_weapons'
 export {
   BACKGROUND_SWAP_DURATION,

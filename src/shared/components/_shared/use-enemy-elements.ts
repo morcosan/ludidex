@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { type ElementLabelProps } from '../../components/element-label/element-label'
-import { type GenshinDomainTrialEnemy, type GenshinElementType } from '../../data'
+import { type GenshinElementType, type GenshinEnemy } from '../../data'
 
-export const useEnemyElements = (enemy: GenshinDomainTrialEnemy) => {
+export const useEnemyElements = (enemy: GenshinEnemy) => {
   const { t } = useTranslation()
   const resistTypes = enemy.resistTypes ?? []
   const shieldTypes = enemy.shieldTypes ?? []

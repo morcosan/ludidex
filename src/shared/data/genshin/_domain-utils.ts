@@ -1,4 +1,5 @@
-import { type GenshinElementType, type GenshinNation } from './_core'
+import { type GenshinNation } from './_core'
+import { type GenshinEnemy } from './_enemy'
 
 type DomainType = 'trounce' | 'blessing' | 'forgery' | 'mastery' | 'onetime'
 const DOMAIN_TYPES: DomainType[] = ['trounce', 'blessing', 'forgery', 'mastery', 'onetime']
@@ -15,20 +16,14 @@ interface GenshinDomain {
 interface GenshinDomainTrial {
   id: string
   name: string | WeekdayName
-  enemy: GenshinDomainTrialEnemy
-}
-interface GenshinDomainTrialEnemy {
-  count: number
-  damageTypes: GenshinElementType[]
-  resistTypes?: GenshinElementType[]
-  shieldTypes?: GenshinElementType[]
+  enemy: GenshinEnemy
 }
 
 const toWeekday = (monThu: string, tueFri: string, wedSat: string): WeekdayName => {
   return { 1: monThu, 2: tueFri, 3: wedSat, 4: monThu, 5: tueFri, 6: wedSat, 7: wedSat }
 }
 
-const toTrials = (domainId: string, baseName: string | WeekdayName, enemies: GenshinDomainTrialEnemy[]) => {
+const toTrials = (domainId: string, baseName: string | WeekdayName, enemies: GenshinEnemy[]) => {
   const ROMAN_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'] as const
   const toRoman = (level: number): string => ROMAN_NUMERALS[level - 1] ?? String(level)
   const toId = (key: string) => '{id}_{key}'.replace('{id}', domainId).replace('{key}', key)
@@ -72,5 +67,4 @@ export {
   type DomainType,
   type GenshinDomain,
   type GenshinDomainTrial,
-  type GenshinDomainTrialEnemy,
 }

@@ -3,6 +3,8 @@ import { type Control } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { type BossFightData } from '../../../state/types'
 import { useUserAssetsStore } from '../../../state/use-user-assets'
+import { useEnemyElements } from '../../_shared/use-enemy-elements'
+import { ElementLabel } from '../../element-label/element-label'
 import { GhostlyItem } from '../../ghostly-item/ghostly-item'
 import { ItemTemplate } from './item-template'
 
@@ -18,6 +20,7 @@ export const BossFightItem = (props: BossFightItemProps) => {
   const { boss, editing, control, search, className, onTimeout } = props
   const { t } = useTranslation()
   const { getBossImages } = useUserAssetsStore()
+  const { enemyLabelProps } = useEnemyElements(boss)
 
   const item = (
     <ItemTemplate
@@ -37,6 +40,12 @@ export const BossFightItem = (props: BossFightItemProps) => {
           </span>
           <span className="text-size-xs text-color-text-subtle truncate">
             {boss.type === 'normal' ? t('genshin.bossType.normal') : t('genshin.bossType.legend')}
+          </span>
+          <span className="text-color-text-subtle gap-xs-1 text-size-xs flex items-center">
+            <span className="font-weight-md">{boss.count}x</span>
+            {enemyLabelProps.map(({ key, ...labelProps }) => (
+              <ElementLabel key={key} size="xs" {...labelProps} />
+            ))}
           </span>
         </span>
       }

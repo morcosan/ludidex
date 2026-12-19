@@ -612,14 +612,10 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'rcm',
     name: 'Rulers of Chizhang',
-    fullNames: [
-      'Rulers of the Chizhang Mountains',
-      'Ruler of the Chizhang Mountains: Yiji',
-      'Ruler of the Chizhang Mountains: Tianyu',
-    ],
+    fullNames: ['Rulers of the Chizhang Mountains', 'Yiji, Tianyu'],
     nation: 'liyue',
     type: 'legend',
-    count: 1,
+    count: 2,
     movement: 'walking',
     damageTypes: ['geo', 'pyro', 'cryo'],
     resistTypes: ['geo', 'pyro', 'cryo'],

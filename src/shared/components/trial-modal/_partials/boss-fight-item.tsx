@@ -20,7 +20,8 @@ export const BossFightItem = (props: BossFightItemProps) => {
   const { getBossImages } = useUserAssetsStore()
   const { enemyLabelProps } = useEnemyElements(boss)
   const isNameAbbrev = /^(?:[a-z]\.)+$/i.test(boss.name)
-  const fullNameIndex = boss.fullNames[0] === boss.name || isNameAbbrev ? 1 : 0
+  const isNamePartial = boss.name.split(' ').every((part) => boss.fullNames[0].includes(part))
+  const subtitle = boss.fullNames[isNamePartial || isNameAbbrev ? 1 : 0] || boss.fullNames[0]
 
   const item = (
     <ItemTemplate
@@ -34,7 +35,7 @@ export const BossFightItem = (props: BossFightItemProps) => {
         </span>
       }
       title={<TextHighlight text={boss.name} keyword={search} />}
-      subtitle={boss.fullNames[fullNameIndex] || boss.fullNames[0]}
+      subtitle={subtitle}
       details={
         <>
           <span className="font-weight-md">{boss.count}x</span>

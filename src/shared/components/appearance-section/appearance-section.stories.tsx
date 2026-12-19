@@ -6,7 +6,7 @@ const meta: Meta = {
   title: 'App / Components / Appearance Section',
   ...defineMeta(AppearanceSection, {
     props: {
-      type: 'characters',
+      type: 'character',
       className: '',
     },
     inlineRadios: ['type'],

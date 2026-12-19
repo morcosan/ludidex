@@ -125,7 +125,7 @@ export default function Page() {
 
   return (
     <PageTemplate
-      type="teams"
+      type="team"
       title={t('genshin.label.teams')}
       itemCount={currTeams.length}
       filterCount={filterCount}

@@ -91,8 +91,8 @@ export const CharactersModal = (props: CharactersModalProps) => {
         )}
 
         <ScrollArea className="gap-sm-2 flex flex-1 flex-col">
-          <FiltersSection type="characters" filters={filters} surface="paper" onChange={setFilters} />
-          <AppearanceSection type="characters" className="pb-xs-9" />
+          <FiltersSection type="character" filters={filters} surface="paper" onChange={setFilters} />
+          <AppearanceSection type="character" className="pb-xs-9" />
         </ScrollArea>
       </div>
 

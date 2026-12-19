@@ -55,10 +55,10 @@ export interface Filters {
 }
 
 export interface FiltersProps extends ReactProps {
-  type: 'characters' | 'teams' | 'bosses' | 'domains' | 'domainTrials' | 'bossFights'
-  trialType?: TrialType
+  type: 'character' | 'team' | 'boss' | 'domain' | 'domainTrial' | 'bossFight'
   filters: Filters
   otherFilters?: Filters
+  trialType?: TrialType
   surface?: 'glass' | 'paper'
   onChange?: (filters: Filters) => void
 }
@@ -110,12 +110,12 @@ export const useFilters = (props: FiltersProps) => {
 
   const renderSearch = () => {
     const searchLabel = (() => {
-      if (type === 'characters') return t('genshin.action.searchCharacters')
-      if (type === 'teams') return t('genshin.action.searchTeams')
-      if (type === 'bosses') return t('genshin.action.searchBosses')
-      if (type === 'bossFights') return t('genshin.action.searchBossFights')
-      if (type === 'domains') return t('genshin.action.searchDomains')
-      if (type === 'domainTrials') return t('genshin.action.searchDomainTrials')
+      if (type === 'character') return t('genshin.action.searchCharacters')
+      if (type === 'team') return t('genshin.action.searchTeams')
+      if (type === 'boss') return t('genshin.action.searchBosses')
+      if (type === 'bossFight') return t('genshin.action.searchBossFights')
+      if (type === 'domain') return t('genshin.action.searchDomains')
+      if (type === 'domainTrial') return t('genshin.action.searchDomainTrials')
       return ''
     })()
     return filters.search !== undefined ? (
@@ -182,7 +182,7 @@ export const useFilters = (props: FiltersProps) => {
     return filters.nations ? (
       <FilterGroup
         items={
-          type === 'characters' || type === 'teams'
+          type === 'character' || type === 'team'
             ? GENSHIN_NATIONS
             : GENSHIN_NATIONS.filter((nation) => nation !== 'other')
         }

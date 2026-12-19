@@ -68,7 +68,7 @@ export default function Page() {
 
   return (
     <PageTemplate
-      type="bosses"
+      type="boss"
       title={t('genshin.label.bosses')}
       itemCount={listedBosses.length}
       filterCount={filterCount}

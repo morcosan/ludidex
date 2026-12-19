@@ -7,7 +7,7 @@ const meta: Meta = {
   title: 'App / Components / Filters Section',
   ...defineMeta(FiltersSection, {
     props: {
-      type: 'characters',
+      type: 'character',
       filters: {
         elements: [],
         statuses: [],

@@ -31,6 +31,7 @@ import {
   type GenshinWeaponType,
   type TeamSize,
   type TrialState,
+  type TrialType,
 } from '../../data'
 import { useUserTags } from '../../utils/use-user-tags'
 import { ElementLabel } from '../element-label/element-label'
@@ -55,6 +56,7 @@ export interface Filters {
 
 export interface FiltersProps extends ReactProps {
   type: 'characters' | 'teams' | 'bosses' | 'domains' | 'domainTrials' | 'bossFights'
+  trialType?: TrialType
   filters: Filters
   otherFilters?: Filters
   surface?: 'glass' | 'paper'

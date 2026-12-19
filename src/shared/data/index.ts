@@ -3,6 +3,15 @@ type TagStyle = {
   text: string
   border: string
 }
+type Game = (typeof GAMES)[number]
+type GameId = Game['id']
+type RatingValue = (typeof RATING_VALUES)[number]
+type TierListValue = (typeof TIER_LIST_VALUES)[number]
+type CharacterStatus = (typeof CHARACTER_STATUSES)[number]
+type TagColor = (typeof TAG_COLORS)[number]
+type TeamSize = (typeof TEAM_SIZES)[number]
+type TrialState = (typeof TRIAL_STATES)[number]
+type TrialType = 'domain' | 'boss'
 
 const GAMES = [
   {
@@ -71,15 +80,6 @@ const TEAM_SIZES = ['solo', 'duo', 'trio', 'quad'] as const
 
 const TRIAL_STATES = ['completed', 'failed', 'pending'] as const
 
-type Game = (typeof GAMES)[number]
-type GameId = Game['id']
-type RatingValue = (typeof RATING_VALUES)[number]
-type TierListValue = (typeof TIER_LIST_VALUES)[number]
-type CharacterStatus = (typeof CHARACTER_STATUSES)[number]
-type TagColor = (typeof TAG_COLORS)[number]
-type TeamSize = (typeof TEAM_SIZES)[number]
-type TrialState = (typeof TRIAL_STATES)[number]
-
 export * from './genshin/_artifacts'
 export * from './genshin/_bosses'
 export * from './genshin/_characters'
@@ -110,4 +110,5 @@ export {
   type TeamSize,
   type TierListValue,
   type TrialState,
+  type TrialType,
 }

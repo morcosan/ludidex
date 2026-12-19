@@ -1,9 +1,10 @@
 import { Button } from '@design-system'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { type TrialType } from '../../../data'
 import { type TeamData } from '../../../state/types'
 import { TrialsSummary } from '../../_shared/trials-summary'
-import { TrialModal, type TrialType } from '../../trial-modal/trial-modal'
+import { TrialModal } from '../../trial-modal/trial-modal'
 
 interface TrialsSectionProps {
   team: TeamData

@@ -2,12 +2,10 @@ import { faSkull } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { CircleCheckBigIcon, SwordsIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { GENSHIN_BOSSES, GENSHIN_DOMAIN_TRIALS } from '../../data'
+import { GENSHIN_BOSSES, GENSHIN_DOMAIN_TRIALS, type TrialType } from '../../data'
 import { type TeamData } from '../../state/types'
 import { isTimerFailed } from '../../utils/various'
 import { CardSection, type SectionItem } from './card-section'
-
-export type TrialType = 'domain' | 'boss'
 
 export interface TrialsSummaryProps extends ReactProps {
   type: TrialType

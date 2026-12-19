@@ -2,7 +2,7 @@ import { Modal, ScrollArea } from '@design-system'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { GENSHIN_CHARACTERS_BY_ID } from '../../data'
+import { GENSHIN_CHARACTERS_BY_ID, type TrialType } from '../../data'
 import { type BossFightData, type DomainTrialData } from '../../state/types'
 import { useUserDataStore } from '../../state/use-user-data'
 import { unpackTeamId } from '../../state/utils'
@@ -10,14 +10,12 @@ import { useBossFightListing, type BossFightHistory } from '../../utils/use-boss
 import { useDomainTrialListing, type DomainTrialHistory } from '../../utils/use-domain-trial-listing'
 import { countFilters, formatTime, parseTime } from '../../utils/various'
 import { ModalTitle } from '../_shared/modal-title'
-import { TrialsSummary, type TrialType } from '../_shared/trials-summary'
+import { TrialsSummary } from '../_shared/trials-summary'
 import { FiltersSection, type Filters } from '../filters-section/filters-section'
 import { GhostlyItem } from '../ghostly-item/ghostly-item'
 import { ListHeader } from '../list-header/list-header'
 import { BossFightItem } from './_partials/boss-fight-item'
 import { DomainTrialItem } from './_partials/domain-trial-item'
-
-export { type TrialType }
 
 export interface TrialModalProps {
   type: TrialType

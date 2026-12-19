@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type TeamData } from '../../../state/types'
 import { TrialsSummary } from '../../_shared/trials-summary'
-import { TrialsModal } from '../../trials-modal/trials-modal'
+import { TrialModal } from '../../trial-modal/trial-modal'
 
 interface TrialsSectionProps {
   team: TeamData
@@ -11,7 +11,7 @@ interface TrialsSectionProps {
   getTeamName: () => string
 }
 
-export const TrialsSection = (props: TrialsSectionProps) => {
+export const TrialSections = (props: TrialsSectionProps) => {
   const { team, unsaved, getTeamName } = props
   const { t } = useTranslation()
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -30,7 +30,13 @@ export const TrialsSection = (props: TrialsSectionProps) => {
         </Button>
       </TrialsSummary>
 
-      <TrialsModal opened={isModalOpen} title={modalTitle} teamId={team.id} onClose={() => setIsModalOpen(false)} />
+      <TrialModal
+        type="domain"
+        opened={isModalOpen}
+        title={modalTitle}
+        teamId={team.id}
+        onClose={() => setIsModalOpen(false)}
+      />
     </>
   )
 }

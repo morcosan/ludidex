@@ -15,14 +15,15 @@ import { ListHeader } from '../list-header/list-header'
 import { DomainTrialItem } from './_partials/domain-trial-item'
 
 export interface TrialsModalProps {
+  type: 'domain' | 'boss'
   opened: boolean
   title: string
   teamId: string
   onClose?: () => void
 }
 
-export const TrialsModal = (props: TrialsModalProps) => {
-  const { opened, title, teamId, onClose } = props
+export const TrialModal = (props: TrialsModalProps) => {
+  const { type, opened, title, teamId, onClose } = props
   const { t } = useTranslation()
   const userTrials = useUserDataStore((state) => state.userData?.genshin?.teams?.[teamId]?.domainTrials)
   const setGenshinTeam = useUserDataStore((state) => state.setGenshinTeam)

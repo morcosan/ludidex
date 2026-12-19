@@ -4,19 +4,21 @@ import { type Meta, type StoryObj } from '@storybook/react-vite'
 import { useEffect, useState } from 'react'
 import { useUserDataStore } from '../../state/use-user-data'
 import { EMPTY_USER_DATA } from '../../state/utils'
-import { TrialsModal, type TrialsModalProps } from './trials-modal'
+import { TrialModal, type TrialsModalProps } from './trial-modal'
 
 const TEAM_ID = 'sandrone_odette_vodyanitsa_yaemiko'
 
 const meta: Meta = {
-  title: 'App / Components / Trials Modal',
-  ...defineMeta(TrialsModal, {
+  title: 'App / Components / Trial Modal',
+  ...defineMeta(TrialModal, {
     props: {
+      type: 'domain',
       opened: false,
       title: 'Stellar Sandrone DPS',
       teamId: TEAM_ID,
     },
     events: ['onClose'],
+    inlineRadios: ['type'],
     clearDefaults: ['title', 'teamId'],
 
     render: (props: TrialsModalProps) => {
@@ -34,7 +36,7 @@ const meta: Meta = {
             Open modal
           </Button>
 
-          <TrialsModal
+          <TrialModal
             {...props}
             opened={opened}
             onClose={() => {
@@ -63,7 +65,7 @@ const meta: Meta = {
   },
 }
 
-const Default: StoryObj<typeof TrialsModal> = {
+const Default: StoryObj<typeof TrialModal> = {
   tags: ['autodocs', 'controls'],
 }
 

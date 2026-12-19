@@ -91,7 +91,7 @@
       "views": "Views"
     },
     "format": {
-      "totalValues": "Data values: {category}",
+      "totalValues": "Data values: {label}",
       "withFilters_one": "with {count} filter",
       "withFilters_other": "with {count} filters",
       "withSearch": "search: \"{keyword}\""

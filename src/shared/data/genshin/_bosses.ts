@@ -309,7 +309,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'is',
     name: 'Icewind Suite',
-    fullNames: ['Icewind Suite', 'Dirge of Coppelia / Nemesis of Coppelius'],
+    fullNames: ['Icewind Suite', 'Dirge of Coppelia, Nemesis of Coppelius'],
     nation: 'fontaine',
     type: 'normal',
     count: 2,
@@ -397,7 +397,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'mt',
     name: 'Kongamato',
-    fullNames: ['Kongamato - Mountain King', 'Gluttonous Yumkasaur Mountain King'],
+    fullNames: ['Kongamato', 'Mountain King', 'Gluttonous Yumkasaur Mountain King'],
     nation: 'natlan',
     type: 'normal',
     count: 1,
@@ -501,7 +501,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'shl',
     name: 'Super-Heavy Landrover',
-    fullNames: ['Super-Heavy Landrover: Mechanized Fortress', 'All-Terrain Combat Mek'],
+    fullNames: ['Super-Heavy Landrover', 'Mechanized Fortress', 'All-Terrain Combat Mek'],
     nation: 'nodkrai',
     type: 'normal',
     count: 1,
@@ -574,7 +574,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'wgat',
     name: 'Wavebinder',
-    fullNames: ['Wavebinder - Greed Amidst the Tempest'],
+    fullNames: ['Wavebinder', 'Greed Amidst the Tempest'],
     nation: 'snezhnaya',
     type: 'normal',
     count: 1,
@@ -589,7 +589,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'mv',
     name: 'Maha Vasudevayaputra',
-    fullNames: ['Maha Vasudevayaputra - Blessed With Excess'],
+    fullNames: ['Maha Vasudevayaputra', 'Blessed With Excess'],
     nation: 'mondstadt',
     type: 'legend',
     count: 1,
@@ -600,7 +600,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'clb',
     name: 'Churldric',
-    fullNames: ['Churldric - Ladler of Broth'],
+    fullNames: ['Churldric', 'Ladler of Broth'],
     nation: 'mondstadt',
     type: 'legend',
     count: 1,
@@ -652,7 +652,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'ych',
     name: 'Yseut',
-    fullNames: ['Yseut - The Cold Hand'],
+    fullNames: ['Yseut', 'The Cold Hand'],
     nation: 'fontaine',
     type: 'legend',
     count: 1,
@@ -675,7 +675,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'lfd',
     name: 'Liam',
-    fullNames: ['Liam - Fading Rainbow'],
+    fullNames: ['Liam', 'Fading Rainbow'],
     nation: 'fontaine',
     type: 'legend',
     count: 1,
@@ -685,7 +685,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'ra',
     name: 'Rocky Avildsen',
-    fullNames: ['Rocky Avildsen - A Gentleman Personality'],
+    fullNames: ['Rocky Avildsen', 'A Gentleman Personality'],
     nation: 'fontaine',
     type: 'legend',
     count: 1,
@@ -695,7 +695,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'dos',
     name: 'Deianeira',
-    fullNames: ['Deianeira of Snezhevna - Risky Investment Actuary'],
+    fullNames: ['Deianeira of Snezhevna', 'Risky Investment Actuary'],
     nation: 'fontaine',
     type: 'legend',
     count: 1,
@@ -706,7 +706,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'cue',
     name: 'Cineas',
-    fullNames: ['Cineas - Unreturned Envoy'],
+    fullNames: ['Cineas', 'Unreturned Envoy'],
     nation: 'fontaine',
     type: 'legend',
     count: 1,
@@ -719,7 +719,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'bslb',
     name: 'Balachko',
-    fullNames: ['Balachko - Shadows Like Blades Deepening'],
+    fullNames: ['Balachko', 'Shadows Like Blades Deepening'],
     nation: 'natlan',
     type: 'legend',
     count: 1,
@@ -730,7 +730,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'bcw',
     name: 'Bronzelock',
-    fullNames: ['Bronzelock - Capricious Warbeast'],
+    fullNames: ['Bronzelock', 'Capricious Warbeast'],
     nation: 'natlan',
     type: 'legend',
     count: 1,
@@ -741,7 +741,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'cs',
     name: "Chimalli's Shade",
-    fullNames: ["Chimalli's Shade - Will of Shields Horned"],
+    fullNames: ["Chimalli's Shade", 'Will of Shields Horned'],
     nation: 'natlan',
     type: 'legend',
     count: 1,
@@ -765,7 +765,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'csca',
     name: 'Cocijo',
-    fullNames: ['Cocijo - Spirit Sent From Clouds Above'],
+    fullNames: ['Cocijo', 'Spirit Sent From Clouds Above'],
     nation: 'natlan',
     type: 'legend',
     count: 1,
@@ -778,7 +778,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'hnd',
     name: 'He Never Dies',
-    fullNames: ['He Never Dies - Dragon-Defier'],
+    fullNames: ['He Never Dies', 'Dragon-Defier'],
     nation: 'natlan',
     type: 'legend',
     count: 1,
@@ -789,7 +789,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'ia',
     name: "Ichcahuipilli's Aegis",
-    fullNames: ["Ichcahuipilli's Aegis - Will of Scales Resilient"],
+    fullNames: ["Ichcahuipilli's Aegis", 'Will of Scales Resilient'],
     nation: 'natlan',
     type: 'legend',
     count: 1,
@@ -802,7 +802,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'iafs',
     name: 'Infinitesimal',
-    fullNames: ['Infinitesimal - A Fiery Stone Gathers No Moss '],
+    fullNames: ['Infinitesimal', 'A Fiery Stone Gathers No Moss'],
     nation: 'natlan',
     type: 'legend',
     count: 1,
@@ -814,7 +814,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'iffa',
     name: 'Ironbeard',
-    fullNames: ['Ironbeard - The Fire That Forges All '],
+    fullNames: ['Ironbeard', 'The Fire That Forges All'],
     nation: 'natlan',
     type: 'legend',
     count: 1,
@@ -825,7 +825,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'pts',
     name: 'Polychrome Tri-Stars',
-    fullNames: ['Polychrome Tri-Stars (Vasily, Sidorenko, Nomokonov)'],
+    fullNames: ['Polychrome Tri-Stars', 'Vasily, Sidorenko, Nomokonov'],
     nation: 'natlan',
     type: 'legend',
     count: 3,
@@ -836,7 +836,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'pswr',
     name: "Potapo's Solidarity",
-    fullNames: ["Potapo's Solidarity - Will of Rivalry and Battle"],
+    fullNames: ["Potapo's Solidarity", 'Will of Rivalry and Battle'],
     nation: 'natlan',
     type: 'legend',
     count: 1,
@@ -849,7 +849,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'rfc',
     name: 'Rilai',
-    fullNames: ['Rilai - Frozen Collar'],
+    fullNames: ['Rilai', 'Frozen Collar'],
     nation: 'natlan',
     type: 'legend',
     count: 1,
@@ -859,7 +859,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'saw',
     name: 'Sappho',
-    fullNames: ['Sappho Amidst The Waves - Waterborne Lutenist'],
+    fullNames: ['Sappho Amidst The Waves', 'Waterborne Lutenist'],
     nation: 'natlan',
     type: 'legend',
     count: 1,
@@ -882,7 +882,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'tegc',
     name: 'Tlatzacuilotl',
-    fullNames: ['Tlatzacuilotl - Explorer of the Golden City'],
+    fullNames: ['Tlatzacuilotl', 'Explorer of the Golden City'],
     nation: 'natlan',
     type: 'legend',
     count: 1,
@@ -892,7 +892,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'tawh',
     name: "Tupayo's Aid",
-    fullNames: ["Tupayo's Aid - Will of Honor and Glory"],
+    fullNames: ["Tupayo's Aid", 'Will of Honor and Glory'],
     nation: 'natlan',
     type: 'legend',
     count: 1,
@@ -904,7 +904,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'tlvw',
     name: "Tupu's Lushness",
-    fullNames: ["Tupu's Lushness - Vessel for the Will to Grow"],
+    fullNames: ["Tupu's Lushness", 'Vessel for the Will to Grow'],
     nation: 'natlan',
     type: 'legend',
     count: 1,
@@ -915,7 +915,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'rlal',
     name: 'Reji',
-    fullNames: ['Reji - Launch and Leap'],
+    fullNames: ['Reji', 'Launch and Leap'],
     nation: 'natlan',
     type: 'legend',
     count: 1,
@@ -940,7 +940,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'tpms',
     name: 'The Peak',
-    fullNames: ['The Peak - Mutant Species That Fell into the Volcano'],
+    fullNames: ['The Peak', 'Mutant Species That Fell into the Volcano'],
     nation: 'natlan',
     type: 'legend',
     count: 1,
@@ -963,7 +963,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'rp',
     name: 'Raskolnikov',
-    fullNames: ['Raskolnikov - Poruchik'],
+    fullNames: ['Raskolnikov', 'Poruchik'],
     nation: 'nodkrai',
     type: 'legend',
     count: 1,
@@ -974,7 +974,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'ctlp',
     name: 'Crab Tsar',
-    fullNames: ['Crab Tsar - Lord of the Palace'],
+    fullNames: ['Crab Tsar', 'Lord of the Palace'],
     nation: 'nodkrai',
     type: 'legend',
     count: 1,
@@ -985,7 +985,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'sows',
     name: 'Sigurd',
-    fullNames: ['Sigurd - The One Who Swore to Hunt the Hunt'],
+    fullNames: ['Sigurd', 'The One Who Swore to Hunt the Hunt'],
     nation: 'nodkrai',
     type: 'legend',
     count: 1,
@@ -996,7 +996,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'hbbh',
     name: 'Hiljetta',
-    fullNames: ['Hiljetta - Black-Barrel Hag'],
+    fullNames: ['Hiljetta', 'Black-Barrel Hag'],
     nation: 'nodkrai',
     type: 'legend',
     count: 1,
@@ -1007,7 +1007,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'hmnp',
     name: 'Hexa Mandragora',
-    fullNames: ['Hexadecatonic Mandragora - Nurtured Phylad'],
+    fullNames: ['Hexadecatonic Mandragora', 'Nurtured Phylad'],
     nation: 'nodkrai',
     type: 'legend',
     count: 1,
@@ -1019,7 +1019,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'hlw',
     name: 'Homesick Lone Wolf',
-    fullNames: ['Homesick Lone Wolf - Fangs of the Wilderness'],
+    fullNames: ['Homesick Lone Wolf', 'Fangs of the Wilderness'],
     nation: 'nodkrai',
     type: 'legend',
     count: 1,
@@ -1032,7 +1032,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'mpgs',
     name: 'Mushteshir',
-    fullNames: ['Mushteshir - The Pioneer That Gazes at the Stars'],
+    fullNames: ['Mushteshir', 'The Pioneer That Gazes at the Stars'],
     nation: 'nodkrai',
     type: 'legend',
     count: 1,
@@ -1044,7 +1044,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'psca',
     name: 'Prism Slime',
-    fullNames: ["Prism Slime - Creation's Afterglow"],
+    fullNames: ['Prism Slime', "Creation's Afterglow"],
     nation: 'nodkrai',
     type: 'legend',
     count: 1,
@@ -1055,7 +1055,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'casm',
     name: 'Churin',
-    fullNames: ['Churin - Apprentice Sculptor, Martial Master'],
+    fullNames: ['Churin', 'Apprentice Sculptor, Martial Master'],
     nation: 'snezhnaya',
     type: 'legend',
     count: 1,
@@ -1066,7 +1066,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'fgwi',
     name: 'Furiosa',
-    fullNames: ['Furiosa - Guardian of What Is No More'],
+    fullNames: ['Furiosa', 'Guardian of What Is No More'],
     nation: 'snezhnaya',
     type: 'legend',
     count: 1,
@@ -1076,7 +1076,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'bgs',
     name: 'Bandersnatch',
-    fullNames: ['Bandersnatch - Grounded Snowhawk'],
+    fullNames: ['Bandersnatch', 'Grounded Snowhawk'],
     nation: 'snezhnaya',
     type: 'legend',
     count: 1,
@@ -1087,7 +1087,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'ebaw',
     name: 'Elder Blighttree',
-    fullNames: ['Elder Blighttree - Ancient Will Consumed by Calamity'],
+    fullNames: ['Elder Blighttree', 'Ancient Will Consumed by Calamity'],
     nation: 'snezhnaya',
     type: 'legend',
     count: 1,
@@ -1098,7 +1098,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'rbh',
     name: 'Rowdy Beast Host',
-    fullNames: ['Rowdy Beast Host (Verkhovensky, Varvara, Stavrogin)'],
+    fullNames: ['Rowdy Beast Host', 'Verkhovensky, Varvara, Stavrogin'],
     nation: 'snezhnaya',
     type: 'legend',
     count: 3,
@@ -1109,7 +1109,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   {
     id: 'aito',
     name: 'Ancient Ironquill',
-    fullNames: ['Ancient Ironquill - Transformed One From Ancient Times'],
+    fullNames: ['Ancient Ironquill', 'Transformed One From Ancient Times'],
     nation: 'snezhnaya',
     type: 'legend',
     count: 1,

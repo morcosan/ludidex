@@ -141,19 +141,18 @@ export const TrialModal = (props: TrialModalProps) => {
     )
   }
 
-  const renderBossFight = (boss: BossFightData) => {
-    return (
-      <li key={boss.id}>
-        {boss.ghostly ? (
-          <GhostlyItem onTimeout={() => setGhostFightItems({})}>
-            <BossFightItem boss={boss} control={control} search={filters.search} className="w-xl-0" />
-          </GhostlyItem>
-        ) : (
-          <BossFightItem boss={boss} control={control} editing={editing} search={filters.search} className="w-xl-0" />
-        )}
-      </li>
-    )
-  }
+  const renderBossFight = (boss: BossFightData) => (
+    <li key={boss.id}>
+      <BossFightItem
+        boss={boss}
+        control={control}
+        editing={boss.ghostly ? false : editing}
+        search={filters.search}
+        className="w-xl-0"
+        onTimeout={() => setGhostFightItems({})}
+      />
+    </li>
+  )
 
   return (
     <Modal

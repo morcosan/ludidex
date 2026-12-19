@@ -104,6 +104,7 @@ export const DomainTrialItem = (props: TrialItemProps) => {
               id={`trials-modal-time-${trial.id}`}
               size="xs"
               invalid={fieldState.invalid}
+              placeholder="mm:ss"
               className="w-sm-8 m-xs-5 h-auto! self-stretch!"
               classNames={{ input: 'font-family-mono' }}
               onBlur={() => {

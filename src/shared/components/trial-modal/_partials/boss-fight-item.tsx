@@ -73,6 +73,7 @@ export const BossFightItem = (props: BossFightItemProps) => {
               id={`trials-modal-time-${boss.id}`}
               size="xs"
               invalid={fieldState.invalid}
+              placeholder="mm:ss"
               className="w-sm-8 m-xs-5 h-auto! self-stretch!"
               classNames={{ input: 'font-family-mono' }}
               onBlur={() => {

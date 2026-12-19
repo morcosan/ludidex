@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { GENSHIN_CHARACTER_IDS, GENSHIN_DOMAIN_TRIAL_IDS, TIER_LIST_VALUES } from '../../../data'
+import { GENSHIN_BOSS_IDS, GENSHIN_CHARACTER_IDS, GENSHIN_DOMAIN_TRIAL_IDS, TIER_LIST_VALUES } from '../../../data'
 
 const unpackTeamId_v0 = (id: string): string[] => id.split('_')
 const packTeamId_v0 = (charIds: string[]): string => charIds.join('_')
@@ -32,6 +32,7 @@ const GenshinTeamSchema_v0 = z.object({
       affinity: z.enum(TIER_LIST_VALUES).optional(),
     })
     .optional(),
+  bossFights: z.partialRecord(z.enum(GENSHIN_BOSS_IDS), z.number()).optional(),
   domainTrials: z.partialRecord(z.enum(GENSHIN_DOMAIN_TRIAL_IDS), z.number()).optional(),
 })
 

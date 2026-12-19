@@ -33,14 +33,13 @@ export const TrialModal = (props: TrialsModalProps) => {
   const userDomainTrials = useUserDataStore((state) => state.userData?.genshin?.teams?.[teamId]?.domainTrials)
   const userBossFights = useUserDataStore((state) => state.userData?.genshin?.teams?.[teamId]?.bossFights)
   const setGenshinTeam = useUserDataStore((state) => state.setGenshinTeam)
-  const [filters, setFilters] = useState<Filters>({
+  const [filters, setFilters] = useState<Filters>(() => ({
     elements: [],
     nations: [],
-    bossTypes: [],
     trialStates: [],
-    domainTypes: [],
+    ...(type === 'domain' ? { domainTypes: [] } : { bossTypes: [] }),
     search: '',
-  })
+  }))
   const [editing, setEditing] = useState(false)
   const { control, formState, handleSubmit, reset } = useForm<Record<string, string>>({
     defaultValues: {},
@@ -61,19 +60,6 @@ export const TrialModal = (props: TrialsModalProps) => {
   const getDefaultValues = () => {
     const items = type === 'domain' ? allDomainTrials : allBossFights
     return Object.fromEntries(items.map(({ id, time }) => [id, formatTime(time) ?? '']))
-  }
-
-  const handleChangeFilters = (nextFilters: Filters) => {
-    setFilters({
-      elements: nextFilters.elements ?? [],
-      nations: nextFilters.nations ?? [],
-      bossTypes: nextFilters.bossTypes ?? [],
-      trialStates: nextFilters.trialStates ?? [],
-      domainTypes: nextFilters.domainTypes ?? [],
-      search: nextFilters.search ?? '',
-    })
-    setGhostTrialItems({})
-    setGhostFightItems({})
   }
 
   const handleEdit = () => {
@@ -117,6 +103,38 @@ export const TrialModal = (props: TrialsModalProps) => {
     setEditing(false)
   })
 
+  const handleChangeFilters = (nextFilters: Filters) => {
+    setFilters({
+      elements: nextFilters.elements ?? [],
+      nations: nextFilters.nations ?? [],
+      ...(type === 'domain'
+        ? { domainTypes: nextFilters.domainTypes ?? [] }
+        : { bossTypes: nextFilters.bossTypes ?? [] }),
+      trialStates: nextFilters.trialStates ?? [],
+      search: nextFilters.search ?? '',
+    })
+    setGhostTrialItems({})
+    setGhostFightItems({})
+  }
+
+  useEffect(() => {
+    setFilters({
+      elements: [],
+      nations: [],
+      trialStates: [],
+      ...(type === 'domain' ? { domainTypes: [] } : { bossTypes: [] }),
+      search: '',
+    })
+    setGhostTrialItems({})
+    setGhostFightItems({})
+  }, [type])
+
+  useEffect(() => {
+    if (!opened) return
+    setEditing(false)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [opened])
+
   const renderDomainTrial = (trial: DomainTrialData) => {
     return (
       <li key={trial.id}>
@@ -145,23 +163,11 @@ export const TrialModal = (props: TrialsModalProps) => {
             <BossFightItem boss={boss} control={control} search={filters.search} />
           </GhostlyItem>
         ) : (
-          <BossFightItem
-            boss={boss}
-            control={control}
-            editing={editing}
-            search={filters.search}
-            className="w-xl-0"
-          />
+          <BossFightItem boss={boss} control={control} editing={editing} search={filters.search} className="w-xl-0" />
         )}
       </li>
     )
   }
-
-  useEffect(() => {
-    if (!opened) return
-    setEditing(false)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [opened])
 
   return (
     <Modal
@@ -198,7 +204,7 @@ export const TrialModal = (props: TrialsModalProps) => {
 
         <ScrollArea className="gap-sm-2 flex flex-1 flex-col">
           <FiltersSection
-            type={type === 'domain' ? 'trials' : 'bosses'}
+            type={type === 'domain' ? 'domainTrials' : 'bossFights'}
             filters={filters}
             surface="paper"
             onChange={handleChangeFilters}
@@ -224,9 +230,7 @@ export const TrialModal = (props: TrialsModalProps) => {
             </p>
           ) : (
             <ul className="gap-xs-5 py-xs-0 flex flex-wrap">
-              {type === 'domain'
-                ? listedDomainTrials.map(renderDomainTrial)
-                : listedBossFights.map(renderBossFight)}
+              {type === 'domain' ? listedDomainTrials.map(renderDomainTrial) : listedBossFights.map(renderBossFight)}
             </ul>
           )}
         </ScrollArea>

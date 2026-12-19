@@ -22,6 +22,7 @@ export const ItemTemplate = (props: ItemTemplateProps) => {
 
   const formatValue = (value: string, onChange: (value: string) => void) => {
     const parsedTime = parseTime(value)
+
     if (parsedTime !== undefined && !isTimerFailed(parsedTime)) {
       onChange(formatTime(parsedTime) ?? '')
     }

@@ -190,7 +190,8 @@ export const TrialModal = (props: TrialModalProps) => {
 
         <ScrollArea className="gap-sm-2 flex flex-1 flex-col">
           <FiltersSection
-            type={type === 'domain' ? 'domainTrial' : 'bossFight'}
+            type="trial"
+            trialType={type}
             filters={filters}
             surface="paper"
             onChange={handleChangeFilters}

@@ -55,7 +55,7 @@ export interface Filters {
 }
 
 export interface FiltersProps extends ReactProps {
-  type: 'character' | 'team' | 'boss' | 'domain' | 'domainTrial' | 'bossFight'
+  type: 'character' | 'team' | 'boss' | 'domain' | 'trial'
   filters: Filters
   otherFilters?: Filters
   trialType?: TrialType
@@ -64,7 +64,7 @@ export interface FiltersProps extends ReactProps {
 }
 
 export const useFilters = (props: FiltersProps) => {
-  const { type, filters, otherFilters, surface = 'glass', onChange } = props
+  const { type, trialType, filters, otherFilters, surface = 'glass', onChange } = props
   const { t } = useTranslation()
   const { getTagStyle, tagOptions, tagOptionsWithColor, tagOptionsWithoutColor } = useUserTags()
   const [remountKey, setRemountKey] = useState(0) // To handle clear value while debouncing
@@ -113,9 +113,9 @@ export const useFilters = (props: FiltersProps) => {
       if (type === 'character') return t('genshin.action.searchCharacters')
       if (type === 'team') return t('genshin.action.searchTeams')
       if (type === 'boss') return t('genshin.action.searchBosses')
-      if (type === 'bossFight') return t('genshin.action.searchBossFights')
       if (type === 'domain') return t('genshin.action.searchDomains')
-      if (type === 'domainTrial') return t('genshin.action.searchDomainTrials')
+      if (type === 'trial' && trialType === 'domain') return t('genshin.action.searchDomainTrials')
+      if (type === 'trial' && trialType === 'boss') return t('genshin.action.searchBossFights')
       return ''
     })()
     return filters.search !== undefined ? (

@@ -25,7 +25,7 @@ export const TrialRow = ({ trial }: TrialRowProps) => {
     let completed = 0
     let failed = 0
     for (const team of Object.values(userTeams ?? {})) {
-      const time = team.trials?.[trial.id]
+      const time = team.domainTrials?.[trial.id]
       if (time === undefined) continue
       if (isTimerFailed(time)) {
         failed++

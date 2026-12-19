@@ -51,7 +51,7 @@ const getDataSummary = (data: UserData) => {
       ...teams.map((team) => team.tierLists),
     ]),
     statsValues: countDataValues(characters.map((char) => char.stats)),
-    trialValues: countDataValues(teams.map((team) => team.trials)),
+    trialValues: countDataValues(teams.map((team) => team.domainTrials)),
     uniqueChars: characters.filter((char) => countDataValues(char) > 0).length,
     uniqueTeams: teams.length,
     uniqueBosses: bosses.length,

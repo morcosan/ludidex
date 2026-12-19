@@ -30,7 +30,7 @@ const TRIALS_VIEW_STEP = 10
 
 const getTeamViewTypes = (teams: TeamData[]): TeamViewType[] => {
   const domainIdsWithTrials = GENSHIN_DOMAINS.filter(({ trials }) => {
-    return trials.some(({ id }) => teams.some((team) => team.trials?.[id] !== undefined))
+    return trials.some(({ id }) => teams.some((team) => team.domainTrials?.[id] !== undefined))
   })
     .sort((domainA, domainB) => domainA.name.localeCompare(domainB.name))
     .map(({ id }) => id)

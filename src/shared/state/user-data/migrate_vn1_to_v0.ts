@@ -4,7 +4,19 @@ import { type UserData_vn1 } from './vn1'
 const migrate_vn1_to_v0 = (data: UserData_vn1): UserData_v0 => {
   return {
     version: USER_DATA_VERSION_V0,
-    genshin: data.genshin,
+    genshin: data.genshin
+      ? {
+          ...data.genshin,
+          teams: data.genshin.teams
+            ? Object.fromEntries(
+                Object.entries(data.genshin.teams).map(([teamId, team]) => {
+                  const { trials, ...rest } = team
+                  return [teamId, { ...rest, domainTrials: trials }]
+                }),
+              )
+            : undefined,
+        }
+      : undefined,
     preferences: data.preferences,
   }
 }

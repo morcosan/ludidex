@@ -58,12 +58,12 @@ export const TeamListing = (props: TeamListingProps) => {
   const getSortingValue = (team: TeamData) => {
     if (viewType === 'sort-trials-done') return getDoneTrialCount(team) || undefined
     if (viewType === 'sort-trials-failed') return getFailedTrialCount(team) || undefined
-    return selectedTrialId ? team.trials?.[selectedTrialId] : undefined
+    return selectedTrialId ? team.domainTrials?.[selectedTrialId] : undefined
   }
 
-  const getFailedTrialCount = (team: TeamData) => Object.values(team.trials ?? {}).filter(isTimerFailed).length
+  const getFailedTrialCount = (team: TeamData) => Object.values(team.domainTrials ?? {}).filter(isTimerFailed).length
   const getDoneTrialCount = (team: TeamData) => {
-    return Object.values(team.trials ?? {}).filter((time) => !isTimerFailed(time)).length
+    return Object.values(team.domainTrials ?? {}).filter((time) => !isTimerFailed(time)).length
   }
 
   const computeSortLabel = (team: TeamData) => {
@@ -73,7 +73,7 @@ export const TeamListing = (props: TeamListingProps) => {
     if (count > 0) return t('genshin.format.trialCount', { count })
 
     if (isDomainView && selectedTrialId) {
-      const trialTime = team.trials?.[selectedTrialId]
+      const trialTime = team.domainTrials?.[selectedTrialId]
       if (trialTime !== undefined) return isTimerFailed(trialTime) ? t('general.label.failed') : formatTime(trialTime)
     }
     return undefined

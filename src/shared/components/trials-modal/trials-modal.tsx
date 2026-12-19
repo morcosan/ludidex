@@ -24,7 +24,7 @@ export interface TrialsModalProps {
 export const TrialsModal = (props: TrialsModalProps) => {
   const { opened, title, teamId, onClose } = props
   const { t } = useTranslation()
-  const userTrials = useUserDataStore((state) => state.userData?.genshin?.teams?.[teamId]?.trials)
+  const userTrials = useUserDataStore((state) => state.userData?.genshin?.teams?.[teamId]?.domainTrials)
   const setGenshinTeam = useUserDataStore((state) => state.setGenshinTeam)
   const [filters, setFilters] = useState<Filters>({
     elements: [],
@@ -81,7 +81,7 @@ export const TrialsModal = (props: TrialsModalProps) => {
       .filter((trial) => trial.time !== parsedTimes[trial.id])
       .map((prev): TrialHistory => ({ prev, next: { ...prev, time: parsedTimes[prev.id], ghostly: true } }))
 
-    setGenshinTeam(teamId, { ...currentTeam, trials: parsedTimes })
+    setGenshinTeam(teamId, { ...currentTeam, domainTrials: parsedTimes })
     setGhostTrials(Object.fromEntries(editedTrials.map(({ prev, next }) => [prev.id, { prev, next }])))
     reset(values)
     setEditing(false)

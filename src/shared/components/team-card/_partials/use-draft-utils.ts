@@ -59,7 +59,7 @@ export const useDraftUtils = () => {
       ...(tags.length === 0 ? {} : { tags }),
       ...(draft.notes ? { notes: draft.notes } : {}),
       ...(Object.keys(tierLists).length === 0 ? {} : { tierLists }),
-      ...(team.trials === undefined ? {} : { trials: team.trials }),
+      ...(team.domainTrials === undefined ? {} : { domainTrials: team.domainTrials }),
     }
   }
 

@@ -41,11 +41,11 @@ export const DomainListing = (props: DomainListingProps) => {
             const count = Object.values(userTeams ?? {}).filter((team) => {
               return isFullSuccess
                 ? domain.trials.every(({ id }) => {
-                    const time = team.trials?.[id]
+                    const time = team.domainTrials?.[id]
                     return time !== undefined && !isTimerFailed(time)
                   })
                 : domain.trials.some(({ id }) => {
-                    const time = team.trials?.[id]
+                    const time = team.domainTrials?.[id]
                     return time !== undefined && isTimerFailed(time) === isFailed
                   })
             }).length

@@ -28,7 +28,7 @@ export interface UseTrialListingProps {
 
 export const useTrialListing = (props: UseTrialListingProps) => {
   const { teamId, filters, ghostTrials } = props
-  const userTrials = useUserDataStore((state) => state.userData?.genshin?.teams?.[teamId]?.trials)
+  const userTrials = useUserDataStore((state) => state.userData?.genshin?.teams?.[teamId]?.domainTrials)
 
   const matchesSearch = useCallback(
     (trialNames: string[], domainName?: string) => {

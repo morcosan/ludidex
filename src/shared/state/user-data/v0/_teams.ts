@@ -32,7 +32,7 @@ const GenshinTeamSchema_v0 = z.object({
       affinity: z.enum(TIER_LIST_VALUES).optional(),
     })
     .optional(),
-  trials: z.partialRecord(z.enum(GENSHIN_DOMAIN_TRIAL_IDS), z.number()).optional(),
+  domainTrials: z.partialRecord(z.enum(GENSHIN_DOMAIN_TRIAL_IDS), z.number()).optional(),
 })
 
 const GenshinTeamsSchema_v0 = z.record(z.string(), GenshinTeamSchema_v0).superRefine(refineTeam_v0)

@@ -24,7 +24,7 @@ export const TrialsSection = (props: TrialsSectionProps) => {
 
   return (
     <>
-      <TrialsSummary trials={team.trials} variant="section">
+      <TrialsSummary trials={team.domainTrials} variant="section">
         <Button size="xs" state={unsaved ? 'disabled' : 'active'} onClick={handleClickEditTrials}>
           {t('genshin.action.editDomainTrials')}
         </Button>

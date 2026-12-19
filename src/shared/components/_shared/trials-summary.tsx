@@ -8,7 +8,7 @@ import { isTimerFailed } from '../../utils/various'
 import { CardSection, type SectionItem } from './card-section'
 
 interface TrialsSummaryProps extends ReactProps {
-  trials: TeamData['trials']
+  trials: TeamData['domainTrials']
   variant: 'section' | 'header'
 }
 

@@ -20,6 +20,13 @@ export const ItemTemplate = (props: ItemTemplateProps) => {
   const { id, time, control, editing, banner, content, className, children, ...cardProps } = props
   const { t } = useTranslation()
 
+  const formatValue = (value: string, onChange: (value: string) => void) => {
+    const parsedTime = parseTime(value)
+    if (parsedTime !== undefined && !isTimerFailed(parsedTime)) {
+      onChange(formatTime(parsedTime) ?? '')
+    }
+  }
+
   return (
     <Card
       {...cardProps}
@@ -66,12 +73,10 @@ export const ItemTemplate = (props: ItemTemplateProps) => {
               placeholder="mm:ss"
               className="w-sm-8 m-xs-5 h-auto! self-stretch!"
               classNames={{ input: 'font-family-mono' }}
+              onSubmit={() => formatValue(field.value, field.onChange)}
               onBlur={() => {
+                formatValue(field.value, field.onChange)
                 field.onBlur()
-                const parsedTime = parseTime(field.value)
-                if (parsedTime !== undefined && !isTimerFailed(parsedTime)) {
-                  field.onChange(formatTime(parsedTime) ?? '')
-                }
               }}
             />
           )}

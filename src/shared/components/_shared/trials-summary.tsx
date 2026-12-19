@@ -1,11 +1,19 @@
 import { faSkull } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { CircleCheckBigIcon, SwordsIcon } from 'lucide-react'
+import { type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { GENSHIN_BOSSES, GENSHIN_DOMAIN_TRIALS, type TrialType } from '../../data'
+import { GENSHIN_BOSSES, GENSHIN_DOMAIN_TRIALS, type TrialState, type TrialType } from '../../data'
 import { type TeamData } from '../../state/types'
 import { isTimerFailed } from '../../utils/various'
 import { CardSection, type SectionItem } from './card-section'
+
+interface SummaryItem extends SectionItem {
+  key: TrialState
+  label: ReactNode
+  value: number
+  classNames?: { progress?: string }
+}
 
 export interface TrialsSummaryProps extends ReactProps {
   type: TrialType
@@ -26,7 +34,7 @@ export const TrialsSummary = (props: TrialsSummaryProps) => {
     'text-color-text-subtle',
     variant === 'section' ? 'size-xs-7' : 'size-xs-6 text-size-xs flex items-center',
   )
-  const items: SectionItem[] = [
+  const items: SummaryItem[] = [
     {
       key: 'completed',
       label: (
@@ -36,6 +44,7 @@ export const TrialsSummary = (props: TrialsSummaryProps) => {
         </>
       ),
       value: completedTrials,
+      classNames: { progress: 'bg-color-green-8 text-color-white px-xs-1' },
     },
     {
       key: 'failed',
@@ -48,6 +57,7 @@ export const TrialsSummary = (props: TrialsSummaryProps) => {
         </>
       ),
       value: failedTrials,
+      classNames: { progress: 'bg-color-red-8 text-color-white px-xs-0' },
     },
     {
       key: 'pending',
@@ -58,6 +68,7 @@ export const TrialsSummary = (props: TrialsSummaryProps) => {
         </>
       ),
       value: pendingTrials,
+      classNames: { progress: 'bg-color-grey-4 text-color-black px-xs-1' },
     },
   ]
 
@@ -69,22 +80,20 @@ export const TrialsSummary = (props: TrialsSummaryProps) => {
       )}
       aria-hidden
     >
-      <div className="rounded-max shadow-inset-sm absolute inset-0 z-10" />
-      {[
-        { key: 'completed', count: completedTrials, className: 'bg-color-green-8 text-color-white px-xs-1' },
-        { key: 'failed', count: failedTrials, className: 'bg-color-red-8 text-color-white px-xs-0' },
-        { key: 'pending', count: pendingTrials, className: 'bg-color-grey-4 text-color-black px-xs-1' },
-      ]
-        .filter(({ count }) => count > 0)
-        .map(({ key, count, className }) => (
-          <div
-            key={key}
-            className={cx('flex-center text-size-xxs min-w-fit leading-0 text-shadow-md', className)}
-            style={{ width: `${(count / totalTrials) * 100}%` }}
-          >
-            {count}
-          </div>
-        ))}
+      <div className="rounded-max absolute inset-0 z-10" />
+      {items
+        .filter(({ value }) => value > 0)
+        .map(({ key, value, classNames }) => {
+          return (
+            <div
+              key={key}
+              className={cx('flex-center text-size-xxs min-w-fit leading-0 text-shadow-md', classNames?.progress)}
+              style={{ width: `${(value / totalTrials) * 100}%` }}
+            >
+              {key !== 'pending' && value}
+            </div>
+          )
+        })}
     </div>
   )
 

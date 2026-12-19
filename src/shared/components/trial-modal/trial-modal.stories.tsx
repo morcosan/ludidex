@@ -4,7 +4,7 @@ import { type Meta, type StoryObj } from '@storybook/react-vite'
 import { useEffect, useState } from 'react'
 import { useUserDataStore } from '../../state/use-user-data'
 import { EMPTY_USER_DATA } from '../../state/utils'
-import { TrialModal, type TrialsModalProps } from './trial-modal'
+import { TrialModal, type TrialModalProps } from './trial-modal'
 
 const TEAM_ID = 'sandrone_odette_vodyanitsa_yaemiko'
 
@@ -21,7 +21,7 @@ const meta: Meta = {
     inlineRadios: ['type'],
     clearDefaults: ['title', 'teamId'],
 
-    render: (props: TrialsModalProps) => {
+    render: (props: TrialModalProps) => {
       // eslint-disable-next-line react-hooks/rules-of-hooks
       const [opened, setOpened] = useState(props.opened)
 

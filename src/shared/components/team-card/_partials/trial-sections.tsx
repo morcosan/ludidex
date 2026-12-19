@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type TeamData } from '../../../state/types'
 import { TrialsSummary } from '../../_shared/trials-summary'
-import { TrialModal, type TrialsModalType } from '../../trial-modal/trial-modal'
+import { TrialModal, type TrialType } from '../../trial-modal/trial-modal'
 
 interface TrialsSectionProps {
   team: TeamData
@@ -14,14 +14,13 @@ interface TrialsSectionProps {
 export const TrialSections = (props: TrialsSectionProps) => {
   const { team, unsaved, getTeamName } = props
   const { t } = useTranslation()
-  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [isBossModalOpen, setIsBossModalOpen] = useState(false)
+  const [isDomainModalOpen, setIsDomainModalOpen] = useState(false)
   const [modalTitle, setModalTitle] = useState('')
-  const [modalType, setModalType] = useState<TrialsModalType>('domain')
 
-  const handleClickEditTrials = (type: TrialsModalType) => {
-    setModalType(type)
+  const handleClickEditTrials = (type: TrialType) => {
     setModalTitle(getTeamName())
-    setIsModalOpen(true)
+    type === 'domain' ? setIsDomainModalOpen(true) : setIsBossModalOpen(true)
   }
 
   return (
@@ -39,11 +38,19 @@ export const TrialSections = (props: TrialsSectionProps) => {
       </TrialsSummary>
 
       <TrialModal
-        type={modalType}
-        opened={isModalOpen}
+        type="boss"
+        opened={isBossModalOpen}
         title={modalTitle}
         teamId={team.id}
-        onClose={() => setIsModalOpen(false)}
+        onClose={() => setIsBossModalOpen(false)}
+      />
+
+      <TrialModal
+        type="domain"
+        opened={isDomainModalOpen}
+        title={modalTitle}
+        teamId={team.id}
+        onClose={() => setIsDomainModalOpen(false)}
       />
     </>
   )

@@ -10,24 +10,24 @@ import { useBossFightListing, type BossFightHistory } from '../../utils/use-boss
 import { useDomainTrialListing, type DomainTrialHistory } from '../../utils/use-domain-trial-listing'
 import { countFilters, formatTime, parseTime } from '../../utils/various'
 import { ModalTitle } from '../_shared/modal-title'
-import { TrialsSummary } from '../_shared/trials-summary'
+import { TrialsSummary, type TrialType } from '../_shared/trials-summary'
 import { FiltersSection, type Filters } from '../filters-section/filters-section'
 import { GhostlyItem } from '../ghostly-item/ghostly-item'
 import { ListHeader } from '../list-header/list-header'
 import { BossFightItem } from './_partials/boss-fight-item'
 import { DomainTrialItem } from './_partials/domain-trial-item'
 
-export type TrialsModalType = 'domain' | 'boss'
+export { type TrialType }
 
-export interface TrialsModalProps {
-  type: TrialsModalType
+export interface TrialModalProps {
+  type: TrialType
   opened: boolean
   title: string
   teamId: string
   onClose?: () => void
 }
 
-export const TrialModal = (props: TrialsModalProps) => {
+export const TrialModal = (props: TrialModalProps) => {
   const { type, opened, title, teamId, onClose } = props
   const { t } = useTranslation()
   const userDomainTrials = useUserDataStore((state) => state.userData?.genshin?.teams?.[teamId]?.domainTrials)
@@ -116,18 +116,6 @@ export const TrialModal = (props: TrialsModalProps) => {
     setGhostTrialItems({})
     setGhostFightItems({})
   }
-
-  useEffect(() => {
-    setFilters({
-      elements: [],
-      nations: [],
-      trialStates: [],
-      ...(type === 'domain' ? { domainTypes: [] } : { bossTypes: [] }),
-      search: '',
-    })
-    setGhostTrialItems({})
-    setGhostFightItems({})
-  }, [type])
 
   useEffect(() => {
     if (!opened) return

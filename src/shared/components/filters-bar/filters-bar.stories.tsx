@@ -7,7 +7,7 @@ const meta: Meta = {
   title: 'App / Components / Filters Bar',
   ...defineMeta(FiltersBar, {
     props: {
-      type: 'characters',
+      type: 'character',
       filters: {
         elements: [],
         nations: [],

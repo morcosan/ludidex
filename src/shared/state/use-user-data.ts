@@ -11,7 +11,7 @@ import {
   type UserData,
 } from './types'
 import { parseUserData } from './user-data/utils'
-import { EMPTY_USER_DATA, logError } from './utils'
+import { EMPTY_USER_DATA, isDefined, logError } from './utils'
 
 const USER_DATA_COOKIE_KEY = 'app-user-data'
 const DEV_PARSING_ERROR = `Failed parsing '${USER_DATA_COOKIE_KEY}' from local storage`
@@ -147,7 +147,7 @@ const useUserDataStore = create<UserDataStore>((set, get) => ({
       const userData = state.userData ?? EMPTY_USER_DATA
       const characters = { ...userData.genshin?.characters }
       const { rating, status, tierLists, stats, tags, notes } = { ...data }
-      const hasData = [rating, status, tierLists, stats, tags, notes].some((value) => value !== undefined)
+      const hasData = [rating, status, tierLists, stats, tags, notes].some(isDefined)
 
       if (hasData) {
         characters[characterId] = { rating, status, tierLists, stats, tags, notes }
@@ -164,11 +164,11 @@ const useUserDataStore = create<UserDataStore>((set, get) => ({
     set((state) => {
       const userData = state.userData ?? EMPTY_USER_DATA
       const teams = { ...userData.genshin?.teams }
-      const { name, rating, tags, notes, tierLists, trials } = { ...data }
-      const hasData = [name, rating, tags, notes, tierLists, trials].some((value) => value !== undefined)
+      const { name, rating, tags, notes, tierLists, domainTrials, bossFights } = { ...data }
+      const hasData = [name, rating, tags, notes, tierLists, domainTrials, bossFights].some(isDefined)
 
       if (hasData && name) {
-        teams[teamId] = { name, rating, tags, notes, tierLists, trials }
+        teams[teamId] = { name, rating, tags, notes, tierLists, domainTrials, bossFights }
       } else {
         delete teams[teamId]
       }
@@ -183,7 +183,7 @@ const useUserDataStore = create<UserDataStore>((set, get) => ({
       const userData = state.userData ?? EMPTY_USER_DATA
       const bosses = { ...userData.genshin?.bosses }
       const { rating, notes } = { ...data }
-      const hasData = [rating, notes].some((value) => value !== undefined)
+      const hasData = [rating, notes].some(isDefined)
 
       if (hasData) {
         bosses[bossId] = { rating, notes }
@@ -201,7 +201,7 @@ const useUserDataStore = create<UserDataStore>((set, get) => ({
       const userData = state.userData ?? EMPTY_USER_DATA
       const domains = { ...userData.genshin?.domains }
       const { rating, notes } = { ...data }
-      const hasData = [rating, notes].some((value) => value !== undefined)
+      const hasData = [rating, notes].some(isDefined)
 
       if (hasData) {
         domains[domainId] = { rating, notes }

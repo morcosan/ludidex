@@ -27,11 +27,12 @@ export const BossItem = (props: BossItemProps) => {
       data-boss-item
       onClick={() => onClick?.(boss)}
     >
+      {renderSortLabel(sortLabel)}
+
       <span
         className={cx(sizeClass, 'bg-color-blue-16 relative flex aspect-4/3 justify-center overflow-hidden rounded-md')}
       >
         <Image srcs={getBossImages(boss.id)} className="h-full object-cover" />
-        {renderSortLabel(sortLabel)}
       </span>
 
       <span

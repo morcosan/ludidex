@@ -5,9 +5,9 @@ type DomainViewType = (typeof DOMAIN_VIEW_TYPES)[number]
 const DOMAIN_VIEW_TYPES = [
   'default',
   'rating',
-  'sort-team-success-full',
-  'sort-team-success-partial',
-  'sort-team-failure-partial',
+  'sort-team-victory-full',
+  'sort-team-victory-partial',
+  'sort-team-defeat-partial',
 ] as const satisfies readonly ViewType[]
 
 const SORT_VIEW_STEP = 10

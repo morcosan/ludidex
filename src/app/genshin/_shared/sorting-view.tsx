@@ -1,4 +1,4 @@
-import { formatInteger, formatTime, isTimerFailed, roundValue } from '@app-shared/utils/various'
+import { formatInteger, formatTime, roundValue } from '@app-shared/utils/various'
 import { Fragment, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type ListingClassNames } from './types'
@@ -46,9 +46,7 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
 
   const poolValues = itemsPool.map((item) => ({ item, value: getItemValue(item) }))
   const sortedPool = poolValues
-    .filter(
-      (entry): entry is SortedItem<T> => entry.value !== undefined && !(type === 'timer' && isTimerFailed(entry.value)),
-    )
+    .filter((entry): entry is SortedItem<T> => entry.value !== undefined && (type !== 'timer' || entry.value !== 0))
     .toSorted((itemA, itemB) => (sortOrder === 'asc' ? itemA.value - itemB.value : itemB.value - itemA.value))
 
   const poolGroups = sortedPool.reduce<SortGroup<T>[]>((result, { item, value }) => {
@@ -75,7 +73,7 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
     ...group,
     items: group.items.filter((item) => visibleItems.has(item)),
   }))
-  const failedItems = type === 'timer' ? items.filter((item) => isTimerFailed(getItemValue(item))) : []
+  const defeatItems = type === 'timer' ? items.filter((item) => getItemValue(item) === 0) : []
   const emptyItems = items.filter((item) => getItemValue(item) === undefined)
   const hasItemGroups = itemGroups.length > 0
 
@@ -132,14 +130,14 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
         </Fragment>
       ))}
 
-      {failedItems.length > 0 && (
+      {defeatItems.length > 0 && (
         <>
           {hasItemGroups && <div className={cx('h-md-3', axisClass)} />}
-          {renderGroupAxis(undefined, t('general.label.failed'))}
+          {renderGroupAxis(undefined, t('general.label.defeat'))}
           <div className={rowClass}>
             <div className={axisClass} />
             <ul className={listClass}>
-              {failedItems.map((item) => (
+              {defeatItems.map((item) => (
                 <li key={getItemId(item)} className={itemClass}>
                   {renderItem(item)}
                 </li>
@@ -151,7 +149,7 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
 
       {emptyItems.length > 0 && (
         <>
-          {(hasItemGroups || failedItems.length > 0) && <div className={cx('h-md-3', axisClass)} />}
+          {(hasItemGroups || defeatItems.length > 0) && <div className={cx('h-md-3', axisClass)} />}
           {renderGroupAxis(undefined, t('general.label.empty'))}
           <div className={rowClass}>
             <div className={axisClass} />

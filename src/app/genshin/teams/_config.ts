@@ -14,8 +14,10 @@ const TEAM_BASE_VIEW_TYPES = [
   'tier-story',
   'tier-aesthetic',
   'tier-affinity',
-  'sort-trials-done',
-  'sort-trials-failed',
+  'sort-boss-fight-victory',
+  'sort-boss-fight-defeat',
+  'sort-domain-trial-victory',
+  'sort-domain-trial-defeat',
 ] as const satisfies readonly ViewType[]
 
 const TEAM_TIER_KEYS_BY_VIEW = {
@@ -30,7 +32,7 @@ const TRIALS_VIEW_STEP = 10
 
 const getTeamViewTypes = (teams: TeamData[]): TeamViewType[] => {
   const domainIdsWithTrials = GENSHIN_DOMAINS.filter(({ trials }) => {
-    return trials.some(({ id }) => teams.some((team) => team.trials?.[id] !== undefined))
+    return trials.some(({ id }) => teams.some((team) => team.domainTrials?.[id] !== undefined))
   })
     .sort((domainA, domainB) => domainA.name.localeCompare(domainB.name))
     .map(({ id }) => id)

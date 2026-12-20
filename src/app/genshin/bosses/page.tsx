@@ -68,7 +68,7 @@ export default function Page() {
 
   return (
     <PageTemplate
-      type="bosses"
+      type="boss"
       title={t('genshin.label.bosses')}
       itemCount={listedBosses.length}
       filterCount={filterCount}
@@ -81,6 +81,7 @@ export default function Page() {
       leftSide={
         <BossListing
           bosses={listedBosses}
+          bossesPool={allBosses}
           viewType={viewType}
           sortItems={sortBosses}
           selectedItemId={isPreviewOpen ? previewBossId : undefined}

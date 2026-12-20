@@ -26,9 +26,14 @@ export const DetailsSection = ({ boss }: DetailsSectionProps) => {
 
   const items: SectionItem[] = [
     {
+      key: 'enemyCount',
+      label: t('genshin.label.enemies'),
+      value: boss.count,
+    },
+    {
       key: 'movement',
       label: t('genshin.label.movement'),
-      value: t(`genshin.movement.${boss.movement}`),
+      value: boss.movement ? t(`genshin.movement.${boss.movement}`) : '--',
     },
     {
       key: 'damageTypes',

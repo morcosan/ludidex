@@ -5,7 +5,7 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getTrialName, getTrialNames, type GenshinDomainTrial } from '../../../data'
 import { useUserDataStore } from '../../../state/use-user-data'
-import { formatTime, isTimerFailed } from '../../../utils/various'
+import { formatTime } from '../../../utils/various'
 import { useEnemyElements } from '../../_shared/use-enemy-elements'
 import { ElementLabel } from '../../element-label/element-label'
 
@@ -20,27 +20,27 @@ export const TrialRow = ({ trial }: TrialRowProps) => {
   const { enemyLabelProps } = useEnemyElements(trial.enemy)
   const otherNames = [...new Set(getTrialNames(trial))].filter((name) => name !== currentName)
 
-  const [bestTime, doneCount, failCount] = useMemo(() => {
+  const [bestTime, victoryCount, defeatCount] = useMemo(() => {
     let bestTime: number | undefined
-    let completed = 0
-    let failed = 0
+    let victories = 0
+    let defeats = 0
     for (const team of Object.values(userTeams ?? {})) {
-      const time = team.trials?.[trial.id]
+      const time = team.domainTrials?.[trial.id]
       if (time === undefined) continue
-      if (isTimerFailed(time)) {
-        failed++
+      if (time === 0) {
+        defeats++
       } else {
-        completed++
+        victories++
         if (bestTime === undefined || time < bestTime) bestTime = time
       }
     }
-    return [bestTime, completed, failed]
+    return [bestTime, victories, defeats]
   }, [userTeams, trial.id])
 
   const statsTooltip = [
     t('genshin.format.bestTime', { time: formatTime(bestTime) ?? t('general.label.none') }),
-    t('genshin.format.completedBy', { count: doneCount }),
-    t('genshin.format.failedBy', { count: failCount }),
+    t('genshin.format.victoryBy', { count: victoryCount }),
+    t('genshin.format.defeatBy', { count: defeatCount }),
   ].join('; ')
 
   return (
@@ -90,9 +90,9 @@ export const TrialRow = ({ trial }: TrialRowProps) => {
       >
         <span className="font-weight-md">{formatTime(bestTime) ?? '--'}</span>
         <CrownIcon aria-hidden fill="currentColor" className="size-xs-5 -mt-px" />
-        <span>{doneCount || '--'}</span>
+        <span>{victoryCount || '--'}</span>
         <CircleCheckBigIcon strokeWidth={3} aria-hidden className="size-xs-5 ml-px" />
-        <span>{failCount || '--'}</span>
+        <span>{defeatCount || '--'}</span>
         <FontAwesomeIcon icon={faSkull} aria-hidden className="text-size-xxs" />
       </span>
     </span>

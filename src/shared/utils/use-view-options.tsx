@@ -5,7 +5,7 @@ import { useSearchParams } from 'react-router'
 import { RatingIcon } from '../components/rating-icon/rating-icon'
 import { StatusIcon } from '../components/status-icon/status-icon'
 import { TierListIcon } from '../components/tier-list-icon/tier-list-icon'
-import { GENSHIN_DOMAINS, GENSHIN_DOMAIN_IDS, getTrialName } from '../data'
+import { GENSHIN_DOMAIN_IDS, GENSHIN_DOMAINS, getTrialName } from '../data'
 
 export const VIEW_URL_KEY = 'view'
 export const TAB_URL_KEY = 'tab'
@@ -23,11 +23,15 @@ export const VIEW_TYPES = [
   'tier-synergy',
   'tier-aesthetic',
   'tier-affinity',
-  'sort-trials-done',
-  'sort-trials-failed',
-  'sort-team-success-full',
-  'sort-team-success-partial',
-  'sort-team-failure-partial',
+  'sort-boss-fight-victory',
+  'sort-boss-fight-defeat',
+  'sort-domain-trial-victory',
+  'sort-domain-trial-defeat',
+  'sort-team-defeat',
+  'sort-team-defeat-partial',
+  'sort-team-victory',
+  'sort-team-victory-full',
+  'sort-team-victory-partial',
   'sort-level',
   'sort-consts',
   'sort-talents',
@@ -86,11 +90,16 @@ export const useViewOptions = <T extends ViewType>(props: UseViewOptionsProps<T>
     { value: 'tier-aesthetic', label: getTierLabel(t('general.label.aesthetic')), icon: tierIcon },
     { value: 'tier-personality', label: getTierLabel(t('general.label.personality')), icon: tierIcon },
     { value: 'tier-affinity', label: getTierLabel(t('general.label.affinity')), icon: tierIcon },
-    { value: 'sort-trials-done', label: getSortLabel(t('genshin.label.completedTrials')), icon: sortIcon },
-    { value: 'sort-trials-failed', label: getSortLabel(t('genshin.label.failedTrials')), icon: sortIcon },
-    { value: 'sort-team-success-full', label: getSortLabel(t('genshin.label.teamSuccessFull')), icon: sortIcon },
-    { value: 'sort-team-success-partial', label: getSortLabel(t('genshin.label.teamSuccessPartial')), icon: sortIcon },
-    { value: 'sort-team-failure-partial', label: getSortLabel(t('genshin.label.teamFailurePartial')), icon: sortIcon },
+    { value: 'sort-boss-fight-victory', label: getSortLabel(t('genshin.label.bossFightVictories')), icon: sortIcon },
+    { value: 'sort-boss-fight-defeat', label: getSortLabel(t('genshin.label.bossFightDefeats')), icon: sortIcon },
+    // prettier-ignore
+    { value: 'sort-domain-trial-victory', label: getSortLabel(t('genshin.label.domainTrialVictories')), icon: sortIcon },
+    { value: 'sort-domain-trial-defeat', label: getSortLabel(t('genshin.label.domainTrialDefeats')), icon: sortIcon },
+    { value: 'sort-team-defeat', label: getSortLabel(t('genshin.label.teamDefeat')), icon: sortIcon },
+    { value: 'sort-team-defeat-partial', label: getSortLabel(t('genshin.label.teamDefeatPartial')), icon: sortIcon },
+    { value: 'sort-team-victory', label: getSortLabel(t('genshin.label.teamVictory')), icon: sortIcon },
+    { value: 'sort-team-victory-full', label: getSortLabel(t('genshin.label.teamVictoryFull')), icon: sortIcon },
+    { value: 'sort-team-victory-partial', label: getSortLabel(t('genshin.label.teamVictoryPartial')), icon: sortIcon },
     { value: 'sort-level', label: getSortLabel(t('general.label.level')), icon: sortIcon },
     { value: 'sort-consts', label: getSortLabel(t('genshin.label.constellations')), icon: sortIcon },
     { value: 'sort-talents', label: getSortLabel(t('genshin.label.talents')), icon: sortIcon },

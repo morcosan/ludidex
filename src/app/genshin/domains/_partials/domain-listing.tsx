@@ -2,7 +2,6 @@ import { DomainItem } from '@app-shared/components'
 import { RATING_VALUES } from '@app-shared/data'
 import { type DomainData } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
-import { isTimerFailed } from '@app-shared/utils/various'
 import { ScrollArea } from '@design-system'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -33,26 +32,23 @@ export const DomainListing = (props: DomainListingProps) => {
   const isSortingView = viewType.startsWith('sort-')
 
   const teamCounts = useMemo(() => {
-    const isFailed = viewType === 'sort-team-failure-partial'
-    const isFullSuccess = viewType === 'sort-team-success-full'
-    return isSortingView
-      ? Object.fromEntries(
-          domainsPool.map((domain: DomainData) => {
-            const count = Object.values(userTeams ?? {}).filter((team) => {
-              return isFullSuccess
-                ? domain.trials.every(({ id }) => {
-                    const time = team.trials?.[id]
-                    return time !== undefined && !isTimerFailed(time)
-                  })
-                : domain.trials.some(({ id }) => {
-                    const time = team.trials?.[id]
-                    return time !== undefined && isTimerFailed(time) === isFailed
-                  })
-            }).length
-            return [domain.id, count]
-          }),
-        )
-      : undefined
+    if (!isSortingView) return undefined
+    return Object.fromEntries(
+      domainsPool.map((domain: DomainData) => {
+        const count = Object.values(userTeams ?? {}).filter((team) => {
+          return viewType === 'sort-team-victory-full'
+            ? domain.trials.every(({ id }) => {
+                const time = team.domainTrials?.[id]
+                return time !== undefined && time > 0
+              })
+            : domain.trials.some(({ id }) => {
+                const time = team.domainTrials?.[id]
+                return time === undefined ? false : viewType === 'sort-team-defeat-partial' ? time === 0 : time > 0
+              })
+        }).length
+        return [domain.id, count]
+      }),
+    )
   }, [domainsPool, isSortingView, userTeams, viewType])
 
   const getItemValue = (domain: DomainData) => {

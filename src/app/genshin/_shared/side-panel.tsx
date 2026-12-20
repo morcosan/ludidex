@@ -3,7 +3,7 @@ import { type ViewOption, type ViewType } from '@app-shared/utils/use-view-optio
 import { ViewsSection } from './views-section'
 
 interface SidePanelProps<T extends ViewType> extends ReactProps {
-  type: 'characters' | 'teams' | 'bosses' | 'domains'
+  type: 'character' | 'team' | 'boss' | 'domain'
   filters: Filters
   otherFilters?: Filters
   viewType?: T
@@ -23,7 +23,7 @@ export const SidePanel = <T extends ViewType>(props: SidePanelProps<T>) => {
         <ViewsSection viewType={props.viewType} viewOptions={props.viewOptions} onChangeView={onChangeView} />
       )}
 
-      <AppearanceSection type={type} className={type === 'characters' ? 'pb-sm-9' : 'min-h-md-5'} />
+      <AppearanceSection type={type} className={type === 'character' ? 'pb-sm-9' : 'min-h-md-5'} />
     </div>
   )
 }

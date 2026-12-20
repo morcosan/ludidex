@@ -28,9 +28,10 @@ export const DomainItem = (props: DomainItemProps) => {
       data-domain-item
       onClick={() => onClick?.(domain)}
     >
+      {renderSortLabel(sortLabel)}
+
       <span className={cx(sizeClass, 'bg-color-grey-3 relative aspect-2/1 rounded-md')}>
         <Image srcs={getDomainImages(domain.id)} className="aspect-2/1 size-full rounded-md object-cover" />
-        {renderSortLabel(sortLabel)}
         {renderBotLabel(
           <span className="flex items-center">
             {domain.trials.length}

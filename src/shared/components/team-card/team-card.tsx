@@ -11,7 +11,7 @@ import { BannerImage } from './_partials/banner-image'
 import { MemberSelector } from './_partials/member-selector'
 import { TeamName } from './_partials/team-name'
 import { TeamNameIcon } from './_partials/team-name-icon'
-import { TrialsSection } from './_partials/trials-section'
+import { TrialSections } from './_partials/trial-sections'
 import { useDraft } from './_partials/use-draft'
 import { type TeamDraft } from './_partials/use-draft-utils'
 import { type GenshinTierLists, type TeamCardProps } from './_types'
@@ -89,9 +89,10 @@ export const TeamCard = (props: TeamCardProps) => {
       {/* TIER LISTS */}
       <TierListsSection editing={isEditing} control={control} rows={tierListRows} />
 
-      {/* TRIALS */}
-      <TrialsSection team={team} unsaved={unsaved} getTeamName={getTeamName} />
+      {/* BOSSES & DOMAINS */}
+      <TrialSections team={team} unsaved={unsaved} getTeamName={getTeamName} />
 
+      {/* DELETE */}
       <TeamDeleteModal
         key="team-delete-modal"
         opened={isDeleteModalOpen}

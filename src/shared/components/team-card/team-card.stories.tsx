@@ -13,7 +13,8 @@ const team: TeamData = {
   tags: ['DPS', 'Main'],
   notes: 'Strong synergy with a flexible rotation',
   tierLists: { synergy: 'S', story: 'A', aesthetic: 'B', affinity: 'SS' },
-  trials: { purification1: 1, purification2: 3 },
+  bossFights: { ah: 2, ch: 155 },
+  domainTrials: { purification1: 1, purification2: 3 },
 }
 
 const meta: Meta = {
@@ -47,7 +48,8 @@ const meta: Meta = {
               tags: team.tags,
               notes: team.notes,
               tierLists: team.tierLists,
-              trials: team.trials,
+              bossFights: team.bossFights,
+              domainTrials: team.domainTrials,
             },
           },
         },

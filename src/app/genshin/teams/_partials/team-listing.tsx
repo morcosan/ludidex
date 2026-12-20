@@ -4,7 +4,7 @@ import { type ItemSize, type TeamData } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
 import { useUserLocalPrefsStore } from '@app-shared/state/use-user-local-prefs'
 import { type ViewType } from '@app-shared/utils/use-view-options'
-import { formatTime, isTimerFailed } from '@app-shared/utils/various'
+import { formatTime } from '@app-shared/utils/various'
 import { ScrollArea } from '@design-system'
 import { type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -56,25 +56,34 @@ export const TeamListing = (props: TeamListingProps) => {
   }
 
   const getSortingValue = (team: TeamData) => {
-    if (viewType === 'sort-trials-done') return getDoneTrialCount(team) || undefined
-    if (viewType === 'sort-trials-failed') return getFailedTrialCount(team) || undefined
-    return selectedTrialId ? team.trials?.[selectedTrialId] : undefined
+    if (viewType === 'sort-domain-trial-victory') return getTrialVictoryCount(team) || undefined
+    if (viewType === 'sort-domain-trial-defeat') return getTrialDefeatCount(team) || undefined
+    if (viewType === 'sort-boss-fight-victory') return getBossFightVictoryCount(team) || undefined
+    if (viewType === 'sort-boss-fight-defeat') return getBossFightDefeatCount(team) || undefined
+    return selectedTrialId ? team.domainTrials?.[selectedTrialId] : undefined
   }
 
-  const getFailedTrialCount = (team: TeamData) => Object.values(team.trials ?? {}).filter(isTimerFailed).length
-  const getDoneTrialCount = (team: TeamData) => {
-    return Object.values(team.trials ?? {}).filter((time) => !isTimerFailed(time)).length
+  const getTrialDefeatCount = (team: TeamData) => Object.values(team.domainTrials ?? {}).filter((time) => time === 0).length
+  const getTrialVictoryCount = (team: TeamData) => {
+    return Object.values(team.domainTrials ?? {}).filter((time) => time !== undefined && time > 0).length
+  }
+  const getBossFightDefeatCount = (team: TeamData) => Object.values(team.bossFights ?? {}).filter((time) => time === 0).length
+  const getBossFightVictoryCount = (team: TeamData) => {
+    return Object.values(team.bossFights ?? {}).filter((time) => time !== undefined && time > 0).length
   }
 
   const computeSortLabel = (team: TeamData) => {
     let count = 0
-    if (viewType === 'sort-trials-done') count = getDoneTrialCount(team)
-    if (viewType === 'sort-trials-failed') count = getFailedTrialCount(team)
+    if (viewType === 'sort-domain-trial-victory') count = getTrialVictoryCount(team)
+    if (viewType === 'sort-domain-trial-defeat') count = getTrialDefeatCount(team)
     if (count > 0) return t('genshin.format.trialCount', { count })
+    if (viewType === 'sort-boss-fight-victory') count = getBossFightVictoryCount(team)
+    if (viewType === 'sort-boss-fight-defeat') count = getBossFightDefeatCount(team)
+    if (count > 0) return t('genshin.format.bossFightCount', { count })
 
     if (isDomainView && selectedTrialId) {
-      const trialTime = team.trials?.[selectedTrialId]
-      if (trialTime !== undefined) return isTimerFailed(trialTime) ? t('general.label.failed') : formatTime(trialTime)
+      const trialTime = team.domainTrials?.[selectedTrialId]
+      if (trialTime !== undefined) return trialTime === 0 ? t('general.label.defeat') : formatTime(trialTime)
     }
     return undefined
   }

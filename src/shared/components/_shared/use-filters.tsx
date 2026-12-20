@@ -31,6 +31,7 @@ import {
   type GenshinWeaponType,
   type TeamSize,
   type TrialState,
+  type TrialType,
 } from '../../data'
 import { useUserTags } from '../../utils/use-user-tags'
 import { ElementLabel } from '../element-label/element-label'
@@ -54,15 +55,16 @@ export interface Filters {
 }
 
 export interface FiltersProps extends ReactProps {
-  type: 'characters' | 'teams' | 'domains' | 'bosses' | 'trials'
+  type: 'character' | 'team' | 'boss' | 'domain' | 'trial'
   filters: Filters
   otherFilters?: Filters
+  trialType?: TrialType
   surface?: 'glass' | 'paper'
   onChange?: (filters: Filters) => void
 }
 
 export const useFilters = (props: FiltersProps) => {
-  const { type, filters, otherFilters, surface = 'glass', onChange } = props
+  const { type, trialType, filters, otherFilters, surface = 'glass', onChange } = props
   const { t } = useTranslation()
   const { getTagStyle, tagOptions, tagOptionsWithColor, tagOptionsWithoutColor } = useUserTags()
   const [remountKey, setRemountKey] = useState(0) // To handle clear value while debouncing
@@ -108,11 +110,12 @@ export const useFilters = (props: FiltersProps) => {
 
   const renderSearch = () => {
     const searchLabel = (() => {
-      if (type === 'characters') return t('genshin.action.searchCharacters')
-      if (type === 'teams') return t('genshin.action.searchTeams')
-      if (type === 'bosses') return t('genshin.action.searchBosses')
-      if (type === 'domains') return t('genshin.action.searchDomains')
-      if (type === 'trials') return t('genshin.action.searchDomainTrials')
+      if (type === 'character') return t('genshin.action.searchCharacters')
+      if (type === 'team') return t('genshin.action.searchTeams')
+      if (type === 'boss') return t('genshin.action.searchBosses')
+      if (type === 'domain') return t('genshin.action.searchDomains')
+      if (type === 'trial' && trialType === 'domain') return t('genshin.action.searchDomainTrials')
+      if (type === 'trial' && trialType === 'boss') return t('genshin.action.searchBossFights')
       return ''
     })()
     return filters.search !== undefined ? (
@@ -179,7 +182,7 @@ export const useFilters = (props: FiltersProps) => {
     return filters.nations ? (
       <FilterGroup
         items={
-          type === 'characters' || type === 'teams'
+          type === 'character' || type === 'team'
             ? GENSHIN_NATIONS
             : GENSHIN_NATIONS.filter((nation) => nation !== 'other')
         }
@@ -280,8 +283,8 @@ export const useFilters = (props: FiltersProps) => {
         ariaLabel={t('genshin.label.trialState')}
         renderLabel={(trialState) => t(`general.label.${trialState}`)}
         renderIcon={(state) => {
-          if (state === 'completed') return <CircleCheckBigIcon strokeWidth={3} aria-hidden className={iconClass} />
-          if (state === 'failed') return <FontAwesomeIcon icon={faSkullCrossbones} aria-hidden className={iconClass} />
+          if (state === 'victory') return <CircleCheckBigIcon strokeWidth={3} aria-hidden className={iconClass} />
+          if (state === 'defeat') return <FontAwesomeIcon icon={faSkullCrossbones} aria-hidden className={iconClass} />
           if (state === 'pending') return <SwordsIcon strokeWidth={2.5} aria-hidden className={iconClass} />
         }}
         className={className}

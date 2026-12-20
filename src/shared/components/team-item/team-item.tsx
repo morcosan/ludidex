@@ -46,6 +46,8 @@ export const TeamItem = (props: TeamItemProps) => {
       data-team-item
       onClick={() => onClick?.(team)}
     >
+      {renderSortLabel(sortLabel)}
+
       <span className={cx('bg-color-grey-3 flex flex-col rounded-sm')}>
         <span className={cx('flex', classNames.list)}>
           {Array.from({ length: 4 }, (_, index) => {
@@ -57,8 +59,6 @@ export const TeamItem = (props: TeamItemProps) => {
             )
           })}
         </span>
-
-        {renderSortLabel(sortLabel)}
       </span>
 
       <span

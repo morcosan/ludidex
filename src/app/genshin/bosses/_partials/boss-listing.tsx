@@ -3,13 +3,16 @@ import { RATING_VALUES } from '@app-shared/data'
 import { type BossData } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
 import { ScrollArea } from '@design-system'
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RankingView } from '../../_shared/ranking-view'
+import { SortingView } from '../../_shared/sorting-view'
 import { type ListingClassNames, type RankValue, type RenderItemParam } from '../../_shared/types'
-import { type BossViewType } from '../_config'
+import { SORT_VIEW_STEP, type BossViewType } from '../_config'
 
 interface BossListingProps extends ReactProps {
   bosses: BossData[]
+  bossesPool: BossData[]
   viewType: BossViewType
   sortItems: (bosses: BossData[]) => BossData[]
   search?: string
@@ -18,16 +21,36 @@ interface BossListingProps extends ReactProps {
 }
 
 export const BossListing = (props: BossListingProps) => {
-  const { bosses, viewType, sortItems, search, selectedItemId, className, onClickItem } = props
+  const { bosses, bossesPool, viewType, sortItems, search, selectedItemId, className, onClickItem } = props
   const { t } = useTranslation()
+  const userTeams = useUserDataStore((state) => state.userData?.genshin?.teams)
   const setGenshinBoss = useUserDataStore((state) => state.setGenshinBoss)
 
   const classNames = { list: 'gap-xs-5 p-xs-5', row: 'min-h-lg-0' } satisfies ListingClassNames
+  const isSortingView = viewType.startsWith('sort-')
+
+  const teamCounts = useMemo(() => {
+    if (!isSortingView) return undefined
+    return Object.fromEntries(
+      bossesPool.map((boss: BossData) => {
+        const count = Object.values(userTeams ?? {}).filter((team) => {
+          const time = team.bossFights?.[boss.id]
+          return time === undefined ? false : viewType === 'sort-team-defeat' ? time === 0 : time > 0
+        }).length
+        return [boss.id, count]
+      }),
+    )
+  }, [bossesPool, isSortingView, userTeams, viewType])
 
   const renderItem = ({ item, ref, className, children }: RenderItemParam<BossData>) => (
     <BossItem
       ref={ref}
       boss={item}
+      sortLabel={
+        isSortingView && teamCounts?.[item.id]
+          ? t('genshin.format.teamCount', { count: teamCounts[item.id] })
+          : undefined
+      }
       search={search}
       selected={selectedItemId === item.id}
       className={className}
@@ -59,6 +82,18 @@ export const BossListing = (props: BossListingProps) => {
           sortItems={sortItems}
           classNames={classNames}
           onDropItem={handleDropItem}
+        />
+      ) : isSortingView ? (
+        <SortingView
+          type="default"
+          items={bosses}
+          itemsPool={bossesPool}
+          valueStep={SORT_VIEW_STEP}
+          getItemId={(boss) => boss.id}
+          getItemValue={(boss) => teamCounts?.[boss.id] || undefined}
+          renderItem={(boss) => renderItem({ item: boss })}
+          renderAxis={(value: number) => t('genshin.format.teamCount', { count: value })}
+          classNames={classNames}
         />
       ) : (
         <ul className={cx('flex h-fit flex-1 flex-wrap p-0!', classNames.list)}>

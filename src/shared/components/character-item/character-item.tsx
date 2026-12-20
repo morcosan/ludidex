@@ -60,9 +60,10 @@ export const CharacterItem = (props: CharacterItemProps) => {
       data-character-item
       onClick={() => onClick?.(character)}
     >
+      {renderSortLabel(sortLabel)}
+
       <span className="relative">
         <CharacterAvatar character={character} className={classNames.size} />
-        {renderSortLabel(sortLabel)}
         {renderTopLabel(topLabel)}
         {renderBotLabel(botLabel)}
       </span>

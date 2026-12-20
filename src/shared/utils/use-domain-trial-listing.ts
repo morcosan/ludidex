@@ -13,22 +13,21 @@ import {
 } from '../data'
 import { type DomainTrialData } from '../state/types'
 import { useUserDataStore } from '../state/use-user-data'
-import { isTimerFailed } from './various'
 
-export type TrialHistory = {
+export type DomainTrialHistory = {
   prev: DomainTrialData
   next: DomainTrialData
 }
 
-export interface UseTrialListingProps {
+export interface UseDomainTrialListingProps {
   teamId: string
   filters: Filters
-  ghostTrials: Record<string, TrialHistory>
+  ghostItems: Record<string, DomainTrialHistory>
 }
 
-export const useTrialListing = (props: UseTrialListingProps) => {
-  const { teamId, filters, ghostTrials } = props
-  const userTrials = useUserDataStore((state) => state.userData?.genshin?.teams?.[teamId]?.trials)
+export const useDomainTrialListing = (props: UseDomainTrialListingProps) => {
+  const { teamId, filters, ghostItems } = props
+  const userTrials = useUserDataStore((state) => state.userData?.genshin?.teams?.[teamId]?.domainTrials)
 
   const matchesSearch = useCallback(
     (trialNames: string[], domainName?: string) => {
@@ -47,7 +46,7 @@ export const useTrialListing = (props: UseTrialListingProps) => {
   )
   const matchesTrialState = useCallback(
     (time?: number) => {
-      const trialState: TrialState = time === undefined ? 'pending' : isTimerFailed(time) ? 'failed' : 'completed'
+      const trialState: TrialState = time === undefined ? 'pending' : time === 0 ? 'defeat' : 'victory'
       return !filters.trialStates?.length || filters.trialStates.includes(trialState)
     },
     [filters.trialStates],
@@ -78,7 +77,7 @@ export const useTrialListing = (props: UseTrialListingProps) => {
     [matchesDomainType, matchesElements, matchesNation, matchesSearch, matchesTrialState],
   )
 
-  const allTrials = useMemo(() => {
+  const allDomainTrials = useMemo(() => {
     return [...GENSHIN_DOMAIN_TRIALS]
       .sort((trialA, trialB) => getTrialName(trialA).localeCompare(getTrialName(trialB)))
       .map((trial: GenshinDomainTrial): DomainTrialData => ({
@@ -88,15 +87,15 @@ export const useTrialListing = (props: UseTrialListingProps) => {
       }))
   }, [userTrials])
 
-  const listedTrials = useMemo(() => {
-    return allTrials.flatMap((trial) => {
+  const listedDomainTrials = useMemo(() => {
+    return allDomainTrials.flatMap((trial) => {
       return matchesFilters(trial)
         ? [trial]
-        : ghostTrials[trial.id] && matchesFilters(ghostTrials[trial.id].prev)
-          ? [ghostTrials[trial.id].next]
+        : ghostItems[trial.id] && matchesFilters(ghostItems[trial.id].prev)
+          ? [ghostItems[trial.id].next]
           : []
     })
-  }, [allTrials, ghostTrials, matchesFilters])
+  }, [allDomainTrials, ghostItems, matchesFilters])
 
-  return { allTrials, listedTrials }
+  return { allDomainTrials, listedDomainTrials }
 }

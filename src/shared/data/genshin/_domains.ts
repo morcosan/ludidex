@@ -7,7 +7,6 @@ import {
   type DomainType,
   type GenshinDomain,
   type GenshinDomainTrial,
-  type GenshinDomainTrialEnemy,
 } from './_domain-utils'
 
 const GENSHIN_DOMAINS: GenshinDomain[] = [
@@ -1051,5 +1050,4 @@ export {
   type DomainType,
   type GenshinDomain,
   type GenshinDomainTrial,
-  type GenshinDomainTrialEnemy,
 }

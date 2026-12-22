@@ -3,12 +3,12 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { CircleCheckBigIcon, SwordsIcon } from 'lucide-react'
 import { type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { GENSHIN_BOSSES, GENSHIN_DOMAIN_TRIALS, type TrialState, type TrialType } from '../../data'
+import { GENSHIN_BOSSES, GENSHIN_DOMAIN_TRIALS, type TrialStatus, type TrialType } from '../../data'
 import { type TeamData } from '../../state/types'
 import { CardSection, type SectionItem } from './card-section'
 
 interface SummaryItem extends SectionItem {
-  key: TrialState
+  key: TrialStatus
   label: ReactNode
   value: number
   classNames?: { progress?: string }

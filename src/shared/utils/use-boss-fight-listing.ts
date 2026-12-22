@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react'
 import { type Filters } from '../components'
-import { type TrialState } from '../data'
+import { type TrialStatus } from '../data'
 import { type BossFightData } from '../state/types'
 import { useUserDataStore } from '../state/use-user-data'
 import { useBossListing } from './use-boss-listing'
@@ -32,14 +32,13 @@ export const useBossFightListing = (props: UseBossFightListingProps) => {
 
   const matchesFilters = useCallback(
     (bossFight: BossFightData) => {
-      const trialState: TrialState =
-        bossFight.time === undefined ? 'pending' : bossFight.time === 0 ? 'defeat' : 'victory'
+      const status: TrialStatus = bossFight.time === undefined ? 'pending' : bossFight.time === 0 ? 'defeat' : 'victory'
       return (
         listedBosses.some((boss) => boss.id === bossFight.id) &&
-        (!filters.trialStates?.length || filters.trialStates.includes(trialState))
+        (!filters.trialStatuses?.length || filters.trialStatuses.includes(status))
       )
     },
-    [filters.trialStates, listedBosses],
+    [filters.trialStatuses, listedBosses],
   )
 
   const listedBossFights = useMemo(() => {

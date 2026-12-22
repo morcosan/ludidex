@@ -1,13 +1,12 @@
-import { GENSHIN_DOMAINS } from '@app-shared/data'
-import { type GenshinTeamUserData, type TeamData } from '@app-shared/state/types'
-import { type DomainViewType, type ViewType } from '@app-shared/utils/use-view-options'
+import { type GenshinTeamUserData } from '@app-shared/state/types'
+import { type BossViewId, type DomainViewId, type ViewId } from '../_shared/view-nav-utils'
 
-type TeamViewType = TeamBaseViewType | DomainViewType
-type TeamBaseViewType = (typeof TEAM_BASE_VIEW_TYPES)[number]
-type TeamTierViewType = Extract<TeamBaseViewType, `tier-${string}`>
+type PageViewId = PageBaseViewId | DomainViewId | BossViewId
+type PageBaseViewId = (typeof PAGE_BASE_VIEW_IDS)[number]
+type TierPageViewId = Extract<PageBaseViewId, `tier-${string}`>
 type TeamTierListKey = keyof NonNullable<GenshinTeamUserData['tierLists']>
 
-const TEAM_BASE_VIEW_TYPES = [
+const PAGE_BASE_VIEW_IDS = [
   'default',
   'rating',
   'tier-synergy',
@@ -18,34 +17,25 @@ const TEAM_BASE_VIEW_TYPES = [
   'sort-boss-fight-defeat',
   'sort-domain-trial-victory',
   'sort-domain-trial-defeat',
-] as const satisfies readonly ViewType[]
+] as const satisfies ViewId[]
 
-const TEAM_TIER_KEYS_BY_VIEW = {
+const TIER_KEYS_BY_PAGE_VIEW = {
   'tier-synergy': 'synergy',
   'tier-story': 'story',
   'tier-aesthetic': 'aesthetic',
   'tier-affinity': 'affinity',
-} as const satisfies Record<TeamTierViewType, TeamTierListKey>
+} as const satisfies Record<TierPageViewId, TeamTierListKey>
 
+const BOSS_VIEW_STEP = 10 // seconds
 const DOMAIN_VIEW_STEP = 10 // seconds
 const TRIALS_VIEW_STEP = 10
 
-const getTeamViewTypes = (teams: TeamData[]): TeamViewType[] => {
-  const domainIdsWithTrials = GENSHIN_DOMAINS.filter(({ trials }) => {
-    return trials.some(({ id }) => teams.some((team) => team.domainTrials?.[id] !== undefined))
-  })
-    .sort((domainA, domainB) => domainA.name.localeCompare(domainB.name))
-    .map(({ id }) => id)
-
-  return [...TEAM_BASE_VIEW_TYPES, ...domainIdsWithTrials]
-}
-
 export {
+  BOSS_VIEW_STEP,
   DOMAIN_VIEW_STEP,
-  getTeamViewTypes,
-  TEAM_BASE_VIEW_TYPES,
-  TEAM_TIER_KEYS_BY_VIEW,
+  PAGE_BASE_VIEW_IDS,
+  TIER_KEYS_BY_PAGE_VIEW,
   TRIALS_VIEW_STEP,
-  type TeamTierViewType,
-  type TeamViewType,
+  type PageViewId,
+  type TierPageViewId,
 }

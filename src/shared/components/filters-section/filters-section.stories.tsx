@@ -10,9 +10,9 @@ const meta: Meta = {
       type: 'character',
       filters: {
         elements: [],
-        statuses: [],
-        weaponTypes: [],
         nations: [],
+        charStatuses: [],
+        weaponTypes: [],
         tags: [],
         search: '',
       },

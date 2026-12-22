@@ -39,7 +39,7 @@ export const useCharacterListing = (filters: Filters) => {
     return (
       matchesSearch &&
       (!filters.elements?.length || filters.elements.includes(char.element)) &&
-      (!filters.statuses?.length || (char.status !== undefined && filters.statuses.includes(char.status))) &&
+      (!filters.charStatuses?.length || (char.status !== undefined && filters.charStatuses.includes(char.status))) &&
       (!filters.nations?.length || filters.nations.includes(char.nation)) &&
       (!filters.weaponTypes?.length || filters.weaponTypes.includes(char.weapon)) &&
       (!filters.tags?.length || filters.tags.every((tag) => char.tags?.includes(tag)))

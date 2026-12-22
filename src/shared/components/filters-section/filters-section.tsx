@@ -18,10 +18,10 @@ export const FiltersSection = (props: FiltersSectionProps) => {
     renderElements,
     renderNations,
     renderSearch,
-    renderStatuses,
+    renderCharStatuses,
     renderTags,
     renderTeamSizes,
-    renderTrialStates,
+    renderTrialStatuses,
     renderWeaponTypes,
   } = useFilters(props)
 
@@ -46,8 +46,8 @@ export const FiltersSection = (props: FiltersSectionProps) => {
       {renderElements()}
       {renderTags()}
       {renderTeamSizes()}
-      {renderTrialStates()}
-      {renderStatuses()}
+      {renderTrialStatuses()}
+      {renderCharStatuses()}
       {renderWeaponTypes()}
       {renderDomainTypes()}
       {renderBossTypes()}

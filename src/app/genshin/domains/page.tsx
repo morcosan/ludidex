@@ -5,13 +5,13 @@ import { useUserDataStore } from '@app-shared/state/use-user-data'
 import { useClickOutside } from '@app-shared/utils/use-click-outside'
 import { useDomainListing } from '@app-shared/utils/use-domain-listing'
 import { useUrlFilters } from '@app-shared/utils/use-url-filters'
-import { useViewOptions } from '@app-shared/utils/use-view-options'
 import { countFilters } from '@app-shared/utils/various'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PageTemplate } from '../_shared/page-template'
 import { PreviewDrawer } from '../_shared/preview-drawer'
-import { DOMAIN_VIEW_TYPES } from './_config'
+import { ViewNavService } from '../_shared/view-nav-service'
+import { PAGE_VIEW_IDS } from './_config'
 import { DomainListing } from './_partials/domain-listing'
 
 export default function Page() {
@@ -26,11 +26,6 @@ export default function Page() {
     search: '',
   })
   const { allDomains, listedDomains, sortDomains } = useDomainListing(filters)
-  const { viewType, viewOptions, viewLabel, handleViewChange } = useViewOptions({
-    viewTypes: DOMAIN_VIEW_TYPES,
-    defaultView: 'default',
-  })
-
   const previewDomain = allDomains.find((domain) => domain.id === previewDomainId)
   const filterCount = countFilters(filters)
   const topBarFilters: Filters = {
@@ -66,44 +61,39 @@ export default function Page() {
   }
 
   return (
-    <PageTemplate
-      type="domain"
-      title={t('genshin.label.domains')}
-      itemCount={listedDomains.length}
-      filterCount={filterCount}
-      topBarFilters={topBarFilters}
-      sectionFilters={sectionFilters}
-      search={filters.search}
-      viewLabel={viewLabel}
-      viewType={viewType}
-      viewOptions={viewOptions}
-      leftSide={
-        <DomainListing
-          domains={listedDomains}
-          domainsPool={allDomains}
-          viewType={viewType}
-          sortItems={sortDomains}
-          selectedItemId={isPreviewOpen ? previewDomainId : undefined}
-          search={filters.search}
-          className={viewType === 'default' ? 'mt-xs-9' : 'mt-xs-7'}
-          onClickItem={handleClickDomain}
-        />
-      }
-      rightSide={
-        <PreviewDrawer opened={isPreviewOpen}>
-          {previewDomain && (
-            <DomainCard
-              domain={previewDomain}
-              opened={isPreviewOpen}
-              className="h-full"
-              onSave={handleSaveDomain}
-              onClose={handleClosePreview}
-            />
-          )}
-        </PreviewDrawer>
-      }
-      onChangeFilters={handleChangeFilters}
-      onChangeView={handleViewChange}
-    />
+    <ViewNavService viewIds={PAGE_VIEW_IDS}>
+      <PageTemplate
+        type="domain"
+        title={t('genshin.label.domains')}
+        itemCount={listedDomains.length}
+        filterCount={filterCount}
+        topBarFilters={topBarFilters}
+        sectionFilters={sectionFilters}
+        childrenLeft={
+          <DomainListing
+            domains={listedDomains}
+            domainsPool={allDomains}
+            sortItems={sortDomains}
+            selectedItemId={isPreviewOpen ? previewDomainId : undefined}
+            search={filters.search}
+            onClickItem={handleClickDomain}
+          />
+        }
+        childrenRight={
+          <PreviewDrawer opened={isPreviewOpen}>
+            {previewDomain && (
+              <DomainCard
+                domain={previewDomain}
+                opened={isPreviewOpen}
+                className="h-full"
+                onSave={handleSaveDomain}
+                onClose={handleClosePreview}
+              />
+            )}
+          </PreviewDrawer>
+        }
+        onChangeFilters={handleChangeFilters}
+      />
+    </ViewNavService>
   )
 }

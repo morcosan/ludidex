@@ -33,7 +33,7 @@ export const TrialModal = (props: TrialModalProps) => {
   const [filters, setFilters] = useState<Filters>(() => ({
     elements: [],
     nations: [],
-    trialStates: [],
+    trialStatuses: [],
     ...(type === 'domain' ? { domainTypes: [] } : { bossTypes: [] }),
     search: '',
   }))
@@ -108,7 +108,7 @@ export const TrialModal = (props: TrialModalProps) => {
       ...(type === 'domain'
         ? { domainTypes: nextFilters.domainTypes ?? [] }
         : { bossTypes: nextFilters.bossTypes ?? [] }),
-      trialStates: nextFilters.trialStates ?? [],
+      trialStatuses: nextFilters.trialStatuses ?? [],
       search: nextFilters.search ?? '',
     })
     setGhostTrialItems({})

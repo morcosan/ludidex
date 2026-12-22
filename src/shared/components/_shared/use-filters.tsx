@@ -22,7 +22,7 @@ import {
   GENSHIN_NATIONS,
   GENSHIN_WEAPON_TYPES,
   TEAM_SIZES,
-  TRIAL_STATES,
+  TRIAL_STATUSES,
   type CharacterStatus,
   type DomainType,
   type GenshinBossType,
@@ -30,7 +30,7 @@ import {
   type GenshinNation,
   type GenshinWeaponType,
   type TeamSize,
-  type TrialState,
+  type TrialStatus,
   type TrialType,
 } from '../../data'
 import { useUserTags } from '../../utils/use-user-tags'
@@ -43,13 +43,13 @@ import { FilterGroup, type FilterGroupOrder } from './filter-group'
 
 export interface Filters {
   elements?: GenshinElement[]
-  statuses?: CharacterStatus[]
+  charStatuses?: CharacterStatus[]
   bossTypes?: GenshinBossType[]
   nations?: GenshinNation[]
   weaponTypes?: GenshinWeaponType[]
   domainTypes?: DomainType[]
   teamSizes?: TeamSize[]
-  trialStates?: TrialState[]
+  trialStatuses?: TrialStatus[]
   tags?: string[]
   search?: string
 }
@@ -73,13 +73,13 @@ export const useFilters = (props: FiltersProps) => {
   const hasActiveFilters = (filters?: Filters) => {
     return (
       Boolean(filters?.elements?.length) ||
-      Boolean(filters?.statuses?.length) ||
+      Boolean(filters?.charStatuses?.length) ||
       Boolean(filters?.nations?.length) ||
       Boolean(filters?.weaponTypes?.length) ||
       Boolean(filters?.domainTypes?.length) ||
       Boolean(filters?.bossTypes?.length) ||
       Boolean(filters?.teamSizes?.length) ||
-      Boolean(filters?.trialStates?.length) ||
+      Boolean(filters?.trialStatuses?.length) ||
       Boolean(filters?.tags?.length) ||
       Boolean(filters?.search)
     )
@@ -95,13 +95,13 @@ export const useFilters = (props: FiltersProps) => {
     const availableFilters = { ...otherFilters, ...filters }
     onChange?.({
       ...(availableFilters.elements !== undefined && { elements: [] }),
-      ...(availableFilters.statuses !== undefined && { statuses: [] }),
       ...(availableFilters.nations !== undefined && { nations: [] }),
+      ...(availableFilters.charStatuses !== undefined && { charStatuses: [] }),
       ...(availableFilters.weaponTypes !== undefined && { weaponTypes: [] }),
       ...(availableFilters.domainTypes !== undefined && { domainTypes: [] }),
       ...(availableFilters.bossTypes !== undefined && { bossTypes: [] }),
       ...(availableFilters.teamSizes !== undefined && { teamSizes: [] }),
-      ...(availableFilters.trialStates !== undefined && { trialStates: [] }),
+      ...(availableFilters.trialStatuses !== undefined && { trialStatuses: [] }),
       ...(availableFilters.tags !== undefined && { tags: [] }),
       ...(availableFilters.search !== undefined && { search: '' }),
     })
@@ -147,18 +147,18 @@ export const useFilters = (props: FiltersProps) => {
     ) : null
   }
 
-  const renderStatuses = (order?: FilterGroupOrder, className?: string) => {
-    return filters.statuses ? (
+  const renderCharStatuses = (order?: FilterGroupOrder, className?: string) => {
+    return filters.charStatuses ? (
       <FilterGroup
         items={CHARACTER_STATUSES}
-        selection={filters.statuses}
+        selection={filters.charStatuses}
         order={order}
         surface={surface}
         ariaLabel={t('general.label.status')}
         renderLabel={(status) => t(`genshin.status.${status}`)}
         renderIcon={(status) => <StatusIcon value={status} className="mr-xs-1" />}
         className={className}
-        onToggle={(status) => onChange?.({ ...filters, statuses: toggleFilter(filters.statuses!, status) })}
+        onToggle={(status) => onChange?.({ ...filters, charStatuses: toggleFilter(filters.charStatuses!, status) })}
       />
     ) : null
   }
@@ -273,22 +273,22 @@ export const useFilters = (props: FiltersProps) => {
     ) : null
   }
 
-  const renderTrialStates = (className?: string) => {
+  const renderTrialStatuses = (className?: string) => {
     const iconClass = 'size-xs-7 mr-xs-1 text-color-text-subtle'
-    return filters.trialStates ? (
+    return filters.trialStatuses ? (
       <FilterGroup
-        items={TRIAL_STATES}
-        selection={filters.trialStates}
+        items={TRIAL_STATUSES}
+        selection={filters.trialStatuses}
         surface={surface}
         ariaLabel={t('genshin.label.trialState')}
-        renderLabel={(trialState) => t(`general.label.${trialState}`)}
-        renderIcon={(state) => {
-          if (state === 'victory') return <CircleCheckBigIcon strokeWidth={3} aria-hidden className={iconClass} />
-          if (state === 'defeat') return <FontAwesomeIcon icon={faSkullCrossbones} aria-hidden className={iconClass} />
-          if (state === 'pending') return <SwordsIcon strokeWidth={2.5} aria-hidden className={iconClass} />
+        renderLabel={(status) => t(`general.label.${status}`)}
+        renderIcon={(status) => {
+          if (status === 'victory') return <CircleCheckBigIcon strokeWidth={3} aria-hidden className={iconClass} />
+          if (status === 'defeat') return <FontAwesomeIcon icon={faSkullCrossbones} aria-hidden className={iconClass} />
+          if (status === 'pending') return <SwordsIcon strokeWidth={2.5} aria-hidden className={iconClass} />
         }}
         className={className}
-        onToggle={(state) => onChange?.({ ...filters, trialStates: toggleFilter(filters.trialStates!, state) })}
+        onToggle={(state) => onChange?.({ ...filters, trialStatuses: toggleFilter(filters.trialStatuses!, state) })}
       />
     ) : null
   }
@@ -329,14 +329,14 @@ export const useFilters = (props: FiltersProps) => {
     hasFilters,
     handleClearFilters,
     renderBossTypes,
+    renderCharStatuses,
     renderDomainTypes,
     renderElements,
     renderNations,
     renderSearch,
-    renderStatuses,
     renderTags,
     renderTeamSizes,
-    renderTrialStates,
+    renderTrialStatuses,
     renderWeaponTypes,
   }
 }

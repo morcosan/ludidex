@@ -1,49 +1,45 @@
-import { FiltersBar, ListHeader, type Filters } from '@app-shared/components'
-import { type ViewOption, type ViewType } from '@app-shared/utils/use-view-options'
+import { AppearanceSection, FiltersBar, FiltersSection, ListHeader, type Filters } from '@app-shared/components'
 import { Button } from '@design-system'
 import { type ReactNode } from 'react'
-import { SidePanel } from './side-panel'
+import { ViewNavSection } from './view-nav-section'
+import { useViewNavService } from './view-nav-service'
+import { type ViewId } from './view-nav-utils'
 
-interface PageTemplateProps<T extends ViewType> extends ReactProps {
+export interface TabNavItem {
+  id: string
+  name: string
+}
+
+export interface PageTemplateProps {
   type: 'character' | 'team' | 'boss' | 'domain'
   title: string
   itemCount: number
   filterCount: number
   topBarFilters: Filters
   sectionFilters: Filters
-  search?: string
-  viewLabel?: string
-  viewType?: T
-  viewOptions?: readonly ViewOption<T>[]
-  tabOptions?: readonly { value: string; label: string }[]
-  activeTab?: string
-  leftSide: ReactNode
-  rightSide: ReactNode
+  childrenLeft: ReactNode
+  childrenRight: ReactNode
+  getTabItems?: (viewId: ViewId) => TabNavItem[] | undefined
   onChangeFilters?: (filters: Filters) => void
-  onChangeTab?: (value: string) => void
-  onChangeView?: (viewType: T) => void
 }
 
-export const PageTemplate = <T extends ViewType>(props: PageTemplateProps<T>) => {
+export const PageTemplate = (props: PageTemplateProps) => {
   const {
     filterCount,
     itemCount,
-    leftSide,
-    rightSide,
-    search,
+    childrenLeft,
+    childrenRight,
     sectionFilters,
-    tabOptions,
-    activeTab,
     title,
     topBarFilters,
     type,
-    viewLabel,
-    viewOptions,
-    viewType,
+    getTabItems,
     onChangeFilters,
-    onChangeTab,
-    onChangeView,
   } = props
+  const { viewId, viewName, tabParam, handleTabChange } = useViewNavService()
+
+  const tabItems = getTabItems?.(viewId)
+  const activeTab = tabItems?.some(({ id }) => id === tabParam) ? tabParam : tabItems?.[0]?.id
 
   return (
     <div className="flex h-full">
@@ -58,42 +54,42 @@ export const PageTemplate = <T extends ViewType>(props: PageTemplateProps<T>) =>
         <ListHeader
           title={title}
           itemCount={itemCount}
-          viewLabel={viewLabel}
+          viewName={viewName}
           filterCount={filterCount}
-          search={search}
+          search={topBarFilters.search}
         />
 
-        {tabOptions && tabOptions.length > 0 && (
+        {tabItems && tabItems.length > 0 && (
           <div className="gap-xs-2 mb-xs-4 mt-sm-0 flex flex-wrap">
-            {tabOptions.map((option) => (
+            {tabItems.map((option) => (
               <Button
-                key={option.value}
+                key={option.id}
                 size="sm"
-                state={activeTab === option.value ? 'selected' : 'active'}
-                onClick={() => onChangeTab?.(option.value)}
+                state={activeTab === option.id ? 'selected' : 'active'}
+                onClick={() => handleTabChange(option.id)}
               >
-                {option.label}
+                {option.name}
               </Button>
             ))}
           </div>
         )}
 
-        {leftSide}
+        {childrenLeft}
       </div>
 
       <div className="w-character-card mx-xs-3 relative h-full">
-        <SidePanel
-          type={type}
-          filters={sectionFilters}
-          otherFilters={topBarFilters}
-          viewType={viewType}
-          viewOptions={viewOptions}
-          className="-mr-xs-3 pr-xs-3 h-full overflow-y-auto"
-          onChangeFilters={onChangeFilters}
-          onChangeView={onChangeView}
-        />
+        <div className="px-xs-8 py-xs-4 gap-y-sm-5 -mr-xs-3 pr-xs-3 flex h-full flex-col overflow-y-auto">
+          <FiltersSection
+            type={type}
+            filters={sectionFilters}
+            otherFilters={topBarFilters}
+            onChange={onChangeFilters}
+          />
+          <ViewNavSection />
+          <AppearanceSection type={type} className={type === 'character' ? 'pb-sm-9' : 'min-h-md-5'} />
+        </div>
 
-        {rightSide}
+        {childrenRight}
       </div>
     </div>
   )

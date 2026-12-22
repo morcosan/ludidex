@@ -1,27 +1,27 @@
 import { RatingIcon, StatusIcon } from '@app-shared/components'
 import {
+  CHARACTER_STATUS_COLORS,
   CHARACTER_STATUSES,
   RATING_COLORS,
   RATING_VALUES,
-  STATUS_COLORS,
   TIER_LIST_COLORS,
   TIER_LIST_VALUES,
 } from '@app-shared/data'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
 import { useRankingLabels } from '@app-shared/utils/use-ranking-labels'
-import { type ViewType } from '@app-shared/utils/use-view-options'
 import { DND_SENSORS, withAlpha } from '@app-shared/utils/various'
 import { DragDropProvider, type DragEndEvent } from '@dnd-kit/react'
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RankingGroup, type RankingGroupData } from './_partials/ranking-group'
 import { type ListingClassNames, type RankValue, type RenderItemParam } from './types'
+import { type ViewId } from './view-nav-utils'
 
 export interface RankingViewProps<T> {
   items: T[]
-  viewType: ViewType
+  viewId: ViewId
   getItemId: (item: T) => string
-  getItemValue: (item: T, viewType: ViewType) => RankValue
+  getItemValue: (item: T, viewId: ViewId) => RankValue
   canDragItem: (item: T) => boolean
   renderItem: (props: RenderItemParam<T>) => ReactNode
   sortItems: (items: T[]) => T[]
@@ -32,7 +32,7 @@ export interface RankingViewProps<T> {
 export const RankingView = <T,>(props: RankingViewProps<T>) => {
   const {
     items,
-    viewType,
+    viewId,
     getItemId,
     getItemValue,
     canDragItem,
@@ -51,7 +51,7 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
     label: <span>--</span>,
     value: undefined,
     items: items.filter((item) => {
-      const value = getItemValue(item, viewType)
+      const value = getItemValue(item, viewId)
       return value === undefined || value === null
     }),
   })
@@ -76,7 +76,7 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
       ),
       value: status,
       items: items.filter((item) => getItemValue(item, 'status') === status),
-      bgColor: withAlpha(STATUS_COLORS[status], 0.6),
+      bgColor: withAlpha(CHARACTER_STATUS_COLORS[status], 0.6),
     })),
     getNoTierData('no-status'),
   ]
@@ -89,7 +89,7 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
         tierListLabels[value],
       ),
       value,
-      items: items.filter((item) => getItemValue(item, viewType) === value),
+      items: items.filter((item) => getItemValue(item, viewId) === value),
       bgColor: withAlpha(TIER_LIST_COLORS[value], 0.8),
     })),
     getNoTierData('no-tier'),
@@ -110,12 +110,12 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
 
     const { value: item } = source.data as ReactDragData<T>
     const { value } = target.data as ReactDropData<RankValue>
-    if (getItemValue(item, viewType) === value) return
+    if (getItemValue(item, viewId) === value) return
 
     onDropItem?.(item, value)
   }
 
-  const groups = viewType === 'rating' ? getRatingGroups() : viewType === 'status' ? getStatusGroups() : getTierGroups()
+  const groups = viewId === 'rating' ? getRatingGroups() : viewId === 'status' ? getStatusGroups() : getTierGroups()
 
   return (
     <DragDropProvider sensors={DND_SENSORS} onDragEnd={handleDragEnd}>

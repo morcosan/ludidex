@@ -8,14 +8,14 @@ const meta: Meta = {
     props: {
       title: 'Items',
       itemCount: 123,
-      viewLabel: '',
+      viewName: '',
       filterCount: 2,
       search: '',
       surface: 'glass',
       className: '',
     },
     inlineRadios: ['surface'],
-    clearDefaults: ['title', 'itemCount', 'viewLabel', 'filterCount', 'search', 'surface'],
+    clearDefaults: ['title', 'itemCount', 'viewName', 'filterCount', 'search', 'surface'],
   }),
 }
 

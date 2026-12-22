@@ -1,9 +1,8 @@
 import { TeamItem } from '@app-shared/components'
-import { GENSHIN_DOMAIN_IDS, RATING_VALUES, TIER_LIST_VALUES } from '@app-shared/data'
+import { GENSHIN_DOMAINS, RATING_VALUES, TIER_LIST_VALUES, type TrialStatus } from '@app-shared/data'
 import { type ItemSize, type TeamData } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
 import { useUserLocalPrefsStore } from '@app-shared/state/use-user-local-prefs'
-import { type ViewType } from '@app-shared/utils/use-view-options'
 import { formatTime } from '@app-shared/utils/various'
 import { ScrollArea } from '@design-system'
 import { type RefObject } from 'react'
@@ -11,20 +10,21 @@ import { useTranslation } from 'react-i18next'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
 import { type ListingClassNames, type RankValue, type RenderItemParam } from '../../_shared/types'
+import { useViewNavService } from '../../_shared/view-nav-service'
+import { unpackBossViewId, unpackDomainViewId, type ViewId } from '../../_shared/view-nav-utils'
 import {
+  BOSS_VIEW_STEP,
   DOMAIN_VIEW_STEP,
-  TEAM_TIER_KEYS_BY_VIEW,
+  TIER_KEYS_BY_PAGE_VIEW,
   TRIALS_VIEW_STEP,
-  type TeamTierViewType,
-  type TeamViewType,
+  type PageViewId,
+  type TierPageViewId,
 } from '../_config'
 
-interface TeamListingProps extends ReactProps {
+interface TeamListingProps {
   teams: TeamData[]
   teamsPool: TeamData[]
-  viewType: TeamViewType
   sortItems: (items: TeamData[]) => TeamData[]
-  selectedTrialId?: string
   selectedTeamId?: string
   search?: string
   onClickItem?: (team: TeamData) => void
@@ -32,8 +32,8 @@ interface TeamListingProps extends ReactProps {
 }
 
 export const TeamListing = (props: TeamListingProps) => {
-  const { teams, teamsPool, viewType, sortItems, selectedTrialId, selectedTeamId, scrollRef, search, className } = props
-  const { onClickItem } = props
+  const { teams, teamsPool, sortItems, selectedTeamId, scrollRef, search, onClickItem } = props
+  const { viewId, tabParam } = useViewNavService<PageViewId>()
   const { t } = useTranslation()
   const setGenshinTeam = useUserDataStore((state) => state.setGenshinTeam)
   const userSettings = useUserLocalPrefsStore((state) => state.userSettings)
@@ -45,42 +45,51 @@ export const TeamListing = (props: TeamListingProps) => {
   }
   const classNames = classNamesBySize[userSettings.teamItemSize]
 
-  const isRankingView = viewType === 'rating' || viewType.startsWith('tier-')
-  const isDomainView = GENSHIN_DOMAIN_IDS.includes(viewType)
-  const isSortingView = viewType.startsWith('sort-') || isDomainView
+  const selectedBossId = unpackBossViewId(viewId)
+  const selectedDomainId = unpackDomainViewId(viewId)
+  const selectedDomain = selectedDomainId ? GENSHIN_DOMAINS.find(({ id }) => id === selectedDomainId) : undefined
+  const selectedTrialId = selectedDomain?.trials.find(({ id }) => id === tabParam)?.id ?? selectedDomain?.trials[0]?.id
 
-  const getRankingValue = (team: TeamData, viewType: ViewType) => {
-    if (viewType === 'rating') return team.rating
-    const tierListKey = TEAM_TIER_KEYS_BY_VIEW[viewType as TeamTierViewType]
+  const isRankingView = viewId === 'rating' || viewId.startsWith('tier-')
+  const isBossView = selectedBossId !== undefined
+  const isDomainView = selectedDomainId !== undefined
+  const isSortingView = viewId.startsWith('sort-') || isDomainView || isBossView
+
+  const getRankingValue = (team: TeamData, viewId: ViewId) => {
+    if (viewId === 'rating') return team.rating
+    const tierListKey = TIER_KEYS_BY_PAGE_VIEW[viewId as TierPageViewId]
     return tierListKey ? team.tierLists?.[tierListKey] : undefined
   }
 
-  const getSortingValue = (team: TeamData) => {
-    if (viewType === 'sort-domain-trial-victory') return getTrialVictoryCount(team) || undefined
-    if (viewType === 'sort-domain-trial-defeat') return getTrialDefeatCount(team) || undefined
-    if (viewType === 'sort-boss-fight-victory') return getBossFightVictoryCount(team) || undefined
-    if (viewType === 'sort-boss-fight-defeat') return getBossFightDefeatCount(team) || undefined
-    return selectedTrialId ? team.domainTrials?.[selectedTrialId] : undefined
+  const getTrialCount = (team: TeamData, source: 'bossFights' | 'domainTrials', status: TrialStatus) => {
+    return Object.values(team[source] ?? {}).filter((time) => {
+      const trialStatus: TrialStatus = time === undefined ? 'pending' : time === 0 ? 'defeat' : 'victory'
+      return trialStatus === status
+    }).length
   }
 
-  const getTrialDefeatCount = (team: TeamData) => Object.values(team.domainTrials ?? {}).filter((time) => time === 0).length
-  const getTrialVictoryCount = (team: TeamData) => {
-    return Object.values(team.domainTrials ?? {}).filter((time) => time !== undefined && time > 0).length
-  }
-  const getBossFightDefeatCount = (team: TeamData) => Object.values(team.bossFights ?? {}).filter((time) => time === 0).length
-  const getBossFightVictoryCount = (team: TeamData) => {
-    return Object.values(team.bossFights ?? {}).filter((time) => time !== undefined && time > 0).length
+  const getSortingValue = (team: TeamData) => {
+    if (viewId === 'sort-domain-trial-victory') return getTrialCount(team, 'domainTrials', 'victory') || undefined
+    if (viewId === 'sort-domain-trial-defeat') return getTrialCount(team, 'domainTrials', 'defeat') || undefined
+    if (viewId === 'sort-boss-fight-victory') return getTrialCount(team, 'bossFights', 'victory') || undefined
+    if (viewId === 'sort-boss-fight-defeat') return getTrialCount(team, 'bossFights', 'defeat') || undefined
+    if (isBossView && selectedBossId) return team.bossFights?.[selectedBossId]
+    return selectedTrialId ? team.domainTrials?.[selectedTrialId] : undefined
   }
 
   const computeSortLabel = (team: TeamData) => {
     let count = 0
-    if (viewType === 'sort-domain-trial-victory') count = getTrialVictoryCount(team)
-    if (viewType === 'sort-domain-trial-defeat') count = getTrialDefeatCount(team)
+    if (viewId === 'sort-domain-trial-victory') count = getTrialCount(team, 'domainTrials', 'victory')
+    if (viewId === 'sort-domain-trial-defeat') count = getTrialCount(team, 'domainTrials', 'defeat')
     if (count > 0) return t('genshin.format.trialCount', { count })
-    if (viewType === 'sort-boss-fight-victory') count = getBossFightVictoryCount(team)
-    if (viewType === 'sort-boss-fight-defeat') count = getBossFightDefeatCount(team)
+    if (viewId === 'sort-boss-fight-victory') count = getTrialCount(team, 'bossFights', 'victory')
+    if (viewId === 'sort-boss-fight-defeat') count = getTrialCount(team, 'bossFights', 'defeat')
     if (count > 0) return t('genshin.format.bossFightCount', { count })
 
+    if (isBossView && selectedBossId) {
+      const fightTime = team.bossFights?.[selectedBossId]
+      if (fightTime !== undefined) return fightTime === 0 ? t('general.label.defeat') : formatTime(fightTime)
+    }
     if (isDomainView && selectedTrialId) {
       const trialTime = team.domainTrials?.[selectedTrialId]
       if (trialTime !== undefined) return trialTime === 0 ? t('general.label.defeat') : formatTime(trialTime)
@@ -91,13 +100,13 @@ export const TeamListing = (props: TeamListingProps) => {
   const handleDropItem = (team: TeamData, newValue: RankValue) => {
     if (!teamsPool.some((poolTeam) => poolTeam.id === team.id)) return
 
-    if (viewType === 'rating') {
+    if (viewId === 'rating') {
       const rating = RATING_VALUES.find((rating) => rating === newValue)
       setGenshinTeam(team.id, { ...team, rating })
       return
     }
 
-    const tierListKey = TEAM_TIER_KEYS_BY_VIEW[viewType as TeamTierViewType]
+    const tierListKey = TIER_KEYS_BY_PAGE_VIEW[viewId as TierPageViewId]
     if (tierListKey) {
       const tierListValue = TIER_LIST_VALUES.find((tier) => tier === newValue)
       const tierLists = { ...team.tierLists, [tierListKey]: tierListValue }
@@ -123,13 +132,13 @@ export const TeamListing = (props: TeamListingProps) => {
   )
 
   return (
-    <ScrollArea ref={scrollRef} className={cx('flex flex-1', className)}>
+    <ScrollArea ref={scrollRef} className={cx('flex flex-1', viewId === 'default' ? 'mt-xs-9' : 'mt-xs-7')}>
       {teams.length === 0 ? (
         <p className="text-size-sm text-color-text-subtle">{t('genshin.notice.noTeams')}</p>
       ) : isRankingView ? (
         <RankingView
           items={teams}
-          viewType={viewType}
+          viewId={viewId}
           getItemId={(team) => team.id}
           getItemValue={getRankingValue}
           renderItem={renderItem}
@@ -140,14 +149,14 @@ export const TeamListing = (props: TeamListingProps) => {
         />
       ) : isSortingView ? (
         <SortingView
-          type={isDomainView ? 'timer' : 'default'}
+          type={isDomainView || isBossView ? 'timer' : 'default'}
           items={teams}
           itemsPool={teamsPool}
-          valueStep={isDomainView ? DOMAIN_VIEW_STEP : TRIALS_VIEW_STEP}
+          valueStep={isDomainView ? DOMAIN_VIEW_STEP : isBossView ? BOSS_VIEW_STEP : TRIALS_VIEW_STEP}
           getItemId={(team) => team.id}
           getItemValue={getSortingValue}
           renderItem={(team) => renderItem({ item: team })}
-          sortOrder={isDomainView ? 'asc' : 'desc'}
+          sortOrder={isDomainView || isBossView ? 'asc' : 'desc'}
           classNames={classNames}
         />
       ) : (

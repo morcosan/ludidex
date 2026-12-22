@@ -4,14 +4,14 @@ import { Breadcrumb } from '../breadcrumb/breadcrumb'
 export interface ListHeaderProps extends ReactProps {
   title: string
   itemCount?: number
-  viewLabel?: string
+  viewName?: string
   filterCount?: number
   search?: string
   surface?: 'glass' | 'paper'
 }
 
 export const ListHeader = (props: ListHeaderProps) => {
-  const { title, itemCount, viewLabel, filterCount = 0, search, surface, className } = props
+  const { title, itemCount, viewName, filterCount = 0, search, surface, className } = props
   const { t } = useTranslation()
   const Component = surface === 'glass' ? 'h1' : 'h2'
 
@@ -21,7 +21,7 @@ export const ListHeader = (props: ListHeaderProps) => {
         {title} {itemCount !== undefined && `(${itemCount})`}
       </Breadcrumb>
 
-      {viewLabel && <Breadcrumb surface={surface}>{viewLabel}</Breadcrumb>}
+      {viewName && <Breadcrumb surface={surface}>{viewName}</Breadcrumb>}
 
       {filterCount > 0 && (
         <Breadcrumb surface={surface}>{t('general.format.withFilters', { count: filterCount })}</Breadcrumb>

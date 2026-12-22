@@ -1,15 +1,15 @@
-import { type ViewType } from '@app-shared/utils/use-view-options'
+import { type ViewId } from '../_shared/view-nav-utils'
 
-type DomainViewType = (typeof DOMAIN_VIEW_TYPES)[number]
+type PageViewId = (typeof PAGE_VIEW_IDS)[number]
 
-const DOMAIN_VIEW_TYPES = [
+const PAGE_VIEW_IDS = [
   'default',
   'rating',
   'sort-team-victory-full',
   'sort-team-victory-partial',
   'sort-team-defeat-partial',
-] as const satisfies readonly ViewType[]
+] as const satisfies ViewId[]
 
 const SORT_VIEW_STEP = 10
 
-export { DOMAIN_VIEW_TYPES, SORT_VIEW_STEP, type DomainViewType }
+export { PAGE_VIEW_IDS, SORT_VIEW_STEP, type PageViewId }

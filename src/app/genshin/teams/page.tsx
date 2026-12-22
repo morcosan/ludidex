@@ -1,5 +1,6 @@
 import { TeamCard, type Filters } from '@app-shared/components'
 import {
+  GENSHIN_BOSSES,
   GENSHIN_DOMAINS,
   GENSHIN_ELEMENTS,
   GENSHIN_NATIONS,
@@ -13,15 +14,16 @@ import { useClickOutside } from '@app-shared/utils/use-click-outside'
 import { useTeamListing } from '@app-shared/utils/use-team-listing'
 import { useUrlFilters } from '@app-shared/utils/use-url-filters'
 import { useUserTags } from '@app-shared/utils/use-user-tags'
-import { useViewOptions } from '@app-shared/utils/use-view-options'
 import { countFilters } from '@app-shared/utils/various'
 import { IconButton } from '@design-system'
 import { PlusIcon } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { PageTemplate } from '../_shared/page-template'
+import { PageTemplate, type TabNavItem } from '../_shared/page-template'
 import { PreviewDrawer } from '../_shared/preview-drawer'
-import { getTeamViewTypes } from './_config'
+import { ViewNavService } from '../_shared/view-nav-service'
+import { packBossViewId, packDomainViewId, unpackDomainViewId } from '../_shared/view-nav-utils'
+import { PAGE_BASE_VIEW_IDS } from './_config'
 import { TeamListing } from './_partials/team-listing'
 
 export default function Page() {
@@ -42,28 +44,31 @@ export default function Page() {
     search: '',
   })
   const { allTeams, listedTeams, sortTeams } = useTeamListing(filters)
-  const { viewType, tabParam, viewOptions, viewLabel, handleViewChange, handleTabChange } = useViewOptions({
-    viewTypes: getTeamViewTypes(allTeams),
-    defaultView: 'default',
-  })
-
   const previewTeam = [...allTeams, ...emptyTeams].find((team) => team.id === previewTeamId)
   const isEmptyPreview = emptyTeams.some((team) => team.id === previewTeamId)
   const currTeams = [...listedTeams, ...emptyTeams]
 
-  const selectedDomain = GENSHIN_DOMAINS.find(({ id }) => id === viewType)
-  const selectedTrial = selectedDomain?.trials.find(({ id }) => id === tabParam) ?? selectedDomain?.trials[0]
-  const trialOptions = selectedDomain?.trials.map((trial) => ({ value: trial.id, label: getTrialName(trial) }))
-
   const filterCount = countFilters(filters)
   const topBarFilters: Filters = { search: filters.search, elements: filters.elements }
   const sectionFilters: Filters = {
-    statuses: filters.statuses,
     nations: filters.nations,
+    charStatuses: filters.charStatuses,
     weaponTypes: filters.weaponTypes,
     teamSizes: filters.teamSizes,
     tags: filters.tags,
   }
+
+  const teamViewIds = useMemo(() => {
+    const domainViewIds = GENSHIN_DOMAINS //
+      .filter(({ trials }) => trials.some(({ id }) => allTeams.some((team) => team.domainTrials?.[id] !== undefined)))
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map(({ id }) => packDomainViewId(id))
+    const bossViewIds = GENSHIN_BOSSES //
+      .filter(({ id }) => allTeams.some((team) => team.bossFights?.[id] !== undefined))
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map(({ id }) => packBossViewId(id))
+    return [...PAGE_BASE_VIEW_IDS, ...domainViewIds, ...bossViewIds]
+  }, [allTeams])
 
   useClickOutside({
     enabled: isPreviewOpen,
@@ -124,66 +129,62 @@ export default function Page() {
   }, [emptyTeams])
 
   return (
-    <PageTemplate
-      type="team"
-      title={t('genshin.label.teams')}
-      itemCount={currTeams.length}
-      filterCount={filterCount}
-      topBarFilters={topBarFilters}
-      sectionFilters={sectionFilters}
-      search={filters.search}
-      viewLabel={viewLabel}
-      viewType={viewType}
-      viewOptions={viewOptions}
-      tabOptions={trialOptions}
-      activeTab={selectedTrial?.id}
-      leftSide={
-        <>
-          <TeamListing
-            teams={currTeams}
-            teamsPool={allTeams}
-            viewType={viewType}
-            sortItems={sortTeams}
-            selectedTrialId={selectedTrial?.id}
-            selectedTeamId={isPreviewOpen ? previewTeamId : undefined}
-            scrollRef={scrollRef}
-            search={filters.search}
-            className={viewType === 'default' ? 'mt-xs-9' : 'mt-xs-7'}
-            onClickItem={handleClickTeam}
-          />
-
-          <IconButton
-            tooltip={t('genshin.action.createNewTeam')}
-            variant="primary"
-            size="xl"
-            floating
-            className="bottom-xs-3 right-xs-8 z-sticky absolute!"
-            data-new-team-button
-            onClick={handleClickNewTeam}
-          >
-            <PlusIcon aria-hidden className="h-sm-1 w-sm-1" />
-          </IconButton>
-        </>
-      }
-      rightSide={
-        <PreviewDrawer opened={isPreviewOpen}>
-          {previewTeam && (
-            <TeamCard
-              team={previewTeam}
-              opened={isPreviewOpen}
-              editing={isEmptyPreview}
-              unsaved={isEmptyPreview}
-              className="h-full"
-              onSave={handleSaveTeam}
-              onClose={handleClosePreview}
-              onDelete={handleDeleteTeam}
+    <ViewNavService viewIds={teamViewIds}>
+      <PageTemplate
+        type="team"
+        title={t('genshin.label.teams')}
+        itemCount={currTeams.length}
+        filterCount={filterCount}
+        topBarFilters={topBarFilters}
+        sectionFilters={sectionFilters}
+        getTabItems={(viewId) => {
+          const selectedDomainId = unpackDomainViewId(viewId)
+          const selectedDomain = GENSHIN_DOMAINS.find(({ id }) => id === selectedDomainId)
+          return selectedDomain?.trials.map((trial): TabNavItem => ({ id: trial.id, name: getTrialName(trial) }))
+        }}
+        childrenLeft={
+          <>
+            <TeamListing
+              teams={currTeams}
+              teamsPool={allTeams}
+              sortItems={sortTeams}
+              selectedTeamId={isPreviewOpen ? previewTeamId : undefined}
+              scrollRef={scrollRef}
+              search={filters.search}
+              onClickItem={handleClickTeam}
             />
-          )}
-        </PreviewDrawer>
-      }
-      onChangeFilters={handleChangeFilters}
-      onChangeTab={handleTabChange}
-      onChangeView={handleViewChange}
-    />
+
+            <IconButton
+              tooltip={t('genshin.action.createNewTeam')}
+              variant="primary"
+              size="xl"
+              floating
+              className="bottom-xs-3 right-xs-8 z-sticky absolute!"
+              data-new-team-button
+              onClick={handleClickNewTeam}
+            >
+              <PlusIcon aria-hidden className="h-sm-1 w-sm-1" />
+            </IconButton>
+          </>
+        }
+        childrenRight={
+          <PreviewDrawer opened={isPreviewOpen}>
+            {previewTeam && (
+              <TeamCard
+                team={previewTeam}
+                opened={isPreviewOpen}
+                editing={isEmptyPreview}
+                unsaved={isEmptyPreview}
+                className="h-full"
+                onSave={handleSaveTeam}
+                onClose={handleClosePreview}
+                onDelete={handleDeleteTeam}
+              />
+            )}
+          </PreviewDrawer>
+        }
+        onChangeFilters={handleChangeFilters}
+      />
+    </ViewNavService>
   )
 }

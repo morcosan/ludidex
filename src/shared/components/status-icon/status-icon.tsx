@@ -10,7 +10,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { type ReactNode } from 'react'
-import { STATUS_COLORS, type CharacterStatus } from '../../data'
+import { CHARACTER_STATUS_COLORS, type CharacterStatus } from '../../data'
 
 export interface StatusIconProps extends ReactProps {
   value: CharacterStatus
@@ -42,7 +42,10 @@ export const StatusIcon = (props: StatusIconProps) => {
   }
 
   return (
-    <span className={cx(large ? 'w-sm-3 p-xs-1' : 'w-xs-9', className)} style={{ color: STATUS_COLORS[value] }}>
+    <span
+      className={cx(large ? 'w-sm-3 p-xs-1' : 'w-xs-9', className)}
+      style={{ color: CHARACTER_STATUS_COLORS[value] }}
+    >
       {icons[value]}
     </span>
   )

@@ -4,25 +4,25 @@ import { type CharacterData, type ItemSize } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
 import { useUserLocalPrefsStore } from '@app-shared/state/use-user-local-prefs'
 import { useCharacterLabel } from '@app-shared/utils/use-character-label'
-import { type ViewType } from '@app-shared/utils/use-view-options'
 import { formatInteger } from '@app-shared/utils/various'
 import { ScrollArea } from '@design-system'
 import { useTranslation } from 'react-i18next'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
 import { type ListingClassNames, type RankValue, type RenderItemParam } from '../../_shared/types'
+import { useViewNavService } from '../../_shared/view-nav-service'
+import { type ViewId } from '../../_shared/view-nav-utils'
 import {
-  CHAR_TIER_KEYS_BY_VIEW,
-  CHAR_VIEW_CONFIGS,
-  type CharSortViewType,
-  type CharTierViewType,
-  type CharViewType,
+  PAGE_VIEW_CONFIGS,
+  TIER_KEYS_BY_PAGE_VIEW,
+  type PageViewId,
+  type SortPageViewId,
+  type TierPageViewId,
 } from '../_config'
 
-interface CharacterListingProps extends ReactProps {
+interface CharacterListingProps {
   characters: CharacterData[]
   charactersPool: CharacterData[]
-  viewType: CharViewType
   sortItems: (items: CharacterData[]) => CharacterData[]
   selectedItemId?: string
   search?: string
@@ -30,15 +30,16 @@ interface CharacterListingProps extends ReactProps {
 }
 
 export const CharacterListing = (props: CharacterListingProps) => {
-  const { characters, charactersPool, viewType, sortItems, selectedItemId, search, className, onClickItem } = props
+  const { characters, charactersPool, sortItems, selectedItemId, search, onClickItem } = props
+  const { viewId } = useViewNavService<PageViewId>()
   const { t } = useTranslation()
   const setGenshinCharacter = useUserDataStore((state) => state.setGenshinCharacter)
   const userSettings = useUserLocalPrefsStore((state) => state.userSettings)
   const { computeLabel } = useCharacterLabel()
 
-  const isRankingView = viewType.startsWith('tier-') || viewType === 'rating' || viewType === 'status'
-  const isSortingView = viewType.startsWith('sort-')
-  const sortingConfig = isSortingView ? CHAR_VIEW_CONFIGS[viewType as CharSortViewType] : undefined
+  const isRankingView = viewId.startsWith('tier-') || viewId === 'rating' || viewId === 'status'
+  const isSortingView = viewId.startsWith('sort-')
+  const sortingConfig = isSortingView ? PAGE_VIEW_CONFIGS[viewId as SortPageViewId] : undefined
 
   const classNamesBySize: Record<ItemSize, ListingClassNames> = {
     sm: { list: 'gap-xs-3 p-xs-3', row: 'min-h-md-1' },
@@ -47,10 +48,10 @@ export const CharacterListing = (props: CharacterListingProps) => {
   }
   const classNames = classNamesBySize[userSettings.charItemSize]
 
-  const getItemValue = (character: CharacterData, viewType: ViewType) => {
-    if (viewType === 'rating') return character.rating
-    if (viewType === 'status') return character.status
-    const tierListKey = CHAR_TIER_KEYS_BY_VIEW[viewType as CharTierViewType]
+  const getItemValue = (character: CharacterData, viewId: ViewId) => {
+    if (viewId === 'rating') return character.rating
+    if (viewId === 'status') return character.status
+    const tierListKey = TIER_KEYS_BY_PAGE_VIEW[viewId as TierPageViewId]
     return tierListKey ? character.tierLists?.[tierListKey] : undefined
   }
 
@@ -63,37 +64,37 @@ export const CharacterListing = (props: CharacterListingProps) => {
 
     const formattedValue = `${formatInteger(value, step >= 1_000)}${type === 'percent' ? '%' : ''}`
 
-    if (viewType === 'sort-level') return t('genshin.format.level', { value: formattedValue })
-    if (viewType === 'sort-consts') return t('genshin.format.constellation', { value: formattedValue })
-    if (viewType === 'sort-talents') {
+    if (viewId === 'sort-stats-level') return t('genshin.format.level', { value: formattedValue })
+    if (viewId === 'sort-stats-consts') return t('genshin.format.constellation', { value: formattedValue })
+    if (viewId === 'sort-stats-talents') {
       const { attackLv, skillLv, burstLv } = character.stats ?? {}
       return t('genshin.format.talents', { v1: attackLv ?? '--', v2: skillLv ?? '--', v3: burstLv ?? '--' })
     }
-    if (viewType === 'sort-hp') return t('genshin.format.hp', { value: formattedValue })
-    if (viewType === 'sort-atk') return t('genshin.format.atk', { value: formattedValue })
-    if (viewType === 'sort-def') return t('genshin.format.def', { value: formattedValue })
-    if (viewType === 'sort-em') return t('genshin.format.em', { value: formattedValue })
-    if (viewType === 'sort-er') return t('genshin.format.er', { value: formattedValue })
-    if (viewType === 'sort-crit-rate') return t('genshin.format.critRate', { value: formattedValue })
-    if (viewType === 'sort-crit-dmg') return t('genshin.format.critDmg', { value: formattedValue })
-    if (viewType === 'sort-base-attack') return t('genshin.format.baseAttack', { value: formattedValue })
+    if (viewId === 'sort-stats-hp') return t('genshin.format.hp', { value: formattedValue })
+    if (viewId === 'sort-stats-atk') return t('genshin.format.atk', { value: formattedValue })
+    if (viewId === 'sort-stats-def') return t('genshin.format.def', { value: formattedValue })
+    if (viewId === 'sort-stats-em') return t('genshin.format.em', { value: formattedValue })
+    if (viewId === 'sort-stats-er') return t('genshin.format.er', { value: formattedValue })
+    if (viewId === 'sort-stats-crit-rate') return t('genshin.format.critRate', { value: formattedValue })
+    if (viewId === 'sort-stats-crit-dmg') return t('genshin.format.critDmg', { value: formattedValue })
+    if (viewId === 'sort-stats-base-attack') return t('genshin.format.baseAttack', { value: formattedValue })
     return ''
   }
 
   const handleDropItem = (character: CharacterData, newValue: RankValue) => {
-    if (viewType === 'rating') {
+    if (viewId === 'rating') {
       const rating = RATING_VALUES.find((rating) => rating === newValue)
       setGenshinCharacter(character.id, { ...character, rating })
       return
     }
 
-    if (viewType === 'status') {
+    if (viewId === 'status') {
       const status = CHARACTER_STATUSES.find((status) => status === newValue)
       setGenshinCharacter(character.id, { ...character, status })
       return
     }
 
-    const tierListKey = CHAR_TIER_KEYS_BY_VIEW[viewType as CharTierViewType]
+    const tierListKey = TIER_KEYS_BY_PAGE_VIEW[viewId as TierPageViewId]
     if (tierListKey) {
       const tierListValue = TIER_LIST_VALUES.find((tier) => tier === newValue)
       const tierLists = { ...character.tierLists, [tierListKey]: tierListValue }
@@ -119,15 +120,15 @@ export const CharacterListing = (props: CharacterListingProps) => {
   )
 
   const getRenderAxisFn = () => {
-    if (viewType === 'sort-level') {
+    if (viewId === 'sort-stats-level') {
       return (value: number) => t('genshin.format.level', { value: formatInteger(value) })
     }
-    if (viewType === 'sort-consts') {
+    if (viewId === 'sort-stats-consts') {
       return (value: number) => (
         <span className="font-family-mono">{t('genshin.format.constellation', { value: formatInteger(value) })}</span>
       )
     }
-    if (viewType === 'sort-talents') {
+    if (viewId === 'sort-stats-talents') {
       return (value: number) => (
         <span className="font-family-mono">{t('genshin.format.talentsAxis', { v: formatInteger(value / 3) })}</span>
       )
@@ -136,13 +137,13 @@ export const CharacterListing = (props: CharacterListingProps) => {
   }
 
   return (
-    <ScrollArea className={cx('flex flex-1', className)}>
+    <ScrollArea className={cx('flex flex-1', viewId === 'default' ? 'mt-xs-9' : 'mt-xs-7')}>
       {characters.length === 0 ? (
         <p className="text-size-sm text-color-text-subtle">{t('genshin.notice.noCharacters')}</p>
       ) : isRankingView ? (
         <RankingView
           items={characters}
-          viewType={viewType}
+          viewId={viewId}
           getItemId={(char) => char.id}
           getItemValue={getItemValue}
           canDragItem={() => true}

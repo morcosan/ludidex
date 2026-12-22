@@ -34,8 +34,8 @@ export const CharactersModal = (props: CharactersModalProps) => {
   const userSettings = useUserLocalPrefsStore((state) => state.userSettings)
   const [filters, setFilters] = useState<Filters>({
     elements: [],
-    statuses: [],
     nations: [],
+    charStatuses: [],
     weaponTypes: [],
     tags: [],
     search: '',

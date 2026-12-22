@@ -1,14 +1,14 @@
-import { type ViewType } from '@app-shared/utils/use-view-options'
+import { type ViewId } from '../_shared/view-nav-utils'
 
-type BossViewType = (typeof BOSS_VIEW_TYPES)[number]
+type PageViewId = (typeof PAGE_VIEW_IDS)[number]
 
-const BOSS_VIEW_TYPES = [
-  'default',
+const PAGE_VIEW_IDS = [
+  'default', //
   'rating',
   'sort-team-victory',
   'sort-team-defeat',
-] as const satisfies readonly ViewType[]
+] as const satisfies ViewId[]
 
 const SORT_VIEW_STEP = 5
 
-export { BOSS_VIEW_TYPES, SORT_VIEW_STEP, type BossViewType }
+export { PAGE_VIEW_IDS, SORT_VIEW_STEP, type PageViewId }

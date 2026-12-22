@@ -8,12 +8,12 @@ import { useTranslation } from 'react-i18next'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
 import { type ListingClassNames, type RankValue, type RenderItemParam } from '../../_shared/types'
-import { SORT_VIEW_STEP, type DomainViewType } from '../_config'
+import { useViewNavService } from '../../_shared/view-nav-service'
+import { SORT_VIEW_STEP, type PageViewId } from '../_config'
 
-interface DomainListingProps extends ReactProps {
+interface DomainListingProps {
   domains: DomainData[]
   domainsPool: DomainData[]
-  viewType: DomainViewType
   sortItems: (domains: DomainData[]) => DomainData[]
   selectedItemId?: string
   search?: string
@@ -21,43 +21,44 @@ interface DomainListingProps extends ReactProps {
 }
 
 export const DomainListing = (props: DomainListingProps) => {
-  const { domains, domainsPool, viewType, sortItems, selectedItemId, search, className, onClickItem } = props
+  const { domains, domainsPool, sortItems, selectedItemId, search, onClickItem } = props
+  const { viewId } = useViewNavService<PageViewId>()
   const { t } = useTranslation()
   const userTeams = useUserDataStore((state) => state.userData?.genshin?.teams)
   const setGenshinDomain = useUserDataStore((state) => state.setGenshinDomain)
 
   const classNames = { list: 'gap-xs-5 p-xs-5', row: 'min-h-md-6' } satisfies ListingClassNames
 
-  const isRankingView = viewType === 'rating' || viewType.startsWith('tier-')
-  const isSortingView = viewType.startsWith('sort-')
+  const isRankingView = viewId === 'rating' || viewId.startsWith('tier-')
+  const isSortingView = viewId.startsWith('sort-')
 
   const teamCounts = useMemo(() => {
     if (!isSortingView) return undefined
     return Object.fromEntries(
       domainsPool.map((domain: DomainData) => {
         const count = Object.values(userTeams ?? {}).filter((team) => {
-          return viewType === 'sort-team-victory-full'
+          return viewId === 'sort-team-victory-full'
             ? domain.trials.every(({ id }) => {
                 const time = team.domainTrials?.[id]
                 return time !== undefined && time > 0
               })
             : domain.trials.some(({ id }) => {
                 const time = team.domainTrials?.[id]
-                return time === undefined ? false : viewType === 'sort-team-defeat-partial' ? time === 0 : time > 0
+                return time === undefined ? false : viewId === 'sort-team-defeat-partial' ? time === 0 : time > 0
               })
         }).length
         return [domain.id, count]
       }),
     )
-  }, [domainsPool, isSortingView, userTeams, viewType])
+  }, [domainsPool, isSortingView, userTeams, viewId])
 
   const getItemValue = (domain: DomainData) => {
-    if (viewType === 'rating') return domain.rating
+    if (viewId === 'rating') return domain.rating
     return undefined
   }
 
   const handleDropItem = (domain: DomainData, newValue: RankValue) => {
-    if (viewType === 'rating') {
+    if (viewId === 'rating') {
       const rating = RATING_VALUES.find((rating) => rating === newValue)
       setGenshinDomain(domain.id, { ...domain, rating })
     }
@@ -82,13 +83,13 @@ export const DomainListing = (props: DomainListingProps) => {
   )
 
   return (
-    <ScrollArea className={cx('flex flex-1', className)}>
+    <ScrollArea className={cx('flex flex-1', viewId === 'default' ? 'mt-xs-9' : 'mt-xs-7')}>
       {domains.length === 0 ? (
         <p className="text-size-sm text-color-text-subtle">{t('genshin.notice.noDomains')}</p>
       ) : isRankingView ? (
         <RankingView
           items={domains}
-          viewType={viewType}
+          viewId={viewId}
           getItemId={(domain) => domain.id}
           getItemValue={getItemValue}
           canDragItem={() => true}

@@ -6,13 +6,13 @@ import { useCharacterListing } from '@app-shared/utils/use-character-listing'
 import { useClickOutside } from '@app-shared/utils/use-click-outside'
 import { useUrlFilters } from '@app-shared/utils/use-url-filters'
 import { useUserTags } from '@app-shared/utils/use-user-tags'
-import { useViewOptions } from '@app-shared/utils/use-view-options'
 import { countFilters } from '@app-shared/utils/various'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PageTemplate } from '../_shared/page-template'
 import { PreviewDrawer } from '../_shared/preview-drawer'
-import { CHAR_VIEW_TYPES } from './_config'
+import { ViewNavService } from '../_shared/view-nav-service'
+import { PAGE_VIEW_IDS } from './_config'
 import { CharacterListing } from './_partials/character-listing'
 
 export default function Page() {
@@ -23,18 +23,13 @@ export default function Page() {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false)
   const [filters, setFilters] = useUrlFilters({
     elements: GENSHIN_ELEMENTS,
-    statuses: CHARACTER_STATUSES,
     nations: GENSHIN_NATIONS,
+    charStatuses: CHARACTER_STATUSES,
     weaponTypes: GENSHIN_WEAPON_TYPES,
     tags: tagOptions,
     search: '',
   })
   const { allCharacters, listedCharacters, sortCharacters } = useCharacterListing(filters)
-  const { viewType, viewOptions, viewLabel, handleViewChange } = useViewOptions({
-    viewTypes: CHAR_VIEW_TYPES,
-    defaultView: 'default',
-  })
-
   const previewCharacter = allCharacters.find((character) => character.id === previewCharId)
   const filterCount = countFilters(filters)
   const topBarFilters: Filters = {
@@ -42,8 +37,8 @@ export default function Page() {
     elements: filters.elements,
   }
   const sectionFilters: Filters = {
-    statuses: filters.statuses,
     nations: filters.nations,
+    charStatuses: filters.charStatuses,
     weaponTypes: filters.weaponTypes,
     tags: filters.tags,
   }
@@ -72,44 +67,39 @@ export default function Page() {
   }
 
   return (
-    <PageTemplate
-      type="character"
-      title={t('genshin.label.characters')}
-      itemCount={listedCharacters.length}
-      filterCount={filterCount}
-      topBarFilters={topBarFilters}
-      sectionFilters={sectionFilters}
-      search={filters.search}
-      viewLabel={viewLabel}
-      viewType={viewType}
-      viewOptions={viewOptions}
-      leftSide={
-        <CharacterListing
-          characters={listedCharacters}
-          charactersPool={allCharacters}
-          viewType={viewType}
-          sortItems={sortCharacters}
-          selectedItemId={isPreviewOpen ? previewCharId : undefined}
-          search={filters.search}
-          className={viewType === 'default' ? 'mt-xs-9' : 'mt-xs-7'}
-          onClickItem={handleClickCharacter}
-        />
-      }
-      rightSide={
-        <PreviewDrawer opened={isPreviewOpen}>
-          {previewCharacter && (
-            <CharacterCard
-              character={previewCharacter}
-              opened={isPreviewOpen}
-              className="h-full"
-              onSave={handleSaveCharacter}
-              onClose={handleClosePreview}
-            />
-          )}
-        </PreviewDrawer>
-      }
-      onChangeFilters={handleChangeFilters}
-      onChangeView={handleViewChange}
-    />
+    <ViewNavService viewIds={PAGE_VIEW_IDS}>
+      <PageTemplate
+        type="character"
+        title={t('genshin.label.characters')}
+        itemCount={listedCharacters.length}
+        filterCount={filterCount}
+        topBarFilters={topBarFilters}
+        sectionFilters={sectionFilters}
+        childrenLeft={
+          <CharacterListing
+            characters={listedCharacters}
+            charactersPool={allCharacters}
+            sortItems={sortCharacters}
+            selectedItemId={isPreviewOpen ? previewCharId : undefined}
+            search={filters.search}
+            onClickItem={handleClickCharacter}
+          />
+        }
+        childrenRight={
+          <PreviewDrawer opened={isPreviewOpen}>
+            {previewCharacter && (
+              <CharacterCard
+                character={previewCharacter}
+                opened={isPreviewOpen}
+                className="h-full"
+                onSave={handleSaveCharacter}
+                onClose={handleClosePreview}
+              />
+            )}
+          </PreviewDrawer>
+        }
+        onChangeFilters={handleChangeFilters}
+      />
+    </ViewNavService>
   )
 }

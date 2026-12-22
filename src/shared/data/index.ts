@@ -10,7 +10,7 @@ type TierListValue = (typeof TIER_LIST_VALUES)[number]
 type CharacterStatus = (typeof CHARACTER_STATUSES)[number]
 type TagColor = (typeof TAG_COLORS)[number]
 type TeamSize = (typeof TEAM_SIZES)[number]
-type TrialState = (typeof TRIAL_STATES)[number]
+type TrialStatus = (typeof TRIAL_STATUSES)[number]
 type TrialType = 'domain' | 'boss'
 
 const GAMES = [
@@ -50,7 +50,7 @@ const BACKGROUND_SWAP_INTERVAL = 15_000
 const BACKGROUND_SWAP_DURATION = 3_000
 
 const CHARACTER_STATUSES = ['maxed', 'main', 'building', 'benched', 'unused', 'pulling', 'missing', 'ignored'] as const
-const STATUS_COLORS: Record<CharacterStatus, string> = {
+const CHARACTER_STATUS_COLORS: Record<CharacterStatus, string> = {
   maxed: '#F0478F',
   main: '#3DBE5C',
   building: '#2BA8E0',
@@ -78,7 +78,7 @@ const TAG_STYLES: Record<TagColor, TagStyle> = {
 
 const TEAM_SIZES = ['solo', 'duo', 'trio', 'quad'] as const
 
-const TRIAL_STATES = ['victory', 'defeat', 'pending'] as const
+const TRIAL_STATUSES = ['victory', 'defeat', 'pending'] as const
 
 export * from './genshin/_artifacts'
 export * from './genshin/_bosses'
@@ -91,17 +91,17 @@ export {
   BACKGROUND_SWAP_DURATION,
   BACKGROUND_SWAP_INTERVAL,
   CHARACTER_STATUSES,
+  CHARACTER_STATUS_COLORS,
   GAMES,
   MAX_TEAM_SIZE,
   RATING_COLORS,
   RATING_VALUES,
-  STATUS_COLORS,
   TAG_COLORS,
   TAG_STYLES,
   TEAM_SIZES,
   TIER_LIST_COLORS,
   TIER_LIST_VALUES,
-  TRIAL_STATES,
+  TRIAL_STATUSES,
   type CharacterStatus,
   type Game,
   type GameId,
@@ -110,6 +110,6 @@ export {
   type TagStyle,
   type TeamSize,
   type TierListValue,
-  type TrialState,
+  type TrialStatus,
   type TrialType,
 }

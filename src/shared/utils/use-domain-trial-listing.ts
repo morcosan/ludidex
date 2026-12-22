@@ -9,7 +9,7 @@ import {
   type GenshinDomainTrial,
   type GenshinElementType,
   type GenshinNation,
-  type TrialState,
+  type TrialStatus,
 } from '../data'
 import { type DomainTrialData } from '../state/types'
 import { useUserDataStore } from '../state/use-user-data'
@@ -46,10 +46,10 @@ export const useDomainTrialListing = (props: UseDomainTrialListingProps) => {
   )
   const matchesTrialState = useCallback(
     (time?: number) => {
-      const trialState: TrialState = time === undefined ? 'pending' : time === 0 ? 'defeat' : 'victory'
-      return !filters.trialStates?.length || filters.trialStates.includes(trialState)
+      const status: TrialStatus = time === undefined ? 'pending' : time === 0 ? 'defeat' : 'victory'
+      return !filters.trialStatuses?.length || filters.trialStatuses.includes(status)
     },
-    [filters.trialStates],
+    [filters.trialStatuses],
   )
   const matchesDomainType = useCallback(
     (domainType?: DomainType) => {

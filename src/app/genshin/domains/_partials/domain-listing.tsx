@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
 import { type ListingClassNames, type RankValue, type RenderItemParam } from '../../_shared/types'
-import { useViewNavService } from '../../_shared/view-nav-service'
+import { useViewNavContext } from '../../_shared/view-nav-provider'
 import { SORT_VIEW_STEP, type PageViewId } from '../_config'
 
 interface DomainListingProps {
@@ -22,7 +22,7 @@ interface DomainListingProps {
 
 export const DomainListing = (props: DomainListingProps) => {
   const { domains, domainsPool, sortItems, selectedItemId, search, onClickItem } = props
-  const { viewId } = useViewNavService<PageViewId>()
+  const { viewId } = useViewNavContext<PageViewId>()
   const { t } = useTranslation()
   const userTeams = useUserDataStore((state) => state.userData?.genshin?.teams)
   const setGenshinDomain = useUserDataStore((state) => state.setGenshinDomain)
@@ -83,7 +83,7 @@ export const DomainListing = (props: DomainListingProps) => {
   )
 
   return (
-    <ScrollArea className={cx('flex flex-1', viewId === 'default' ? 'mt-xs-9' : 'mt-xs-7')}>
+    <ScrollArea className="flex h-full">
       {domains.length === 0 ? (
         <p className="text-size-sm text-color-text-subtle">{t('genshin.notice.noDomains')}</p>
       ) : isRankingView ? (

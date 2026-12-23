@@ -110,6 +110,8 @@ const GENSHIN_ELEMENT_COLORS: Record<GenshinElementType, { bg: string; fg: strin
   dynamic:  { bg: 'oklch(74% 0.130 355)',   fg: 'oklch(68% 0.250 355)' },
 } as const
 
+const WEEK_DAYS_KEYS = [1, 2, 3, 4, 5, 6, 7] as const
+
 type GenshinElement = (typeof GENSHIN_ELEMENTS)[number]
 type GenshinElementType = (typeof GENSHIN_ELEMENT_TYPES)[number]
 type GenshinElementReaction = (typeof GENSHIN_ELEMENT_REACTIONS)[number]
@@ -117,6 +119,8 @@ type GenshinWeaponType = (typeof GENSHIN_WEAPON_TYPES)[number]
 type GenshinNation = (typeof GENSHIN_NATIONS)[number]
 type GenshinEnemyMovement = (typeof GENSHIN_ENEMY_MOVEMENTS)[number]
 type GenshinEnemyWeakness = (typeof GENSHIN_ENEMY_WEAKNESSES)[number]
+type WeekdayKey = (typeof WEEK_DAYS_KEYS)[number]
+type WeekdayName = Record<WeekdayKey, string>
 
 export {
   GENSHIN_ELEMENTS,
@@ -128,6 +132,7 @@ export {
   GENSHIN_NATIONS,
   GENSHIN_REACTION_ELEMENTS,
   GENSHIN_WEAPON_TYPES,
+  WEEK_DAYS_KEYS,
   type GenshinElement,
   type GenshinElementReaction,
   type GenshinElementType,
@@ -135,4 +140,6 @@ export {
   type GenshinEnemyWeakness,
   type GenshinNation,
   type GenshinWeaponType,
+  type WeekdayKey,
+  type WeekdayName,
 }

@@ -12,3 +12,4 @@
 - use only linux commands, no windows cmd
 - use "char" instead of "character" in short arrow functions
 - always read without "sed" command if possible
+- always read the file before writing it, to check for changes

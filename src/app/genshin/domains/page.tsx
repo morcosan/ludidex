@@ -1,5 +1,5 @@
 import { DomainCard, type Filters } from '@app-shared/components'
-import { DOMAIN_TYPES, GENSHIN_ELEMENTS, GENSHIN_NATIONS } from '@app-shared/data'
+import { GENSHIN_DOMAIN_TYPES, GENSHIN_ELEMENTS, GENSHIN_NATIONS } from '@app-shared/data'
 import { type DomainData } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
 import { useClickOutside } from '@app-shared/utils/use-click-outside'
@@ -10,7 +10,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PageTemplate } from '../_shared/page-template'
 import { PreviewDrawer } from '../_shared/preview-drawer'
-import { ViewNavService } from '../_shared/view-nav-service'
+import { ViewNavProvider } from '../_shared/view-nav-provider'
 import { PAGE_VIEW_IDS } from './_config'
 import { DomainListing } from './_partials/domain-listing'
 
@@ -22,7 +22,7 @@ export default function Page() {
   const [filters, setFilters] = useUrlFilters({
     elements: GENSHIN_ELEMENTS,
     nations: GENSHIN_NATIONS,
-    domainTypes: DOMAIN_TYPES,
+    domainTypes: GENSHIN_DOMAIN_TYPES,
     search: '',
   })
   const { allDomains, listedDomains, sortDomains } = useDomainListing(filters)
@@ -61,7 +61,7 @@ export default function Page() {
   }
 
   return (
-    <ViewNavService viewIds={PAGE_VIEW_IDS}>
+    <ViewNavProvider viewIds={PAGE_VIEW_IDS}>
       <PageTemplate
         type="domain"
         title={t('genshin.label.domains')}
@@ -94,6 +94,6 @@ export default function Page() {
         }
         onChangeFilters={handleChangeFilters}
       />
-    </ViewNavService>
+    </ViewNavProvider>
   )
 }

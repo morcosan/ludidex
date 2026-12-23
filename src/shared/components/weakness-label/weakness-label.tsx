@@ -2,15 +2,8 @@ import { faExplosion } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { HeartPlusIcon, RocketIcon, ShieldCheckIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import {
-  GENSHIN_ELEMENT_REACTIONS,
-  GENSHIN_ELEMENTS,
-  GENSHIN_WEAPON_TYPES,
-  type GenshinElement,
-  type GenshinElementReaction,
-  type GenshinEnemyWeakness,
-  type GenshinWeaponType,
-} from '../../data'
+import { type GenshinEnemyWeakness } from '../../data'
+import { isElement, isReaction, isWeaponType } from '../../utils/genshin-utils'
 import { ElementLabel } from '../element-label/element-label'
 import { IconLabel, type IconLabelBaseProps } from '../icon-label/icon-label'
 import { ReactionLabel } from '../reaction-label/reaction-label'
@@ -30,15 +23,6 @@ export const WeaknessLabel = (props: WeaknessLabelProps) => {
     md: 'size-xs-8 text-size-md text-color-text-subtle',
   }
 
-  const isElement = (value: GenshinEnemyWeakness): value is GenshinElement => {
-    return GENSHIN_ELEMENTS.includes(value as GenshinElement)
-  }
-  const isWeaponType = (value: GenshinEnemyWeakness): value is GenshinWeaponType => {
-    return GENSHIN_WEAPON_TYPES.includes(value as GenshinWeaponType)
-  }
-  const isReaction = (value: GenshinEnemyWeakness): value is GenshinElementReaction => {
-    return GENSHIN_ELEMENT_REACTIONS.includes(value as GenshinElementReaction)
-  }
   const renderIcon = () => {
     if (weakness === 'plunge') return <FontAwesomeIcon icon={faExplosion} aria-hidden className={sizeClasses[size]} />
     if (weakness === 'projectiles') return <RocketIcon strokeWidth={2.2} aria-hidden className={sizeClasses[size]} />

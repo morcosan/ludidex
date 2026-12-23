@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
 import { type ListingClassNames, type RankValue, type RenderItemParam } from '../../_shared/types'
-import { useViewNavService } from '../../_shared/view-nav-service'
+import { useViewNavContext } from '../../_shared/view-nav-provider'
 import { unpackBossViewId, unpackDomainViewId, type ViewId } from '../../_shared/view-nav-utils'
 import {
   BOSS_VIEW_STEP,
@@ -33,7 +33,7 @@ interface TeamListingProps {
 
 export const TeamListing = (props: TeamListingProps) => {
   const { teams, teamsPool, sortItems, selectedTeamId, scrollRef, search, onClickItem } = props
-  const { viewId, tabParam } = useViewNavService<PageViewId>()
+  const { viewId, tabParam } = useViewNavContext<PageViewId>()
   const { t } = useTranslation()
   const setGenshinTeam = useUserDataStore((state) => state.setGenshinTeam)
   const userSettings = useUserLocalPrefsStore((state) => state.userSettings)
@@ -132,7 +132,7 @@ export const TeamListing = (props: TeamListingProps) => {
   )
 
   return (
-    <ScrollArea ref={scrollRef} className={cx('flex flex-1', viewId === 'default' ? 'mt-xs-9' : 'mt-xs-7')}>
+    <ScrollArea ref={scrollRef} className="flex h-full">
       {teams.length === 0 ? (
         <p className="text-size-sm text-color-text-subtle">{t('genshin.notice.noTeams')}</p>
       ) : isRankingView ? (

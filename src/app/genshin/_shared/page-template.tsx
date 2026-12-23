@@ -1,8 +1,8 @@
 import { AppearanceSection, FiltersBar, FiltersSection, ListHeader, type Filters } from '@app-shared/components'
 import { Button } from '@design-system'
-import { type ReactNode } from 'react'
+import { memo, type ReactNode } from 'react'
+import { useViewNavContext } from './view-nav-provider'
 import { ViewNavSection } from './view-nav-section'
-import { useViewNavService } from './view-nav-service'
 import { type ViewId } from './view-nav-utils'
 
 export interface TabNavItem {
@@ -36,7 +36,7 @@ export const PageTemplate = (props: PageTemplateProps) => {
     getTabItems,
     onChangeFilters,
   } = props
-  const { viewId, viewName, tabParam, handleTabChange } = useViewNavService()
+  const { viewId, viewName, tabParam, handleTabChange } = useViewNavContext()
 
   const tabItems = getTabItems?.(viewId)
   const activeTab = tabItems?.some(({ id }) => id === tabParam) ? tabParam : tabItems?.[0]?.id
@@ -74,7 +74,7 @@ export const PageTemplate = (props: PageTemplateProps) => {
           </div>
         )}
 
-        {childrenLeft}
+        <div className={cx('min-h-0 flex-1', viewId === 'default' ? 'mt-xs-9' : 'mt-xs-7')}>{childrenLeft}</div>
       </div>
 
       <div className="w-character-card mx-xs-3 relative h-full">
@@ -85,7 +85,7 @@ export const PageTemplate = (props: PageTemplateProps) => {
             otherFilters={topBarFilters}
             onChange={onChangeFilters}
           />
-          <ViewNavSection />
+          <ViewNavSectionMemo />
           <AppearanceSection type={type} className={type === 'character' ? 'pb-sm-9' : 'min-h-md-5'} />
         </div>
 
@@ -94,3 +94,7 @@ export const PageTemplate = (props: PageTemplateProps) => {
     </div>
   )
 }
+
+// MEMO =======================================================================
+
+const ViewNavSectionMemo = memo(() => <ViewNavSection />)

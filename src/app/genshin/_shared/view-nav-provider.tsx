@@ -1,4 +1,5 @@
-import { GENSHIN_BOSSES, GENSHIN_DOMAINS, getTrialName } from '@app-shared/data'
+import { GENSHIN_BOSSES, GENSHIN_DOMAINS } from '@app-shared/data'
+import { getTrialName } from '@app-shared/utils/genshin-utils'
 import { createContext, useCallback, useContext, useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useSearchParams } from 'react-router'
@@ -6,7 +7,6 @@ import {
   type BaseViewId,
   type BossViewId,
   type DomainViewId,
-  getViewHref,
   packBossViewId,
   packDomainViewId,
   VIEW_TAB_URL_KEY,
@@ -26,6 +26,7 @@ type Store = {
   tabParam: string | null
   viewItems: ViewNavItem[]
   viewFolders: ViewNavFolder[]
+  getViewHref: (id: ViewId) => string
   handleTabChange: (newTab: string) => void
 }
 const Context = createContext<Store>({
@@ -34,9 +35,10 @@ const Context = createContext<Store>({
   tabParam: null,
   viewItems: [],
   viewFolders: [],
+  getViewHref: () => '',
   handleTabChange: () => {},
 })
-const useViewNavService = <T extends ViewId = ViewId>() => useContext(Context) as Store & { viewId: T }
+const useViewNavContext = <T extends ViewId = ViewId>() => useContext(Context) as Store & { viewId: T }
 
 /**
  * Provider
@@ -44,14 +46,18 @@ const useViewNavService = <T extends ViewId = ViewId>() => useContext(Context) a
 interface Props<T extends ViewId> extends ReactProps {
   viewIds: T[]
 }
-
-const ViewNavService = <T extends ViewId>(props: Props<T>) => {
+const ViewNavProvider = <T extends ViewId>(props: Props<T>) => {
   const { viewIds, children } = props
   const { t } = useTranslation()
   const { pathname } = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
   const viewParam = searchParams.get(VIEW_URL_KEY)
   const tabParam = searchParams.get(VIEW_TAB_URL_KEY)
+
+  const viewId = useMemo(() => {
+    const isValidView = (param: string | null): param is T => !!param && viewIds.some((id) => id === param)
+    return isValidView(viewParam) ? viewParam : 'default'
+  }, [viewIds, viewParam])
 
   const baseViewItems = useMemo((): ViewNavItem<BaseViewId>[] => {
     const getTierLabel = (label: string) => `${t('general.label.tierList')}: ${label}`
@@ -128,15 +134,9 @@ const ViewNavService = <T extends ViewId>(props: Props<T>) => {
         name: item?.name || '',
         names: item?.names,
         folderId: item?.folderId || folderId,
-        href: getViewHref(id, pathname, searchParams),
       }
     })
-  }, [allViewItems, pathname, searchParams, viewIds])
-
-  const viewId = useMemo(() => {
-    const isValidView = (param: string | null): param is T => !!param && viewIds.some((id) => id === param)
-    return isValidView(viewParam) ? viewParam : 'default'
-  }, [viewIds, viewParam])
+  }, [allViewItems, viewIds])
 
   const viewFolders = useMemo(
     (): ViewNavFolder[] => [
@@ -146,6 +146,16 @@ const ViewNavService = <T extends ViewId>(props: Props<T>) => {
       { id: 'stats', name: t('general.label.statsViews'), expand: false },
     ],
     [t],
+  )
+
+  const getViewHref = useCallback(
+    (id: ViewId) => {
+      const params = new URLSearchParams(searchParams)
+      params.delete(VIEW_TAB_URL_KEY)
+      params.set(VIEW_URL_KEY, id)
+      return `${pathname}?${params}`
+    },
+    [pathname, searchParams],
   )
 
   const handleTabChange = useCallback(
@@ -165,9 +175,10 @@ const ViewNavService = <T extends ViewId>(props: Props<T>) => {
       viewId,
       viewItems,
       viewName: viewItems.find((item) => item.id === viewId)?.name || '',
+      getViewHref,
       handleTabChange,
     }),
-    [handleTabChange, tabParam, viewFolders, viewId, viewItems],
+    [tabParam, viewFolders, viewId, viewItems, getViewHref, handleTabChange],
   )
 
   return <Context.Provider value={store}>{children}</Context.Provider>
@@ -177,4 +188,4 @@ const ViewNavService = <T extends ViewId>(props: Props<T>) => {
  * Export
  */
 // eslint-disable-next-line react-refresh/only-export-components
-export { useViewNavService, ViewNavService }
+export { useViewNavContext, ViewNavProvider }

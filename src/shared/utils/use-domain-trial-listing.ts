@@ -1,18 +1,10 @@
-import { useCallback, useMemo } from 'react'
+import { useMemo } from 'react'
 import { type Filters } from '../components'
-import {
-  GENSHIN_DOMAIN_BY_TRIAL,
-  GENSHIN_DOMAIN_TRIALS,
-  getTrialName,
-  getTrialNames,
-  type DomainType,
-  type GenshinDomainTrial,
-  type GenshinElementType,
-  type GenshinNation,
-  type TrialStatus,
-} from '../data'
+import { GENSHIN_DOMAIN_BY_TRIAL, GENSHIN_DOMAIN_TRIALS, type GenshinDomainTrial } from '../data'
 import { type DomainTrialData } from '../state/types'
 import { useUserDataStore } from '../state/use-user-data'
+import { enemyHasAllElements, getTrialStatus, sortTrials, trialHasSearch } from './genshin-utils'
+import { listHasValue } from './various'
 
 export type DomainTrialHistory = {
   prev: DomainTrialData
@@ -28,66 +20,28 @@ export interface UseDomainTrialListingProps {
 export const useDomainTrialListing = (props: UseDomainTrialListingProps) => {
   const { teamId, filters, ghostItems } = props
   const userTrials = useUserDataStore((state) => state.userData?.genshin?.teams?.[teamId]?.domainTrials)
+  const searchTerm = filters.search?.trim().toLocaleLowerCase()
 
-  const matchesSearch = useCallback(
-    (trialNames: string[], domainName?: string) => {
-      const search = filters.search?.trim().toLocaleLowerCase()
-      return (
-        !search ||
-        trialNames.some((name) => name.toLocaleLowerCase().includes(search)) ||
-        Boolean(domainName?.toLocaleLowerCase().includes(search))
-      )
-    },
-    [filters.search],
-  )
-  const matchesNation = useCallback(
-    (nation?: GenshinNation) => !filters.nations?.length || Boolean(nation && filters.nations.includes(nation)),
-    [filters.nations],
-  )
-  const matchesTrialState = useCallback(
-    (time?: number) => {
-      const status: TrialStatus = time === undefined ? 'pending' : time === 0 ? 'defeat' : 'victory'
-      return !filters.trialStatuses?.length || filters.trialStatuses.includes(status)
-    },
-    [filters.trialStatuses],
-  )
-  const matchesDomainType = useCallback(
-    (domainType?: DomainType) => {
-      return !filters.domainTypes?.length || Boolean(domainType && filters.domainTypes.includes(domainType))
-    },
-    [filters.domainTypes],
-  )
-  const matchesElements = useCallback(
-    (dmgTypes: GenshinElementType[]) => {
-      return !filters.elements?.length || filters.elements.every((element) => dmgTypes.includes(element))
-    },
-    [filters.elements],
-  )
-  const matchesFilters = useCallback(
-    (trial: DomainTrialData) => {
-      const domain = GENSHIN_DOMAIN_BY_TRIAL[trial.id]
-      return (
-        matchesSearch(getTrialNames(trial), domain?.name) &&
-        matchesElements(trial.enemy.damageTypes) &&
-        matchesNation(domain?.nation) &&
-        matchesTrialState(trial.time) &&
-        matchesDomainType(domain?.type)
-      )
-    },
-    [matchesDomainType, matchesElements, matchesNation, matchesSearch, matchesTrialState],
-  )
-
-  const allDomainTrials = useMemo(() => {
-    return [...GENSHIN_DOMAIN_TRIALS]
-      .sort((trialA, trialB) => getTrialName(trialA).localeCompare(getTrialName(trialB)))
-      .map((trial: GenshinDomainTrial): DomainTrialData => ({
-        ...trial,
-        domainId: GENSHIN_DOMAIN_BY_TRIAL[trial.id].id,
-        time: userTrials?.[trial.id],
-      }))
+  const allDomainTrials = useMemo((): DomainTrialData[] => {
+    const trials = GENSHIN_DOMAIN_TRIALS.map((trial: GenshinDomainTrial): DomainTrialData => ({
+      ...trial,
+      domainId: GENSHIN_DOMAIN_BY_TRIAL[trial.id].id,
+      time: userTrials?.[trial.id],
+    }))
+    return sortTrials(trials)
   }, [userTrials])
 
   const listedDomainTrials = useMemo(() => {
+    const matchesFilters = (trial: DomainTrialData) => {
+      const domain = GENSHIN_DOMAIN_BY_TRIAL[trial.id]
+      return (
+        listHasValue(filters.nations, domain?.nation) &&
+        listHasValue(filters.trialStatuses, getTrialStatus(trial.time)) &&
+        listHasValue(filters.domainTypes, domain?.type) &&
+        enemyHasAllElements(trial.enemy, filters.elements ?? []) &&
+        trialHasSearch(trial, searchTerm)
+      )
+    }
     return allDomainTrials.flatMap((trial) => {
       return matchesFilters(trial)
         ? [trial]
@@ -95,7 +49,15 @@ export const useDomainTrialListing = (props: UseDomainTrialListingProps) => {
           ? [ghostItems[trial.id].next]
           : []
     })
-  }, [allDomainTrials, ghostItems, matchesFilters])
+  }, [
+    allDomainTrials,
+    filters.domainTypes,
+    filters.elements,
+    filters.nations,
+    filters.trialStatuses,
+    ghostItems,
+    searchTerm,
+  ])
 
   return { allDomainTrials, listedDomainTrials }
 }

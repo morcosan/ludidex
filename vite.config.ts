@@ -4,10 +4,11 @@ import react from '@vitejs/plugin-react'
 import { playwright } from '@vitest/browser-playwright'
 import { copyFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
-import { defineConfig, type Plugin, type ResolvedConfig } from 'vite'
+import { defineConfig, loadEnv, type Plugin, type ResolvedConfig } from 'vite'
 import svgr from 'vite-plugin-svgr'
 
 const isCI = process.env.GITHUB_ACTIONS === 'true'
+const envDir = path.resolve(import.meta.dirname, '.env')
 
 // Needed to resolve routes in GitHub Pages
 const html404 = (): Plugin => {
@@ -29,49 +30,57 @@ const html404 = (): Plugin => {
 }
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
-export default defineConfig({
-  plugins: [react({ jsxImportSource: '@emotion/react' }), svgr(), html404()],
+export default defineConfig(({ mode }) => {
+  const publicEnv = loadEnv(mode, envDir, 'ENV__')
 
-  base: isCI ? '/ludidex/' : '/', // GitHub Pages path
+  return {
+    plugins: [react({ jsxImportSource: '@emotion/react' }), svgr(), html404()],
 
-  root: 'src',
-  publicDir: 'public',
-  build: {
-    emptyOutDir: true,
-  },
-  resolve: {
-    alias: {
-      '@app-shared': path.resolve(import.meta.dirname, 'src/shared'),
-      '@design-system': path.resolve(import.meta.dirname, 'src/design-system/index.ts'),
-      '@storybook-docs': path.resolve(import.meta.dirname, '.storybook/docs/index.ts'),
+    base: isCI ? '/ludidex/' : '/', // GitHub Pages path
+
+    root: 'src',
+    envDir: envDir,
+    publicDir: 'public',
+    build: {
+      emptyOutDir: true,
     },
-  },
+    resolve: {
+      alias: {
+        '@app-shared': path.resolve(import.meta.dirname, 'src/shared'),
+        '@design-system': path.resolve(import.meta.dirname, 'src/design-system/index.ts'),
+        '@storybook-docs': path.resolve(import.meta.dirname, '.storybook/docs/index.ts'),
+      },
+    },
+    define: {
+      ...Object.fromEntries(Object.entries(publicEnv).map(([key, value]) => [key, JSON.stringify(value === 'true')])),
+    },
 
-  test: {
-    projects: [
-      {
-        extends: true,
-        plugins: [
-          // The plugin will run tests for the stories defined in your Storybook config
-          // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
-          storybookTest({
-            configDir: path.join(import.meta.dirname, '.storybook'),
-          }),
-        ],
-        test: {
-          name: 'storybook',
-          browser: {
-            enabled: true,
-            headless: true,
-            provider: playwright({}),
-            instances: [
-              {
-                browser: 'chromium',
-              },
-            ],
+    test: {
+      projects: [
+        {
+          extends: true,
+          plugins: [
+            // The plugin will run tests for the stories defined in your Storybook config
+            // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
+            storybookTest({
+              configDir: path.join(import.meta.dirname, '.storybook'),
+            }),
+          ],
+          test: {
+            name: 'storybook',
+            browser: {
+              enabled: true,
+              headless: true,
+              provider: playwright({}),
+              instances: [
+                {
+                  browser: 'chromium',
+                },
+              ],
+            },
           },
         },
-      },
-    ],
-  },
+      ],
+    },
+  }
 })

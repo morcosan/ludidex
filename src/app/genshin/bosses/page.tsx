@@ -10,7 +10,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PageTemplate } from '../_shared/page-template'
 import { PreviewDrawer } from '../_shared/preview-drawer'
-import { ViewNavService } from '../_shared/view-nav-service'
+import { ViewNavProvider } from '../_shared/view-nav-provider'
 import { PAGE_VIEW_IDS } from './_config'
 import { BossListing } from './_partials/boss-listing'
 
@@ -62,7 +62,7 @@ export default function Page() {
   }
 
   return (
-    <ViewNavService viewIds={PAGE_VIEW_IDS}>
+    <ViewNavProvider viewIds={PAGE_VIEW_IDS}>
       <PageTemplate
         type="boss"
         title={t('genshin.label.bosses')}
@@ -95,6 +95,6 @@ export default function Page() {
         }
         onChangeFilters={handleChangeFilters}
       />
-    </ViewNavService>
+    </ViewNavProvider>
   )
 }

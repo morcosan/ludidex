@@ -1,3 +1,7 @@
 @import './_dnd-kit.css';
 @import '../design-system/styles/index.css';
 @config './_tailwind.config.ts';
+
+[data-no-css-blur='true'] * {
+  backdrop-filter: none !important;
+}

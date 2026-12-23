@@ -6,10 +6,10 @@ import {
   GENSHIN_NATIONS,
   GENSHIN_WEAPON_TYPES,
   TEAM_SIZES,
-  getTrialName,
 } from '@app-shared/data'
 import { type TeamData } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
+import { getTrialName } from '@app-shared/utils/genshin-utils'
 import { useClickOutside } from '@app-shared/utils/use-click-outside'
 import { useTeamListing } from '@app-shared/utils/use-team-listing'
 import { useUrlFilters } from '@app-shared/utils/use-url-filters'
@@ -21,7 +21,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PageTemplate, type TabNavItem } from '../_shared/page-template'
 import { PreviewDrawer } from '../_shared/preview-drawer'
-import { ViewNavService } from '../_shared/view-nav-service'
+import { ViewNavProvider } from '../_shared/view-nav-provider'
 import { packBossViewId, packDomainViewId, unpackDomainViewId } from '../_shared/view-nav-utils'
 import { PAGE_BASE_VIEW_IDS } from './_config'
 import { TeamListing } from './_partials/team-listing'
@@ -129,7 +129,7 @@ export default function Page() {
   }, [emptyTeams])
 
   return (
-    <ViewNavService viewIds={teamViewIds}>
+    <ViewNavProvider viewIds={teamViewIds}>
       <PageTemplate
         type="team"
         title={t('genshin.label.teams')}
@@ -185,6 +185,6 @@ export default function Page() {
         }
         onChangeFilters={handleChangeFilters}
       />
-    </ViewNavService>
+    </ViewNavProvider>
   )
 }

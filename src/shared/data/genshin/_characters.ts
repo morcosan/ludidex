@@ -1,6 +1,6 @@
 import type { GenshinElement, GenshinNation, GenshinWeaponType } from './_core'
 
-export interface GenshinCharacter {
+interface GenshinCharacter {
   id: string
   name: string
   fullName: string
@@ -11,7 +11,7 @@ export interface GenshinCharacter {
   na1HitDmg: [number, number]
 }
 
-export const GENSHIN_CHARACTERS: GenshinCharacter[] = [
+const GENSHIN_CHARACTERS: GenshinCharacter[] = [
   {
     id: 'aino',
     name: 'Aino',
@@ -1314,8 +1314,15 @@ export const GENSHIN_CHARACTERS: GenshinCharacter[] = [
   },
 ] as const
 
-export const GENSHIN_CHARACTERS_BY_ID = {
+const GENSHIN_CHARACTERS_BY_ID = {
   ...Object.fromEntries(GENSHIN_CHARACTERS.map((character) => [character.id, character])),
 } as const
 
-export const GENSHIN_CHARACTER_IDS = [...new Set(GENSHIN_CHARACTERS.map(({ id }) => id))] as const
+const GENSHIN_CHARACTER_IDS = [...new Set(GENSHIN_CHARACTERS.map(({ id }) => id))] as const
+
+export {
+  GENSHIN_CHARACTERS,
+  GENSHIN_CHARACTERS_BY_ID,
+  GENSHIN_CHARACTER_IDS,
+  type GenshinCharacter,
+}

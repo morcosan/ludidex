@@ -1,13 +1,37 @@
-import {
-  DOMAIN_TYPES,
-  getTrialName,
-  getTrialNames,
-  toTrials,
-  toWeekday,
-  type DomainType,
-  type GenshinDomain,
-  type GenshinDomainTrial,
-} from './_domain-utils'
+import { type GenshinNation, WEEK_DAYS_KEYS, type WeekdayName } from './_core'
+import { type GenshinEnemy } from './_enemy'
+
+interface GenshinDomain {
+  id: string
+  name: string
+  nation: GenshinNation
+  type: GenshinDomainType
+  trials: GenshinDomainTrial[]
+}
+interface GenshinDomainTrial {
+  id: string
+  name: string | WeekdayName
+  enemy: GenshinEnemy
+}
+
+const toWeekday = (monThu: string, tueFri: string, wedSat: string): WeekdayName => {
+  return { 1: monThu, 2: tueFri, 3: wedSat, 4: monThu, 5: tueFri, 6: wedSat, 7: wedSat }
+}
+const toTrials = (domainId: string, baseName: string | WeekdayName, enemies: GenshinEnemy[]) => {
+  const ROMAN_NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'] as const
+  const toRoman = (level: number): string => ROMAN_NUMERALS[level - 1] ?? String(level)
+  const toId = (key: string) => '{id}_{key}'.replace('{id}', domainId).replace('{key}', key)
+  const toName = (base: string, numeral: string) => `${base} ${numeral}`
+  return enemies.map((enemy, index): GenshinDomainTrial => {
+    const level = index + 1
+    const numeral = toRoman(level)
+    const name =
+      typeof baseName === 'string'
+        ? toName(baseName, numeral)
+        : (Object.fromEntries(WEEK_DAYS_KEYS.map((day) => [day, toName(baseName[day], numeral)])) as WeekdayName)
+    return { id: toId(String(level)), name, enemy }
+  })
+}
 
 const GENSHIN_DOMAINS: GenshinDomain[] = [
   // TROUNCE
@@ -168,6 +192,18 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
       { count: 1, damageTypes: ['cryo', 'hydro', 'electro', 'physical'] },
       { count: 1, damageTypes: ['cryo', 'hydro', 'electro', 'physical'] },
       { count: 1, damageTypes: ['cryo', 'hydro', 'electro', 'physical'] },
+    ]),
+  },
+  {
+    id: 'wtl',
+    name: 'Wandering Tide of the Loneborn',
+    nation: 'snezhnaya',
+    type: 'trounce',
+    trials: toTrials('wtl', 'The End of the Primordial Light', [
+      { count: 1, damageTypes: ['physical'] },
+      { count: 1, damageTypes: ['physical'] },
+      { count: 1, damageTypes: ['physical'] },
+      { count: 1, damageTypes: ['physical'] },
     ]),
   },
 
@@ -1031,6 +1067,7 @@ const GENSHIN_DOMAINS: GenshinDomain[] = [
   },
 ] as const
 
+const GENSHIN_DOMAIN_TYPES = ['trounce', 'blessing', 'forgery', 'mastery', 'onetime'] as const
 const GENSHIN_DOMAIN_IDS = [...new Set(GENSHIN_DOMAINS.map(({ id }) => id))] as const
 const GENSHIN_DOMAIN_TRIALS = [...GENSHIN_DOMAINS.flatMap(({ trials }) => trials)] as const
 const GENSHIN_DOMAIN_TRIAL_IDS = [...new Set(GENSHIN_DOMAIN_TRIALS.map(({ id }) => id))] as const
@@ -1038,16 +1075,18 @@ const GENSHIN_DOMAIN_BY_TRIAL = {
   ...Object.fromEntries(GENSHIN_DOMAINS.flatMap((domain) => domain.trials.map(({ id }) => [id, domain] as const))),
 } as const
 
+type GenshinDomainType = (typeof GENSHIN_DOMAIN_TYPES)[number]
+type GenshinDomainId = (typeof GENSHIN_DOMAIN_IDS)[number]
+
 export {
-  DOMAIN_TYPES,
   GENSHIN_DOMAIN_BY_TRIAL,
   GENSHIN_DOMAIN_IDS,
   GENSHIN_DOMAIN_TRIAL_IDS,
   GENSHIN_DOMAIN_TRIALS,
+  GENSHIN_DOMAIN_TYPES,
   GENSHIN_DOMAINS,
-  getTrialName,
-  getTrialNames,
-  type DomainType,
   type GenshinDomain,
+  type GenshinDomainId,
   type GenshinDomainTrial,
+  type GenshinDomainType,
 }

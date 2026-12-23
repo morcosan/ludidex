@@ -1,10 +1,7 @@
 import { type GenshinNation } from './_core'
 import { type GenshinEnemy } from './_enemy'
 
-export type GenshinBossType = 'normal' | 'legend'
-export const GENSHIN_BOSS_TYPES: GenshinBossType[] = ['normal', 'legend'] as const
-
-export interface GenshinBoss extends GenshinEnemy {
+interface GenshinBoss extends GenshinEnemy {
   id: string
   name: string
   fullNames: string[]
@@ -12,8 +9,23 @@ export interface GenshinBoss extends GenshinEnemy {
   type: GenshinBossType
 }
 
-export const GENSHIN_BOSSES: GenshinBoss[] = [
-  // STANDARD
+const GENSHIN_BOSSES: GenshinBoss[] = [
+  // SPECIAL
+  // -------------------------------------------------------------
+  {
+    id: 'adw',
+    name: 'Andrius',
+    fullNames: ['Andrius', 'Dominator of Wolves'],
+    nation: 'mondstadt',
+    type: 'special',
+    count: 1,
+    movement: 'walking',
+    damageTypes: ['cryo', 'anemo'],
+    resistTypes: ['cryo', 'anemo'],
+    weaknesses: ['pyro'],
+  },
+
+  // NORMAL
   // -------------------------------------------------------------
   {
     id: 'ah',
@@ -1023,7 +1035,7 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
     damageTypes: ['anemo', 'cryo'],
     resistTypes: ['anemo'],
     shieldTypes: ['cryo'],
-    weaknesses: ['pyro', 'swirlelectro'],
+    weaknesses: ['swirlpyro', 'swirlelectro'],
   },
   {
     id: 'mpgs',
@@ -1116,4 +1128,17 @@ export const GENSHIN_BOSSES: GenshinBoss[] = [
   },
 ] as const
 
-export const GENSHIN_BOSS_IDS = [...new Set(GENSHIN_BOSSES.map(({ id }) => id))] as const
+const GENSHIN_BOSS_TYPES = ['normal', 'legend', 'special'] as const
+const GENSHIN_BOSS_IDS = [...new Set(GENSHIN_BOSSES.map(({ id }) => id))] as const
+
+type GenshinBossType = (typeof GENSHIN_BOSS_TYPES)[number]
+type GenshinBossId = (typeof GENSHIN_BOSS_IDS)[number]
+
+export {
+  GENSHIN_BOSS_IDS,
+  GENSHIN_BOSS_TYPES,
+  GENSHIN_BOSSES,
+  type GenshinBoss,
+  type GenshinBossId,
+  type GenshinBossType,
+}

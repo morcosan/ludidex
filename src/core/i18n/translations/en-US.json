@@ -294,7 +294,8 @@
     },
     "bossType": {
       "legend": "Local Legend",
-      "normal": "Normal Boss"
+      "normal": "Normal Boss",
+      "special": "Special Boss"
     },
     "ranking": {
       "amazing": "Amazing",

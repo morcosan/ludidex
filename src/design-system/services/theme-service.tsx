@@ -37,7 +37,6 @@ interface Props extends ReactProps {
   // cookieKeyTheme: string
   colorMode?: ColorMode
 }
-
 const ThemeService = (props: Props) => {
   const { colorMode: colorModeProp, cookieKeyMode, children } = props
   const [colorMode, setColorMode] = useState<ColorMode>('light')

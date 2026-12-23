@@ -22,7 +22,6 @@ interface Props extends ReactProps {
   navigate: NavigateFn
   resolveHref: ResolveHrefFn
 }
-
 const RoutingService = ({ navigate, resolveHref, children }: Props) => {
   const store: Store = useMemo(
     () => ({

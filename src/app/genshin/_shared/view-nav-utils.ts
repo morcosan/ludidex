@@ -1,7 +1,4 @@
-import { GENSHIN_BOSS_IDS, GENSHIN_DOMAIN_IDS } from '@app-shared/data'
-
-type GenshinDomainId = (typeof GENSHIN_DOMAIN_IDS)[number]
-type GenshinBossId = (typeof GENSHIN_BOSS_IDS)[number]
+import { type GenshinBossId, type GenshinDomainId } from '@app-shared/data'
 
 const VIEW_URL_KEY = 'view'
 const VIEW_TAB_URL_KEY = 'tab'
@@ -59,7 +56,6 @@ interface ViewNavItem<T extends ViewId = ViewId> {
   id: T
   name: string
   names?: string[]
-  href?: string
   folderId?: ViewNavFolderId
 }
 
@@ -73,15 +69,7 @@ const unpackDomainViewId = (id: string): GenshinDomainId | undefined => {
   return id.startsWith(DOMAIN_ID_PREFIX) ? id.slice(DOMAIN_ID_PREFIX.length) : undefined
 }
 
-const getViewHref = (id: ViewId, pathname: string, searchParams: URLSearchParams) => {
-  const params = new URLSearchParams(searchParams)
-  if (!id.startsWith(DOMAIN_ID_PREFIX)) params.delete(VIEW_TAB_URL_KEY)
-  params.set(VIEW_URL_KEY, id)
-  return `${pathname}?${params}`
-}
-
 export {
-  getViewHref,
   packBossViewId,
   packDomainViewId,
   unpackBossViewId,

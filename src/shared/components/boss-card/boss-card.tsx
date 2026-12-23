@@ -1,4 +1,5 @@
 import { Image } from '@design-system'
+import { faSnowflake } from '@fortawesome/free-regular-svg-icons'
 import { faDragon, faSkullCrossbones } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { useEffect } from 'react'
@@ -26,6 +27,7 @@ export const BossCard = (props: BossCardProps) => {
   const bossTypeIcons: FontIcons<GenshinBossType> = {
     normal: faDragon,
     legend: faSkullCrossbones,
+    special: faSnowflake,
   }
   const bossTypeIcon = bossTypeIcons[boss.type]
 

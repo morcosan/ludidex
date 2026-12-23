@@ -79,6 +79,13 @@ export const TextField = (props: TextFieldProps) => {
     [onChange, updateInputHeight],
   )
 
+  const handleMouseDownRoot = useCallback((event: ReactMouseEvent) => {
+    if (event.target !== inputRef.current) {
+      event.preventDefault()
+      inputRef.current?.focus()
+    }
+  }, [])
+
   useEffect(() => {
     if (multiline && inputRef.current) {
       inputRef.current.rows = minRowsProp || 1
@@ -128,7 +135,14 @@ export const TextField = (props: TextFieldProps) => {
   }
 
   return (
-    <div ref={wrapperRef} css={rootCss} className={className} style={style} {...dataProps}>
+    <div
+      ref={wrapperRef}
+      css={rootCss}
+      className={className}
+      style={style}
+      onMouseDown={handleMouseDownRoot}
+      {...dataProps}
+    >
       {Boolean(prefix) && <div css={prefixCss}>{prefix}</div>}
 
       {multiline ? <textarea rows={minRowsProp} {...bindings} /> : <input type="text" {...bindings} />}

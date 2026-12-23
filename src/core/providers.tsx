@@ -11,7 +11,7 @@ import {
   ThemeService,
   ViewportService,
 } from '@design-system'
-import { StrictMode } from 'react'
+import { StrictMode, useCallback } from 'react'
 import { useNavigate } from 'react-router'
 import { QueryProvider } from './api'
 import { I18nProvider, initClientI18n } from './i18n'
@@ -24,7 +24,7 @@ useUserAssetsStore.getState().initUserAssets()
 const RouterProvider = ({ children }: ReactProps) => {
   const navigate = useNavigate()
 
-  const resolveHref = (path: string) => {
+  const resolveHref = useCallback((path: string) => {
     const basePath = import.meta.env.BASE_URL.replace(/\/$/, '')
     const hasBasePath =
       !basePath ||
@@ -35,7 +35,7 @@ const RouterProvider = ({ children }: ReactProps) => {
       path.startsWith(`${basePath}#`)
 
     return hasBasePath ? path : `${basePath}${path}`
-  }
+  }, [])
 
   return (
     <RoutingService navigate={navigate} resolveHref={resolveHref}>

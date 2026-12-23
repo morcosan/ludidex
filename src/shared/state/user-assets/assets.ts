@@ -1242,6 +1242,7 @@ export const USER_ASSETS: UserAssets_v0 = {
         utus: ['/6/6e/Domain_Under_the_Umbrella%27s_Shade.png'],
         vc: ['/7/7e/Domain_Violet_Court.png'],
         vor: ['/5/53/Domain_Valley_of_Remembrance.png'],
+        wtl: ['/4/4e/Domain_Wandering_Tide_of_the_Loneborn.png'],
         ww: ['/a/ad/Domain_Denouement_of_Sin.png'],
       },
     },
@@ -1249,6 +1250,7 @@ export const USER_ASSETS: UserAssets_v0 = {
       hosts: ['https://static.wikia.nocookie.net/gensin-impact/images'],
       paths: {
         ad: ['/c/cf/Enemy_Aeonblight_Drake.png'],
+        adw: ['/0/0c/Enemy_Boreas.png'],
         ah: ['/3/37/Enemy_Anemo_Hypostasis.png'],
         aito: ['/9/9a/Enemy_Ancient_Ironquill.png'],
         asfg: ['/9/90/Enemy_Arithmetic_Enhancer_Mek.png'],

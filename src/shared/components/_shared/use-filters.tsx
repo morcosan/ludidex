@@ -1,4 +1,5 @@
 import { Button, Tag } from '@design-system'
+import { faSnowflake } from '@fortawesome/free-regular-svg-icons'
 import {
   faBook,
   faDice,
@@ -16,16 +17,16 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import {
   CHARACTER_STATUSES,
-  DOMAIN_TYPES,
   GENSHIN_BOSS_TYPES,
+  GENSHIN_DOMAIN_TYPES,
   GENSHIN_ELEMENTS,
   GENSHIN_NATIONS,
   GENSHIN_WEAPON_TYPES,
   TEAM_SIZES,
   TRIAL_STATUSES,
   type CharacterStatus,
-  type DomainType,
   type GenshinBossType,
+  type GenshinDomainType,
   type GenshinElement,
   type GenshinNation,
   type GenshinWeaponType,
@@ -47,7 +48,7 @@ export interface Filters {
   bossTypes?: GenshinBossType[]
   nations?: GenshinNation[]
   weaponTypes?: GenshinWeaponType[]
-  domainTypes?: DomainType[]
+  domainTypes?: GenshinDomainType[]
   teamSizes?: TeamSize[]
   trialStatuses?: TrialStatus[]
   tags?: string[]
@@ -198,7 +199,7 @@ export const useFilters = (props: FiltersProps) => {
   }
 
   const renderDomainTypes = () => {
-    const icons: FontIcons<DomainType> = {
+    const icons: FontIcons<GenshinDomainType> = {
       trounce: faDragon,
       blessing: faFeatherPointed,
       forgery: faHammer,
@@ -207,7 +208,7 @@ export const useFilters = (props: FiltersProps) => {
     }
     return filters.domainTypes ? (
       <FilterGroup
-        items={DOMAIN_TYPES}
+        items={GENSHIN_DOMAIN_TYPES}
         selection={filters.domainTypes}
         surface={surface}
         ariaLabel={t('genshin.label.domainType')}
@@ -230,6 +231,7 @@ export const useFilters = (props: FiltersProps) => {
     const icons: FontIcons<GenshinBossType> = {
       normal: faDragon,
       legend: faSkullCrossbones,
+      special: faSnowflake,
     }
     return filters.bossTypes ? (
       <FilterGroup

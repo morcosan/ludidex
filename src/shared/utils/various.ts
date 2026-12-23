@@ -84,6 +84,13 @@ const roundValue = (value: number, direction: 'up' | 'down', step: number) => {
   return round(value / step) * step
 }
 
+const listHasValue = <T>(list?: T[], value?: T) => {
+  return !list?.length || (value !== undefined && list.includes(value))
+}
+const listHasSearch = (list?: string[], search?: string) => {
+  return !search || list?.some((item) => item.toLocaleLowerCase().includes(search))
+}
+
 const sortByName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name)
 
 const countFilters = (filters: Filters) => {
@@ -126,6 +133,8 @@ export {
   getDateAsYYYYMMDD,
   getTimeAsHHMMSS,
   isPathUnderSegment,
+  listHasSearch,
+  listHasValue,
   parseTime,
   parseUserInput,
   roundValue,

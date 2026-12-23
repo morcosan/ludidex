@@ -21,7 +21,6 @@ interface Props extends ReactProps {
   translate: TranslateFn
   loading?: boolean
 }
-
 const I18nService = ({ translate, loading, children }: Props) => {
   const store: Store = useMemo(
     () => ({

@@ -1,37 +1,32 @@
 import { useMemo } from 'react'
 import { type Filters } from '../components'
-import { GENSHIN_DOMAINS, getTrialNames } from '../data'
+import { GENSHIN_DOMAINS } from '../data'
 import { type DomainData } from '../state/types'
 import { useUserDataStore } from '../state/use-user-data'
-import { sortByName } from './various'
+import { domainHasAllElements, domainHasSearch, sortDomains } from './genshin-utils'
+import { listHasValue } from './various'
 
 export const useDomainListing = (filters: Filters) => {
   const userDomains = useUserDataStore((state) => state.userData?.genshin?.domains)
-  const elements = filters.elements ?? []
-  const search = filters.search?.trim().toLocaleLowerCase()
-
-  const sortDomains = (domains: DomainData[]) => [...domains].sort(sortByName)
+  const searchTerm = filters.search?.trim().toLocaleLowerCase()
 
   const allDomains = useMemo((): DomainData[] => {
     const domains = GENSHIN_DOMAINS.map((domain): DomainData => ({ ...domain, ...userDomains?.[domain.id] }))
     return sortDomains(domains)
   }, [userDomains])
 
-  const filteredDomains = allDomains.filter((domain) => {
-    const matchesSearch =
-      !search ||
-      domain.name.toLocaleLowerCase().includes(search) ||
-      domain.trials.some((trial) => getTrialNames(trial).some((name) => name.toLocaleLowerCase().includes(search)))
-    const matchesElements =
-      !elements.length ||
-      elements.every((element) => domain.trials.some((trial) => trial.enemy.damageTypes.includes(element)))
-    const matchesNations = !filters.nations?.length || filters.nations.includes(domain.nation)
-    const matchesDomainTypes = !filters.domainTypes?.length || filters.domainTypes.includes(domain.type)
+  const filteredDomains = useMemo(() => {
+    return allDomains.filter((domain) => {
+      return (
+        listHasValue(filters.nations, domain.nation) &&
+        listHasValue(filters.domainTypes, domain.type) &&
+        domainHasAllElements(domain, filters.elements ?? []) &&
+        domainHasSearch(domain, searchTerm)
+      )
+    })
+  }, [allDomains, filters.domainTypes, filters.elements, filters.nations, searchTerm])
 
-    return matchesSearch && matchesElements && matchesNations && matchesDomainTypes
-  })
-
-  const listedDomains = sortDomains(filteredDomains)
+  const listedDomains = useMemo(() => sortDomains(filteredDomains), [filteredDomains])
 
   return { allDomains, listedDomains, sortDomains }
 }

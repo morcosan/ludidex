@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
 import { type ListingClassNames, type RankValue, type RenderItemParam } from '../../_shared/types'
-import { useViewNavService } from '../../_shared/view-nav-service'
+import { useViewNavContext } from '../../_shared/view-nav-provider'
 import { type ViewId } from '../../_shared/view-nav-utils'
 import {
   PAGE_VIEW_CONFIGS,
@@ -31,7 +31,7 @@ interface CharacterListingProps {
 
 export const CharacterListing = (props: CharacterListingProps) => {
   const { characters, charactersPool, sortItems, selectedItemId, search, onClickItem } = props
-  const { viewId } = useViewNavService<PageViewId>()
+  const { viewId } = useViewNavContext<PageViewId>()
   const { t } = useTranslation()
   const setGenshinCharacter = useUserDataStore((state) => state.setGenshinCharacter)
   const userSettings = useUserLocalPrefsStore((state) => state.userSettings)
@@ -137,7 +137,7 @@ export const CharacterListing = (props: CharacterListingProps) => {
   }
 
   return (
-    <ScrollArea className={cx('flex flex-1', viewId === 'default' ? 'mt-xs-9' : 'mt-xs-7')}>
+    <ScrollArea className="flex h-full">
       {characters.length === 0 ? (
         <p className="text-size-sm text-color-text-subtle">{t('genshin.notice.noCharacters')}</p>
       ) : isRankingView ? (

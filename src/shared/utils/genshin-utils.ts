@@ -2,7 +2,6 @@ import {
   GENSHIN_DOMAIN_BY_TRIAL,
   GENSHIN_ELEMENT_REACTIONS,
   GENSHIN_ELEMENTS,
-  GENSHIN_REACTION_ELEMENTS,
   GENSHIN_WEAPON_TYPES,
   type GenshinDomainTrial,
   type GenshinElement,
@@ -27,17 +26,10 @@ const isWeaponType = (value: GenshinEnemyWeakness): value is GenshinWeaponType =
 }
 
 const getEnemyElements = (enemy: GenshinEnemy) => {
-  const values = [
-    ...(enemy.damageTypes ?? []),
-    ...(enemy.resistTypes ?? []),
-    ...(enemy.shieldTypes ?? []),
-    ...(enemy.weaknesses ?? []),
-    ...(enemy.required ?? []),
-  ]
+  const values = [...(enemy.damageTypes ?? []), ...(enemy.resistTypes ?? []), ...(enemy.shieldTypes ?? [])]
   const elements = new Set<GenshinElement>()
   values.forEach((value) => {
     if (isElement(value)) elements.add(value)
-    if (isReaction(value)) GENSHIN_REACTION_ELEMENTS[value].forEach((element) => elements.add(element))
   })
   return elements
 }

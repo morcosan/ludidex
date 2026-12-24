@@ -38,61 +38,6 @@ export const useStyles = (props: Props) => {
     })(),
   }
 
-  const modalCardCss: CSSObject = {
-    position: 'relative',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: cssVars.modalCardGapY,
-    minHeight: 0,
-    width: '100%',
-    maxWidth: cssVars.modalWidth,
-    height: cssVars.modalHeight,
-    maxHeight: '100%',
-    margin: `0 auto`,
-    padding: cssVars.modalCardPY,
-    paddingLeft: cssVars.modalCardPL,
-    paddingRight: cssVars.modalCardPR,
-    border: `1px solid ${tokens.color['border-shadow']}`,
-    borderRadius: tokens.radius['lg'],
-    backgroundColor: tokens.color['bg-sheet'],
-    boxShadow: tokens.shadow['md'],
-    color: tokens.color['text-default'],
-    transform: isVisible ? 'translateY(0)' : `translateY(calc(-2 * ${cssVars.modalMargin}))`,
-    opacity: isVisible ? 1 : 0,
-    transition: isVisible
-      ? `transform ${ANIM_TIME.SHOW}ms ease-out, opacity ${ANIM_TIME.SHOW}ms ease-out`
-      : `transform ${ANIM_TIME.HIDE}ms ease-in, opacity ${ANIM_TIME.HIDE}ms ease-in`,
-  }
-  const headerCss: CSSObject = {
-    display: 'flex',
-    alignItems: 'center',
-    minHeight: tokens.spacing['field-h-md'],
-    marginRight: tokens.spacing['field-h-md'],
-    fontSize: tokens.fontSize['lg'],
-    fontWeight: tokens.fontWeight['lg'],
-    lineHeight: 1,
-  }
-  const modalBodyCss: CSSObject = {
-    flex: '1 1 0%',
-    minHeight: 0,
-    marginLeft: `calc(-1 * ${cssVars.modalCardPL})`,
-    marginRight: `calc(-1 * ${cssVars.modalCardPR})`,
-    padding: `${tokens.spacing['a11y-padding']} 0`,
-    paddingLeft: cssVars.modalCardPL,
-    paddingRight: `calc(${cssVars.modalCardPR} - ${tokens.spacing['scrollbar-w']})`,
-    overflowY: 'scroll',
-  }
-  const footerCss: CSSObject = {
-    display: noFooter ? 'none' : 'flex',
-    alignItems: 'center',
-    flexWrap: 'wrap',
-  }
-  const actionsCss: CSSObject = {
-    display: 'flex',
-    alignItems: 'center',
-    gap: tokens.spacing['xs-9'],
-    marginLeft: 'auto',
-  }
   const rootCss: CSSObject = {
     ...CSS__FIXED_OVERLAY,
     visibility: isVisible ? 'visible' : 'hidden',
@@ -108,14 +53,81 @@ export const useStyles = (props: Props) => {
     opacity: isVisible ? 1 : 0,
     transition: isVisible ? `opacity ${ANIM_TIME.SHOW}ms ease-out` : `opacity ${ANIM_TIME.HIDE}ms ease-in`,
   }
+  const clickGuardCss: CSSObject = {
+    position: 'absolute',
+    inset: `calc(-1 * ${tokens.spacing['xs-6']})`,
+    zIndex: -1,
+    borderRadius: tokens.radius['lg'],
+  }
+  const modalRootCss: CSSObject = {
+    position: 'relative',
+    display: 'flex',
+    width: '100%',
+    maxWidth: cssVars.modalWidth,
+    height: cssVars.modalHeight,
+    minHeight: 0,
+    maxHeight: '100%',
+    margin: `0 auto`,
+    transform: isVisible ? 'translateY(0)' : `translateY(calc(-2 * ${cssVars.modalMargin}))`,
+    opacity: isVisible ? 1 : 0,
+    transition: isVisible
+      ? `transform ${ANIM_TIME.SHOW}ms ease-out, opacity ${ANIM_TIME.SHOW}ms ease-out`
+      : `transform ${ANIM_TIME.HIDE}ms ease-in, opacity ${ANIM_TIME.HIDE}ms ease-in`,
+  }
+  const modalCardCss: CSSObject = {
+    position: 'relative',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: cssVars.modalCardGapY,
+    padding: cssVars.modalCardPY,
+    paddingLeft: cssVars.modalCardPL,
+    paddingRight: cssVars.modalCardPR,
+    border: `1px solid ${tokens.color['border-shadow']}`,
+    borderRadius: tokens.radius['lg'],
+    backgroundColor: tokens.color['bg-sheet'],
+    boxShadow: tokens.shadow['md'],
+    color: tokens.color['text-default'],
+  }
+  const modalBodyCss: CSSObject = {
+    flex: '1 1 0%',
+    minHeight: 0,
+    marginLeft: `calc(-1 * ${cssVars.modalCardPL})`,
+    marginRight: `calc(-1 * ${cssVars.modalCardPR})`,
+    padding: `${tokens.spacing['a11y-padding']} 0`,
+    paddingLeft: cssVars.modalCardPL,
+    paddingRight: `calc(${cssVars.modalCardPR} - ${tokens.spacing['scrollbar-w']})`,
+    overflowY: 'scroll',
+  }
+  const headerCss: CSSObject = {
+    display: 'flex',
+    alignItems: 'center',
+    minHeight: tokens.spacing['field-h-md'],
+    marginRight: tokens.spacing['field-h-md'],
+    fontSize: tokens.fontSize['lg'],
+    fontWeight: tokens.fontWeight['lg'],
+    lineHeight: 1,
+  }
+  const footerCss: CSSObject = {
+    display: noFooter ? 'none' : 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+  }
+  const actionsCss: CSSObject = {
+    display: 'flex',
+    alignItems: 'center',
+    gap: tokens.spacing['xs-9'],
+    marginLeft: 'auto',
+  }
 
   return {
     actionsCss,
+    clickGuardCss,
     cssVars,
     footerCss,
     headerCss,
     modalBodyCss,
     modalCardCss,
+    modalRootCss,
     overlayCss,
     rootCss,
   }

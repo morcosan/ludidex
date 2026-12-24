@@ -12,6 +12,9 @@ export const useDraft = (props: TeamCardProps) => {
     mode: 'onTouched',
   })
   const hasChanges = formState.isDirty
+  const charIdsKey = team.charIds.join('\0')
+  const tagsKey = team.tags?.join('\0') ?? ''
+  const tierListsKey = Object.values(team.tierLists ?? {}).join('\0')
 
   const handleClickEdit = () => {
     reset(createDraft(team))
@@ -25,6 +28,7 @@ export const useDraft = (props: TeamCardProps) => {
 
   const handleClickSave = handleSubmit((values) => {
     setIsEditing(false)
+    reset(values)
     if (!hasChanges) return
     onSave?.(buildTeam(values, team))
   })
@@ -33,7 +37,16 @@ export const useDraft = (props: TeamCardProps) => {
     setIsEditing(Boolean(editing))
     reset(createDraft(team))
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [team, editing])
+  }, [
+    editing, //
+    team.id,
+    team.name,
+    team.rating,
+    team.notes,
+    charIdsKey,
+    tagsKey,
+    tierListsKey,
+  ])
 
   return {
     control,

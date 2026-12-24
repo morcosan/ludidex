@@ -39,13 +39,17 @@ export const Modal = (props: ModalProps) => {
     width,
     height,
   })
-  const { modalCardCss, actionsCss, modalBodyCss, footerCss, headerCss, overlayCss, rootCss } = useStyles({
-    ...props,
-    height,
-    isVisible,
-    stackIndex,
-    width,
-  })
+  const {
+    modalRootCss,
+    modalCardCss,
+    modalBodyCss,
+    clickGuardCss,
+    actionsCss,
+    footerCss,
+    headerCss,
+    overlayCss,
+    rootCss,
+  } = useStyles({ ...props, height, isVisible, stackIndex, width })
   const dataProps = useDataProps(props)
   const modalId = useId()
 
@@ -58,78 +62,84 @@ export const Modal = (props: ModalProps) => {
         {/* FOCUS TRAP */}
         <div ref={focusTrap1Ref} tabIndex={0} aria-hidden="true" />
 
-        {/* MODAL */}
-        <section
-          ref={modalRef}
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby={modalId}
-          tabIndex={-1}
-          css={modalCardCss}
-        >
-          {isMounted && (
-            <>
-              {/* TITLE */}
-              <h1 id={modalId} css={headerCss}>
-                {title}
-              </h1>
+        {/* MODAL ROOT */}
+        <div css={modalRootCss}>
+          {/* CLICK GUARD */}
+          <div css={clickGuardCss} />
 
-              {/* EDIT / SAVE BUTTON */}
-              {editable && (
-                <IconButton
-                  tooltip={editing ? translate('ds.action.saveChanges') : translate('ds.action.edit')}
-                  variant={editing ? 'primary' : 'default'}
-                  size="lg"
-                  floating
-                  className="-top-xs-5 right-sm-4 absolute!"
-                  onClick={editing ? onSave : onEdit}
-                >
-                  {editing ? (
-                    <CheckCheckIcon aria-hidden className="size-sm-0 p-px" />
-                  ) : (
-                    <FontAwesomeIcon icon={faPenToSquare} aria-hidden className="text-size-md mb-px ml-px" />
-                  )}
-                </IconButton>
-              )}
+          {/* MODAL CARD */}
+          <section
+            ref={modalRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={modalId}
+            tabIndex={-1}
+            css={modalCardCss}
+          >
+            {isMounted && (
+              <>
+                {/* TITLE */}
+                <h1 id={modalId} css={headerCss}>
+                  {title}
+                </h1>
 
-              {/* CLOSE / DISCARD BUTTON */}
-              {!noClose && (
-                <IconButton
-                  tooltip={editing ? translate('ds.action.discardChanges') : translate('ds.action.close')}
-                  size="lg"
-                  floating
-                  className="-top-xs-5 -right-xs-5 absolute!"
-                  onClick={editing ? onDiscard : onClose}
-                >
-                  {editing ? (
-                    <Undo2Icon aria-hidden className="h-xs-9 w-xs-9" />
-                  ) : (
-                    <FontAwesomeIcon icon={faXmark} aria-hidden className="text-size-md" />
-                  )}
-                </IconButton>
-              )}
+                {/* EDIT / SAVE BUTTON */}
+                {editable && (
+                  <IconButton
+                    tooltip={editing ? translate('ds.action.saveChanges') : translate('ds.action.edit')}
+                    variant={editing ? 'primary' : 'default'}
+                    size="lg"
+                    floating
+                    className="-top-xs-5 right-sm-4 absolute!"
+                    onClick={editing ? onSave : onEdit}
+                  >
+                    {editing ? (
+                      <CheckCheckIcon aria-hidden className="size-sm-0 p-px" />
+                    ) : (
+                      <FontAwesomeIcon icon={faPenToSquare} aria-hidden className="text-size-md mb-px ml-px" />
+                    )}
+                  </IconButton>
+                )}
 
-              {/* BODY */}
-              <div css={modalBodyCss} className={classNames?.body}>
-                {children}
-              </div>
+                {/* CLOSE / DISCARD BUTTON */}
+                {!noClose && (
+                  <IconButton
+                    tooltip={editing ? translate('ds.action.discardChanges') : translate('ds.action.close')}
+                    size="lg"
+                    floating
+                    className="-top-xs-5 -right-xs-5 absolute!"
+                    onClick={editing ? onDiscard : onClose}
+                  >
+                    {editing ? (
+                      <Undo2Icon aria-hidden className="h-xs-9 w-xs-9" />
+                    ) : (
+                      <FontAwesomeIcon icon={faXmark} aria-hidden className="text-size-md" />
+                    )}
+                  </IconButton>
+                )}
 
-              {/* FOOTER */}
-              <div css={footerCss}>
-                {extras}
-
-                <div css={actionsCss}>
-                  {!noClose && (
-                    <Button variant="optional" size="md" onClick={onClose}>
-                      {translate('ds.action.close')}
-                    </Button>
-                  )}
-                  {actions}
+                {/* BODY */}
+                <div css={modalBodyCss} className={classNames?.body}>
+                  {children}
                 </div>
-              </div>
-            </>
-          )}
-        </section>
+
+                {/* FOOTER */}
+                <div css={footerCss}>
+                  {extras}
+
+                  <div css={actionsCss}>
+                    {!noClose && (
+                      <Button variant="optional" size="md" onClick={onClose}>
+                        {translate('ds.action.close')}
+                      </Button>
+                    )}
+                    {actions}
+                  </div>
+                </div>
+              </>
+            )}
+          </section>
+        </div>
 
         {/* FOCUS TRAP */}
         <div ref={focusTrap2Ref} tabIndex={0} aria-hidden="true" />

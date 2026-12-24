@@ -11,6 +11,7 @@ const meta: Meta = {
     },
     props: {
       opened: undefined,
+      hoverable: false,
       position: 'top',
       offset: 4,
       width: undefined,

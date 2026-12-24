@@ -3,15 +3,13 @@ import { ImageSlideshow, type ImageSlideshowHandle } from '@app-shared/component
 import { BACKGROUND_SWAP_DURATION, BACKGROUND_SWAP_INTERVAL, GAMES } from '@app-shared/data'
 import { useUserAssetsStore } from '@app-shared/state/use-user-assets'
 import { isPathUnderSegment } from '@app-shared/utils/various'
-import { Button, Card, IconButton, Image, Popover } from '@design-system'
-import { faGear } from '@fortawesome/free-solid-svg-icons'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { ImageIcon, SettingsIcon } from 'lucide-react'
+import { Button, Card, Image } from '@design-system'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Outlet, useLocation } from 'react-router'
 import { Providers } from '../core/providers'
 import { appRoutes, gameRouteDefaults } from '../routes'
+import { QuickSettings } from './_partials/quick-settings'
 
 interface GameHrefs {
   [gameId: string]: {
@@ -26,7 +24,6 @@ export default function Layout() {
   const location = useLocation()
   const bgSlideshowRef = useRef<ImageSlideshowHandle>(null)
   const [isBgLoading, setIsBgLoading] = useState(false)
-  const [isQuickSettingsOpen, setIsQuickSettingsOpen] = useState(false)
   const isCurrentPath = (gameId: string) => isPathUnderSegment(location.pathname, gameId)
   const currentGame = GAMES.find(({ id }) => isCurrentPath(id))
   const gameRoutes = currentGame ? appRoutes.filter(({ to }) => to.startsWith(`/${currentGame.id}/`)) : []
@@ -83,49 +80,7 @@ export default function Layout() {
           </div>
 
           {/* QUICK SETTINGS */}
-          <Popover
-            opened={isQuickSettingsOpen}
-            position="right-end"
-            className="min-w-lg-3"
-            trigger={
-              <IconButton
-                tooltip={t('general.label.settings')}
-                size="lg"
-                floating
-                className="mt-auto"
-                onClick={() => setIsQuickSettingsOpen((open) => !open)}
-              >
-                <SettingsIcon strokeWidth={1.5} aria-hidden className="h-sm-0 w-sm-0" />
-              </IconButton>
-            }
-            onChange={setIsQuickSettingsOpen}
-          >
-            <div className="py-xs-2 pl-button-px-sm flex items-center">
-              <ImageIcon aria-hidden className="w-xs-9 h-xs-8 mr-xs-2" />
-              <span className="text-size-sm flex-1">{t('general.label.background')}</span>
-              <Button
-                variant="secondary"
-                size="xs"
-                state={isBgLoading ? 'loading' : 'active'}
-                onClick={() => bgSlideshowRef.current?.next()}
-              >
-                {t('general.action.next')}
-              </Button>
-            </div>
-
-            <div className="border-color-border-subtle my-xs-2 border-t" />
-
-            <Button
-              linkHref="/settings"
-              variant="menu-default"
-              size="lg"
-              className="w-full"
-              onClick={() => setIsQuickSettingsOpen(false)}
-            >
-              <FontAwesomeIcon icon={faGear} aria-hidden className="w-xs-9! mr-xs-2" />
-              {t('general.label.settings')}
-            </Button>
-          </Popover>
+          <QuickSettings isBgLoading={isBgLoading} onNextBg={() => bgSlideshowRef.current?.next()} />
         </aside>
 
         {/* PAGE */}

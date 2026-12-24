@@ -2,7 +2,7 @@ import { useThemeService } from '@design-system'
 import { type CSSObject } from '@emotion/react'
 import { Popover as MantinePopover } from '@mantine/core'
 import '@mantine/core/styles/Popover.css'
-import type { ComponentProps, CSSProperties, ReactNode } from 'react'
+import { useEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react'
 
 type MantinePopoverProps = ComponentProps<typeof MantinePopover>
 type PopoverMiddlewares = MantinePopoverProps['middlewares']
@@ -21,8 +21,10 @@ export interface PopoverProps extends ReactProps {
   /**
    * Props
    */
-  /** Flag for displaying the modal */
+  /** Flag for controlling the popover display */
   opened?: boolean
+  /** Flag for opening the popover when hovering the trigger */
+  hoverable?: boolean
   /** Position of popover when it's opened */
   position?:
     | 'top-start'
@@ -64,6 +66,7 @@ export const Popover = (props: PopoverProps) => {
     trigger,
     children,
     opened,
+    hoverable,
     position = 'top',
     offset = 4,
     width,
@@ -75,6 +78,10 @@ export const Popover = (props: PopoverProps) => {
     onChange,
   } = props
   const { tokens } = useThemeService()
+  const [innerOpened, setInnerOpened] = useState(false)
+  const closeTimeoutRef = useRef<number | undefined>(undefined)
+  const hoverTimeoutRef = useRef<number | undefined>(undefined)
+  const isOpened = opened ?? innerOpened
 
   const surfaceCss: CSSObject = {
     overflow: 'auto',
@@ -86,9 +93,57 @@ export const Popover = (props: PopoverProps) => {
     boxShadow: tokens.shadow['md'],
   }
 
-  return (
+  const handleChange = (value: boolean, canEmit: boolean = true) => {
+    setInnerOpened(value)
+    if (canEmit) onChange?.(value)
+  }
+  const handleClick = (event: ReactMouseEvent<HTMLSpanElement>) => {
+    if (!isValidTarget(event)) return
+    handleChange(!isOpened, opened === undefined)
+  }
+  const handleClickCapture = (event: ReactMouseEvent<HTMLSpanElement>) => {
+    if (!isValidTarget(event)) return
+    // Avoid concurrency between hover and click
+    if (hoverTimeoutRef.current !== undefined) {
+      event.preventDefault()
+      event.stopPropagation()
+    }
+  }
+  const isValidTarget = (event: ReactMouseEvent<HTMLSpanElement>) => {
+    // When using portal, React still bubbles synthetic events
+    return event.currentTarget.contains(event.target as Node)
+  }
+  const handleHoverEnter = () => {
+    clearHoverTimeout()
+    clearCloseTimeout()
+    if (!isOpened) {
+      handleChange(true)
+      hoverTimeoutRef.current = window.setTimeout(clearHoverTimeout, 500)
+    }
+  }
+  const handleHoverLeave = () => {
+    clearCloseTimeout()
+    closeTimeoutRef.current = window.setTimeout(() => handleChange(false), 200)
+  }
+  const clearHoverTimeout = () => {
+    window.clearTimeout(hoverTimeoutRef.current)
+    hoverTimeoutRef.current = undefined
+  }
+  const clearCloseTimeout = () => {
+    window.clearTimeout(closeTimeoutRef.current)
+    closeTimeoutRef.current = undefined
+  }
+
+  useEffect(() => {
+    return () => {
+      clearHoverTimeout()
+      clearCloseTimeout()
+    }
+  }, [])
+
+  const popover = (
     <MantinePopover
-      opened={opened}
+      opened={hoverable ? isOpened : opened}
       position={position}
       offset={offset}
       width={width}
@@ -96,12 +151,32 @@ export const Popover = (props: PopoverProps) => {
       middlewares={middlewares}
       withRoles={withRoles}
       transitionProps={transitionProps}
-      onChange={onChange}
+      onChange={hoverable ? handleChange : onChange}
     >
       <MantinePopover.Target>{trigger}</MantinePopover.Target>
-      <MantinePopover.Dropdown css={surfaceCss} className={className} style={style}>
+      <MantinePopover.Dropdown
+        css={surfaceCss}
+        className={className}
+        style={style}
+        onMouseEnter={hoverable ? handleHoverEnter : undefined}
+        onMouseLeave={hoverable ? handleHoverLeave : undefined}
+      >
         {children}
       </MantinePopover.Dropdown>
     </MantinePopover>
+  )
+
+  return hoverable ? (
+    <span
+      style={{ display: 'contents' }}
+      onMouseEnter={handleHoverEnter}
+      onMouseLeave={handleHoverLeave}
+      onClickCapture={handleClickCapture}
+      onClick={handleClick}
+    >
+      {popover}
+    </span>
+  ) : (
+    popover
   )
 }

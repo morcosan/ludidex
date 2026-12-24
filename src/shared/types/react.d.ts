@@ -24,9 +24,9 @@ declare global {
   type JsxFn<P = ReactProps> = JSXElementConstructor<P>
 
   type ReactChangeEvent<T = unknown> = ChangeEvent<T>
-  type ReactFocusEvent = FocusEvent
-  type ReactKeyboardEvent = KeyboardEvent
-  type ReactMouseEvent = MouseEvent
+  type ReactFocusEvent<T = Element> = FocusEvent<T>
+  type ReactKeyboardEvent<T = Element> = KeyboardEvent<T>
+  type ReactMouseEvent<T = Element> = MouseEvent<T>
   type ReactDragData<T> = { value: T }
   type ReactDropData<T> = { value: T }
 

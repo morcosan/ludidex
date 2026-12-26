@@ -41,8 +41,8 @@ export const CharacterItem = (props: CharacterItemProps) => {
   const hasName = size !== 'sm'
 
   const classNames = ((): ClassNames => {
-    if (size === 'sm') return { size: 'w-md-1', name: '' }
-    if (size === 'md') return { size: 'w-md-2', name: 'py-px' }
+    if (size === 'sm') return { size: 'w-md-2', name: '' }
+    if (size === 'md') return { size: 'w-md-3', name: 'py-px' }
     if (size === 'lg') return { size: 'w-md-4', name: 'py-xs-0' }
     return { size: '', name: '' }
   })()
@@ -52,7 +52,7 @@ export const CharacterItem = (props: CharacterItemProps) => {
       ref={ref}
       state={disabled ? 'disabled' : selected ? 'selected' : 'active'}
       tooltip={tooltip || (size === 'sm' ? character.name : undefined)}
-      className={className}
+      className={cx(classNames.size, className)}
       classNames={{
         surface: cx(hasName ? 'p-xs-0!' : 'p-px!'),
         content: 'relative flex w-full flex-col',
@@ -63,7 +63,7 @@ export const CharacterItem = (props: CharacterItemProps) => {
       {renderSortLabel(sortLabel)}
 
       <span className="relative">
-        <CharacterAvatar character={character} className={classNames.size} />
+        <CharacterAvatar character={character} />
         {renderTopLabel(topLabel)}
         {renderBotLabel(botLabel)}
       </span>
@@ -73,7 +73,6 @@ export const CharacterItem = (props: CharacterItemProps) => {
           className={cx(
             'translate-y-xs-0 rounded-b-md',
             'text-size-xs truncate text-center leading-1',
-            classNames.size,
             classNames.name,
           )}
         >

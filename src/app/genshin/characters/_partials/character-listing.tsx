@@ -1,4 +1,4 @@
-import { CharacterItem } from '@app-shared/components'
+import { CharacterItem, ItemList, type ItemListTokenKeys } from '@app-shared/components'
 import { CHARACTER_STATUSES, RATING_VALUES, TIER_LIST_VALUES } from '@app-shared/data'
 import { type CharacterData, type ItemSize } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
@@ -9,7 +9,7 @@ import { ScrollArea } from '@design-system'
 import { useTranslation } from 'react-i18next'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
-import { type ListingClassNames, type RankValue, type RenderItemParam } from '../../_shared/types'
+import { type ListingClassNames, type RankValue, type RenderCellProps } from '../../_shared/types'
 import { useViewNavContext } from '../../_shared/view-nav-provider'
 import { type ViewId } from '../../_shared/view-nav-utils'
 import {
@@ -41,11 +41,17 @@ export const CharacterListing = (props: CharacterListingProps) => {
   const isSortingView = viewId.startsWith('sort-')
   const sortingConfig = isSortingView ? PAGE_VIEW_CONFIGS[viewId as SortPageViewId] : undefined
 
-  const classNamesBySize: Record<ItemSize, ListingClassNames> = {
-    sm: { list: 'gap-xs-3 p-xs-3', row: 'min-h-md-1' },
-    md: { list: 'gap-xs-4 p-xs-4', row: 'min-h-md-4' },
-    lg: { list: 'gap-xs-6 p-xs-6', row: 'min-h-md-6' },
+  const tokenKeysBySize: Record<ItemSize, ItemListTokenKeys> = {
+    sm: { itemWidth: 'md-2', minGap: 'xs-2', maxGap: 'xs-3' },
+    md: { itemWidth: 'md-3', minGap: 'xs-3', maxGap: 'xs-5' },
+    lg: { itemWidth: 'md-4', minGap: 'xs-3', maxGap: 'xs-6' },
   }
+  const classNamesBySize: Record<ItemSize, ListingClassNames> = {
+    sm: { list: 'p-xs-3', row: 'min-h-md-2' },
+    md: { list: 'p-xs-5', row: 'min-h-md-4' },
+    lg: { list: 'p-xs-6', row: 'min-h-md-6' },
+  }
+  const tokenKeys = tokenKeysBySize[userSettings.charItemSize]
   const classNames = classNamesBySize[userSettings.charItemSize]
 
   const getItemValue = (character: CharacterData, viewId: ViewId) => {
@@ -102,21 +108,24 @@ export const CharacterListing = (props: CharacterListingProps) => {
     }
   }
 
-  const renderItem = ({ item, ref, className, children }: RenderItemParam<CharacterData>) => (
-    <CharacterItem
-      ref={ref}
-      character={item}
-      selected={selectedItemId === item.id}
-      size={userSettings.charItemSize}
-      topLabel={computeLabel(item, userSettings.charLabelTop)}
-      botLabel={computeLabel(item, userSettings.charLabelBottom)}
-      sortLabel={computeSortLabel(item)}
-      search={search}
-      className={className}
-      onClick={onClickItem}
-    >
-      {children}
-    </CharacterItem>
+  const renderCell = (param: RenderCellProps<CharacterData>) => (
+    <li key={param.item.id} className={cx('relative', param.cellClass)} style={param.cellStyle}>
+      {param.cellChildren}
+      <CharacterItem
+        ref={param.ref}
+        character={param.item}
+        selected={selectedItemId === param.item.id}
+        size={userSettings.charItemSize}
+        topLabel={computeLabel(param.item, userSettings.charLabelTop)}
+        botLabel={computeLabel(param.item, userSettings.charLabelBottom)}
+        sortLabel={computeSortLabel(param.item)}
+        search={search}
+        className={param.itemClass}
+        onClick={onClickItem}
+      >
+        {param.itemChildren}
+      </CharacterItem>
+    </li>
   )
 
   const getRenderAxisFn = () => {
@@ -147,8 +156,9 @@ export const CharacterListing = (props: CharacterListingProps) => {
           getItemId={(char) => char.id}
           getItemValue={getItemValue}
           canDragItem={() => true}
-          renderItem={renderItem}
+          renderCell={renderCell}
           sortItems={sortItems}
+          tokenKeys={tokenKeys}
           classNames={classNames}
           onDropItem={handleDropItem}
         />
@@ -159,18 +169,17 @@ export const CharacterListing = (props: CharacterListingProps) => {
           itemsPool={charactersPool}
           valueStep={sortingConfig.step}
           maxValue={sortingConfig.maxValue}
-          getItemId={(char) => char.id}
           getItemValue={(char) => sortingConfig.getValue(char)}
-          renderItem={(char) => renderItem({ item: char })}
+          renderCell={renderCell}
           renderAxis={getRenderAxisFn()}
+          tokenKeys={tokenKeys}
           classNames={classNames}
         />
       ) : (
-        <ul className={cx('flex h-fit flex-1 flex-wrap p-0!', classNames.list)}>
-          {characters.map((character) => (
-            <li key={character.id}>{renderItem({ item: character })}</li>
-          ))}
-        </ul>
+        <ItemList
+          tokenKeys={tokenKeys}
+          renderCells={(cellStyle) => characters.map((char) => renderCell({ item: char, cellStyle }))}
+        />
       )}
     </ScrollArea>
   )

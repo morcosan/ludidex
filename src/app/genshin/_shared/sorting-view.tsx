@@ -1,7 +1,8 @@
+import { ItemList, type ItemListTokenKeys } from '@app-shared/components'
 import { formatInteger, formatTime, roundValue } from '@app-shared/utils/various'
 import { Fragment, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { type ListingClassNames } from './types'
+import { type ListingClassNames, type RenderCellProps } from './types'
 
 interface SortGroup<T> {
   key: string
@@ -19,13 +20,13 @@ interface SortingViewProps<T> {
   items: T[]
   itemsPool: T[]
   valueStep: number
-  getItemId: (item: T) => string
   getItemValue: (item: T) => number | undefined
-  renderItem: (item: T) => ReactNode
+  renderCell: (props: RenderCellProps<T>) => ReactNode
+  tokenKeys: ItemListTokenKeys
+  classNames: ListingClassNames
   renderAxis?: (value: number) => ReactNode
-  maxValue?: number
   sortOrder?: 'asc' | 'desc'
-  classNames?: ListingClassNames
+  maxValue?: number
 }
 
 export const SortingView = <T,>(props: SortingViewProps<T>) => {
@@ -34,13 +35,13 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
     items,
     itemsPool,
     valueStep,
-    getItemId,
     getItemValue,
-    renderItem,
-    renderAxis,
-    maxValue,
-    sortOrder = 'desc',
+    renderCell,
+    tokenKeys,
     classNames,
+    renderAxis,
+    sortOrder = 'desc',
+    maxValue,
   } = props
   const { t } = useTranslation()
 
@@ -85,7 +86,16 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
   const axisClass = cx('w-md-3 border-color-border-on-glass border-r')
   const rowClass = cx('flex items-start items-stretch', classNames?.row)
   const listClass = cx('flex h-fit flex-1 flex-wrap', classNames?.list)
-  const itemClass = cx('pt-xs-7')
+
+  const renderItemList = (listItems: T[], hasLabel?: boolean) => (
+    <ItemList
+      tokenKeys={tokenKeys}
+      renderCells={(cellStyle) => {
+        return listItems.map((item) => renderCell({ item, cellClass: cx(hasLabel && 'pt-xs-7'), cellStyle }))
+      }}
+      className={listClass}
+    />
+  )
 
   const renderGroupAxis = (value?: number, label?: ReactNode) => (
     <div className={cx('pr-xs-6 relative flex items-center justify-end', axisClass)}>
@@ -116,13 +126,7 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
         <Fragment key={key}>
           <div className={rowClass}>
             <div className={axisClass} />
-            <ul className={listClass}>
-              {groupItems.map((item) => (
-                <li key={getItemId(item)} className={itemClass}>
-                  {renderItem(item)}
-                </li>
-              ))}
-            </ul>
+            {renderItemList(groupItems, true)}
           </div>
           {sortOrder === 'asc'
             ? renderGroupAxis(itemGroups[index].value)
@@ -136,13 +140,7 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
           {renderGroupAxis(undefined, t('general.label.defeat'))}
           <div className={rowClass}>
             <div className={axisClass} />
-            <ul className={listClass}>
-              {defeatItems.map((item) => (
-                <li key={getItemId(item)} className={itemClass}>
-                  {renderItem(item)}
-                </li>
-              ))}
-            </ul>
+            {renderItemList(defeatItems, true)}
           </div>
         </>
       )}
@@ -153,11 +151,7 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
           {renderGroupAxis(undefined, t('general.label.empty'))}
           <div className={rowClass}>
             <div className={axisClass} />
-            <ul className={listClass}>
-              {emptyItems.map((item) => (
-                <li key={getItemId(item)}>{renderItem(item)}</li>
-              ))}
-            </ul>
+            {renderItemList(emptyItems)}
           </div>
         </>
       )}

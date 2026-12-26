@@ -41,7 +41,7 @@ export const AvatarAura = (props: AvatarAuraProps) => {
       `${flicker} 2.4s ease-in-out infinite`,
       `${pulse} 3.2s ease-in-out infinite alternate`,
     ].join(','),
-    [CSS_KEY__REDUCED_MOTION]: { animation: `${spin} 60s linear infinite` },
+    [CSS_KEY__REDUCED_MOTION]: { animation: 'none' },
   }
 
   const thinCss: CSSObject = {
@@ -54,7 +54,7 @@ export const AvatarAura = (props: AvatarAuraProps) => {
       `${flicker} 3.1s ease-in-out infinite -1s`,
       `${pulse} 3.2s ease-in-out infinite alternate`,
     ].join(','),
-    [CSS_KEY__REDUCED_MOTION]: { animation: `${spin} 90s linear infinite reverse` },
+    [CSS_KEY__REDUCED_MOTION]: { animation: 'none' },
   }
 
   const coreCss: CSSObject = {

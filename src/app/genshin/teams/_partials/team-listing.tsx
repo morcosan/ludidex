@@ -1,4 +1,4 @@
-import { TeamItem } from '@app-shared/components'
+import { ItemList, TeamItem, type ItemListTokenKeys } from '@app-shared/components'
 import { GENSHIN_DOMAINS, RATING_VALUES, TIER_LIST_VALUES, type TrialStatus } from '@app-shared/data'
 import { type ItemSize, type TeamData } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
@@ -9,7 +9,7 @@ import { type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
-import { type ListingClassNames, type RankValue, type RenderItemParam } from '../../_shared/types'
+import { type ListingClassNames, type RankValue, type RenderCellProps } from '../../_shared/types'
 import { useViewNavContext } from '../../_shared/view-nav-provider'
 import { unpackBossViewId, unpackDomainViewId, type ViewId } from '../../_shared/view-nav-utils'
 import {
@@ -38,11 +38,17 @@ export const TeamListing = (props: TeamListingProps) => {
   const setGenshinTeam = useUserDataStore((state) => state.setGenshinTeam)
   const userSettings = useUserLocalPrefsStore((state) => state.userSettings)
 
-  const classNamesBySize: Record<ItemSize, ListingClassNames> = {
-    sm: { list: 'gap-xs-4 p-xs-4', row: 'min-h-sm-9' },
-    md: { list: 'gap-xs-5 p-xs-5', row: 'min-h-md-0' },
-    lg: { list: 'gap-xs-6 p-xs-6', row: 'min-h-md-2' },
+  const tokenKeysBySize: Record<ItemSize, ItemListTokenKeys> = {
+    sm: { itemWidth: 'lg-1', minGap: 'xs-2', maxGap: 'xs-4' },
+    md: { itemWidth: 'lg-2', minGap: 'xs-3', maxGap: 'xs-5' },
+    lg: { itemWidth: 'lg-4', minGap: 'xs-3', maxGap: 'xs-6' },
   }
+  const classNamesBySize: Record<ItemSize, ListingClassNames> = {
+    sm: { list: 'p-xs-4', row: 'min-h-sm-9' },
+    md: { list: 'p-xs-5', row: 'min-h-md-0' },
+    lg: { list: 'p-xs-6', row: 'min-h-md-2' },
+  }
+  const tokenKeys = tokenKeysBySize[userSettings.teamItemSize]
   const classNames = classNamesBySize[userSettings.teamItemSize]
 
   const selectedBossId = unpackBossViewId(viewId)
@@ -116,19 +122,22 @@ export const TeamListing = (props: TeamListingProps) => {
 
   const isSavedTeam = (team: TeamData) => teamsPool.some((poolTeam) => poolTeam.id === team.id)
 
-  const renderItem = ({ item, ref, className, children }: RenderItemParam<TeamData>) => (
-    <TeamItem
-      ref={ref}
-      team={item}
-      selected={item.id === selectedTeamId}
-      size={userSettings.teamItemSize}
-      sortLabel={computeSortLabel(item)}
-      search={search}
-      className={className}
-      onClick={onClickItem}
-    >
-      {children}
-    </TeamItem>
+  const renderCell = (param: RenderCellProps<TeamData>) => (
+    <li key={param.item.id} className={cx('relative', param.cellClass)} style={param.cellStyle}>
+      {param.cellChildren}
+      <TeamItem
+        ref={param.ref}
+        team={param.item}
+        selected={param.item.id === selectedTeamId}
+        size={userSettings.teamItemSize}
+        sortLabel={computeSortLabel(param.item)}
+        search={search}
+        className={param.itemClass}
+        onClick={onClickItem}
+      >
+        {param.itemChildren}
+      </TeamItem>
+    </li>
   )
 
   return (
@@ -141,9 +150,10 @@ export const TeamListing = (props: TeamListingProps) => {
           viewId={viewId}
           getItemId={(team) => team.id}
           getItemValue={getRankingValue}
-          renderItem={renderItem}
+          renderCell={renderCell}
           sortItems={sortItems}
           canDragItem={isSavedTeam}
+          tokenKeys={tokenKeys}
           classNames={classNames}
           onDropItem={handleDropItem}
         />
@@ -153,18 +163,17 @@ export const TeamListing = (props: TeamListingProps) => {
           items={teams}
           itemsPool={teamsPool}
           valueStep={isDomainView ? DOMAIN_VIEW_STEP : isBossView ? BOSS_VIEW_STEP : TRIALS_VIEW_STEP}
-          getItemId={(team) => team.id}
           getItemValue={getSortingValue}
-          renderItem={(team) => renderItem({ item: team })}
+          renderCell={renderCell}
           sortOrder={isDomainView || isBossView ? 'asc' : 'desc'}
+          tokenKeys={tokenKeys}
           classNames={classNames}
         />
       ) : (
-        <ul className={cx('flex h-fit flex-1 flex-wrap p-0!', classNames.list)}>
-          {teams.map((team) => (
-            <li key={team.id}>{renderItem({ item: team })}</li>
-          ))}
-        </ul>
+        <ItemList
+          tokenKeys={tokenKeys}
+          renderCells={(cellStyle) => teams.map((team) => renderCell({ item: team, cellStyle }))}
+        />
       )}
     </ScrollArea>
   )

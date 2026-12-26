@@ -1,4 +1,4 @@
-import { RatingIcon, StatusIcon } from '@app-shared/components'
+import { RatingIcon, StatusIcon, type ItemListTokenKeys } from '@app-shared/components'
 import {
   CHARACTER_STATUS_COLORS,
   CHARACTER_STATUSES,
@@ -14,7 +14,7 @@ import { DragDropProvider, type DragEndEvent } from '@dnd-kit/react'
 import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RankingGroup, type RankingGroupData } from './_partials/ranking-group'
-import { type ListingClassNames, type RankValue, type RenderItemParam } from './types'
+import { type ListingClassNames, type RankValue, type RenderCellProps } from './types'
 import { type ViewId } from './view-nav-utils'
 
 export interface RankingViewProps<T> {
@@ -23,9 +23,10 @@ export interface RankingViewProps<T> {
   getItemId: (item: T) => string
   getItemValue: (item: T, viewId: ViewId) => RankValue
   canDragItem: (item: T) => boolean
-  renderItem: (props: RenderItemParam<T>) => ReactNode
+  renderCell: (props: RenderCellProps<T>) => ReactNode
   sortItems: (items: T[]) => T[]
-  classNames?: ListingClassNames
+  tokenKeys: ItemListTokenKeys
+  classNames: ListingClassNames
   onDropItem?: (item: T, value: RankValue) => void
 }
 
@@ -36,8 +37,9 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
     getItemId,
     getItemValue,
     canDragItem,
-    renderItem,
+    renderCell,
     sortItems,
+    tokenKeys,
     classNames,
     onDropItem, //
   } = props
@@ -127,8 +129,9 @@ export const RankingView = <T,>(props: RankingViewProps<T>) => {
             draggedItem={draggedItem}
             getItemId={getItemId}
             canDragItem={canDragItem}
-            renderItem={renderItem}
+            renderCell={renderCell}
             sortItems={sortItems}
+            tokenKeys={tokenKeys}
             classNames={classNames}
             onDragItem={setDraggedItem}
           />

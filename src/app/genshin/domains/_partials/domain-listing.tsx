@@ -1,4 +1,4 @@
-import { DomainItem } from '@app-shared/components'
+import { DomainItem, ItemList, type ItemListTokenKeys } from '@app-shared/components'
 import { RATING_VALUES } from '@app-shared/data'
 import { type DomainData } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
@@ -7,7 +7,7 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
-import { type ListingClassNames, type RankValue, type RenderItemParam } from '../../_shared/types'
+import { type ListingClassNames, type RankValue, type RenderCellProps } from '../../_shared/types'
 import { useViewNavContext } from '../../_shared/view-nav-provider'
 import { SORT_VIEW_STEP, type PageViewId } from '../_config'
 
@@ -27,7 +27,8 @@ export const DomainListing = (props: DomainListingProps) => {
   const userTeams = useUserDataStore((state) => state.userData?.genshin?.teams)
   const setGenshinDomain = useUserDataStore((state) => state.setGenshinDomain)
 
-  const classNames = { list: 'gap-xs-5 p-xs-5', row: 'min-h-md-6' } satisfies ListingClassNames
+  const tokenKeys: ItemListTokenKeys = { itemWidth: 'lg-2', minGap: 'xs-3', maxGap: 'xs-5' }
+  const classNames: ListingClassNames = { list: 'p-xs-5', row: 'min-h-md-6' }
 
   const isRankingView = viewId === 'rating' || viewId.startsWith('tier-')
   const isSortingView = viewId.startsWith('sort-')
@@ -64,22 +65,25 @@ export const DomainListing = (props: DomainListingProps) => {
     }
   }
 
-  const renderItem = ({ item, ref, className, children }: RenderItemParam<DomainData>) => (
-    <DomainItem
-      ref={ref}
-      domain={item}
-      sortLabel={
-        isSortingView && teamCounts?.[item.id]
-          ? t('genshin.format.teamCount', { count: teamCounts[item.id] })
-          : undefined
-      }
-      search={search}
-      selected={selectedItemId === item.id}
-      className={className}
-      onClick={onClickItem}
-    >
-      {children}
-    </DomainItem>
+  const renderCell = (param: RenderCellProps<DomainData>) => (
+    <li key={param.item.id} className={cx('relative', param.cellClass)} style={param.cellStyle}>
+      {param.cellChildren}
+      <DomainItem
+        ref={param.ref}
+        domain={param.item}
+        sortLabel={
+          isSortingView && teamCounts?.[param.item.id]
+            ? t('genshin.format.teamCount', { count: teamCounts[param.item.id] })
+            : undefined
+        }
+        search={search}
+        selected={selectedItemId === param.item.id}
+        className={param.itemClass}
+        onClick={onClickItem}
+      >
+        {param.itemChildren}
+      </DomainItem>
+    </li>
   )
 
   return (
@@ -93,8 +97,9 @@ export const DomainListing = (props: DomainListingProps) => {
           getItemId={(domain) => domain.id}
           getItemValue={getItemValue}
           canDragItem={() => true}
-          renderItem={renderItem}
+          renderCell={renderCell}
           sortItems={sortItems}
+          tokenKeys={tokenKeys}
           classNames={classNames}
           onDropItem={handleDropItem}
         />
@@ -104,18 +109,17 @@ export const DomainListing = (props: DomainListingProps) => {
           items={domains}
           itemsPool={domainsPool}
           valueStep={SORT_VIEW_STEP}
-          getItemId={(domain) => domain.id}
           getItemValue={(domain) => teamCounts?.[domain.id] || undefined}
-          renderItem={(domain) => renderItem({ item: domain })}
+          renderCell={renderCell}
           renderAxis={(value: number) => t('genshin.format.teamCount', { count: value })}
+          tokenKeys={tokenKeys}
           classNames={classNames}
         />
       ) : (
-        <ul className={cx('flex h-fit flex-1 flex-wrap p-0!', classNames.list)}>
-          {domains.map((domain) => (
-            <li key={domain.id}>{renderItem({ item: domain })}</li>
-          ))}
-        </ul>
+        <ItemList
+          tokenKeys={tokenKeys}
+          renderCells={(cellStyle) => domains.map((domain) => renderCell({ item: domain, cellStyle }))}
+        />
       )}
     </ScrollArea>
   )

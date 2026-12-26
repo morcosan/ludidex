@@ -17,20 +17,18 @@ export const DomainItem = (props: DomainItemProps) => {
   const { getDomainImages } = useUserAssetsStore()
   const { renderSortLabel, renderBotLabel } = useItemBase()
 
-  const sizeClass = cx('w-lg-2')
-
   return (
     <Card
       ref={ref}
       state={selected ? 'selected' : 'active'}
-      className={className}
+      className={cx('w-lg-2', className)}
       classNames={{ surface: 'p-xs-0!', content: 'relative flex w-full flex-col' }}
       data-domain-item
       onClick={() => onClick?.(domain)}
     >
       {renderSortLabel(sortLabel)}
 
-      <span className={cx(sizeClass, 'bg-color-grey-3 relative aspect-2/1 rounded-md')}>
+      <span className="bg-color-grey-3 relative aspect-2/1 rounded-md">
         <Image srcs={getDomainImages(domain.id)} className="aspect-2/1 size-full rounded-md object-cover" />
         {renderBotLabel(
           <span className="flex items-center">
@@ -41,11 +39,7 @@ export const DomainItem = (props: DomainItemProps) => {
       </span>
 
       <span
-        className={cx(
-          'translate-y-xs-0 py-xs-1 min-h-lh rounded-b-md',
-          'text-size-xs truncate text-center leading-1',
-          sizeClass,
-        )}
+        className={cx('translate-y-xs-0 py-xs-1 min-h-lh rounded-b-md', 'text-size-xs truncate text-center leading-1')}
       >
         <TextHighlight text={domain.name} keyword={search} />
       </span>

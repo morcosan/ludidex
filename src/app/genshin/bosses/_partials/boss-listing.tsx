@@ -1,4 +1,4 @@
-import { BossItem } from '@app-shared/components'
+import { BossItem, ItemList, type ItemListTokenKeys } from '@app-shared/components'
 import { RATING_VALUES } from '@app-shared/data'
 import { type BossData } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
@@ -7,7 +7,7 @@ import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RankingView } from '../../_shared/ranking-view'
 import { SortingView } from '../../_shared/sorting-view'
-import { type ListingClassNames, type RankValue, type RenderItemParam } from '../../_shared/types'
+import { type ListingClassNames, type RankValue, type RenderCellProps } from '../../_shared/types'
 import { useViewNavContext } from '../../_shared/view-nav-provider'
 import { SORT_VIEW_STEP, type PageViewId } from '../_config'
 
@@ -27,8 +27,11 @@ export const BossListing = (props: BossListingProps) => {
   const userTeams = useUserDataStore((state) => state.userData?.genshin?.teams)
   const setGenshinBoss = useUserDataStore((state) => state.setGenshinBoss)
 
-  const classNames = { list: 'gap-xs-5 p-xs-5', row: 'min-h-lg-0' } satisfies ListingClassNames
+  const isRankingView = viewId === 'rating'
   const isSortingView = viewId.startsWith('sort-')
+
+  const tokenKeys: ItemListTokenKeys = { itemWidth: 'lg-1', minGap: 'xs-3', maxGap: 'xs-5' }
+  const classNames: ListingClassNames = { list: 'p-xs-5', row: 'min-h-lg-0' }
 
   const teamCounts = useMemo(() => {
     if (!isSortingView) return undefined
@@ -41,24 +44,28 @@ export const BossListing = (props: BossListingProps) => {
         return [boss.id, count]
       }),
     )
+    // eslint-disable-next-line react/preserve-manual-memoization
   }, [bossesPool, isSortingView, userTeams, viewId])
 
-  const renderItem = ({ item, ref, className, children }: RenderItemParam<BossData>) => (
-    <BossItem
-      ref={ref}
-      boss={item}
-      sortLabel={
-        isSortingView && teamCounts?.[item.id]
-          ? t('genshin.format.teamCount', { count: teamCounts[item.id] })
-          : undefined
-      }
-      search={search}
-      selected={selectedItemId === item.id}
-      className={className}
-      onClick={onClickItem}
-    >
-      {children}
-    </BossItem>
+  const renderCell = (param: RenderCellProps<BossData>) => (
+    <li key={param.item.id} className={cx('relative', param.cellClass)} style={param.cellStyle}>
+      {param.cellChildren}
+      <BossItem
+        ref={param.ref}
+        boss={param.item}
+        sortLabel={
+          isSortingView && teamCounts?.[param.item.id]
+            ? t('genshin.format.teamCount', { count: teamCounts[param.item.id] })
+            : undefined
+        }
+        search={search}
+        selected={selectedItemId === param.item.id}
+        className={param.itemClass}
+        onClick={onClickItem}
+      >
+        {param.itemChildren}
+      </BossItem>
+    </li>
   )
 
   const handleDropItem = (boss: BossData, newValue: RankValue) => {
@@ -72,15 +79,16 @@ export const BossListing = (props: BossListingProps) => {
     <ScrollArea className="flex h-full">
       {bosses.length === 0 ? (
         <p className="text-size-sm text-color-text-subtle">{t('genshin.notice.noBosses')}</p>
-      ) : viewId === 'rating' ? (
+      ) : isRankingView ? (
         <RankingView
           items={bosses}
           viewId={viewId}
           getItemId={(boss) => boss.id}
           getItemValue={(boss) => boss.rating}
           canDragItem={() => true}
-          renderItem={renderItem}
+          renderCell={renderCell}
           sortItems={sortItems}
+          tokenKeys={tokenKeys}
           classNames={classNames}
           onDropItem={handleDropItem}
         />
@@ -90,18 +98,17 @@ export const BossListing = (props: BossListingProps) => {
           items={bosses}
           itemsPool={bossesPool}
           valueStep={SORT_VIEW_STEP}
-          getItemId={(boss) => boss.id}
           getItemValue={(boss) => teamCounts?.[boss.id] || undefined}
-          renderItem={(boss) => renderItem({ item: boss })}
+          renderCell={renderCell}
           renderAxis={(value: number) => t('genshin.format.teamCount', { count: value })}
+          tokenKeys={tokenKeys}
           classNames={classNames}
         />
       ) : (
-        <ul className={cx('flex h-fit flex-1 flex-wrap p-0!', classNames.list)}>
-          {bosses.map((boss) => (
-            <li key={boss.id}>{renderItem({ item: boss })}</li>
-          ))}
-        </ul>
+        <ItemList
+          tokenKeys={tokenKeys}
+          renderCells={(cellStyle) => bosses.map((boss) => renderCell({ item: boss, cellStyle }))}
+        />
       )}
     </ScrollArea>
   )

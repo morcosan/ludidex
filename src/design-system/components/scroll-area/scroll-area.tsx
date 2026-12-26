@@ -31,6 +31,7 @@ export const ScrollArea = ({ ref, children, className, style }: ScrollAreaProps)
     minHeight: 0,
     marginLeft: `calc(-1 * ${tokens.spacing['a11y-padding']})`,
     padding: tokens.spacing['a11y-padding'],
+    paddingRight: `calc(${tokens.spacing['a11y-padding']} + ${tokens.spacing['xs-0']})`,
     paddingBottom: tokens.spacing['xs-5'],
     overflowX: 'hidden',
     overflowY: 'auto',

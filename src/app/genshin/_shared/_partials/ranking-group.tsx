@@ -1,7 +1,7 @@
-import { DragIndicator } from '@app-shared/components'
+import { DragIndicator, ItemList, type ItemListTokenKeys } from '@app-shared/components'
 import { useDroppable } from '@dnd-kit/react'
 import { type ReactNode } from 'react'
-import { type ListingClassNames, type RankValue, type RenderItemParam } from '../types'
+import { type ListingClassNames, type RankValue, type RenderCellProps } from '../types'
 import { DraggableItem } from './draggable-item'
 
 export interface RankingGroupData<T> {
@@ -15,16 +15,17 @@ export interface RankingGroupData<T> {
 export interface RankingGroupProps<T> {
   data: RankingGroupData<T>
   draggedItem: T | null
-  renderItem: (props: RenderItemParam<T>) => ReactNode
+  renderCell: (props: RenderCellProps<T>) => ReactNode
   getItemId: (item: T) => string
   canDragItem: (item: T) => boolean
   sortItems: (items: T[]) => T[]
-  classNames?: ListingClassNames
+  tokenKeys: ItemListTokenKeys
+  classNames: ListingClassNames
   onDragItem?: (item: T) => void
 }
 
 export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
-  const { data, classNames, renderItem, sortItems, draggedItem, getItemId, canDragItem, onDragItem } = props
+  const { data, renderCell, sortItems, draggedItem, getItemId, canDragItem, tokenKeys, classNames, onDragItem } = props
   const { ref, isDropTarget } = useDroppable<ReactDropData<RankValue>>({
     id: `rank-${data.key}`,
     data: { value: data.value },
@@ -45,6 +46,7 @@ export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
       )}
     />
   )
+
   return (
     <div ref={ref} className={cx('flex items-start items-stretch', classNames?.row)}>
       {/* RANK LABEL */}
@@ -58,40 +60,44 @@ export const RankingGroup = <T,>(props: RankingGroupProps<T>) => {
       </div>
 
       {/* ITEMS */}
-      <ul className={cx('flex h-fit flex-1 flex-wrap', classNames?.list)}>
-        {sortedItems.map((item) => {
-          const itemId = getItemId(item)
-          const canDrag = canDragItem(item)
-          const isDropSpot = hasDropSpot && itemId === draggedItemId
-          return (
-            <li key={itemId} className="relative">
-              {isDropSpot && isDropTarget && renderDropSpot()}
-              {isDropSpot ? (
-                // Must render item for its actual size
-                renderItem({ item, className: 'invisible' })
-              ) : !canDrag ? (
-                renderItem({ item })
-              ) : (
-                <DraggableItem
-                  id={itemId}
-                  value={item}
-                  onDrag={onDragItem}
-                  render={(itemRef, isDragging) => (
-                    <>
-                      {renderItem({
-                        item,
-                        ref: itemRef,
-                        children: <DragIndicator direction="vertical" dragging={isDragging} />,
-                      })}
-                      {isDropTarget && isDragging && renderDropSpot()}
-                    </>
-                  )}
-                />
-              )}
-            </li>
-          )
-        })}
-      </ul>
+      <ItemList
+        tokenKeys={tokenKeys}
+        renderCells={(cellStyle) => {
+          return sortedItems.map((item) => {
+            const itemId = getItemId(item)
+            const canDrag = canDragItem(item)
+            const isDropSpot = hasDropSpot && itemId === draggedItemId
+            return isDropSpot ? (
+              // Must render item for its actual size
+              renderCell({
+                item,
+                itemClass: 'invisible',
+                cellStyle,
+                cellChildren: isDropTarget && renderDropSpot(),
+              })
+            ) : !canDrag ? (
+              renderCell({ item, cellStyle })
+            ) : (
+              <DraggableItem
+                key={itemId}
+                id={itemId}
+                value={item}
+                onDrag={onDragItem}
+                render={(itemRef, isDragging) => {
+                  return renderCell({
+                    item,
+                    cellStyle,
+                    itemChildren: <DragIndicator direction="vertical" dragging={isDragging} />,
+                    cellChildren: isDropTarget && isDragging && renderDropSpot(),
+                    ref: itemRef,
+                  })
+                }}
+              />
+            )
+          })
+        }}
+        className={cx('flex-1', classNames?.list)}
+      />
     </div>
   )
 }

@@ -16,31 +16,23 @@ export const BossItem = (props: BossItemProps) => {
   const { getBossImages } = useUserAssetsStore()
   const { renderSortLabel } = useItemBase()
 
-  const sizeClass = cx('w-lg-1')
-
   return (
     <Card
       ref={ref}
       state={selected ? 'selected' : 'active'}
-      className={className}
+      className={cx('w-lg-1', className)}
       classNames={{ surface: 'p-xs-0!', content: 'relative flex w-full flex-col' }}
       data-boss-item
       onClick={() => onClick?.(boss)}
     >
       {renderSortLabel(sortLabel)}
 
-      <span
-        className={cx(sizeClass, 'bg-color-blue-16 relative flex aspect-4/3 justify-center overflow-hidden rounded-md')}
-      >
+      <span className="bg-color-blue-16 relative flex aspect-4/3 justify-center overflow-hidden rounded-md">
         <Image srcs={getBossImages(boss.id)} className="h-full object-cover" />
       </span>
 
       <span
-        className={cx(
-          'translate-y-xs-0 py-xs-1 min-h-lh rounded-b-md',
-          'text-size-xs truncate text-center leading-1',
-          sizeClass,
-        )}
+        className={cx('translate-y-xs-0 py-xs-1 min-h-lh rounded-b-md', 'text-size-xs truncate text-center leading-1')}
       >
         <TextHighlight text={boss.name} keyword={search} />
       </span>

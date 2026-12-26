@@ -1,4 +1,4 @@
-import { TeamCard, type Filters } from '@app-shared/components'
+import { TeamCard, type Filters, type TeamCardHandle } from '@app-shared/components'
 import {
   GENSHIN_BOSSES,
   GENSHIN_DOMAINS,
@@ -45,6 +45,7 @@ export default function Page() {
   })
   const { allTeams, listedTeams, sortTeams } = useTeamListing(filters)
   const previewTeam = [...allTeams, ...emptyTeams].find((team) => team.id === previewTeamId)
+  const cardRef = useRef<TeamCardHandle>(null)
   const isEmptyPreview = emptyTeams.some((team) => team.id === previewTeamId)
   const currTeams = [...listedTeams, ...emptyTeams]
 
@@ -72,7 +73,7 @@ export default function Page() {
 
   useClickOutside({
     enabled: isPreviewOpen,
-    allowlist: [
+    insiders: [
       '[data-characters-modal]',
       '[data-team-delete-modal]',
       '[data-team-item]',
@@ -80,16 +81,15 @@ export default function Page() {
       '[data-new-team-button]',
       '[data-preview-drawer]',
     ],
-    callback: () => setIsPreviewOpen(false),
+    callback: () => !cardRef.current?.attemptClose(),
   })
 
-  const handleClosePreview = () => setIsPreviewOpen(false)
   const handleChangeFilters = (newFilters: Filters) => setFilters({ ...filters, ...newFilters })
 
   const handleClickTeam = (team: TeamData) => {
-    if (isPreviewOpen && previewTeamId === team.id) {
-      setIsPreviewOpen(false)
-      return
+    if (isPreviewOpen) {
+      const closed = cardRef.current?.attemptClose()
+      if (previewTeamId === team.id || closed === false) return
     }
     setPreviewTeamId(team.id)
     setIsPreviewOpen(true)
@@ -115,6 +115,7 @@ export default function Page() {
   }
 
   const handleClickNewTeam = () => {
+    if (isPreviewOpen && cardRef.current && !cardRef.current.attemptClose()) return
     canScrollRef.current = true
     const id = `empty-team-${emptyTeams.length}`
     setEmptyTeams((state) => [...state, { id, name: '', charIds: [] }])
@@ -171,13 +172,14 @@ export default function Page() {
           <PreviewDrawer opened={isPreviewOpen}>
             {previewTeam && (
               <TeamCard
+                ref={cardRef}
                 team={previewTeam}
                 opened={isPreviewOpen}
                 editing={isEmptyPreview}
                 unsaved={isEmptyPreview}
                 className="h-full"
                 onSave={handleSaveTeam}
-                onClose={handleClosePreview}
+                onClose={() => setIsPreviewOpen(false)}
                 onDelete={handleDeleteTeam}
               />
             )}

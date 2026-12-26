@@ -1,4 +1,4 @@
-import { BossCard, type Filters } from '@app-shared/components'
+import { BossCard, type BossCardHandle, type Filters } from '@app-shared/components'
 import { GENSHIN_BOSS_TYPES, GENSHIN_ELEMENTS, GENSHIN_NATIONS } from '@app-shared/data'
 import { type BossData } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
@@ -6,7 +6,7 @@ import { useBossListing } from '@app-shared/utils/use-boss-listing'
 import { useClickOutside } from '@app-shared/utils/use-click-outside'
 import { useUrlFilters } from '@app-shared/utils/use-url-filters'
 import { countFilters } from '@app-shared/utils/various'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PageTemplate } from '../_shared/page-template'
 import { PreviewDrawer } from '../_shared/preview-drawer'
@@ -27,6 +27,7 @@ export default function Page() {
   })
   const { allBosses, listedBosses, sortBosses } = useBossListing(filters)
   const previewBoss = allBosses.find((boss) => boss.id === previewBossId)
+  const cardRef = useRef<BossCardHandle>(null)
 
   const filterCount = countFilters(filters)
   const topBarFilters: Filters = {
@@ -40,17 +41,16 @@ export default function Page() {
 
   useClickOutside({
     enabled: isPreviewOpen,
-    allowlist: ['[data-boss-item]', '[data-preview-drawer]'],
-    callback: () => setIsPreviewOpen(false),
+    insiders: ['[data-boss-item]', '[data-preview-drawer]'],
+    callback: () => !cardRef.current?.attemptClose(),
   })
 
-  const handleClosePreview = () => setIsPreviewOpen(false)
   const handleChangeFilters = (newFilters: Filters) => setFilters({ ...filters, ...newFilters })
 
   const handleClickBoss = (boss: BossData) => {
-    if (isPreviewOpen && previewBossId === boss.id) {
-      setIsPreviewOpen(false)
-      return
+    if (isPreviewOpen) {
+      const closed = cardRef.current?.attemptClose()
+      if (previewBossId === boss.id || closed === false) return
     }
     setPreviewBossId(boss.id)
     setIsPreviewOpen(true)
@@ -84,11 +84,12 @@ export default function Page() {
           <PreviewDrawer opened={isPreviewOpen}>
             {previewBoss && (
               <BossCard
+                ref={cardRef}
                 boss={previewBoss}
                 opened={isPreviewOpen}
                 className="h-full"
                 onSave={handleSaveBoss}
-                onClose={handleClosePreview}
+                onClose={() => setIsPreviewOpen(false)}
               />
             )}
           </PreviewDrawer>

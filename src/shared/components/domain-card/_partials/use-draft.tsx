@@ -1,43 +1,56 @@
-import { useEffect, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import { RATING_VALUES, type RatingValue } from '../../../data'
+import { type DomainData } from '../../../state/types'
+import { useUserDataStore } from '../../../state/use-user-data'
+import { useRankingLabels } from '../../../utils/use-ranking-labels'
+import { useCardDraft } from '../../_shared/use-card-draft'
+import { type UnsavedChange } from '../../unsaved-modal/unsaved-modal'
 import { type DomainCardProps } from '../_types'
-import { type DomainDraft, useDraftUtils } from './use-draft-utils'
+
+export interface DomainDraft {
+  rating: RatingValue | null
+  notes: string
+}
 
 export const useDraft = (props: DomainCardProps) => {
-  const { domain, onSave } = props
-  const { createDraft, buildDomain } = useDraftUtils()
-  const [isEditing, setIsEditing] = useState(false)
-  const { control, formState, handleSubmit, reset } = useForm<DomainDraft>({ defaultValues: createDraft(domain) })
-  const hasChanges = formState.isDirty
+  const { domain, onSave, opened, onClose } = props
+  const { t } = useTranslation()
+  const userPrefs = useUserDataStore((state) => state.userData?.preferences)
+  const { formatRating } = useRankingLabels(userPrefs)
 
-  const handleClickEdit = () => {
-    reset(createDraft(domain))
-    setIsEditing(true)
-  }
-
-  const handleClickDiscard = () => {
-    setIsEditing(false)
-    reset(createDraft(domain))
-  }
-
-  const handleClickSave = handleSubmit((values) => {
-    setIsEditing(false)
-    if (!hasChanges) return
-    onSave?.(buildDomain(values, domain))
+  const createDraft = (data: DomainData): DomainDraft => ({
+    rating: RATING_VALUES.find((rating) => rating === data.rating) ?? null,
+    notes: data.notes ?? '',
   })
 
-  useEffect(() => {
-    setIsEditing(false)
-    reset(createDraft(domain))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [domain])
+  const buildUserData = (draft: DomainDraft, data: DomainData): DomainData => ({
+    ...data,
+    rating: draft.rating ?? undefined,
+    notes: draft.notes || undefined,
+  })
 
-  return {
-    control,
-    hasChanges,
-    isEditing,
-    handleClickDiscard,
-    handleClickEdit,
-    handleClickSave,
+  const formatChanges = (initial: DomainDraft, updated: DomainDraft) => {
+    const changes: UnsavedChange[] = []
+    const add = (label: string, oldValue: unknown, newValue: unknown) => changes.push({ label, oldValue, newValue })
+
+    if (updated.rating !== undefined) {
+      add(t('general.label.rating'), formatRating(initial?.rating), formatRating(updated.rating))
+    }
+    if (updated.notes !== undefined) {
+      add(t('general.label.notes'), initial?.notes, updated.notes)
+    }
+
+    return changes
   }
+
+  return useCardDraft({
+    data: domain,
+    resetKey: domain,
+    opened,
+    createDraft,
+    buildUserData,
+    formatChanges,
+    onClose,
+    onSave,
+  })
 }

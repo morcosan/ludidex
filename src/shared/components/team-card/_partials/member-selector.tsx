@@ -8,7 +8,7 @@ import { packTeamId } from '../../../state/utils'
 import { ErrorNotice } from '../../_shared/error-notice'
 import { CharactersModal } from '../../characters-modal/characters-modal'
 import { MemberItem } from './member-item'
-import { type TeamDraft } from './use-draft-utils'
+import { type TeamDraft } from './use-draft'
 
 interface MemberSelectorProps {
   editing: boolean

@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { type RatingValue, type TierListValue } from '../data'
 import { type RatingLabels, type TierListLabels, type UserData } from '../state/types'
 
 export const useRankingLabels = (props?: UserData['preferences']) => {
@@ -30,5 +31,13 @@ export const useRankingLabels = (props?: UserData['preferences']) => {
   const ratingLabels = { ...defaultRatingLabels, ...props?.ratingLabels }
   const tierListLabels = { ...defaultTierListLabels, ...props?.tierListLabels }
 
-  return { ratingLabels, tierListLabels }
+  const formatRating = (rating?: RatingValue | null) => {
+    return rating ? t('genshin.format.rating', { value: rating, label: ratingLabels[rating] }) : '--'
+  }
+
+  const formatTierList = (value?: TierListValue | null) => {
+    return value ? `${value} - ${tierListLabels[value]}` : '--'
+  }
+
+  return { ratingLabels, tierListLabels, formatRating, formatTierList }
 }

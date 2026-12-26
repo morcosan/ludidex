@@ -1,10 +1,14 @@
 import type { CharacterData } from '../../state/types'
 
-export interface CharacterCardProps extends ReactProps {
+export interface CharacterCardProps extends ReactProps<CharacterCardHandle> {
   character: CharacterData
   opened?: boolean
-  onSave?: (character: CharacterData) => void
   onClose?: () => void
+  onSave?: (character: CharacterData) => void
+}
+
+export interface CharacterCardHandle {
+  attemptClose: () => boolean
 }
 
 export interface DataRow<T = string> {

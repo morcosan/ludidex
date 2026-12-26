@@ -2,7 +2,7 @@ import { useThemeService } from '@design-system'
 import { type CSSObject } from '@emotion/react'
 import { Popover as MantinePopover } from '@mantine/core'
 import '@mantine/core/styles/Popover.css'
-import { useEffect, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ComponentProps, type CSSProperties, type ReactNode } from 'react'
 
 type MantinePopoverProps = ComponentProps<typeof MantinePopover>
 type PopoverMiddlewares = MantinePopoverProps['middlewares']
@@ -78,6 +78,7 @@ export const Popover = (props: PopoverProps) => {
     onChange,
   } = props
   const { tokens } = useThemeService()
+  const popoverId = useId()
   const [innerOpened, setInnerOpened] = useState(false)
   const closeTimeoutRef = useRef<number | undefined>(undefined)
   const hoverTimeoutRef = useRef<number | undefined>(undefined)
@@ -153,11 +154,12 @@ export const Popover = (props: PopoverProps) => {
       transitionProps={transitionProps}
       onChange={hoverable ? handleChange : onChange}
     >
-      <MantinePopover.Target>{trigger}</MantinePopover.Target>
+      <MantinePopover.Target data-popover-trigger={popoverId}>{trigger}</MantinePopover.Target>
       <MantinePopover.Dropdown
         css={surfaceCss}
         className={className}
         style={style}
+        data-popover-dropdown={popoverId}
         onMouseEnter={hoverable ? handleHoverEnter : undefined}
         onMouseLeave={hoverable ? handleHoverLeave : undefined}
       >

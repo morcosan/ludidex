@@ -438,6 +438,7 @@ export default {
     lv7: { $value: 7000 },
     lv8: { $value: 8000 },
     lv9: { $value: 9000 },
+    max: { $value: 10_000 },
     sticky: { $value: '{z-index.lv1}' },
     navbar: { $value: '{z-index.lv2}' },
     modal: { $value: '{z-index.lv3}' },

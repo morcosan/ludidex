@@ -2,7 +2,7 @@ import { Image } from '@design-system'
 import { type Control, useWatch } from 'react-hook-form'
 import { GENSHIN_CHARACTERS_BY_ID, GENSHIN_ELEMENT_COLORS, type GenshinCharacter } from '../../../data'
 import { useUserAssetsStore } from '../../../state/use-user-assets'
-import { type TeamDraft } from './use-draft-utils'
+import { type TeamDraft } from './use-draft'
 
 interface BannerImageProps {
   control: Control<TeamDraft>

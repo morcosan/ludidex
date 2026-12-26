@@ -9,7 +9,7 @@ interface Props extends ModalProps {
 }
 
 export const useStyles = (props: Props) => {
-  const { height, isVisible, noDismiss, noFooter, stackIndex, width } = props
+  const { height, isVisible, noDismiss, noFooter, stackIndex, width, zIndex } = props
   const { tokens } = useThemeService()
 
   const cssVars = {
@@ -20,7 +20,7 @@ export const useStyles = (props: Props) => {
     modalCardPR: tokens.spacing['xs-7'],
     modalCardPY: tokens.spacing['xs-5'],
     modalCardGapY: tokens.spacing['xs-5'],
-    modalZIndex: `calc(${tokens.zIndex['modal']} + ${stackIndex})`,
+    modalZIndex: `calc(${zIndex || tokens.zIndex['modal']} + ${stackIndex})`,
     modalWidth: (() => {
       if (width === 'xs') return tokens.spacing['modal-xs']
       if (width === 'sm') return tokens.spacing['modal-sm']
@@ -79,6 +79,7 @@ export const useStyles = (props: Props) => {
     display: 'flex',
     flexDirection: 'column',
     gap: cssVars.modalCardGapY,
+    width: '100%',
     padding: cssVars.modalCardPY,
     paddingLeft: cssVars.modalCardPL,
     paddingRight: cssVars.modalCardPR,

@@ -1,46 +1,51 @@
-import { useEffect, useState } from 'react'
+import { useImperativeHandle, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { GENSHIN_CHARACTERS_BY_ID, type GenshinCharacter } from '../../data'
 import { parseUserInput } from '../../utils/various'
 import { CardActions } from '../_shared/card-actions'
 import { CardTemplate } from '../_shared/card-template'
 import { NotesSection } from '../_shared/notes-section'
 import { TagsSection } from '../_shared/tags-section'
+import { TeamAvatar } from '../_shared/team-avatar'
 import { TierListsSection } from '../_shared/tier-lists-section'
+import { UnsavedModal } from '../unsaved-modal/unsaved-modal'
 import { TeamDeleteModal } from './_modals/team-delete-modal'
 import { BannerImage } from './_partials/banner-image'
 import { MemberSelector } from './_partials/member-selector'
 import { TeamName } from './_partials/team-name'
 import { TeamNameIcon } from './_partials/team-name-icon'
 import { TrialSections } from './_partials/trial-sections'
-import { useDraft } from './_partials/use-draft'
-import { type TeamDraft } from './_partials/use-draft-utils'
-import { type GenshinTierLists, type TeamCardProps } from './_types'
+import { useDraft, type TeamDraft } from './_partials/use-draft'
+import { type TeamCardHandle, type TeamCardProps } from './_types'
 
-export { type TeamCardProps }
+export { type TeamCardHandle, type TeamCardProps }
 
 export const TeamCard = (props: TeamCardProps) => {
-  const { team, opened = true, unsaved = false, className, onClose, onDelete } = props
+  const { team, unsaved = false, className, onDelete } = props
   const { t } = useTranslation()
-  const { control, getValues, hasChanges, isEditing, handleClickDiscard, handleClickEdit, handleClickSave } =
-    useDraft(props)
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
+  const {
+    control,
+    formState,
+    isEditing,
+    isUnsavedModalOpen,
+    tierListRows,
+    unsavedChanges,
+    unsavedDraft,
+    attemptClose,
+    getValues,
+    handleCancelDiscard,
+    handleClickDiscard,
+    handleClickEdit,
+    handleClickSave,
+    handleConfirmDiscard,
+    handleConfirmSave,
+  } = useDraft(props)
   const getTeamName = () => parseUserInput(getValues('name'))
-  const tierListRows: { name: keyof GenshinTierLists; label: string }[] = [
-    { name: 'synergy', label: t('general.label.synergy') },
-    { name: 'story', label: t('general.label.story') },
-    { name: 'aesthetic', label: t('general.label.aesthetic') },
-    { name: 'affinity', label: t('general.label.affinity') },
-  ]
-
-  useEffect(() => {
-    if (!opened && isEditing) handleClickDiscard()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [opened, isEditing])
-
-  const handleClickClose = () => {
-    if (isEditing) handleClickDiscard()
-    onClose?.()
-  }
+  const draftName = parseUserInput(unsavedDraft?.name ?? '')
+  const draftMembers = (unsavedDraft?.charIds ?? [])
+    .map((id) => (id ? GENSHIN_CHARACTERS_BY_ID[id] : undefined))
+    .filter((char): char is GenshinCharacter => Boolean(char))
 
   const handleClickDelete = () => {
     if (!team.charIds.length && !team.name) {
@@ -55,6 +60,8 @@ export const TeamCard = (props: TeamCardProps) => {
     onDelete?.(team)
   }
 
+  useImperativeHandle(props.ref, () => ({ attemptClose }))
+
   return (
     <CardTemplate
       editing={isEditing}
@@ -66,9 +73,9 @@ export const TeamCard = (props: TeamCardProps) => {
       actions={
         <CardActions
           editing={isEditing}
-          hasChanges={hasChanges}
+          hasChanges={formState.isDirty}
           onDiscard={handleClickDiscard}
-          onClose={handleClickClose}
+          onClose={attemptClose}
           onSave={handleClickSave}
           onEdit={handleClickEdit}
           onDelete={handleClickDelete}
@@ -99,6 +106,20 @@ export const TeamCard = (props: TeamCardProps) => {
         team={team}
         onClose={() => setIsDeleteModalOpen(false)}
         onConfirm={handleConfirmDelete}
+      />
+
+      {/* DISCARD */}
+      <UnsavedModal
+        opened={isUnsavedModalOpen}
+        owner={{
+          avatar: <TeamAvatar members={draftMembers} className="h-full" />,
+          title: draftName || t('genshin.label.newTeam'),
+          subtitle: t('genshin.label.team'),
+        }}
+        changes={unsavedChanges}
+        onCancel={handleCancelDiscard}
+        onDiscard={handleConfirmDiscard}
+        onSave={handleConfirmSave}
       />
     </CardTemplate>
   )

@@ -34,6 +34,12 @@ const getEnemyElements = (enemy: GenshinEnemy) => {
   return elements
 }
 
+const getBossSubtitle = (boss: Pick<BossData, 'name' | 'fullNames'>): string => {
+  const isNameAbbrev = /^(?:[a-z]\.)+$/i.test(boss.name)
+  const isNamePartial = boss.name.split(' ').every((part) => boss.fullNames[0].includes(part))
+  return boss.fullNames[isNamePartial || isNameAbbrev ? 1 : 0] || boss.fullNames[0]
+}
+
 const getTrialStatus = (time?: number): TrialStatus => {
   return time === undefined ? 'pending' : time === 0 ? 'defeat' : 'victory'
 }
@@ -77,6 +83,7 @@ export {
   domainHasAllElements,
   domainHasSearch,
   enemyHasAllElements,
+  getBossSubtitle,
   getEnemyElements,
   getTrialName,
   getTrialNames,

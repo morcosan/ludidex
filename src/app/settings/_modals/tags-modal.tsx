@@ -29,6 +29,12 @@ export const TagsModal = (props: TagsModalProps) => {
   })
   const [showError, setShowError] = useState(false)
 
+  const thClass = cx(
+    'pb-xs-3 pr-xs-4 last:pl-xs-7 last:pr-0',
+    'font-weight-md text-size-xs text-color-text-subtle text-left tracking-wider uppercase',
+  )
+  const tdClass = cx('py-xs-1 pr-xs-4 last:pl-xs-7 last:pr-0')
+
   const validateDraft = (draft: Draft): Draft => {
     const counts = new Map<string, number>()
     const entries = draft.tags.map((value) => {
@@ -115,11 +121,11 @@ export const TagsModal = (props: TagsModalProps) => {
         <table className="w-full table-fixed">
           <thead>
             <tr className="text-left">
-              <th className="w-md-7 pb-xs-1">{t('general.label.tag')}</th>
-              <th className="w-lg-6 pb-xs-1">{t('general.label.color')}</th>
-              <th className="pb-xs-1 pr-xs-7 pl-xs-2 text-right">{t('general.label.current')}</th>
-              <th className="pb-xs-1 pl-xs-7 flex">
-                <span className="w-xs-6"></span>
+              <th className={cx(thClass, 'w-md-7')}>{t('general.label.tag')}</th>
+              <th className={cx(thClass, 'w-lg-7')}>{t('general.label.color')}</th>
+              <th className={cx(thClass, 'text-right')}>{t('general.label.current')}</th>
+              <th className={cx(thClass, 'gap-xs-7 flex')}>
+                <span className="w-xs-6" />
                 {t('general.label.updated')}
               </th>
             </tr>
@@ -129,21 +135,18 @@ export const TagsModal = (props: TagsModalProps) => {
               const initialColor = getTagColor(tag)
               return (
                 <tr key={tag}>
-                  <td className="py-xs-1 pr-xs-4">
+                  <td className={tdClass}>
                     <TagNameField control={control} index={index} onBlur={() => updateValidatedDraft(getValues())} />
                   </td>
-
-                  <td className="py-xs-1 pr-xs-4">
+                  <td className={tdClass}>
                     <TagColorSelector control={control} name={`tags.${index}.color`} />
                   </td>
-
-                  <td className="py-xs-1 pr-xs-7 pl-xs-2">
+                  <td className={tdClass}>
                     <span id={`tag-${index}`} className="flex justify-end">
                       <Tag value={tag} size="sm" style={initialColor ? getTagColorStyle(initialColor) : undefined} />
                     </span>
                   </td>
-
-                  <td className="py-xs-1">
+                  <td className={tdClass}>
                     <TagPreview control={control} tag={tag} index={index} initialColor={initialColor} />
                   </td>
                 </tr>

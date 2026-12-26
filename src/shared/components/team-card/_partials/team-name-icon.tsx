@@ -1,7 +1,7 @@
 import { type Control, useWatch } from 'react-hook-form'
 import { GENSHIN_CHARACTERS_BY_ID, type GenshinCharacter } from '../../../data'
 import { TeamAvatar } from '../../_shared/team-avatar'
-import { type TeamDraft } from './use-draft-utils'
+import { type TeamDraft } from './use-draft'
 
 interface TeamNameIconProps extends ReactProps {
   control: Control<TeamDraft>

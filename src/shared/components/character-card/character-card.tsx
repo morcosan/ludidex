@@ -1,5 +1,5 @@
 import { TextField } from '@design-system'
-import { useEffect } from 'react'
+import { useImperativeHandle } from 'react'
 import { Controller } from 'react-hook-form'
 import { CardActions } from '../_shared/card-actions'
 import { CardSection, type SectionItem } from '../_shared/card-section'
@@ -10,29 +10,34 @@ import { TierListsSection } from '../_shared/tier-lists-section'
 import { CharacterAvatar } from '../character-avatar/character-avatar'
 import { ElementLabel } from '../element-label/element-label'
 import { NationLabel } from '../nation-label/nation-label'
+import { UnsavedModal } from '../unsaved-modal/unsaved-modal'
 import { WeaponLabel } from '../weapon-label/weapon-label'
 import { BannerImage } from './_partials/banner-image'
-import { useDataRows } from './_partials/use-data-rows'
-import { useDraft } from './_partials/use-draft'
-import { type CharacterDraft } from './_partials/use-draft-utils'
-import { type CharacterCardProps, type DataFieldName } from './_types'
+import { useDraft, type CharacterDraft } from './_partials/use-draft'
+import { type CharacterCardHandle, type CharacterCardProps, type DataFieldName } from './_types'
 
-export { type CharacterCardProps }
+export { type CharacterCardHandle, type CharacterCardProps }
 
 export const CharacterCard = (props: CharacterCardProps) => {
-  const { character, opened = true, className, onClose } = props
-  const { dataSections, tierListRows } = useDataRows(props)
-  const { control, hasChanges, isEditing, handleClickDiscard, handleClickEdit, handleClickSave } = useDraft(props)
+  const { character, className } = props
+  const {
+    control,
+    dataSections,
+    formState,
+    isEditing,
+    isUnsavedModalOpen,
+    tierListRows,
+    unsavedChanges,
+    attemptClose,
+    handleCancelDiscard,
+    handleClickDiscard,
+    handleClickEdit,
+    handleClickSave,
+    handleConfirmDiscard,
+    handleConfirmSave,
+  } = useDraft(props)
 
-  useEffect(() => {
-    if (!opened && isEditing) handleClickDiscard()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [opened, isEditing])
-
-  const handleClickClose = () => {
-    if (isEditing) handleClickDiscard()
-    onClose?.()
-  }
+  useImperativeHandle(props.ref, () => ({ attemptClose }))
 
   return (
     <CardTemplate
@@ -52,9 +57,9 @@ export const CharacterCard = (props: CharacterCardProps) => {
       actions={
         <CardActions
           editing={isEditing}
-          hasChanges={hasChanges}
+          hasChanges={formState.isDirty}
           onDiscard={handleClickDiscard}
-          onClose={handleClickClose}
+          onClose={attemptClose}
           onSave={handleClickSave}
           onEdit={handleClickEdit}
         />
@@ -116,6 +121,20 @@ export const CharacterCard = (props: CharacterCardProps) => {
           }))}
         />
       ))}
+
+      {/* DISCARD */}
+      <UnsavedModal
+        opened={isUnsavedModalOpen}
+        owner={{
+          avatar: <CharacterAvatar character={character} className="h-full" />,
+          title: character.name,
+          subtitle: character.fullName,
+        }}
+        changes={unsavedChanges}
+        onCancel={handleCancelDiscard}
+        onDiscard={handleConfirmDiscard}
+        onSave={handleConfirmSave}
+      />
     </CardTemplate>
   )
 }

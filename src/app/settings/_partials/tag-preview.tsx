@@ -25,7 +25,9 @@ export const TagPreview = (props: TagPreviewProps) => {
 
   return name !== tag || color !== initialColor ? (
     <span className="gap-xs-7 flex items-center truncate">
-      <MoveRightIcon strokeWidth={1.5} aria-hidden className="size-xs-6 min-w-xs-6" />
+      {/* ARROW */}
+      <MoveRightIcon strokeWidth={3} aria-hidden className="size-xs-6 min-w-xs-6 text-color-success-card-text" />
+      {/* TAG */}
       {invalid && name !== tag ? (
         <span className="text-color-red-12 text-size-xs flex items-center">
           <FontAwesomeIcon icon={faTriangleExclamation} aria-hidden className="mr-xs-0" />

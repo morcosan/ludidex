@@ -16,6 +16,7 @@ const meta: Meta = {
       opened: false,
       width: 'md',
       height: 'fit',
+      zIndex: '',
       editable: false,
       editing: false,
       noDismiss: false,

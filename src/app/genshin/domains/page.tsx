@@ -1,4 +1,4 @@
-import { DomainCard, type Filters } from '@app-shared/components'
+import { DomainCard, type DomainCardHandle, type Filters } from '@app-shared/components'
 import { GENSHIN_DOMAIN_TYPES, GENSHIN_ELEMENTS, GENSHIN_NATIONS } from '@app-shared/data'
 import { type DomainData } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
@@ -6,7 +6,7 @@ import { useClickOutside } from '@app-shared/utils/use-click-outside'
 import { useDomainListing } from '@app-shared/utils/use-domain-listing'
 import { useUrlFilters } from '@app-shared/utils/use-url-filters'
 import { countFilters } from '@app-shared/utils/various'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PageTemplate } from '../_shared/page-template'
 import { PreviewDrawer } from '../_shared/preview-drawer'
@@ -27,6 +27,7 @@ export default function Page() {
   })
   const { allDomains, listedDomains, sortDomains } = useDomainListing(filters)
   const previewDomain = allDomains.find((domain) => domain.id === previewDomainId)
+  const cardRef = useRef<DomainCardHandle>(null)
   const filterCount = countFilters(filters)
   const topBarFilters: Filters = {
     elements: filters.elements,
@@ -39,17 +40,16 @@ export default function Page() {
 
   useClickOutside({
     enabled: isPreviewOpen,
-    allowlist: ['[data-domain-item]', '[data-preview-drawer]'],
-    callback: () => setIsPreviewOpen(false),
+    insiders: ['[data-domain-item]', '[data-preview-drawer]'],
+    callback: () => !cardRef.current?.attemptClose(),
   })
 
-  const handleClosePreview = () => setIsPreviewOpen(false)
   const handleChangeFilters = (newFilters: Filters) => setFilters({ ...filters, ...newFilters })
 
   const handleClickDomain = (domain: DomainData) => {
-    if (isPreviewOpen && previewDomainId === domain.id) {
-      setIsPreviewOpen(false)
-      return
+    if (isPreviewOpen) {
+      const closed = cardRef.current?.attemptClose()
+      if (previewDomainId === domain.id || closed === false) return
     }
     setPreviewDomainId(domain.id)
     setIsPreviewOpen(true)
@@ -83,11 +83,12 @@ export default function Page() {
           <PreviewDrawer opened={isPreviewOpen}>
             {previewDomain && (
               <DomainCard
+                ref={cardRef}
                 domain={previewDomain}
                 opened={isPreviewOpen}
                 className="h-full"
                 onSave={handleSaveDomain}
-                onClose={handleClosePreview}
+                onClose={() => setIsPreviewOpen(false)}
               />
             )}
           </PreviewDrawer>

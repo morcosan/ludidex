@@ -2,6 +2,7 @@ import { Image, TextHighlight } from '@design-system'
 import { type Control } from 'react-hook-form'
 import { type BossFightData } from '../../../state/types'
 import { useUserAssetsStore } from '../../../state/use-user-assets'
+import { getBossSubtitle } from '../../../utils/genshin-utils'
 import { useEnemyElements } from '../../_shared/use-enemy-elements'
 import { ElementLabel } from '../../element-label/element-label'
 import { GhostlyItem } from '../../ghostly-item/ghostly-item'
@@ -19,9 +20,7 @@ export const BossFightItem = (props: BossFightItemProps) => {
   const { boss, editing, control, search, className, onTimeout } = props
   const { getBossImages } = useUserAssetsStore()
   const { enemyLabelProps } = useEnemyElements(boss)
-  const isNameAbbrev = /^(?:[a-z]\.)+$/i.test(boss.name)
-  const isNamePartial = boss.name.split(' ').every((part) => boss.fullNames[0].includes(part))
-  const subtitle = boss.fullNames[isNamePartial || isNameAbbrev ? 1 : 0] || boss.fullNames[0]
+  const subtitle = getBossSubtitle(boss)
 
   const item = (
     <ItemTemplate

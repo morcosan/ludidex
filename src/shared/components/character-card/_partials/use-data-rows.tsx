@@ -79,5 +79,6 @@ export const useDataRows = (props: CharacterCardProps) => {
   return {
     dataSections,
     tierListRows,
+    allStatRows: [...growthRows, ...statRows],
   }
 }

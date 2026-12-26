@@ -2,28 +2,41 @@ import { Image } from '@design-system'
 import { faSnowflake } from '@fortawesome/free-regular-svg-icons'
 import { faDragon, faSkullCrossbones } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { useEffect } from 'react'
+import { useImperativeHandle } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type GenshinBossType } from '../../data'
 import { useUserAssetsStore } from '../../state/use-user-assets'
+import { getBossSubtitle } from '../../utils/genshin-utils'
 import { CardActions } from '../_shared/card-actions'
 import { CardTemplate } from '../_shared/card-template'
 import { NotesSection } from '../_shared/notes-section'
 import { IconLabel } from '../icon-label/icon-label'
 import { NationLabel } from '../nation-label/nation-label'
+import { UnsavedModal } from '../unsaved-modal/unsaved-modal'
 import { DetailsSection } from './_partials/details-section'
-import { useDraft } from './_partials/use-draft'
-import { type BossDraft } from './_partials/use-draft-utils'
+import { useDraft, type BossDraft } from './_partials/use-draft'
 import { type BossCardProps } from './_types'
 
-export { type BossCardProps } from './_types'
+export { type BossCardHandle, type BossCardProps } from './_types'
 
 export const BossCard = (props: BossCardProps) => {
-  const { boss, opened = true, className, onClose } = props
+  const { boss, className } = props
   const { t } = useTranslation()
   const { getBossImages } = useUserAssetsStore()
-  const { control, hasChanges, isEditing, handleClickDiscard, handleClickEdit, handleClickSave } = useDraft(props)
-
+  const {
+    control,
+    formState,
+    isEditing,
+    isUnsavedModalOpen,
+    unsavedChanges,
+    attemptClose,
+    handleCancelDiscard,
+    handleClickDiscard,
+    handleClickEdit,
+    handleClickSave,
+    handleConfirmDiscard,
+    handleConfirmSave,
+  } = useDraft(props)
   const bossTypeIcons: FontIcons<GenshinBossType> = {
     normal: faDragon,
     legend: faSkullCrossbones,
@@ -31,15 +44,7 @@ export const BossCard = (props: BossCardProps) => {
   }
   const bossTypeIcon = bossTypeIcons[boss.type]
 
-  const handleClickClose = () => {
-    if (isEditing) handleClickDiscard()
-    onClose?.()
-  }
-
-  useEffect(() => {
-    if (!opened && isEditing) handleClickDiscard()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [opened, isEditing])
+  useImperativeHandle(props.ref, () => ({ attemptClose }))
 
   return (
     <CardTemplate
@@ -72,9 +77,9 @@ export const BossCard = (props: BossCardProps) => {
       actions={
         <CardActions
           editing={isEditing}
-          hasChanges={hasChanges}
+          hasChanges={formState.isDirty}
           onDiscard={handleClickDiscard}
-          onClose={handleClickClose}
+          onClose={attemptClose}
           onSave={handleClickSave}
           onEdit={handleClickEdit}
         />
@@ -96,6 +101,24 @@ export const BossCard = (props: BossCardProps) => {
 
       {/* DETAILS */}
       <DetailsSection boss={boss} />
+
+      {/* DISCARD */}
+      <UnsavedModal
+        opened={isUnsavedModalOpen}
+        owner={{
+          avatar: (
+            <span className="bg-color-blue-16 flex aspect-square h-full justify-center overflow-hidden rounded-md">
+              <Image srcs={getBossImages(boss.id)} className="h-full object-cover" />
+            </span>
+          ),
+          title: boss.name,
+          subtitle: getBossSubtitle(boss),
+        }}
+        changes={unsavedChanges}
+        onCancel={handleCancelDiscard}
+        onDiscard={handleConfirmDiscard}
+        onSave={handleConfirmSave}
+      />
     </CardTemplate>
   )
 }

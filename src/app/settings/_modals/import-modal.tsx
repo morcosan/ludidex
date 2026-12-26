@@ -22,6 +22,12 @@ export const ImportModal = (props: DataImportModalProps) => {
   const importSummary = importData ? getDataSummary(importData) : null
   const currentSummary = getDataSummary(currentData)
 
+  const thClass = cx(
+    'w-md-3 pb-xs-5',
+    'font-weight-md text-size-xs text-color-text-subtle text-left tracking-wider uppercase',
+  )
+  const tdClass = cx('py-xs-2')
+
   const renderArrow = (diff: number) => {
     if (diff > 0) {
       return <ArrowUpRightIcon strokeWidth={3} aria-hidden className="h-xs-6 text-color-success-card-text" />
@@ -48,99 +54,99 @@ export const ImportModal = (props: DataImportModalProps) => {
       {importSummary && (
         <table className="w-full table-fixed">
           <thead>
-            <tr className="text-left">
+            <tr className="border-color-border-subtle border-b">
               <th />
-              <th className="w-md-3 pb-xs-3">{t('general.label.current')}</th>
+              <th className={thClass}>{t('general.label.current')}</th>
               <th className="w-md-0" />
-              <th className="w-md-3 pb-xs-3">{t('general.label.uploaded')}</th>
+              <th className={thClass}>{t('general.label.uploaded')}</th>
             </tr>
           </thead>
           <tbody className="divide-color-border-subtle divide-y">
             <tr>
-              <td className="py-xs-2">{t('general.label.dataSize')}</td>
-              <td className="py-xs-2">{formatFileSize(currentSummary.size)}</td>
-              <td className="py-xs-2">{renderArrow(importSummary.size - currentSummary.size)}</td>
-              <td className="py-xs-2">{formatFileSize(importSummary.size)}</td>
+              <td className={tdClass}>{t('general.label.dataSize')}</td>
+              <td className={tdClass}>{formatFileSize(currentSummary.size)}</td>
+              <td className={tdClass}>{renderArrow(importSummary.size - currentSummary.size)}</td>
+              <td className={tdClass}>{formatFileSize(importSummary.size)}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('general.label.dataValues')}</td>
-              <td className="py-xs-2">{currentSummary.values}</td>
-              <td className="py-xs-2">{renderArrow(importSummary.values - currentSummary.values)}</td>
-              <td className="py-xs-2">{importSummary.values}</td>
+              <td className={tdClass}>{t('general.label.dataValues')}</td>
+              <td className={tdClass}>{currentSummary.values}</td>
+              <td className={tdClass}>{renderArrow(importSummary.values - currentSummary.values)}</td>
+              <td className={tdClass}>{importSummary.values}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('general.format.totalValues', { label: t('general.label.tags') })}</td>
-              <td className="py-xs-2">{currentSummary.tagValues}</td>
-              <td className="py-xs-2">{renderArrow(importSummary.tagValues - currentSummary.tagValues)}</td>
-              <td className="py-xs-2">{importSummary.tagValues}</td>
+              <td className={tdClass}>{t('general.format.totalValues', { label: t('general.label.tags') })}</td>
+              <td className={tdClass}>{currentSummary.tagValues}</td>
+              <td className={tdClass}>{renderArrow(importSummary.tagValues - currentSummary.tagValues)}</td>
+              <td className={tdClass}>{importSummary.tagValues}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('general.format.totalValues', { label: t('general.label.notes') })}</td>
-              <td className="py-xs-2">{currentSummary.notesValues}</td>
-              <td className="py-xs-2">{renderArrow(importSummary.notesValues - currentSummary.notesValues)}</td>
-              <td className="py-xs-2">{importSummary.notesValues}</td>
+              <td className={tdClass}>{t('general.format.totalValues', { label: t('general.label.notes') })}</td>
+              <td className={tdClass}>{currentSummary.notesValues}</td>
+              <td className={tdClass}>{renderArrow(importSummary.notesValues - currentSummary.notesValues)}</td>
+              <td className={tdClass}>{importSummary.notesValues}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('general.format.totalValues', { label: t('general.label.tierLists') })}</td>
-              <td className="py-xs-2">{currentSummary.tierListValues}</td>
-              <td className="py-xs-2">{renderArrow(importSummary.tierListValues - currentSummary.tierListValues)}</td>
-              <td className="py-xs-2">{importSummary.tierListValues}</td>
+              <td className={tdClass}>{t('general.format.totalValues', { label: t('general.label.tierLists') })}</td>
+              <td className={tdClass}>{currentSummary.tierListValues}</td>
+              <td className={tdClass}>{renderArrow(importSummary.tierListValues - currentSummary.tierListValues)}</td>
+              <td className={tdClass}>{importSummary.tierListValues}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('general.format.totalValues', { label: t('general.label.stats') })}</td>
-              <td className="py-xs-2">{currentSummary.statsValues}</td>
-              <td className="py-xs-2">{renderArrow(importSummary.statsValues - currentSummary.statsValues)}</td>
-              <td className="py-xs-2">{importSummary.statsValues}</td>
+              <td className={tdClass}>{t('general.format.totalValues', { label: t('general.label.stats') })}</td>
+              <td className={tdClass}>{currentSummary.statsValues}</td>
+              <td className={tdClass}>{renderArrow(importSummary.statsValues - currentSummary.statsValues)}</td>
+              <td className={tdClass}>{importSummary.statsValues}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('general.format.totalValues', { label: t('genshin.label.bossFights') })}</td>
-              <td className="py-xs-2">{currentSummary.bossFightValues}</td>
-              <td className="py-xs-2">{renderArrow(importSummary.bossFightValues - currentSummary.bossFightValues)}</td>
-              <td className="py-xs-2">{importSummary.bossFightValues}</td>
+              <td className={tdClass}>{t('general.format.totalValues', { label: t('genshin.label.bossFights') })}</td>
+              <td className={tdClass}>{currentSummary.bossFightValues}</td>
+              <td className={tdClass}>{renderArrow(importSummary.bossFightValues - currentSummary.bossFightValues)}</td>
+              <td className={tdClass}>{importSummary.bossFightValues}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('general.format.totalValues', { label: t('genshin.label.domainTrials') })}</td>
-              <td className="py-xs-2">{currentSummary.domainTrialValues}</td>
-              <td className="py-xs-2">
+              <td className={tdClass}>{t('general.format.totalValues', { label: t('genshin.label.domainTrials') })}</td>
+              <td className={tdClass}>{currentSummary.domainTrialValues}</td>
+              <td className={tdClass}>
                 {renderArrow(importSummary.domainTrialValues - currentSummary.domainTrialValues)}
               </td>
-              <td className="py-xs-2">{importSummary.domainTrialValues}</td>
+              <td className={tdClass}>{importSummary.domainTrialValues}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('genshin.label.uniqueCharacters')}</td>
-              <td className="py-xs-2">{currentSummary.uniqueChars}</td>
-              <td className="py-xs-2">{renderArrow(importSummary.uniqueChars - currentSummary.uniqueChars)}</td>
-              <td className="py-xs-2">{importSummary.uniqueChars}</td>
+              <td className={tdClass}>{t('genshin.label.uniqueCharacters')}</td>
+              <td className={tdClass}>{currentSummary.uniqueChars}</td>
+              <td className={tdClass}>{renderArrow(importSummary.uniqueChars - currentSummary.uniqueChars)}</td>
+              <td className={tdClass}>{importSummary.uniqueChars}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('genshin.label.uniqueTeams')}</td>
-              <td className="py-xs-2">{currentSummary.uniqueTeams}</td>
-              <td className="py-xs-2">{renderArrow(importSummary.uniqueTeams - currentSummary.uniqueTeams)}</td>
-              <td className="py-xs-2">{importSummary.uniqueTeams}</td>
+              <td className={tdClass}>{t('genshin.label.uniqueTeams')}</td>
+              <td className={tdClass}>{currentSummary.uniqueTeams}</td>
+              <td className={tdClass}>{renderArrow(importSummary.uniqueTeams - currentSummary.uniqueTeams)}</td>
+              <td className={tdClass}>{importSummary.uniqueTeams}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('genshin.label.uniqueBosses')}</td>
-              <td className="py-xs-2">{currentSummary.uniqueBosses}</td>
-              <td className="py-xs-2">{renderArrow(importSummary.uniqueBosses - currentSummary.uniqueBosses)}</td>
-              <td className="py-xs-2">{importSummary.uniqueBosses}</td>
+              <td className={tdClass}>{t('genshin.label.uniqueBosses')}</td>
+              <td className={tdClass}>{currentSummary.uniqueBosses}</td>
+              <td className={tdClass}>{renderArrow(importSummary.uniqueBosses - currentSummary.uniqueBosses)}</td>
+              <td className={tdClass}>{importSummary.uniqueBosses}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('genshin.label.uniqueDomains')}</td>
-              <td className="py-xs-2">{currentSummary.uniqueDomains}</td>
-              <td className="py-xs-2">{renderArrow(importSummary.uniqueDomains - currentSummary.uniqueDomains)}</td>
-              <td className="py-xs-2">{importSummary.uniqueDomains}</td>
+              <td className={tdClass}>{t('genshin.label.uniqueDomains')}</td>
+              <td className={tdClass}>{currentSummary.uniqueDomains}</td>
+              <td className={tdClass}>{renderArrow(importSummary.uniqueDomains - currentSummary.uniqueDomains)}</td>
+              <td className={tdClass}>{importSummary.uniqueDomains}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('general.label.uniqueTags')}</td>
-              <td className="py-xs-2">{currentSummary.uniqueTags}</td>
-              <td className="py-xs-2">{renderArrow(importSummary.uniqueTags - currentSummary.uniqueTags)}</td>
-              <td className="py-xs-2">{importSummary.uniqueTags}</td>
+              <td className={tdClass}>{t('general.label.uniqueTags')}</td>
+              <td className={tdClass}>{currentSummary.uniqueTags}</td>
+              <td className={tdClass}>{renderArrow(importSummary.uniqueTags - currentSummary.uniqueTags)}</td>
+              <td className={tdClass}>{importSummary.uniqueTags}</td>
             </tr>
             <tr>
-              <td className="py-xs-2">{t('general.label.preferences')}</td>
-              <td className="py-xs-2">{currentSummary.preferences}</td>
-              <td className="py-xs-2">{renderArrow(importSummary.preferences - currentSummary.preferences)}</td>
-              <td className="py-xs-2">{importSummary.preferences}</td>
+              <td className={tdClass}>{t('general.label.preferences')}</td>
+              <td className={tdClass}>{currentSummary.preferences}</td>
+              <td className={tdClass}>{renderArrow(importSummary.preferences - currentSummary.preferences)}</td>
+              <td className={tdClass}>{importSummary.preferences}</td>
             </tr>
           </tbody>
         </table>

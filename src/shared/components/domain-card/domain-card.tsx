@@ -1,34 +1,53 @@
 import { Image } from '@design-system'
-import { useEffect } from 'react'
+import { faBook, faDice, faDragon, faFeatherPointed, faHammer } from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { useImperativeHandle } from 'react'
 import { useTranslation } from 'react-i18next'
+import { type GenshinDomainType } from '../../data'
 import { useUserAssetsStore } from '../../state/use-user-assets'
 import { CardActions } from '../_shared/card-actions'
 import { CardSection } from '../_shared/card-section'
 import { CardTemplate } from '../_shared/card-template'
 import { NotesSection } from '../_shared/notes-section'
+import { IconLabel } from '../icon-label/icon-label'
 import { NationLabel } from '../nation-label/nation-label'
+import { UnsavedModal } from '../unsaved-modal/unsaved-modal'
 import { TrialRow } from './_partials/trial-row'
-import { useDraft } from './_partials/use-draft'
-import { type DomainDraft } from './_partials/use-draft-utils'
+import { useDraft, type DomainDraft } from './_partials/use-draft'
 import { type DomainCardProps } from './_types'
 
-export { type DomainCardProps } from './_types'
+export { type DomainCardHandle, type DomainCardProps } from './_types'
 
 export const DomainCard = (props: DomainCardProps) => {
-  const { domain, opened = true, className, onClose } = props
+  const { domain, className } = props
   const { t } = useTranslation()
   const { getDomainImages } = useUserAssetsStore()
-  const { control, hasChanges, isEditing, handleClickDiscard, handleClickEdit, handleClickSave } = useDraft(props)
-
-  const handleClickClose = () => {
-    if (isEditing) handleClickDiscard()
-    onClose?.()
+  const {
+    control,
+    formState,
+    isUnsavedModalOpen,
+    isEditing,
+    unsavedChanges,
+    attemptClose,
+    handleCancelDiscard,
+    handleClickDiscard,
+    handleClickEdit,
+    handleClickSave,
+    handleConfirmDiscard,
+    handleConfirmSave,
+  } = useDraft(props)
+  const domainTypeIcons: FontIcons<GenshinDomainType> = {
+    trounce: faDragon,
+    blessing: faFeatherPointed,
+    forgery: faHammer,
+    mastery: faBook,
+    onetime: faDice,
   }
+  const domainTypeIcon = domainTypeIcons[domain.type]
+  const domainTypeLabel = t('genshin.format.domainType', { type: t(`genshin.domain.${domain.type}`) })
+  const domainSubtitle = [domainTypeLabel, t(`genshin.nation.${domain.nation}`)].join(', ')
 
-  useEffect(() => {
-    if (!opened && isEditing) handleClickDiscard()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [opened, isEditing])
+  useImperativeHandle(props.ref, () => ({ attemptClose }))
 
   return (
     <CardTemplate
@@ -50,9 +69,9 @@ export const DomainCard = (props: DomainCardProps) => {
       actions={
         <CardActions
           editing={isEditing}
-          hasChanges={hasChanges}
+          hasChanges={formState.isDirty}
           onDiscard={handleClickDiscard}
-          onClose={handleClickClose}
+          onClose={attemptClose}
           onSave={handleClickSave}
           onEdit={handleClickEdit}
         />
@@ -61,7 +80,13 @@ export const DomainCard = (props: DomainCardProps) => {
       classNames={{ content: 'min-h-[1200px]' }}
     >
       {/* TRAITS */}
-      <NationLabel nation={domain.nation} />
+      <div className="gap-x-sm-3 gap-y-xs-2 flex flex-wrap items-center">
+        <IconLabel
+          label={domainTypeLabel}
+          icon={<FontAwesomeIcon icon={domainTypeIcon} aria-hidden className="text-size-sm text-color-text-subtle" />}
+        />
+        <NationLabel nation={domain.nation} />
+      </div>
 
       {/* NOTES */}
       <NotesSection editing={isEditing} control={control} notes={domain.notes} />
@@ -76,6 +101,24 @@ export const DomainCard = (props: DomainCardProps) => {
         }))}
         className="mt-xs-5"
         classNames={{ label: 'h-unset! leading-unset! p-0!' }}
+      />
+
+      {/* DISCARD */}
+      <UnsavedModal
+        opened={isUnsavedModalOpen}
+        owner={{
+          avatar: (
+            <span className="bg-color-bg-skeleton flex aspect-3/2 h-full overflow-hidden rounded-md">
+              <Image srcs={getDomainImages(domain.id)} className="size-full object-cover" />
+            </span>
+          ),
+          title: domain.name,
+          subtitle: domainSubtitle,
+        }}
+        changes={unsavedChanges}
+        onCancel={handleCancelDiscard}
+        onDiscard={handleConfirmDiscard}
+        onSave={handleConfirmSave}
       />
     </CardTemplate>
   )

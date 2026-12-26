@@ -1,6 +1,6 @@
 import type { GenshinTeamUserData, TeamData } from '../../state/types'
 
-export interface TeamCardProps extends ReactProps {
+export interface TeamCardProps extends ReactProps<TeamCardHandle> {
   team: TeamData
   opened?: boolean
   editing?: boolean
@@ -8,6 +8,10 @@ export interface TeamCardProps extends ReactProps {
   onClose?: () => void
   onSave?: (team: TeamData) => void
   onDelete?: (team: TeamData) => void
+}
+
+export interface TeamCardHandle {
+  attemptClose: () => boolean
 }
 
 export type GenshinTierLists = NonNullable<GenshinTeamUserData['tierLists']>

@@ -15,6 +15,7 @@ export const TOKENS__Z_INDEX = {
   lv7: { value: 7000 },
   lv8: { value: 8000 },
   lv9: { value: 9000 },
+  max: { value: 10000 },
   sticky: { ref: '{z-index.lv1}', value: 1000 },
   navbar: { ref: '{z-index.lv2}', value: 2000 },
   modal: { ref: '{z-index.lv3}', value: 3000 },

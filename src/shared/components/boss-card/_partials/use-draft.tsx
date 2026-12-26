@@ -1,43 +1,56 @@
-import { useEffect, useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { useTranslation } from 'react-i18next'
+import { RATING_VALUES, type RatingValue } from '../../../data'
+import { type BossData } from '../../../state/types'
+import { useUserDataStore } from '../../../state/use-user-data'
+import { useRankingLabels } from '../../../utils/use-ranking-labels'
+import { useCardDraft } from '../../_shared/use-card-draft'
+import { type UnsavedChange } from '../../unsaved-modal/unsaved-modal'
 import { type BossCardProps } from '../_types'
-import { type BossDraft, useDraftUtils } from './use-draft-utils'
+
+export interface BossDraft {
+  rating: RatingValue | null
+  notes: string
+}
 
 export const useDraft = (props: BossCardProps) => {
-  const { boss, onSave } = props
-  const { createDraft, buildBoss } = useDraftUtils()
-  const [isEditing, setIsEditing] = useState(false)
-  const { control, formState, handleSubmit, reset } = useForm<BossDraft>({ defaultValues: createDraft(boss) })
-  const hasChanges = formState.isDirty
+  const { boss, onSave, opened, onClose } = props
+  const { t } = useTranslation()
+  const userPrefs = useUserDataStore((state) => state.userData?.preferences)
+  const { formatRating } = useRankingLabels(userPrefs)
 
-  const handleClickEdit = () => {
-    reset(createDraft(boss))
-    setIsEditing(true)
-  }
-
-  const handleClickDiscard = () => {
-    setIsEditing(false)
-    reset(createDraft(boss))
-  }
-
-  const handleClickSave = handleSubmit((values) => {
-    setIsEditing(false)
-    if (!hasChanges) return
-    onSave?.(buildBoss(values, boss))
+  const createDraft = (data: BossData): BossDraft => ({
+    rating: RATING_VALUES.find((rating) => rating === data.rating) ?? null,
+    notes: data.notes ?? '',
   })
 
-  useEffect(() => {
-    setIsEditing(false)
-    reset(createDraft(boss))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [boss])
+  const buildUserData = (draft: BossDraft, data: BossData): BossData => ({
+    ...data,
+    rating: draft.rating ?? undefined,
+    notes: draft.notes || undefined,
+  })
 
-  return {
-    control,
-    hasChanges,
-    isEditing,
-    handleClickDiscard,
-    handleClickEdit,
-    handleClickSave,
+  const formatChanges = (initial: BossDraft, updated: BossDraft) => {
+    const changes: UnsavedChange[] = []
+    const add = (label: string, oldValue: unknown, newValue: unknown) => changes.push({ label, oldValue, newValue })
+
+    if (updated.rating !== undefined) {
+      add(t('general.label.rating'), formatRating(initial?.rating), formatRating(updated.rating))
+    }
+    if (updated.notes !== undefined) {
+      add(t('general.label.notes'), initial?.notes, updated.notes)
+    }
+
+    return changes
   }
+
+  return useCardDraft({
+    data: boss,
+    resetKey: boss,
+    opened,
+    createDraft,
+    buildUserData,
+    formatChanges,
+    onClose,
+    onSave,
+  })
 }

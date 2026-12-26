@@ -1,4 +1,4 @@
-import { CharacterCard, type Filters } from '@app-shared/components'
+import { CharacterCard, type CharacterCardHandle, type Filters } from '@app-shared/components'
 import { CHARACTER_STATUSES, GENSHIN_ELEMENTS, GENSHIN_NATIONS, GENSHIN_WEAPON_TYPES } from '@app-shared/data'
 import { type CharacterData } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
@@ -7,7 +7,7 @@ import { useClickOutside } from '@app-shared/utils/use-click-outside'
 import { useUrlFilters } from '@app-shared/utils/use-url-filters'
 import { useUserTags } from '@app-shared/utils/use-user-tags'
 import { countFilters } from '@app-shared/utils/various'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PageTemplate } from '../_shared/page-template'
 import { PreviewDrawer } from '../_shared/preview-drawer'
@@ -31,6 +31,7 @@ export default function Page() {
   })
   const { allCharacters, listedCharacters, sortCharacters } = useCharacterListing(filters)
   const previewCharacter = allCharacters.find((character) => character.id === previewCharId)
+  const cardRef = useRef<CharacterCardHandle>(null)
   const filterCount = countFilters(filters)
   const topBarFilters: Filters = {
     search: filters.search,
@@ -45,17 +46,16 @@ export default function Page() {
 
   useClickOutside({
     enabled: isPreviewOpen,
-    allowlist: ['[data-character-item]', '[data-preview-drawer]'],
-    callback: () => setIsPreviewOpen(false),
+    insiders: ['[data-character-item]', '[data-preview-drawer]'],
+    callback: () => !cardRef.current?.attemptClose(),
   })
 
-  const handleClosePreview = () => setIsPreviewOpen(false)
   const handleChangeFilters = (newFilters: Filters) => setFilters({ ...filters, ...newFilters })
 
   const handleClickCharacter = (character: CharacterData) => {
-    if (isPreviewOpen && previewCharId === character.id) {
-      setIsPreviewOpen(false)
-      return
+    if (isPreviewOpen) {
+      const closed = cardRef.current?.attemptClose()
+      if (previewCharId === character.id || closed === false) return
     }
     setPreviewCharId(character.id)
     setIsPreviewOpen(true)
@@ -89,11 +89,12 @@ export default function Page() {
           <PreviewDrawer opened={isPreviewOpen}>
             {previewCharacter && (
               <CharacterCard
+                ref={cardRef}
                 character={previewCharacter}
                 opened={isPreviewOpen}
                 className="h-full"
                 onSave={handleSaveCharacter}
-                onClose={handleClosePreview}
+                onClose={() => setIsPreviewOpen(false)}
               />
             )}
           </PreviewDrawer>

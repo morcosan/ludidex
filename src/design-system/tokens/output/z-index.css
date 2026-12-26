@@ -14,6 +14,7 @@
   --ds-z-index-lv7: 7000;
   --ds-z-index-lv8: 8000;
   --ds-z-index-lv9: 9000;
+  --ds-z-index-max: 10000;
   --ds-z-index-sticky: var(--ds-z-index-lv1);
   --ds-z-index-navbar: var(--ds-z-index-lv2);
   --ds-z-index-modal: var(--ds-z-index-lv3);

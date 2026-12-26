@@ -25,6 +25,8 @@ export interface ModalProps extends HtmlDataProps {
   width?: ModalWidth
   /** Property that determines height and max-height for modal */
   height?: ModalHeight
+  /** Base z-index for the modal */
+  zIndex?: string | number
   /** */
   editable?: boolean
   /** */

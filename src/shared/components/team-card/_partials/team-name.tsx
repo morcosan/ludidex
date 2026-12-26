@@ -5,7 +5,7 @@ import { type TeamData } from '../../../state/types'
 import { useUserDataStore } from '../../../state/use-user-data'
 import { parseUserInput } from '../../../utils/various'
 import { ErrorNotice } from '../../_shared/error-notice'
-import { type TeamDraft } from './use-draft-utils'
+import { type TeamDraft } from './use-draft'
 
 interface TeamNameProps {
   team: TeamData

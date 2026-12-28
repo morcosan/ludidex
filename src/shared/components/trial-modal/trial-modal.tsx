@@ -53,6 +53,7 @@ export const TrialModal = (props: TrialModalProps) => {
   const itemCount = type === 'domain' ? listedDomainTrials.length : listedBossFights.length
   const filterCount = countFilters(filters)
   const teamMembers = unpackTeamId(teamId).flatMap((id) => GENSHIN_CHARACTERS_BY_ID[id] ?? [])
+  const itemClass = cx('min-w-lg-8 flex-1')
 
   const getDefaultValues = () => {
     const items = type === 'domain' ? allDomainTrials : allBossFights
@@ -121,30 +122,23 @@ export const TrialModal = (props: TrialModalProps) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [opened])
 
-  const renderDomainTrial = (trial: DomainTrialData) => (
-    <li key={trial.id}>
-      <DomainTrialItem
-        trial={trial}
-        control={control}
-        editing={trial.ghostly ? false : editing}
-        search={filters.search}
-        className="w-xl-0"
-        onTimeout={() => setGhostTrialItems({})}
-      />
-    </li>
-  )
-  const renderBossFight = (boss: BossFightData) => (
-    <li key={boss.id}>
-      <BossFightItem
-        boss={boss}
-        control={control}
-        editing={boss.ghostly ? false : editing}
-        search={filters.search}
-        className="w-xl-0"
-        onTimeout={() => setGhostFightItems({})}
-      />
-    </li>
-  )
+  const renderItems = () => {
+    const Component = type === 'domain' ? DomainTrialItem : BossFightItem
+    const items = type === 'domain' ? listedDomainTrials : listedBossFights
+
+    return items.map((item) => (
+      <li key={item.id} className={itemClass}>
+        <Component
+          trial={item as DomainTrialData}
+          boss={item as BossFightData}
+          control={control}
+          editing={item.ghostly ? false : editing}
+          search={filters.search}
+          onTimeout={() => (type === 'domain' ? setGhostTrialItems({}) : setGhostFightItems({}))}
+        />
+      </li>
+    ))
+  }
 
   return (
     <Modal
@@ -208,7 +202,11 @@ export const TrialModal = (props: TrialModalProps) => {
             </p>
           ) : (
             <ul className="gap-xs-5 py-xs-0 flex flex-wrap">
-              {type === 'domain' ? listedDomainTrials.map(renderDomainTrial) : listedBossFights.map(renderBossFight)}
+              {renderItems()}
+              {/* SPACE FILLER */}
+              <li className={itemClass} />
+              <li className={itemClass} />
+              <li className={itemClass} />
             </ul>
           )}
         </ScrollArea>

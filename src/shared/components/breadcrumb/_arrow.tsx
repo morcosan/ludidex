@@ -8,5 +8,5 @@ interface ArrowProps extends ReactProps {
 }
 
 export const Arrow = ({ notch, className }: ArrowProps) => (
-  <div className={cx('w-[16px]', notch ? NOTCH_CLIP : TIP_CLIP, className)} aria-hidden />
+  <span className={cx('w-[16px]', notch ? NOTCH_CLIP : TIP_CLIP, className)} aria-hidden />
 )

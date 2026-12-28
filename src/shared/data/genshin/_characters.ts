@@ -235,7 +235,7 @@ const GENSHIN_CHARACTERS: GenshinCharacter[] = [
   {
     id: 'columbina',
     name: 'Columbina',
-    fullName: 'Columbina Hyposelenia',
+    fullName: 'Columbina Hyposelenia / Kuutar / The Damselette',
     element: 'hydro',
     weapon: 'catalyst',
     nation: 'nodkrai',
@@ -1321,8 +1321,8 @@ const GENSHIN_CHARACTERS_BY_ID = {
 const GENSHIN_CHARACTER_IDS = [...new Set(GENSHIN_CHARACTERS.map(({ id }) => id))] as const
 
 export {
+  GENSHIN_CHARACTER_IDS, //
   GENSHIN_CHARACTERS,
   GENSHIN_CHARACTERS_BY_ID,
-  GENSHIN_CHARACTER_IDS,
   type GenshinCharacter,
 }

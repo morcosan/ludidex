@@ -36,18 +36,6 @@ export const ItemTemplate = (props: ItemTemplateProps) => {
         content: 'relative flex w-full items-center',
       }}
     >
-      {/* BANNER */}
-      <span className="size-md-1 aspect-square overflow-hidden rounded-md">{banner}</span>
-
-      <span className="gap-xs-2 ml-xs-3 flex min-w-0 flex-1 flex-col leading-1">
-        {/* TITLE */}
-        <span className="text-size-sm font-weight-md max-h-sm-2 line-clamp-2 flex items-center">{title}</span>
-        {/* SUBTITLE */}
-        <span className="text-size-xs text-color-text-subtle truncate">{subtitle}</span>
-        {/* DETAILS */}
-        <span className="text-color-text-subtle gap-xs-1 text-size-xs flex items-center">{details}</span>
-      </span>
-
       {/* TIME STICKER */}
       <span className="flex-center pointer-events-none absolute inset-y-0 right-0 flex overflow-hidden">
         {!editing &&
@@ -67,6 +55,18 @@ export const ItemTemplate = (props: ItemTemplateProps) => {
           ))}
       </span>
 
+      {/* BANNER */}
+      <span className="size-md-1 aspect-square overflow-hidden rounded-md">{banner}</span>
+
+      <span className="gap-xs-2 ml-xs-3 flex min-w-0 flex-1 flex-col leading-1">
+        {/* TITLE */}
+        <span className="text-size-sm font-weight-md max-h-sm-2 line-clamp-2 flex items-center">{title}</span>
+        {/* SUBTITLE */}
+        <span className="text-size-xs text-color-text-subtle truncate">{subtitle}</span>
+        {/* DETAILS */}
+        <span className="text-color-text-subtle gap-xs-1 text-size-xs flex items-center">{details}</span>
+      </span>
+
       {/* TIME */}
       {editing ? (
         <Controller
@@ -76,20 +76,22 @@ export const ItemTemplate = (props: ItemTemplateProps) => {
             validate: (value) => !value.trim() || parseTime(value) !== undefined,
           }}
           render={({ field, fieldState }) => (
-            <TextField
-              {...field}
-              id={`trials-modal-time-${id}`}
-              size="xs"
-              invalid={fieldState.invalid}
-              placeholder="mm:ss"
-              className="w-sm-8 m-xs-5 h-auto! self-stretch!"
-              classNames={{ input: 'font-family-mono' }}
-              onSubmit={() => formatValue(field.value, field.onChange)}
-              onBlur={() => {
-                formatValue(field.value, field.onChange)
-                field.onBlur()
-              }}
-            />
+            <div className="p-xs-5 bg-color-white-alpha-12 z-10 flex h-full rounded-r-md">
+              <TextField
+                {...field}
+                id={`trials-modal-time-${id}`}
+                size="xs"
+                invalid={fieldState.invalid}
+                placeholder="mm:ss"
+                className="w-sm-8 h-auto!"
+                classNames={{ input: 'font-family-mono' }}
+                onSubmit={() => formatValue(field.value, field.onChange)}
+                onBlur={() => {
+                  formatValue(field.value, field.onChange)
+                  field.onBlur()
+                }}
+              />
+            </div>
           )}
         />
       ) : (

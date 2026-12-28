@@ -118,7 +118,7 @@ export const SortingView = <T,>(props: SortingViewProps<T>) => {
   )
 
   return (
-    <div className="flex h-fit flex-col">
+    <div className="pt-xs-1 flex h-fit flex-col">
       {hasItemGroups && sortOrder === 'asc' && renderGroupAxis(itemGroups[0].value - valueStep)}
       {hasItemGroups && sortOrder === 'desc' && renderGroupAxis(itemGroups[0].value)}
 

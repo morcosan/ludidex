@@ -86,7 +86,7 @@ export default function Page() {
               className="w-full"
               onChange={handleSearchChange}
             />
-            <h1 className="mb-xs-7 flex">
+            <h1 className="flex">
               <Breadcrumb first>{t('general.label.settings')}</Breadcrumb>
               {keyword && <Breadcrumb>{t('general.format.withSearch', { keyword })}</Breadcrumb>}
             </h1>
@@ -94,7 +94,7 @@ export default function Page() {
         </div>
 
         {/* SECTIONS */}
-        <ScrollArea className="mt-xs-9 flex-1">
+        <ScrollArea className="mt-sm-2 flex-1">
           <div className="max-w-xxl-0 px-xs-1 gap-sm-0 mx-auto flex w-full flex-col">
             {activeSections.map(({ component: Section, id, labelKey }) => (
               <Section

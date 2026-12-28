@@ -1,5 +1,5 @@
 import { AppearanceSection, FiltersBar, FiltersSection, ListHeader, type Filters } from '@app-shared/components'
-import { Button } from '@design-system'
+import { Button, useViewportService } from '@design-system'
 import { memo, type ReactNode } from 'react'
 import { useViewNavContext } from './view-nav-provider'
 import { ViewNavSection } from './view-nav-section'
@@ -36,20 +36,24 @@ export const PageTemplate = (props: PageTemplateProps) => {
     getTabItems,
     onChangeFilters,
   } = props
+  const { isViewportMaxXL } = useViewportService()
   const { viewId, viewName, tabParam, handleTabChange } = useViewNavContext()
 
   const tabItems = getTabItems?.(viewId)
   const activeTab = tabItems?.some(({ id }) => id === tabParam) ? tabParam : tabItems?.[0]?.id
+  const currSectionFilters = isViewportMaxXL ? { ...sectionFilters, ...topBarFilters } : sectionFilters
 
   return (
     <div className="flex h-full">
-      <div className="relative flex h-full flex-1 flex-col">
-        <FiltersBar
-          type={type}
-          filters={topBarFilters}
-          className="mb-xs-5 justify-between"
-          onChange={onChangeFilters}
-        />
+      <div className="relative flex h-full min-w-0 flex-1 flex-col">
+        {!isViewportMaxXL && (
+          <FiltersBar
+            type={type}
+            filters={topBarFilters}
+            className="mb-xs-5 justify-between"
+            onChange={onChangeFilters}
+          />
+        )}
 
         <ListHeader
           title={title}
@@ -74,14 +78,14 @@ export const PageTemplate = (props: PageTemplateProps) => {
           </div>
         )}
 
-        <div className={cx('min-h-0 flex-1', viewId === 'default' ? 'mt-xs-9' : 'mt-xs-7')}>{childrenLeft}</div>
+        <div className={cx('min-h-0 flex-1', viewId === 'default' ? 'mt-xs-8' : 'mt-xs-6')}>{childrenLeft}</div>
       </div>
 
-      <div className="w-character-card mx-xs-3 relative h-full">
+      <div className="min-w-character-card w-character-card mx-xs-3 relative h-full">
         <div className="px-xs-8 py-xs-4 gap-y-sm-5 -mr-xs-3 pr-xs-3 flex h-full flex-col overflow-y-auto">
           <FiltersSection
             type={type}
-            filters={sectionFilters}
+            filters={currSectionFilters}
             otherFilters={topBarFilters}
             onChange={onChangeFilters}
           />

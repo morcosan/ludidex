@@ -44,7 +44,7 @@ export const CharacterListing = (props: CharacterListingProps) => {
   const tokenKeysBySize: Record<ItemSize, ItemListTokenKeys> = {
     sm: { itemWidth: 'md-2', minGap: 'xs-2', maxGap: 'xs-3' },
     md: { itemWidth: 'md-3', minGap: 'xs-3', maxGap: 'xs-5' },
-    lg: { itemWidth: 'md-4', minGap: 'xs-3', maxGap: 'xs-6' },
+    lg: { itemWidth: 'md-4', minGap: 'xs-4', maxGap: 'xs-6' },
   }
   const classNamesBySize: Record<ItemSize, ListingClassNames> = {
     sm: { list: 'p-xs-3', row: 'min-h-md-2' },

@@ -11,9 +11,12 @@ export const Breadcrumb = (props: BreadcrumbProps) => {
   const bgClass = cx(surface === 'glass' ? 'bg-color-bg-region' : 'bg-color-black-alpha-2')
 
   return (
-    <div className={cx('flex', !first && '-ml-xs-2', large ? 'text-size-md' : 'text-size-sm', className)} style={style}>
+    <span
+      className={cx('flex', !first && '-ml-xs-2', large ? 'text-size-md' : 'text-size-sm', className)}
+      style={style}
+    >
       {!first && <Arrow className={bgClass} notch />}
-      <div
+      <span
         className={cx(
           'flex items-center',
           bgClass,
@@ -23,8 +26,8 @@ export const Breadcrumb = (props: BreadcrumbProps) => {
         )}
       >
         {children}
-      </div>
+      </span>
       <Arrow className={bgClass} />
-    </div>
+    </span>
   )
 }

@@ -127,7 +127,7 @@ export const useFilters = (props: FiltersProps) => {
         label={searchLabel}
         size="lg"
         rounded
-        className={cx('max-w-xl-0 w-full', surface === 'glass' && 'bg-color-bg-region')}
+        className={cx('max-w-xl-0 flex-1', surface === 'glass' && 'bg-color-bg-region')}
         onChange={(search) => onChange?.({ ...filters, search })}
       />
     ) : null

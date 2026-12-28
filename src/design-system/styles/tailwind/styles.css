@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@plugin './_plugins/text-stroke.ts';
 
 /* Disable defaults in v4 */
 @theme {
@@ -13,6 +14,8 @@
   --breakpoint-*: initial;
   --spacing-*: initial;
   --z-index-*: initial;
+  --text-stroke-width: 1px;
+  --text-stroke-color: black;
 }
 
 @utility flex-center {

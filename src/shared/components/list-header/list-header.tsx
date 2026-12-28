@@ -16,7 +16,7 @@ export const ListHeader = (props: ListHeaderProps) => {
   const Component = surface === 'glass' ? 'h1' : 'h2'
 
   return (
-    <Component className={cx('flex', className)}>
+    <Component className={cx('flex overflow-x-auto whitespace-nowrap', className)}>
       <Breadcrumb first surface={surface}>
         {title} {itemCount !== undefined && `(${itemCount})`}
       </Breadcrumb>

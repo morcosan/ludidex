@@ -4,13 +4,7 @@ import { Button, Image } from '@design-system'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router'
 import { type AppRoute } from '../../../routes'
-
-export interface GameHrefs {
-  [gameId: string]: {
-    game: string
-    pages: Record<string, string>
-  }
-}
+import { type GameHrefs } from '../types'
 
 interface SidebarProps {
   currGame: Game

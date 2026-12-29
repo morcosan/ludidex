@@ -8,7 +8,8 @@ import { useTranslation } from 'react-i18next'
 import { Link, Outlet } from 'react-router'
 import { type AppRoute, gameRouteDefaults } from '../../routes'
 import { QuickSettings } from './_desktop-partials/quick-settings'
-import { type GameHrefs, Sidebar } from './_desktop-partials/sidebar'
+import { Sidebar } from './_desktop-partials/sidebar'
+import { type GameHrefs } from './types'
 
 interface DesktopLayoutProps {
   currGame?: Game

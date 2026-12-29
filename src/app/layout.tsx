@@ -4,9 +4,9 @@ import { useViewportService } from '@design-system'
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
 import { appRoutes } from '../routes'
-import { type GameHrefs } from './_layout/_desktop-partials/sidebar'
 import { DesktopLayout } from './_layout/desktop-layout'
 import { MobileLayout } from './_layout/mobile-layout'
+import { type GameHrefs } from './_layout/types'
 
 export default function Layout() {
   const { isViewportMaxMD } = useViewportService()

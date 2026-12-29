@@ -1,4 +1,4 @@
-import { DomainCard, type DomainCardHandle, type Filters } from '@app-shared/components'
+import { AppDrawer, DomainCard, type DomainCardHandle, type Filters } from '@app-shared/components'
 import { GENSHIN_DOMAIN_TYPES, GENSHIN_ELEMENTS, GENSHIN_NATIONS } from '@app-shared/data'
 import { type DomainData } from '@app-shared/state/types'
 import { useUserDataStore } from '@app-shared/state/use-user-data'
@@ -9,7 +9,6 @@ import { countFilters } from '@app-shared/utils/various'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PageTemplate } from '../_shared/page-template'
-import { PreviewDrawer } from '../_shared/preview-drawer'
 import { ViewNavProvider } from '../_shared/view-nav-provider'
 import { PAGE_VIEW_IDS } from './_config'
 import { DomainListing } from './_partials/domain-listing'
@@ -40,7 +39,7 @@ export default function Page() {
 
   useClickOutside({
     enabled: isPreviewOpen,
-    insiders: ['[data-domain-item]', '[data-preview-drawer]'],
+    insiders: ['[data-domain-item]', '[data-app-drawer]'],
     callback: () => !cardRef.current?.attemptClose(),
   })
 
@@ -80,7 +79,7 @@ export default function Page() {
           />
         }
         childrenRight={
-          <PreviewDrawer opened={isPreviewOpen}>
+          <AppDrawer opened={isPreviewOpen} type="desktop" position="right">
             {previewDomain && (
               <DomainCard
                 ref={cardRef}
@@ -91,7 +90,7 @@ export default function Page() {
                 onClose={() => setIsPreviewOpen(false)}
               />
             )}
-          </PreviewDrawer>
+          </AppDrawer>
         }
         onChangeFilters={handleChangeFilters}
       />

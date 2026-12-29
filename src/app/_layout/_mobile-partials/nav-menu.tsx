@@ -8,12 +8,12 @@ export const NavMenu = ({ opened }: NavMenuProps) => {
   return (
     <div
       className={cx(
-        'w-character-card z-navbar absolute inset-y-0 left-0',
+        'z-navbar absolute inset-y-0 left-0',
         'duration-md transition-transform ease-in-out',
         opened ? 'translate-x-0' : 'translate-x-[-110%]',
       )}
     >
-      <Card className="h-full w-full">
+      <Card className="w-character-card h-full">
         <div />
       </Card>
     </div>

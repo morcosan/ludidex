@@ -1,4 +1,4 @@
-import { TeamCard, type Filters, type TeamCardHandle } from '@app-shared/components'
+import { AppDrawer, TeamCard, type Filters, type TeamCardHandle } from '@app-shared/components'
 import {
   GENSHIN_BOSSES,
   GENSHIN_DOMAINS,
@@ -20,7 +20,6 @@ import { PlusIcon } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { PageTemplate, type TabNavItem } from '../_shared/page-template'
-import { PreviewDrawer } from '../_shared/preview-drawer'
 import { ViewNavProvider } from '../_shared/view-nav-provider'
 import { packBossViewId, packDomainViewId, unpackDomainViewId } from '../_shared/view-nav-utils'
 import { PAGE_BASE_VIEW_IDS } from './_config'
@@ -79,7 +78,7 @@ export default function Page() {
       '[data-team-item]',
       '[data-trials-modal]',
       '[data-new-team-button]',
-      '[data-preview-drawer]',
+      '[data-app-drawer]',
     ],
     callback: () => !cardRef.current?.attemptClose(),
   })
@@ -169,7 +168,7 @@ export default function Page() {
           </>
         }
         childrenRight={
-          <PreviewDrawer opened={isPreviewOpen}>
+          <AppDrawer opened={isPreviewOpen} type="desktop" position="right">
             {previewTeam && (
               <TeamCard
                 ref={cardRef}
@@ -183,7 +182,7 @@ export default function Page() {
                 onDelete={handleDeleteTeam}
               />
             )}
-          </PreviewDrawer>
+          </AppDrawer>
         }
         onChangeFilters={handleChangeFilters}
       />

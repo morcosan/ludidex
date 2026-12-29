@@ -35,5 +35,6 @@ export * from './services/viewport-service'
  */
 export * from './utilities/color-utils'
 export * from './utilities/css-utils'
+export * from './utilities/react-portal'
 export * from './utilities/react-utils'
 export * from './utilities/various-utils'

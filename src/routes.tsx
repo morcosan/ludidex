@@ -67,4 +67,4 @@ const routes: RouteObject[] = [
   },
 ]
 
-export { appRoutes, gameRouteDefaults, routes }
+export { appRoutes, gameRouteDefaults, routes, type AppRoute }

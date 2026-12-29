@@ -1,10 +1,11 @@
 import { Outlet } from 'react-router'
+import { BottomBar } from './_mobile-partials/bottom-bar'
 import { FiltersMenu } from './_mobile-partials/filters-menu'
 import { NavMenu } from './_mobile-partials/nav-menu'
 
 export const MobileLayout = () => {
   return (
-    <div>
+    <div className="relative flex h-full">
       {/* PAGE */}
       <div
         className={cx(
@@ -18,13 +19,12 @@ export const MobileLayout = () => {
         </main>
       </div>
 
-      {/* NAV MENU */}
+      {/* BOTTOM BAR */}
+      <BottomBar />
+
+      {/* MENUS */}
       <NavMenu />
-
-      {/* FILTERS MENU */}
       <FiltersMenu />
-
-      {/* PREVIEW CARD */}
     </div>
   )
 }

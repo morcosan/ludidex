@@ -2,7 +2,13 @@ import { Button } from '@design-system'
 import { FunnelIcon, MenuIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-export const BottomBar = ({ className }: ReactProps) => {
+interface BottomBarProps extends ReactProps {
+  isMenuOpen: boolean
+  onClickMenu: () => void
+}
+
+export const BottomBar = (props: BottomBarProps) => {
+  const { className, isMenuOpen, onClickMenu } = props
   const { t } = useTranslation()
 
   const buttonClass = cx('gap-xs-2 flex-center! pt-xs-0 flex-col')
@@ -10,7 +16,14 @@ export const BottomBar = ({ className }: ReactProps) => {
 
   return (
     <div className={cx('p-xs-1 flex items-center', className)}>
-      <Button variant="menu-default" size="xl" className="mr-auto" classNames={{ content: buttonClass }}>
+      <Button
+        variant="menu-default"
+        size="xl"
+        state={isMenuOpen ? 'selected' : 'active'}
+        className="mr-auto"
+        classNames={{ content: buttonClass }}
+        onClick={onClickMenu}
+      >
         <MenuIcon aria-hidden className="size-xs-8" />
         <span className={labelClass}>{t('general.label.menu')}</span>
       </Button>

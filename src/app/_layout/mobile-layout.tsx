@@ -1,6 +1,7 @@
 import { ImageSlideshow } from '@app-shared/components'
 import { BACKGROUND_SWAP_DURATION, BACKGROUND_SWAP_INTERVAL } from '@app-shared/data'
 import { useUserAssetsStore } from '@app-shared/state/use-user-assets'
+import { useState } from 'react'
 import { Outlet } from 'react-router'
 import { BottomBar } from './_mobile-partials/bottom-bar'
 import { FiltersMenu } from './_mobile-partials/filters-menu'
@@ -8,6 +9,7 @@ import { NavMenu } from './_mobile-partials/nav-menu'
 
 export const MobileLayout = () => {
   const { getGameBackgrounds } = useUserAssetsStore()
+  const [isNavMenuOpen, setIsNavMenuOpen] = useState(false)
 
   const glassClass = cx('bg-color-bg-page border-color-border-inset shadow-below-sm rounded-lg border backdrop-blur-md')
 
@@ -21,18 +23,24 @@ export const MobileLayout = () => {
       />
 
       {/* PAGE */}
-      <div className={cx('m-xs-3 py-xs-5 flex min-h-0 flex-1', glassClass)}>
+      <div className={cx('m-xs-3 py-xs-5 relative flex min-h-0 flex-1', glassClass)}>
         {/* CONTENT */}
         <main className="min-w-0 flex-1">
           <Outlet />
         </main>
+
+        {/* NAV MENU */}
+        <NavMenu opened={isNavMenuOpen} />
       </div>
 
       {/* BOTTOM BAR */}
-      <BottomBar className={cx('mx-xs-3 mb-xs-2', glassClass)} />
+      <BottomBar
+        className={cx('mx-xs-3 mb-xs-2', glassClass)}
+        isMenuOpen={isNavMenuOpen}
+        onClickMenu={() => setIsNavMenuOpen((open) => !open)}
+      />
 
       {/* MENUS */}
-      <NavMenu />
       <FiltersMenu />
     </div>
   )

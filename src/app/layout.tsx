@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Outlet, useLocation } from 'react-router'
 import { appRoutes, gameRouteDefaults } from '../routes'
-import { QuickSettings } from './_partials/quick-settings'
+import { QuickSettings } from './_layout/_desktop-partials/quick-settings'
 
 interface GameHrefs {
   [gameId: string]: {
@@ -99,7 +99,7 @@ export default function Layout() {
           'bg-color-bg-page border-color-border-inset shadow-below-sm rounded-xl border backdrop-blur-md',
         )}
       >
-        {/* SIDE NAV */}
+        {/* SIDEBAR */}
         {currGame && pageRoutes.length > 0 && (
           <nav
             className={cx(
@@ -107,7 +107,7 @@ export default function Layout() {
               isNavCollapsed ? 'w-md-0 gap-xs-4 ml-xs-2 mr-xs-6' : 'w-md-7 gap-xs-2 ml-xs-4 mr-xs-9',
             )}
           >
-            {/* GAME */}
+            {/* GAME LOGO */}
             <div aria-label={t(currGame.nameKey)} className="h-sm-2 mb-xs-4 px-xs-2 flex-center gap-xs-2 flex h-full">
               <Image
                 srcs={getGameIcons()}
@@ -124,7 +124,7 @@ export default function Layout() {
               </span>
             </div>
 
-            {/* PAGES */}
+            {/* PAGE LINKS */}
             {pageRoutes.map(({ to, labelKey, icon }) => (
               <Button
                 key={to}

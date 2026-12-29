@@ -11,8 +11,8 @@ import { MobileLayout } from './_layout/mobile-layout'
 export default function Layout() {
   const { isViewportMaxMD } = useViewportService()
   const location = useLocation()
-  const isCurrGame = (gameId: string) => isPathUnderSegment(location.pathname, gameId)
-  const currGame = GAMES.find(({ id }) => isCurrGame(id))
+  const isCurrentGame = (gameId: string) => isPathUnderSegment(location.pathname, gameId)
+  const currGame = GAMES.find(({ id }) => isCurrentGame(id))
   const currRoutes = currGame ? appRoutes.filter(({ to }) => to.startsWith(`/${currGame.id}/`)) : []
   const currHref = `${location.pathname}${location.search}${location.hash}`
   const [gameHrefs, setGameHrefs] = useState<GameHrefs>({})
@@ -36,7 +36,7 @@ export default function Layout() {
       {isViewportMaxMD ? (
         <MobileLayout />
       ) : (
-        <DesktopLayout currGame={currGame} currRoutes={currRoutes} isCurrGame={isCurrGame} gameHrefs={gameHrefs} />
+        <DesktopLayout currGame={currGame} currRoutes={currRoutes} gameHrefs={gameHrefs} />
       )}
     </div>
   )

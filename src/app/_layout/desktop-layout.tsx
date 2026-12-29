@@ -13,12 +13,11 @@ import { type GameHrefs, Sidebar } from './_desktop-partials/sidebar'
 interface DesktopLayoutProps {
   currGame?: Game
   currRoutes: AppRoute[]
-  isCurrGame: (gameId: string) => boolean
   gameHrefs: GameHrefs
 }
 
 export const DesktopLayout = (props: DesktopLayoutProps) => {
-  const { currGame, currRoutes, isCurrGame, gameHrefs } = props
+  const { currGame, currRoutes, gameHrefs } = props
   const { t } = useTranslation()
   const { isViewportMaxXL } = useViewportService()
   const { getGameIcons, getGameBackgrounds } = useUserAssetsStore()
@@ -53,7 +52,7 @@ export const DesktopLayout = (props: DesktopLayoutProps) => {
           {GAMES.map((game) => (
             <Card
               key={game.id}
-              state={isCurrGame(game.id) ? 'selected' : 'active'}
+              state={game.id === currGame?.id ? 'selected' : 'active'}
               size="sm"
               linkHref={gameHrefs[game.id]?.game || gameRouteDefaults[game.id]}
               tooltip={t(game.nameKey)}

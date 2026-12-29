@@ -1,23 +1,24 @@
 import { Button } from '@design-system'
-import { FunnelIcon } from 'lucide-react'
+import { FunnelIcon, MenuIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 export const BottomBar = ({ className }: ReactProps) => {
   const { t } = useTranslation()
 
+  const buttonClass = cx('gap-xs-2 flex-center! pt-xs-0 flex-col')
+  const labelClass = cx('text-size-xxs w-full truncate')
+
   return (
-    <div className={cx('p-xs-1', className)}>
-      <div className="flex items-center">
-        <Button
-          variant="menu-default"
-          size="xl"
-          className="ml-auto"
-          classNames={{ content: cx('gap-xs-2 flex-center! pt-xs-0 flex-col', 'text-size-xxs text-center') }}
-        >
-          <FunnelIcon aria-hidden className="size-xs-8" />
-          <span className="w-full truncate">{t('general.label.filters')}</span>
-        </Button>
-      </div>
+    <div className={cx('p-xs-1 flex items-center', className)}>
+      <Button variant="menu-default" size="xl" className="mr-auto" classNames={{ content: buttonClass }}>
+        <MenuIcon aria-hidden className="size-xs-8" />
+        <span className={labelClass}>{t('general.label.menu')}</span>
+      </Button>
+
+      <Button variant="menu-default" size="xl" className="ml-auto" classNames={{ content: buttonClass }}>
+        <FunnelIcon aria-hidden className="size-xs-8" />
+        <span className={labelClass}>{t('general.label.filters')}</span>
+      </Button>
     </div>
   )
 }

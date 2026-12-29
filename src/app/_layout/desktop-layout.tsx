@@ -41,7 +41,7 @@ export const DesktopLayout = (props: DesktopLayoutProps) => {
         className="absolute! inset-0 -z-10"
       />
 
-      {/* SIDEBAR */}
+      {/* GAME BAR */}
       <aside className="px-xs-3 py-xs-6 flex flex-col items-center">
         {/* LOGO */}
         <Link to="/" aria-label={t('general.label.appTitle')} className="flex-center mb-sm-2 mt-xs-3">

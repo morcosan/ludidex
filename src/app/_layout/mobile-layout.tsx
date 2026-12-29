@@ -1,18 +1,27 @@
+import { ImageSlideshow } from '@app-shared/components'
+import { BACKGROUND_SWAP_DURATION, BACKGROUND_SWAP_INTERVAL } from '@app-shared/data'
+import { useUserAssetsStore } from '@app-shared/state/use-user-assets'
 import { Outlet } from 'react-router'
 import { BottomBar } from './_mobile-partials/bottom-bar'
 import { FiltersMenu } from './_mobile-partials/filters-menu'
 import { NavMenu } from './_mobile-partials/nav-menu'
 
 export const MobileLayout = () => {
+  const { getGameBackgrounds } = useUserAssetsStore()
+
+  const glassClass = cx('bg-color-bg-page border-color-border-inset shadow-below-sm rounded-lg border backdrop-blur-md')
+
   return (
-    <div className="relative flex h-full">
+    <div className="relative flex h-full flex-col">
+      <ImageSlideshow
+        srcs={getGameBackgrounds()}
+        interval={BACKGROUND_SWAP_INTERVAL}
+        transition={BACKGROUND_SWAP_DURATION}
+        className="absolute! inset-0 -z-10"
+      />
+
       {/* PAGE */}
-      <div
-        className={cx(
-          'm-xs-4 py-xs-5 ml-0! flex min-w-0 flex-1',
-          'bg-color-bg-page border-color-border-inset shadow-below-sm rounded-xl border backdrop-blur-md',
-        )}
-      >
+      <div className={cx('m-xs-3 py-xs-5 flex min-h-0 flex-1', glassClass)}>
         {/* CONTENT */}
         <main className="min-w-0 flex-1">
           <Outlet />
@@ -20,7 +29,7 @@ export const MobileLayout = () => {
       </div>
 
       {/* BOTTOM BAR */}
-      <BottomBar />
+      <BottomBar className={cx('mx-xs-3 mb-xs-2', glassClass)} />
 
       {/* MENUS */}
       <NavMenu />

@@ -3,6 +3,7 @@ import {
   FiltersBar,
   FiltersSection,
   ListHeader,
+  MobileDrawer,
   NavButton,
   type Filters,
 } from '@app-shared/components'
@@ -12,7 +13,6 @@ import { FunnelIcon } from 'lucide-react'
 import { memo, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
-import { FilterMenu } from './filter-menu'
 import { useViewNavContext } from './view-nav-provider'
 import { ViewNavSection } from './view-nav-section'
 import { type ViewId } from './view-nav-utils'
@@ -124,14 +124,13 @@ export const PageTemplate = (props: PageTemplateProps) => {
             icon={<FunnelIcon aria-hidden className="size-xs-8" />}
             label={t('general.label.filters')}
             selected={isFilterMenuOpen}
-            className="ml-auto"
             data-filter-menu-button
             onClick={() => setIsFilterMenuOpen((open) => !open)}
           />,
           navbarRef,
         )}
 
-      <FilterMenu opened={isFilterMenuOpen} />
+      <MobileDrawer opened={isFilterMenuOpen} position="right" />
     </div>
   )
 }

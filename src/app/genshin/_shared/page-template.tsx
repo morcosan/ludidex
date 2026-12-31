@@ -68,6 +68,7 @@ export const PageTemplate = (props: PageTemplateProps) => {
   return (
     <div className="flex h-full">
       <div className="relative flex h-full min-w-0 flex-1 flex-col">
+        {/* FILTERS BAR */}
         {!isViewportMaxXL && (
           <FiltersBar
             type={type}
@@ -77,6 +78,7 @@ export const PageTemplate = (props: PageTemplateProps) => {
           />
         )}
 
+        {/* BREADCRUMBS */}
         <ListHeader
           title={title}
           itemCount={itemCount}
@@ -85,6 +87,7 @@ export const PageTemplate = (props: PageTemplateProps) => {
           search={topBarFilters.search}
         />
 
+        {/* TABS */}
         {tabItems && tabItems.length > 0 && (
           <div className="gap-xs-2 mb-xs-4 mt-sm-0 flex flex-wrap">
             {tabItems.map((option) => (
@@ -103,21 +106,25 @@ export const PageTemplate = (props: PageTemplateProps) => {
         <div className={cx('min-h-0 flex-1', viewId === 'default' ? 'mt-xs-8' : 'mt-xs-6')}>{childrenLeft}</div>
       </div>
 
-      <div className="min-w-character-card w-character-card mx-xs-3 relative h-full">
-        <div className="px-xs-8 py-xs-4 gap-y-sm-5 -mr-xs-3 pr-xs-3 flex h-full flex-col overflow-y-auto">
-          <FiltersSection
-            type={type}
-            filters={currSectionFilters}
-            otherFilters={topBarFilters}
-            onChange={onChangeFilters}
-          />
-          <ViewNavSectionMemo />
-          <AppearanceSection type={type} className={type === 'character' ? 'pb-sm-9' : 'min-h-md-5'} />
+      {/* SIDE PANEL */}
+      {!navbarRef && (
+        <div className="min-w-character-card w-character-card mx-xs-3 relative h-full">
+          <div className="px-xs-8 py-xs-4 gap-y-sm-5 -mr-xs-3 pr-xs-3 flex h-full flex-col overflow-y-auto">
+            <FiltersSection
+              type={type}
+              filters={currSectionFilters}
+              otherFilters={topBarFilters}
+              onChange={onChangeFilters}
+            />
+            <ViewNavSectionMemo />
+            <AppearanceSection type={type} className={type === 'character' ? 'pb-sm-9' : 'min-h-md-5'} />
+          </div>
+
+          {childrenRight}
         </div>
+      )}
 
-        {childrenRight}
-      </div>
-
+      {/* MOBILE NAV */}
       {navbarRef &&
         createPortal(
           <NavButton
@@ -129,8 +136,20 @@ export const PageTemplate = (props: PageTemplateProps) => {
           />,
           navbarRef,
         )}
-
-      <MobileDrawer opened={isFilterMenuOpen} position="right" />
+      {/* MOBILE FILTERS */}
+      {navbarRef && (
+        <MobileDrawer opened={isFilterMenuOpen} position="right">
+          <div className="px-xs-8 pt-xs-4 pb-xs-6 gap-y-sm-5 flex h-full flex-col overflow-y-auto">
+            <FiltersSection
+              type={type}
+              filters={currSectionFilters}
+              otherFilters={topBarFilters}
+              onChange={onChangeFilters}
+            />
+            <AppearanceSection type={type} />
+          </div>
+        </MobileDrawer>
+      )}
     </div>
   )
 }

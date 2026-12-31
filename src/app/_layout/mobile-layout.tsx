@@ -30,9 +30,9 @@ export const MobileLayout = () => {
       />
 
       {/* PAGE */}
-      <div className="py-xs-5 relative flex min-h-0 flex-1" css={{ ...CSS__GLASS_BG, margin: MOBILE_LAYOUT_MARGIN }}>
+      <div className="relative flex min-h-0 flex-1" css={{ ...CSS__GLASS_BG, margin: MOBILE_LAYOUT_MARGIN }}>
         {/* CONTENT */}
-        <main className="px-xs-4 min-w-0 flex-1">
+        <main className="min-w-0 flex-1">
           <Outlet context={{ navbarRef }} />
         </main>
       </div>

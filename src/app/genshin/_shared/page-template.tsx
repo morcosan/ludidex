@@ -9,7 +9,7 @@ import {
 } from '@app-shared/components'
 import { useClickOutside } from '@app-shared/utils/use-click-outside'
 import { Button, useViewportService } from '@design-system'
-import { FunnelIcon } from 'lucide-react'
+import { FunnelIcon, GripIcon } from 'lucide-react'
 import { memo, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
@@ -54,11 +54,18 @@ export const PageTemplate = (props: PageTemplateProps) => {
   const { isViewportMaxXL } = useViewportService()
   const { viewId, viewName, tabParam, handleTabChange } = useViewNavContext()
   const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false)
+  const [isViewMenuOpen, setIsViewMenuOpen] = useState(false)
 
   const tabItems = getTabItems?.(viewId)
   const activeTab = tabItems?.some(({ id }) => id === tabParam) ? tabParam : tabItems?.[0]?.id
   const currSectionFilters = isViewportMaxXL ? { ...sectionFilters, ...topBarFilters } : sectionFilters
+  const panelClass = cx('px-xs-8 pt-xs-4 pb-xs-6 gap-y-sm-5 flex h-full flex-col overflow-y-auto')
 
+  useClickOutside({
+    enabled: isViewMenuOpen,
+    insiders: ['[data-app-drawer]', '[data-view-menu-button]'],
+    callback: () => setIsViewMenuOpen(false),
+  })
   useClickOutside({
     enabled: isFilterMenuOpen,
     insiders: ['[data-app-drawer]', '[data-filter-menu-button]'],
@@ -67,7 +74,7 @@ export const PageTemplate = (props: PageTemplateProps) => {
 
   return (
     <div className="flex h-full">
-      <div className="relative flex h-full min-w-0 flex-1 flex-col">
+      <div className={cx('relative flex h-full min-w-0 flex-1 flex-col', navbarRef && 'p-xs-3')}>
         {/* FILTERS BAR */}
         {!isViewportMaxXL && (
           <FiltersBar
@@ -103,25 +110,40 @@ export const PageTemplate = (props: PageTemplateProps) => {
           </div>
         )}
 
-        <div className={cx('min-h-0 flex-1', viewId === 'default' ? 'mt-xs-8' : 'mt-xs-6')}>{listing}</div>
+        <div className={cx('min-h-0 flex-1', navbarRef ? 'mt-xs-3 -mr-xs-3' : 'mt-xs-6')}>{listing}</div>
       </div>
 
       {navbarRef ? (
         <>
           {/* MOBILE NAV */}
           {createPortal(
-            <NavButton
-              icon={<FunnelIcon aria-hidden className="size-xs-8" />}
-              label={t('general.label.filters')}
-              selected={isFilterMenuOpen}
-              data-filter-menu-button
-              onClick={() => setIsFilterMenuOpen((open) => !open)}
-            />,
+            <>
+              <NavButton
+                icon={<GripIcon aria-hidden className="size-xs-8" />}
+                label={t('general.label.views')}
+                selected={isViewMenuOpen}
+                data-view-menu-button
+                onClick={() => setIsViewMenuOpen((open) => !open)}
+              />
+              <NavButton
+                icon={<FunnelIcon aria-hidden className="size-xs-8" />}
+                label={t('general.label.filters')}
+                selected={isFilterMenuOpen}
+                data-filter-menu-button
+                onClick={() => setIsFilterMenuOpen((open) => !open)}
+              />
+            </>,
             navbarRef,
           )}
+          {/* MOBILE VIEWS */}
+          <MobileDrawer opened={isViewMenuOpen} position="right">
+            <div className={panelClass}>
+              <ViewNavSectionMemo />
+            </div>
+          </MobileDrawer>
           {/* MOBILE FILTERS */}
           <MobileDrawer opened={isFilterMenuOpen} position="right">
-            <div className="px-xs-8 pt-xs-4 pb-xs-6 gap-y-sm-5 flex h-full flex-col overflow-y-auto">
+            <div className={panelClass}>
               <FiltersSection
                 type={type}
                 filters={currSectionFilters}
@@ -135,7 +157,7 @@ export const PageTemplate = (props: PageTemplateProps) => {
       ) : (
         // SIDE PANEL
         <div className="min-w-character-card w-character-card mx-xs-3 relative h-full">
-          <div className="px-xs-8 py-xs-4 gap-y-sm-5 -mr-xs-3 pr-xs-3 flex h-full flex-col overflow-y-auto">
+          <div className={cx(panelClass, '-mr-xs-3 pr-xs-3')}>
             <FiltersSection
               type={type}
               filters={currSectionFilters}

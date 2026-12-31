@@ -13,8 +13,10 @@ export const Navbar = (props: BottomBarProps) => {
   const { t } = useTranslation()
   const { setNavbarRef } = useNavbarContext()
 
+  const listClass = cx('gap-xs-6 flex items-center')
+
   return (
-    <div className={cx('px-xs-1 flex items-center', className)}>
+    <div className={cx('px-xs-1', listClass, className)}>
       <NavButton
         icon={<MenuIcon strokeWidth={2.5} aria-hidden className="size-xs-8" />}
         label={t('general.label.menu')}
@@ -24,7 +26,7 @@ export const Navbar = (props: BottomBarProps) => {
         onClick={onClickNavMenu}
       />
 
-      <div ref={setNavbarRef} className="ml-auto flex items-center" />
+      <div ref={setNavbarRef} className={cx(listClass, 'ml-auto')} />
     </div>
   )
 }

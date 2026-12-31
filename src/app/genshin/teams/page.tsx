@@ -144,7 +144,7 @@ export default function Page() {
           const selectedDomain = GENSHIN_DOMAINS.find(({ id }) => id === selectedDomainId)
           return selectedDomain?.trials.map((trial): TabNavItem => ({ id: trial.id, name: getTrialName(trial) }))
         }}
-        childrenLeft={
+        listing={
           <>
             <TeamListing
               teams={currTeams}
@@ -169,7 +169,7 @@ export default function Page() {
             </IconButton>
           </>
         }
-        childrenRight={
+        drawer={
           <AppDrawer opened={isPreviewOpen} viewport="desktop" position="right">
             {previewTeam && (
               <TeamCard

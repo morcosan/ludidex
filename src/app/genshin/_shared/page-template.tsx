@@ -29,8 +29,8 @@ export interface PageTemplateProps {
   filterCount: number
   topBarFilters: Filters
   sectionFilters: Filters
-  childrenLeft: ReactNode
-  childrenRight: ReactNode
+  listing: ReactNode
+  drawer: ReactNode
   navbarRef: HTMLElement | null
   getTabItems?: (viewId: ViewId) => TabNavItem[] | undefined
   onChangeFilters?: (filters: Filters) => void
@@ -38,16 +38,16 @@ export interface PageTemplateProps {
 
 export const PageTemplate = (props: PageTemplateProps) => {
   const {
+    drawer,
     filterCount,
+    getTabItems,
     itemCount,
-    childrenLeft,
-    childrenRight,
+    listing,
     navbarRef,
     sectionFilters,
     title,
     topBarFilters,
     type,
-    getTabItems,
     onChangeFilters,
   } = props
   const { t } = useTranslation()
@@ -103,11 +103,37 @@ export const PageTemplate = (props: PageTemplateProps) => {
           </div>
         )}
 
-        <div className={cx('min-h-0 flex-1', viewId === 'default' ? 'mt-xs-8' : 'mt-xs-6')}>{childrenLeft}</div>
+        <div className={cx('min-h-0 flex-1', viewId === 'default' ? 'mt-xs-8' : 'mt-xs-6')}>{listing}</div>
       </div>
 
-      {/* SIDE PANEL */}
-      {!navbarRef && (
+      {navbarRef ? (
+        <>
+          {/* MOBILE NAV */}
+          {createPortal(
+            <NavButton
+              icon={<FunnelIcon aria-hidden className="size-xs-8" />}
+              label={t('general.label.filters')}
+              selected={isFilterMenuOpen}
+              data-filter-menu-button
+              onClick={() => setIsFilterMenuOpen((open) => !open)}
+            />,
+            navbarRef,
+          )}
+          {/* MOBILE FILTERS */}
+          <MobileDrawer opened={isFilterMenuOpen} position="right">
+            <div className="px-xs-8 pt-xs-4 pb-xs-6 gap-y-sm-5 flex h-full flex-col overflow-y-auto">
+              <FiltersSection
+                type={type}
+                filters={currSectionFilters}
+                otherFilters={topBarFilters}
+                onChange={onChangeFilters}
+              />
+              <AppearanceSection type={type} />
+            </div>
+          </MobileDrawer>
+        </>
+      ) : (
+        // SIDE PANEL
         <div className="min-w-character-card w-character-card mx-xs-3 relative h-full">
           <div className="px-xs-8 py-xs-4 gap-y-sm-5 -mr-xs-3 pr-xs-3 flex h-full flex-col overflow-y-auto">
             <FiltersSection
@@ -119,37 +145,11 @@ export const PageTemplate = (props: PageTemplateProps) => {
             <ViewNavSectionMemo />
             <AppearanceSection type={type} className={type === 'character' ? 'pb-sm-9' : 'min-h-md-5'} />
           </div>
-
-          {childrenRight}
         </div>
       )}
 
-      {/* MOBILE NAV */}
-      {navbarRef &&
-        createPortal(
-          <NavButton
-            icon={<FunnelIcon aria-hidden className="size-xs-8" />}
-            label={t('general.label.filters')}
-            selected={isFilterMenuOpen}
-            data-filter-menu-button
-            onClick={() => setIsFilterMenuOpen((open) => !open)}
-          />,
-          navbarRef,
-        )}
-      {/* MOBILE FILTERS */}
-      {navbarRef && (
-        <MobileDrawer opened={isFilterMenuOpen} position="right">
-          <div className="px-xs-8 pt-xs-4 pb-xs-6 gap-y-sm-5 flex h-full flex-col overflow-y-auto">
-            <FiltersSection
-              type={type}
-              filters={currSectionFilters}
-              otherFilters={topBarFilters}
-              onChange={onChangeFilters}
-            />
-            <AppearanceSection type={type} />
-          </div>
-        </MobileDrawer>
-      )}
+      {/* CARD DRAWER */}
+      {drawer}
     </div>
   )
 }

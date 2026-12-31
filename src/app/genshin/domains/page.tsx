@@ -70,7 +70,7 @@ export default function Page() {
         filterCount={filterCount}
         topBarFilters={topBarFilters}
         sectionFilters={sectionFilters}
-        childrenLeft={
+        listing={
           <DomainListing
             domains={listedDomains}
             domainsPool={allDomains}
@@ -80,7 +80,7 @@ export default function Page() {
             onClickItem={handleClickDomain}
           />
         }
-        childrenRight={
+        drawer={
           <AppDrawer opened={isPreviewOpen} viewport="desktop" position="right">
             {previewDomain && (
               <DomainCard

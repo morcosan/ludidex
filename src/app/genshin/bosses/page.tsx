@@ -71,7 +71,7 @@ export default function Page() {
         filterCount={filterCount}
         topBarFilters={topBarFilters}
         sectionFilters={sectionFilters}
-        childrenLeft={
+        listing={
           <BossListing
             bosses={listedBosses}
             bossesPool={allBosses}
@@ -81,7 +81,7 @@ export default function Page() {
             onClickItem={handleClickBoss}
           />
         }
-        childrenRight={
+        drawer={
           <AppDrawer opened={isPreviewOpen} viewport="desktop" position="right">
             {previewBoss && (
               <BossCard

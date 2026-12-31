@@ -76,7 +76,7 @@ export default function Page() {
         filterCount={filterCount}
         topBarFilters={topBarFilters}
         sectionFilters={sectionFilters}
-        childrenLeft={
+        listing={
           <CharacterListing
             characters={listedCharacters}
             charactersPool={allCharacters}
@@ -86,7 +86,7 @@ export default function Page() {
             onClickItem={handleClickCharacter}
           />
         }
-        childrenRight={
+        drawer={
           <AppDrawer opened={isPreviewOpen} viewport="desktop" position="right">
             {previewCharacter && (
               <CharacterCard

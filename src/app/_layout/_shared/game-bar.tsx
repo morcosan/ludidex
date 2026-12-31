@@ -28,11 +28,11 @@ export const GameBar = (props: GameBarProps) => {
         className="flex-center mb-sm-2 mt-xs-3"
         onClick={onClickLogo}
       >
-        <LogoIcon aria-hidden className="h-sm-3 w-sm-3" />
+        <LogoIcon aria-hidden className="size-sm-3" />
       </Link>
 
       {/* GAMES */}
-      <div className="gap-xs-9 flex flex-col">
+      <div className="gap-xs-9 -mr-xs-3 pr-xs-3 flex min-h-0 flex-1 flex-col overflow-y-visible">
         {GAMES.map((game) => (
           <Card
             key={game.id}
@@ -40,10 +40,11 @@ export const GameBar = (props: GameBarProps) => {
             size="sm"
             linkHref={hrefConfig[game.id]?.gameHref || gameRouteDefaults[game.id]}
             tooltip={t(game.nameKey)}
-            classNames={{ surface: 'p-px!', content: 'flex-center h-full w-full' }}
+            className="size-sm-5"
+            classNames={{ surface: 'p-px!' }}
             onClick={onClickGame}
           >
-            <Image srcs={getGameIcons()} className="size-sm-4 rounded-md" />
+            <Image srcs={getGameIcons()} className="aspect-square size-full rounded-md" />
           </Card>
         ))}
       </div>

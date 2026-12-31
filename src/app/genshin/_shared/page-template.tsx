@@ -1,6 +1,19 @@
-import { AppearanceSection, FiltersBar, FiltersSection, ListHeader, type Filters } from '@app-shared/components'
+import {
+  AppearanceSection,
+  FiltersBar,
+  FiltersSection,
+  ListHeader,
+  NavButton,
+  type Filters,
+} from '@app-shared/components'
+import { useClickOutside } from '@app-shared/utils/use-click-outside'
 import { Button, useViewportService } from '@design-system'
-import { memo, type ReactNode } from 'react'
+import { FunnelIcon } from 'lucide-react'
+import { memo, useState, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
+import { useTranslation } from 'react-i18next'
+import { useNavbarContext } from '../../_layout/_mobile-partials/navbar-provider'
+import { FilterMenu } from './filter-menu'
 import { useViewNavContext } from './view-nav-provider'
 import { ViewNavSection } from './view-nav-section'
 import { type ViewId } from './view-nav-utils'
@@ -36,12 +49,21 @@ export const PageTemplate = (props: PageTemplateProps) => {
     getTabItems,
     onChangeFilters,
   } = props
+  const { t } = useTranslation()
   const { isViewportMaxXL } = useViewportService()
   const { viewId, viewName, tabParam, handleTabChange } = useViewNavContext()
+  const { navbarRef } = useNavbarContext()
+  const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false)
 
   const tabItems = getTabItems?.(viewId)
   const activeTab = tabItems?.some(({ id }) => id === tabParam) ? tabParam : tabItems?.[0]?.id
   const currSectionFilters = isViewportMaxXL ? { ...sectionFilters, ...topBarFilters } : sectionFilters
+
+  useClickOutside({
+    enabled: isFilterMenuOpen,
+    insiders: ['[data-app-drawer]', '[data-filter-menu-button]'],
+    callback: () => setIsFilterMenuOpen(false),
+  })
 
   return (
     <div className="flex h-full">
@@ -95,6 +117,21 @@ export const PageTemplate = (props: PageTemplateProps) => {
 
         {childrenRight}
       </div>
+
+      {navbarRef &&
+        createPortal(
+          <NavButton
+            icon={<FunnelIcon aria-hidden className="size-xs-8" />}
+            label={t('general.label.filters')}
+            selected={isFilterMenuOpen}
+            className="ml-auto"
+            data-filter-menu-button
+            onClick={() => setIsFilterMenuOpen((open) => !open)}
+          />,
+          navbarRef,
+        )}
+
+      <FilterMenu opened={isFilterMenuOpen} />
     </div>
   )
 }

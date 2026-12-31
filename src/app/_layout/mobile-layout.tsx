@@ -12,11 +12,18 @@ import { Navbar } from './_mobile-partials/navbar'
 export const MobileLayout = () => {
   const { getGameBackgrounds } = useUserAssetsStore()
   const [isNavMenuOpen, setIsNavMenuOpen] = useState(false)
+  const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false)
 
   useClickOutside({
     enabled: isNavMenuOpen,
     insiders: ['[data-app-drawer]', '[data-nav-menu-button]'],
     callback: () => setIsNavMenuOpen(false),
+  })
+
+  useClickOutside({
+    enabled: isFilterMenuOpen,
+    insiders: ['[data-app-drawer]', '[data-filter-menu-button]'],
+    callback: () => setIsFilterMenuOpen(false),
   })
 
   return (
@@ -39,14 +46,16 @@ export const MobileLayout = () => {
       {/* NAVBAR */}
       <Navbar
         isMenuOpen={isNavMenuOpen}
+        isFilterMenuOpen={isFilterMenuOpen}
         className="m-(--app-mobile-layout-m) mt-0 h-(--app-mobile-navbar-h)"
         css={CSS__GLASS_BG}
-        onClickMenu={() => setIsNavMenuOpen((open) => !open)}
+        onClickNavMenu={() => setIsNavMenuOpen((open) => !open)}
+        onClickFilterMenu={() => setIsFilterMenuOpen((open) => !open)}
       />
 
       {/* MENUS */}
       <NavMenu opened={isNavMenuOpen} />
-      <FilterMenu />
+      <FilterMenu opened={isFilterMenuOpen} />
     </div>
   )
 }

@@ -1,6 +1,7 @@
 import { ImageSlideshow } from '@app-shared/components'
 import { BACKGROUND_SWAP_DURATION, BACKGROUND_SWAP_INTERVAL } from '@app-shared/data'
 import { useUserAssetsStore } from '@app-shared/state/use-user-assets'
+import { CSS__GLASS_BG } from '@app-shared/utils/css-utils'
 import { useState } from 'react'
 import { Outlet } from 'react-router'
 import { BottomBar } from './_mobile-partials/bottom-bar'
@@ -10,10 +11,6 @@ import { NavMenu } from './_mobile-partials/nav-menu'
 export const MobileLayout = () => {
   const { getGameBackgrounds } = useUserAssetsStore()
   const [isNavMenuOpen, setIsNavMenuOpen] = useState(false)
-
-  const glassClass = cx(
-    'bg-color-bg-page border-color-white-alpha-10 shadow-below-sm rounded-md border backdrop-blur-md',
-  )
 
   return (
     <div className="relative flex h-full flex-col">
@@ -25,7 +22,7 @@ export const MobileLayout = () => {
       />
 
       {/* PAGE */}
-      <div className={cx('py-xs-5 relative m-(--app-mobile-layout-m) flex min-h-0 flex-1', glassClass)}>
+      <div className="py-xs-5 relative m-(--app-mobile-layout-m) flex min-h-0 flex-1" css={CSS__GLASS_BG}>
         {/* CONTENT */}
         <main className="min-w-0 flex-1">
           <Outlet />
@@ -38,7 +35,8 @@ export const MobileLayout = () => {
       {/* BOTTOM BAR */}
       <BottomBar
         isMenuOpen={isNavMenuOpen}
-        className={cx('mx-xs-3 mb-(--app-bottom-bar-mb) h-(--app-bottom-bar-h)', glassClass)}
+        className="mx-xs-3 mb-(--app-bottom-bar-mb) h-(--app-bottom-bar-h)"
+        css={CSS__GLASS_BG}
         onClickMenu={() => setIsNavMenuOpen((open) => !open)}
       />
 

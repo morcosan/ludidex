@@ -75,7 +75,7 @@ export const DesktopLayout = (props: DesktopLayoutProps) => {
       </aside>
 
       {/* PAGE */}
-      <div className="py-xs-5 m-(--app-desktop-layout-m) ml-0 flex min-w-0 flex-1 rounded-lg!" css={CSS__GLASS_BG}>
+      <div className="py-xs-5 m-(--app-desktop-layout-m) ml-0 flex min-w-0 flex-1" css={CSS__GLASS_BG}>
         {/* SIDEBAR */}
         {currGame && currRoutes.length > 0 && (
           <Sidebar currGame={currGame} currRoutes={currRoutes} gameHrefs={gameHrefs} isNavCollapsed={isNavCollapsed} />

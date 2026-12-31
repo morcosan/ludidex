@@ -3,9 +3,8 @@
 @config './_tailwind.config.ts';
 
 :root {
-  --app-bottom-bar-h: calc(var(--ds-spacing-field-h-xl) + 2 * var(--ds-spacing-xs-1) + 2px);
-  --app-bottom-bar-mb: var(--ds-spacing-xs-2);
-  --app-mobile-layout-m: var(--ds-spacing-xs-3);
+  --app-mobile-navbar-h: calc(var(--ds-spacing-field-h-xl) + 2 * var(--ds-spacing-xs-1) + 2px);
+  --app-mobile-layout-m: var(--ds-spacing-xs-2);
   --app-desktop-layout-m: var(--ds-spacing-xs-4);
 }
 

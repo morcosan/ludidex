@@ -16,7 +16,7 @@ export const AppDrawer = (props: AppDrawerProps) => {
           'z-navbar fixed top-0',
           viewport === 'desktop'
             ? 'bottom-0 p-(--app-desktop-layout-m)'
-            : 'bottom-(--app-bottom-bar-h) mb-(--app-bottom-bar-mb) p-(--app-mobile-layout-m)',
+            : 'bottom-(--app-mobile-navbar-h) mb-(--app-mobile-layout-m) p-(--app-mobile-layout-m)',
           position === 'right' ? 'right-0 pl-0' : 'left-0 pr-0',
           'duration-md transition-transform ease-in-out',
           opened ? 'translate-x-0' : position === 'right' ? 'translate-x-[110%]' : 'translate-x-[-110%]',

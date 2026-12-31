@@ -4,9 +4,9 @@ import { useUserAssetsStore } from '@app-shared/state/use-user-assets'
 import { CSS__GLASS_BG } from '@app-shared/utils/css-utils'
 import { useState } from 'react'
 import { Outlet } from 'react-router'
-import { BottomBar } from './_mobile-partials/bottom-bar'
 import { FiltersMenu } from './_mobile-partials/filters-menu'
 import { NavMenu } from './_mobile-partials/nav-menu'
+import { Navbar } from './_mobile-partials/navbar'
 
 export const MobileLayout = () => {
   const { getGameBackgrounds } = useUserAssetsStore()
@@ -32,10 +32,10 @@ export const MobileLayout = () => {
         <NavMenu opened={isNavMenuOpen} />
       </div>
 
-      {/* BOTTOM BAR */}
-      <BottomBar
+      {/* NAVBAR */}
+      <Navbar
         isMenuOpen={isNavMenuOpen}
-        className="mx-xs-3 mb-(--app-bottom-bar-mb) h-(--app-bottom-bar-h)"
+        className="m-(--app-mobile-layout-m) mt-0 h-(--app-mobile-navbar-h)"
         css={CSS__GLASS_BG}
         onClickMenu={() => setIsNavMenuOpen((open) => !open)}
       />

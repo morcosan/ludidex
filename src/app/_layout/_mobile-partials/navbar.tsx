@@ -7,7 +7,7 @@ interface BottomBarProps extends ReactProps {
   onClickMenu: () => void
 }
 
-export const BottomBar = (props: BottomBarProps) => {
+export const Navbar = (props: BottomBarProps) => {
   const { isMenuOpen, className, onClickMenu } = props
   const { t } = useTranslation()
 
@@ -15,13 +15,13 @@ export const BottomBar = (props: BottomBarProps) => {
   const labelClass = cx('text-size-xxs w-full truncate')
 
   return (
-    <div className={cx('p-xs-1 flex items-center', className)}>
+    <div className={cx('px-xs-1 flex items-center', className)}>
       <Button
         variant="menu-default"
         size="xl"
         state={isMenuOpen ? 'selected' : 'active'}
-        className="mr-auto"
-        classNames={{ content: buttonClass }}
+        className="mr-auto rounded-md!"
+        classNames={{ surface: 'rounded-md!', content: buttonClass }}
         onClick={onClickMenu}
       >
         <MenuIcon aria-hidden className="size-xs-8" />

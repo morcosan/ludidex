@@ -12,7 +12,6 @@ import { FunnelIcon } from 'lucide-react'
 import { memo, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
-import { useNavbarContext } from '../../_layout/_mobile-partials/navbar-provider'
 import { FilterMenu } from './filter-menu'
 import { useViewNavContext } from './view-nav-provider'
 import { ViewNavSection } from './view-nav-section'
@@ -32,6 +31,7 @@ export interface PageTemplateProps {
   sectionFilters: Filters
   childrenLeft: ReactNode
   childrenRight: ReactNode
+  navbarRef: HTMLElement | null
   getTabItems?: (viewId: ViewId) => TabNavItem[] | undefined
   onChangeFilters?: (filters: Filters) => void
 }
@@ -42,6 +42,7 @@ export const PageTemplate = (props: PageTemplateProps) => {
     itemCount,
     childrenLeft,
     childrenRight,
+    navbarRef,
     sectionFilters,
     title,
     topBarFilters,
@@ -52,7 +53,6 @@ export const PageTemplate = (props: PageTemplateProps) => {
   const { t } = useTranslation()
   const { isViewportMaxXL } = useViewportService()
   const { viewId, viewName, tabParam, handleTabChange } = useViewNavContext()
-  const { navbarRef } = useNavbarContext()
   const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false)
 
   const tabItems = getTabItems?.(viewId)

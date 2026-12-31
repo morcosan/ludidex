@@ -83,7 +83,6 @@ export const TeamCard = (props: TeamCardProps) => {
         />
       }
       className={className}
-      classNames={{ content: 'min-h-[1200px]' }}
     >
       {/* MEMBERS */}
       <MemberSelector editing={isEditing} control={control} team={team} getTeamName={getTeamName} />

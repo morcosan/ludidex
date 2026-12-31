@@ -86,7 +86,7 @@ export const BossCard = (props: BossCardProps) => {
         />
       }
       className={className}
-      classNames={{ content: 'min-h-[1200px]' }}
+      classNames={{ content: 'min-h-[1000px]' }}
     >
       {/* TRAITS */}
       <div className="gap-x-sm-3 gap-y-xs-2 flex flex-wrap items-center">

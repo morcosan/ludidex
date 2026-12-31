@@ -38,7 +38,10 @@ export const CardTemplate = <T extends FieldValues>(props: CardTemplateProps<T>)
   const isTitleSticky = useStickyOnTop({ scrollRef, stickyRef: titleRef })
 
   return (
-    <Card className={cx('w-character-card', className)} classNames={{ surface: 'p-0!', content: 'flex flex-col' }}>
+    <Card
+      className={cx('w-character-card max-w-full', className)}
+      classNames={{ surface: 'p-0!', content: 'flex flex-col' }}
+    >
       <div ref={scrollRef} className="p-xs-0 pb-xs-2! flex h-full flex-col overflow-y-auto">
         <div className="relative">
           {banner}

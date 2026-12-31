@@ -20,7 +20,7 @@ export const CardActions = ({ editing, onDiscard, onClose, onSave, onEdit, onDel
 
   return (
     <>
-      {/* CLOSE / DISCARD BUTTON */}
+      {/* CLOSE / DISCARD */}
       <IconButton
         tooltip={editing ? t('ds.action.discardChanges') : t('ds.action.close')}
         size="lg"
@@ -35,13 +35,13 @@ export const CardActions = ({ editing, onDiscard, onClose, onSave, onEdit, onDel
         )}
       </IconButton>
 
-      {/* EDIT / SAVE BUTTON */}
+      {/* EDIT / SAVE */}
       <IconButton
         tooltip={editing ? t('ds.action.saveChanges') : t('ds.action.edit')}
         variant={editing ? 'primary' : 'default'}
         size="lg"
         floating
-        className="top-sm-4 -right-xs-5 absolute! z-20"
+        className="top-sm-5 -right-xs-5 absolute! z-20"
         onClick={editing ? onSave : onEdit}
       >
         {editing ? (
@@ -51,16 +51,17 @@ export const CardActions = ({ editing, onDiscard, onClose, onSave, onEdit, onDel
         )}
       </IconButton>
 
+      {/* DELETE */}
       {editing && onDelete && (
         <IconButton
           tooltip={t('genshin.action.deleteTeam')}
           variant="caution"
-          size="md"
+          size="sm"
           floating
-          className="bottom-sm-0 -right-xs-5 absolute! z-20"
+          className="-top-xs-5 translate-x-xs-5 absolute! right-1/2 z-20"
           onClick={onDelete}
         >
-          <FontAwesomeIcon icon={faTrashCan} aria-hidden className="text-size-md" />
+          <FontAwesomeIcon icon={faTrashCan} aria-hidden className="text-size-sm" />
         </IconButton>
       )}
     </>

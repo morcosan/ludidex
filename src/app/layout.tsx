@@ -36,7 +36,7 @@ export default function Layout() {
     <NavbarProvider>
       <div className="relative h-dvh overflow-hidden">
         {isViewportMaxMD ? (
-          <MobileLayout />
+          <MobileLayout currGame={currGame} currRoutes={currRoutes} gameHrefs={gameHrefs} />
         ) : (
           <DesktopLayout currGame={currGame} currRoutes={currRoutes} gameHrefs={gameHrefs} />
         )}

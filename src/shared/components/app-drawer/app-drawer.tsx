@@ -13,11 +13,11 @@ export const AppDrawer = (props: AppDrawerProps) => {
     <ReactPortal>
       <div
         className={cx(
-          'z-navbar fixed top-0',
+          'z-navbar fixed top-0 max-w-full',
           viewport === 'desktop'
-            ? 'bottom-0 p-(--app-desktop-layout-m)'
-            : 'bottom-(--app-mobile-navbar-h) mb-(--app-mobile-layout-m) p-(--app-mobile-layout-m)',
-          position === 'right' ? 'right-0 pl-0' : 'left-0 pr-0',
+            ? 'bottom-0 mx-(--app-desktop-layout-m) p-(--app-desktop-layout-m)'
+            : 'bottom-(--app-mobile-drawer-m) mx-(--app-mobile-layout-m) p-(--app-mobile-layout-m)',
+          position === 'right' ? 'right-0 mr-0 pl-0' : 'left-0 ml-0 pr-0',
           'duration-md transition-transform ease-in-out',
           opened ? 'translate-x-0' : position === 'right' ? 'translate-x-[110%]' : 'translate-x-[-110%]',
           className,

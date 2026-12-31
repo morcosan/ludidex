@@ -1,5 +1,5 @@
 import { AppDrawer } from '@app-shared/components'
-import { Card } from '@design-system'
+import { CSS__GLASS_BG } from '@app-shared/utils/css-utils'
 
 interface NavMenuProps {
   opened: boolean
@@ -8,9 +8,7 @@ interface NavMenuProps {
 export const NavMenu = ({ opened }: NavMenuProps) => {
   return (
     <AppDrawer opened={opened} viewport="mobile" position="left">
-      <Card className="w-character-card h-full">
-        <div />
-      </Card>
+      <div className="w-character-card h-full max-w-full" css={CSS__GLASS_BG}></div>
     </AppDrawer>
   )
 }

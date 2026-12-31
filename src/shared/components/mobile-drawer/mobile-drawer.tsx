@@ -1,12 +1,12 @@
 import { AppDrawer } from '@app-shared/components'
 import { CSS__GLASS_BG } from '@app-shared/utils/css-utils'
 
-interface FilterMenuProps extends ReactProps {
+interface MobileDrawerProps extends ReactProps {
   opened: boolean
   position: 'left' | 'right'
 }
 
-export const MobileDrawer = (props: FilterMenuProps) => {
+export const MobileDrawer = (props: MobileDrawerProps) => {
   const { opened, position, children } = props
 
   return (

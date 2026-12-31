@@ -170,7 +170,7 @@ export default function Page() {
           </>
         }
         drawer={
-          <AppDrawer opened={isPreviewOpen} viewport="desktop" position="right">
+          <AppDrawer opened={isPreviewOpen} viewport={navbarRef ? 'mobile' : 'desktop'} position="right">
             {previewTeam && (
               <TeamCard
                 ref={cardRef}

@@ -24,7 +24,7 @@ export const Navbar = (props: BottomBarProps) => {
         onClick={onClickNavMenu}
       />
 
-      <div ref={setNavbarRef} className="contents" />
+      <div ref={setNavbarRef} className="ml-auto flex items-center" />
     </div>
   )
 }

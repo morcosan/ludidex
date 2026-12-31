@@ -1,4 +1,5 @@
 import { ReactPortal } from '@design-system'
+import { type CSSProperties } from 'react'
 
 export interface AppDrawerProps extends ReactProps {
   opened: boolean
@@ -9,43 +10,33 @@ export interface AppDrawerProps extends ReactProps {
 export const AppDrawer = (props: AppDrawerProps) => {
   const { opened, viewport, position, children } = props
 
-  // 3 nested divs logic:
-  // - 1st div computes max-width
-  // - 2nd div adds layout margin
-  // - 3rd div adds custom margin
-  // Use padding instead of margin to block click and avoid closing the drawer
+  const style = {
+    '--drawer-margin':
+      viewport === 'desktop'
+        ? 'calc(var(--app-desktop-layout-m) + var(--ds-spacing-xs-2))'
+        : 'calc(var(--app-mobile-layout-m) + var(--ds-spacing-xs-1))',
+    maxWidth: 'calc(100% - var(--drawer-margin))',
+  } as CSSProperties
 
   return (
     <ReactPortal>
       <div
         className={cx(
-          'z-navbar fixed top-0 max-w-full',
+          'z-navbar fixed top-0',
           viewport === 'desktop' ? 'bottom-0' : 'bottom-(--app-mobile-drawer-mb)',
-          position === 'right' ? 'right-0' : 'left-0',
+          // Use padding on same side to block click and avoid closing drawer by mistake
+          // Use margin on opposite side to allow click
+          'py-(--drawer-margin)',
+          position === 'right'
+            ? 'right-0 ml-(--drawer-margin) pr-(--drawer-margin)'
+            : 'left-0 mr-(--drawer-margin) pl-(--drawer-margin)',
+          'duration-md transition-transform ease-in-out',
+          opened ? 'translate-x-0' : position === 'right' ? 'translate-x-[110%]' : 'translate-x-[-110%]',
         )}
+        style={style}
+        data-app-drawer
       >
-        <div
-          className={cx(
-            'h-full',
-            viewport === 'desktop'
-              ? 'mx-(--app-desktop-layout-m) p-(--app-desktop-layout-m)'
-              : 'mx-(--app-mobile-layout-m) p-(--app-mobile-layout-m)',
-            position === 'right' ? 'mr-0 pl-0' : 'ml-0 pr-0',
-            'duration-md transition-transform ease-in-out',
-            opened ? 'translate-x-0' : position === 'right' ? 'translate-x-[110%]' : 'translate-x-[-110%]',
-          )}
-          data-app-drawer
-        >
-          <div
-            className={cx(
-              'h-full',
-              viewport === 'desktop' ? 'p-xs-2 mx-xs-2' : 'p-xs-1 mx-xs-1',
-              position === 'right' ? 'mr-0 pl-0' : 'ml-0 pr-0',
-            )}
-          >
-            {children}
-          </div>
-        </div>
+        {children}
       </div>
     </ReactPortal>
   )

@@ -8,6 +8,7 @@ import { useUrlFilters } from '@app-shared/utils/use-url-filters'
 import { countFilters } from '@app-shared/utils/various'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useOutletContext } from 'react-router'
 import { PageTemplate } from '../_shared/page-template'
 import { ViewNavProvider } from '../_shared/view-nav-provider'
 import { PAGE_VIEW_IDS } from './_config'
@@ -15,6 +16,7 @@ import { BossListing } from './_partials/boss-listing'
 
 export default function Page() {
   const { t } = useTranslation()
+  const { navbarRef } = useOutletContext<{ navbarRef: HTMLElement | null }>()
   const setGenshinBoss = useUserDataStore((state) => state.setGenshinBoss)
   const [previewBossId, setPreviewBossId] = useState<string | undefined>(undefined)
   const [isPreviewOpen, setIsPreviewOpen] = useState(false)
@@ -93,6 +95,7 @@ export default function Page() {
             )}
           </AppDrawer>
         }
+        navbarRef={navbarRef}
         onChangeFilters={handleChangeFilters}
       />
     </ViewNavProvider>

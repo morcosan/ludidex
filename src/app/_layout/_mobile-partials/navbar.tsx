@@ -1,7 +1,7 @@
 import { NavButton } from '@app-shared/components'
 import { MenuIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useNavbarContext } from './navbar-provider'
+import { useNavbarContext } from '../navbar-provider'
 
 interface BottomBarProps extends ReactProps {
   isMenuOpen: boolean

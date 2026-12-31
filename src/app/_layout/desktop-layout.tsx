@@ -83,7 +83,7 @@ export const DesktopLayout = (props: DesktopLayoutProps) => {
 
         {/* CONTENT */}
         <main className="min-w-0 flex-1">
-          <Outlet />
+          <Outlet context={{ navbarRef: null }} />
         </main>
       </div>
     </div>

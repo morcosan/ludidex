@@ -7,9 +7,10 @@ import { useState } from 'react'
 import { Outlet } from 'react-router'
 import { NavMenu } from './_mobile-partials/nav-menu'
 import { Navbar } from './_mobile-partials/navbar'
-import { NavbarProvider } from './_mobile-partials/navbar-provider'
+import { useNavbarContext } from './navbar-provider'
 
 export const MobileLayout = () => {
+  const { navbarRef } = useNavbarContext()
   const { getGameBackgrounds } = useUserAssetsStore()
   const [isNavMenuOpen, setIsNavMenuOpen] = useState(false)
 
@@ -20,34 +21,32 @@ export const MobileLayout = () => {
   })
 
   return (
-    <NavbarProvider>
-      <div className="relative flex h-full flex-col">
-        <ImageSlideshow
-          srcs={getGameBackgrounds()}
-          interval={BACKGROUND_SWAP_INTERVAL}
-          transition={BACKGROUND_SWAP_DURATION}
-          className="absolute! inset-0 -z-10"
-        />
+    <div className="relative flex h-full flex-col">
+      <ImageSlideshow
+        srcs={getGameBackgrounds()}
+        interval={BACKGROUND_SWAP_INTERVAL}
+        transition={BACKGROUND_SWAP_DURATION}
+        className="absolute! inset-0 -z-10"
+      />
 
-        {/* PAGE */}
-        <div className="py-xs-5 relative m-(--app-mobile-layout-m) flex min-h-0 flex-1" css={CSS__GLASS_BG}>
-          {/* CONTENT */}
-          <main className="min-w-0 flex-1">
-            <Outlet />
-          </main>
-        </div>
-
-        {/* NAVBAR */}
-        <Navbar
-          isMenuOpen={isNavMenuOpen}
-          className="m-(--app-mobile-layout-m) mt-0 h-(--app-mobile-navbar-h)"
-          css={CSS__GLASS_BG}
-          onClickNavMenu={() => setIsNavMenuOpen((open) => !open)}
-        />
-
-        {/* MENUS */}
-        <NavMenu opened={isNavMenuOpen} />
+      {/* PAGE */}
+      <div className="py-xs-5 relative m-(--app-mobile-layout-m) flex min-h-0 flex-1" css={CSS__GLASS_BG}>
+        {/* CONTENT */}
+        <main className="min-w-0 flex-1">
+          <Outlet context={{ navbarRef }} />
+        </main>
       </div>
-    </NavbarProvider>
+
+      {/* NAVBAR */}
+      <Navbar
+        isMenuOpen={isNavMenuOpen}
+        className="m-(--app-mobile-layout-m) mt-0 h-(--app-mobile-navbar-h)"
+        css={CSS__GLASS_BG}
+        onClickNavMenu={() => setIsNavMenuOpen((open) => !open)}
+      />
+
+      {/* MENUS */}
+      <NavMenu opened={isNavMenuOpen} />
+    </div>
   )
 }

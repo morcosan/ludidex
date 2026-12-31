@@ -6,6 +6,7 @@ import { useLocation } from 'react-router'
 import { appRoutes } from '../routes'
 import { DesktopLayout } from './_layout/desktop-layout'
 import { MobileLayout } from './_layout/mobile-layout'
+import { NavbarProvider } from './_layout/navbar-provider'
 import { type GameHrefs } from './_layout/types'
 
 export default function Layout() {
@@ -32,12 +33,14 @@ export default function Layout() {
   }, [currHref, currGame, location.pathname])
 
   return (
-    <div className="relative h-dvh overflow-hidden">
-      {isViewportMaxMD ? (
-        <MobileLayout />
-      ) : (
-        <DesktopLayout currGame={currGame} currRoutes={currRoutes} gameHrefs={gameHrefs} />
-      )}
-    </div>
+    <NavbarProvider>
+      <div className="relative h-dvh overflow-hidden">
+        {isViewportMaxMD ? (
+          <MobileLayout />
+        ) : (
+          <DesktopLayout currGame={currGame} currRoutes={currRoutes} gameHrefs={gameHrefs} />
+        )}
+      </div>
+    </NavbarProvider>
   )
 }

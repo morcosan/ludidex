@@ -9,6 +9,7 @@ import { useUserTags } from '@app-shared/utils/use-user-tags'
 import { countFilters } from '@app-shared/utils/various'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useOutletContext } from 'react-router'
 import { PageTemplate } from '../_shared/page-template'
 import { ViewNavProvider } from '../_shared/view-nav-provider'
 import { PAGE_VIEW_IDS } from './_config'
@@ -16,6 +17,7 @@ import { CharacterListing } from './_partials/character-listing'
 
 export default function Page() {
   const { t } = useTranslation()
+  const { navbarRef } = useOutletContext<{ navbarRef: HTMLElement | null }>()
   const setGenshinCharacter = useUserDataStore((state) => state.setGenshinCharacter)
   const { tagOptions } = useUserTags()
   const [previewCharId, setPreviewCharId] = useState<string | undefined>(undefined)
@@ -98,6 +100,7 @@ export default function Page() {
             )}
           </AppDrawer>
         }
+        navbarRef={navbarRef}
         onChangeFilters={handleChangeFilters}
       />
     </ViewNavProvider>

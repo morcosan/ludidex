@@ -19,6 +19,7 @@ import { IconButton } from '@design-system'
 import { PlusIcon } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useOutletContext } from 'react-router'
 import { PageTemplate, type TabNavItem } from '../_shared/page-template'
 import { ViewNavProvider } from '../_shared/view-nav-provider'
 import { packBossViewId, packDomainViewId, unpackDomainViewId } from '../_shared/view-nav-utils'
@@ -27,6 +28,7 @@ import { TeamListing } from './_partials/team-listing'
 
 export default function Page() {
   const { t } = useTranslation()
+  const { navbarRef } = useOutletContext<{ navbarRef: HTMLElement | null }>()
   const setGenshinTeam = useUserDataStore((state) => state.setGenshinTeam)
   const { tagOptions } = useUserTags()
   const [previewTeamId, setPreviewTeamId] = useState<string | undefined>(undefined)
@@ -184,6 +186,7 @@ export default function Page() {
             )}
           </AppDrawer>
         }
+        navbarRef={navbarRef}
         onChangeFilters={handleChangeFilters}
       />
     </ViewNavProvider>

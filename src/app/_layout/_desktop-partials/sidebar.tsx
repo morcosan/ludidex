@@ -4,17 +4,17 @@ import { Button, Image } from '@design-system'
 import { useTranslation } from 'react-i18next'
 import { useLocation } from 'react-router'
 import { type AppRoute } from '../../../routes'
-import { type GameHrefs } from '../types'
+import { type HrefConfig } from '../types'
 
 interface SidebarProps {
+  hrefConfig: HrefConfig
   currGame: Game
   currRoutes: AppRoute[]
-  gameHrefs: GameHrefs
   isNavCollapsed: boolean
 }
 
 export const Sidebar = (props: SidebarProps) => {
-  const { currGame, currRoutes, gameHrefs, isNavCollapsed } = props
+  const { currGame, currRoutes, hrefConfig, isNavCollapsed } = props
   const { t } = useTranslation()
   const { getGameIcons } = useUserAssetsStore()
   const location = useLocation()
@@ -44,7 +44,7 @@ export const Sidebar = (props: SidebarProps) => {
       {currRoutes.map(({ to, labelKey, icon }) => (
         <Button
           key={to}
-          linkHref={gameHrefs[currGame.id]?.pages[to] || to}
+          linkHref={hrefConfig[currGame.id]?.pageHrefs[to] || to}
           state={location.pathname === to ? 'selected' : 'active'}
           variant="menu-default"
           size={isNavCollapsed ? 'xl' : 'lg'}

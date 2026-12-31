@@ -1,6 +1,6 @@
-export interface GameHrefs {
+export interface HrefConfig {
   [gameId: string]: {
-    game: string
-    pages: Record<string, string>
+    gameHref: string
+    pageHrefs: Record<string, string>
   }
 }

@@ -7,25 +7,25 @@ import { appRoutes } from '../routes'
 import { DesktopLayout } from './_layout/desktop-layout'
 import { MobileLayout } from './_layout/mobile-layout'
 import { NavbarProvider } from './_layout/navbar-provider'
-import { type GameHrefs } from './_layout/types'
+import { type HrefConfig } from './_layout/types'
 
 export default function Layout() {
   const { isViewportMaxMD } = useViewportService()
   const location = useLocation()
   const isCurrentGame = (gameId: string) => isPathUnderSegment(location.pathname, gameId)
   const currGame = GAMES.find(({ id }) => isCurrentGame(id))
-  const currRoutes = currGame ? appRoutes.filter(({ to }) => to.startsWith(`/${currGame.id}/`)) : []
+  const currRoutes = currGame ? appRoutes.filter(({ to }) => to.startsWith(`/${currGame.id}/`)) : undefined
   const currHref = `${location.pathname}${location.search}${location.hash}`
-  const [gameHrefs, setGameHrefs] = useState<GameHrefs>({})
+  const [hrefConfig, setHrefConfig] = useState<HrefConfig>({})
 
   useEffect(() => {
     if (currGame) {
-      setGameHrefs((hrefs) => {
+      setHrefConfig((current) => {
         return {
-          ...hrefs,
+          ...current,
           [currGame.id]: {
-            game: currHref,
-            pages: { ...hrefs[currGame.id]?.pages, [location.pathname]: currHref },
+            gameHref: currHref,
+            pageHrefs: { ...current[currGame.id]?.pageHrefs, [location.pathname]: currHref },
           },
         }
       })
@@ -36,9 +36,9 @@ export default function Layout() {
     <NavbarProvider>
       <div className="relative h-dvh overflow-hidden">
         {isViewportMaxMD ? (
-          <MobileLayout currGame={currGame} currRoutes={currRoutes} gameHrefs={gameHrefs} />
+          <MobileLayout currGame={currGame} currRoutes={currRoutes} hrefConfig={hrefConfig} />
         ) : (
-          <DesktopLayout currGame={currGame} currRoutes={currRoutes} gameHrefs={gameHrefs} />
+          <DesktopLayout currGame={currGame} currRoutes={currRoutes} hrefConfig={hrefConfig} />
         )}
       </div>
     </NavbarProvider>

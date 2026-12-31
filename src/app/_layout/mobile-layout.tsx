@@ -1,15 +1,24 @@
 import { ImageSlideshow } from '@app-shared/components'
-import { BACKGROUND_SWAP_DURATION, BACKGROUND_SWAP_INTERVAL } from '@app-shared/data'
+import { BACKGROUND_SWAP_DURATION, BACKGROUND_SWAP_INTERVAL, type Game } from '@app-shared/data'
 import { useUserAssetsStore } from '@app-shared/state/use-user-assets'
 import { CSS__GLASS_BG, MOBILE_LAYOUT_MARGIN, MOBILE_NAVBAR_HEIGHT } from '@app-shared/utils/css-utils'
 import { useClickOutside } from '@app-shared/utils/use-click-outside'
 import { useState } from 'react'
 import { Outlet } from 'react-router'
+import { type AppRoute } from '../../routes'
 import { NavMenu } from './_mobile-partials/nav-menu'
 import { Navbar } from './_mobile-partials/navbar'
 import { useNavbarContext } from './navbar-provider'
+import { type HrefConfig } from './types'
 
-export const MobileLayout = () => {
+interface MobileLayoutProps {
+  hrefConfig: HrefConfig
+  currGame?: Game
+  currRoutes?: AppRoute[]
+}
+
+export const MobileLayout = (props: MobileLayoutProps) => {
+  const { hrefConfig, currGame, currRoutes } = props
   const { navbarRef } = useNavbarContext()
   const { getGameBackgrounds } = useUserAssetsStore()
   const [isNavMenuOpen, setIsNavMenuOpen] = useState(false)
@@ -45,7 +54,13 @@ export const MobileLayout = () => {
       />
 
       {/* MENUS */}
-      <NavMenu opened={isNavMenuOpen} />
+      <NavMenu
+        opened={isNavMenuOpen}
+        currGame={currGame}
+        currRoutes={currRoutes}
+        hrefConfig={hrefConfig}
+        onClose={() => setIsNavMenuOpen(false)}
+      />
     </div>
   )
 }

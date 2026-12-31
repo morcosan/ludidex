@@ -93,6 +93,7 @@ export default function Page() {
                 ref={cardRef}
                 character={previewCharacter}
                 opened={isPreviewOpen}
+                mobile={Boolean(navbarRef)}
                 className="h-full"
                 onSave={handleSaveCharacter}
                 onClose={() => setIsPreviewOpen(false)}

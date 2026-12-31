@@ -20,7 +20,7 @@ import { type BossCardProps } from './_types'
 export { type BossCardHandle, type BossCardProps } from './_types'
 
 export const BossCard = (props: BossCardProps) => {
-  const { boss, className } = props
+  const { boss, mobile, className } = props
   const { t } = useTranslation()
   const { getBossImages } = useUserAssetsStore()
   const {
@@ -77,6 +77,7 @@ export const BossCard = (props: BossCardProps) => {
       actions={
         <CardActions
           editing={isEditing}
+          mobile={mobile}
           hasChanges={formState.isDirty}
           onDiscard={handleClickDiscard}
           onClose={attemptClose}

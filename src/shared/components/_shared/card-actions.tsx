@@ -6,7 +6,8 @@ import { CheckCheckIcon, Undo2Icon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 interface ActionsProps {
-  editing: boolean
+  editing?: boolean
+  mobile?: boolean
   hasChanges?: boolean
   onDiscard?: () => void
   onClose?: () => void
@@ -15,7 +16,8 @@ interface ActionsProps {
   onDelete?: () => void
 }
 
-export const CardActions = ({ editing, onDiscard, onClose, onSave, onEdit, onDelete }: ActionsProps) => {
+export const CardActions = (props: ActionsProps) => {
+  const { editing, mobile, onDiscard, onClose, onSave, onEdit, onDelete } = props
   const { t } = useTranslation()
 
   return (
@@ -25,7 +27,7 @@ export const CardActions = ({ editing, onDiscard, onClose, onSave, onEdit, onDel
         tooltip={editing ? t('ds.action.discardChanges') : t('ds.action.close')}
         size="lg"
         floating
-        className="-top-xs-5 -right-xs-5 absolute! z-20"
+        className={cx('absolute! z-20', mobile ? '-top-xs-3 -right-xs-3' : '-top-xs-5 -right-xs-5')}
         onClick={editing ? onDiscard : onClose}
       >
         {editing ? (
@@ -41,7 +43,7 @@ export const CardActions = ({ editing, onDiscard, onClose, onSave, onEdit, onDel
         variant={editing ? 'primary' : 'default'}
         size="lg"
         floating
-        className="top-sm-5 -right-xs-5 absolute! z-20"
+        className={cx('top-sm-5 absolute! z-20', mobile ? '-right-xs-3' : '-right-xs-5')}
         onClick={editing ? onSave : onEdit}
       >
         {editing ? (
@@ -58,7 +60,7 @@ export const CardActions = ({ editing, onDiscard, onClose, onSave, onEdit, onDel
           variant="caution"
           size="sm"
           floating
-          className="-top-xs-5 translate-x-xs-5 absolute! right-1/2 z-20"
+          className={cx('translate-x-xs-5 absolute! right-1/2 z-20', mobile ? '-top-xs-3' : '-top-xs-5')}
           onClick={onDelete}
         >
           <FontAwesomeIcon icon={faTrashCan} aria-hidden className="text-size-sm" />

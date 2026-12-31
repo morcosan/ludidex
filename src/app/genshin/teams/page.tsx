@@ -176,6 +176,7 @@ export default function Page() {
                 ref={cardRef}
                 team={previewTeam}
                 opened={isPreviewOpen}
+                mobile={Boolean(navbarRef)}
                 editing={isEmptyPreview}
                 unsaved={isEmptyPreview}
                 className="h-full"

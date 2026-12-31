@@ -21,7 +21,7 @@ import { type TeamCardHandle, type TeamCardProps } from './_types'
 export { type TeamCardHandle, type TeamCardProps }
 
 export const TeamCard = (props: TeamCardProps) => {
-  const { team, unsaved = false, className, onDelete } = props
+  const { team, mobile, unsaved = false, className, onDelete } = props
   const { t } = useTranslation()
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
   const {
@@ -73,6 +73,7 @@ export const TeamCard = (props: TeamCardProps) => {
       actions={
         <CardActions
           editing={isEditing}
+          mobile={mobile}
           hasChanges={formState.isDirty}
           onDiscard={handleClickDiscard}
           onClose={attemptClose}

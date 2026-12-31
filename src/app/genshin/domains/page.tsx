@@ -87,6 +87,7 @@ export default function Page() {
                 ref={cardRef}
                 domain={previewDomain}
                 opened={isPreviewOpen}
+                mobile={Boolean(navbarRef)}
                 className="h-full"
                 onSave={handleSaveDomain}
                 onClose={() => setIsPreviewOpen(false)}

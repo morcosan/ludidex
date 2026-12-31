@@ -19,7 +19,7 @@ import { type CharacterCardHandle, type CharacterCardProps, type DataFieldName }
 export { type CharacterCardHandle, type CharacterCardProps }
 
 export const CharacterCard = (props: CharacterCardProps) => {
-  const { character, className } = props
+  const { character, mobile, className } = props
   const {
     control,
     dataSections,
@@ -57,6 +57,7 @@ export const CharacterCard = (props: CharacterCardProps) => {
       actions={
         <CardActions
           editing={isEditing}
+          mobile={mobile}
           hasChanges={formState.isDirty}
           onDiscard={handleClickDiscard}
           onClose={attemptClose}

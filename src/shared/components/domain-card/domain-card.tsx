@@ -19,7 +19,7 @@ import { type DomainCardProps } from './_types'
 export { type DomainCardHandle, type DomainCardProps } from './_types'
 
 export const DomainCard = (props: DomainCardProps) => {
-  const { domain, className } = props
+  const { domain, mobile, className } = props
   const { t } = useTranslation()
   const { getDomainImages } = useUserAssetsStore()
   const {
@@ -69,6 +69,7 @@ export const DomainCard = (props: DomainCardProps) => {
       actions={
         <CardActions
           editing={isEditing}
+          mobile={mobile}
           hasChanges={formState.isDirty}
           onDiscard={handleClickDiscard}
           onClose={attemptClose}

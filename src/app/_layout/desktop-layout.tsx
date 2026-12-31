@@ -7,8 +7,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Outlet } from 'react-router'
 import { type AppRoute } from '../../routes'
 import { QuickSettings } from './_desktop-partials/quick-settings'
-import { Sidebar } from './_desktop-partials/sidebar'
 import { GameBar } from './_shared/game-bar'
+import { NavMenu } from './_shared/nav-menu'
 import { type HrefConfig } from './types'
 
 interface DesktopLayoutProps {
@@ -57,12 +57,7 @@ export const DesktopLayout = (props: DesktopLayoutProps) => {
       >
         {/* SIDEBAR */}
         {currGame && currRoutes && currRoutes.length > 0 && (
-          <Sidebar
-            currGame={currGame}
-            currRoutes={currRoutes}
-            hrefConfig={hrefConfig}
-            isNavCollapsed={isNavCollapsed}
-          />
+          <NavMenu currGame={currGame} currRoutes={currRoutes} hrefConfig={hrefConfig} collapsed={isNavCollapsed} />
         )}
 
         {/* CONTENT */}

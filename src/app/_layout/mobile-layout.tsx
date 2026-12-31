@@ -6,7 +6,7 @@ import { useClickOutside } from '@app-shared/utils/use-click-outside'
 import { useState } from 'react'
 import { Outlet } from 'react-router'
 import { type AppRoute } from '../../routes'
-import { NavMenu } from './_mobile-partials/nav-menu'
+import { AppMenu } from './_mobile-partials/app-menu'
 import { Navbar } from './_mobile-partials/navbar'
 import { useNavbarContext } from './navbar-provider'
 import { type HrefConfig } from './types'
@@ -54,7 +54,7 @@ export const MobileLayout = (props: MobileLayoutProps) => {
       />
 
       {/* MENUS */}
-      <NavMenu
+      <AppMenu
         opened={isNavMenuOpen}
         currGame={currGame}
         currRoutes={currRoutes}

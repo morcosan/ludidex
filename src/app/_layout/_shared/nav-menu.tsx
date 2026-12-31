@@ -6,15 +6,16 @@ import { useLocation } from 'react-router'
 import { type AppRoute } from '../../../routes'
 import { type HrefConfig } from '../types'
 
-interface SidebarProps {
+interface SidebarProps extends ReactProps {
   hrefConfig: HrefConfig
   currGame: Game
   currRoutes: AppRoute[]
-  isNavCollapsed: boolean
+  collapsed?: boolean
+  onClickRoute?: () => void
 }
 
-export const Sidebar = (props: SidebarProps) => {
-  const { currGame, currRoutes, hrefConfig, isNavCollapsed } = props
+export const NavMenu = (props: SidebarProps) => {
+  const { currGame, currRoutes, hrefConfig, collapsed, className, onClickRoute } = props
   const { t } = useTranslation()
   const { getGameIcons } = useUserAssetsStore()
   const location = useLocation()
@@ -23,7 +24,8 @@ export const Sidebar = (props: SidebarProps) => {
     <nav
       className={cx(
         'flex flex-col',
-        isNavCollapsed ? 'w-md-0 gap-xs-4 ml-xs-2 mr-xs-6' : 'w-md-7 gap-xs-2 ml-xs-4 mr-xs-9',
+        collapsed ? 'w-md-0 gap-xs-4 ml-xs-2 mr-xs-6' : 'w-md-7 gap-xs-2 ml-xs-4 mr-xs-9',
+        className,
       )}
     >
       {/* GAME LOGO */}
@@ -33,7 +35,7 @@ export const Sidebar = (props: SidebarProps) => {
           className={cx(
             'pt-xs-0 leading-xs font-weight-xl flex-1 tracking-wider',
             'text-size-xs text-color-yellow-1 text-stroke-color-black-alpha-5',
-            isNavCollapsed && 'hidden',
+            collapsed && 'hidden',
           )}
         >
           {t(currGame.nameKey)}
@@ -47,14 +49,15 @@ export const Sidebar = (props: SidebarProps) => {
           linkHref={hrefConfig[currGame.id]?.pageHrefs[to] || to}
           state={location.pathname === to ? 'selected' : 'active'}
           variant="menu-default"
-          size={isNavCollapsed ? 'xl' : 'lg'}
+          size={collapsed ? 'xl' : 'lg'}
           classNames={{
-            surface: cx(isNavCollapsed && 'px-xs-0!'),
-            content: cx('gap-xs-2', isNavCollapsed && 'flex-center! pt-xs-0 flex-col'),
+            surface: cx(collapsed && 'px-xs-0!'),
+            content: cx('gap-xs-2', collapsed && 'flex-center! pt-xs-0 flex-col'),
           }}
+          onClick={onClickRoute}
         >
-          <span className={isNavCollapsed ? 'text-size-md' : 'text-size-sm'}>{icon}</span>
-          <span className={isNavCollapsed ? 'text-size-xxs w-full truncate text-center' : 'text-size-sm'}>
+          <span className={collapsed ? 'text-size-md' : 'text-size-sm'}>{icon}</span>
+          <span className={collapsed ? 'text-size-xxs w-full truncate text-center' : 'text-size-sm'}>
             {t(labelKey)}
           </span>
         </Button>

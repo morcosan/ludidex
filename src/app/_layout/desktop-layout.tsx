@@ -2,7 +2,7 @@ import LogoIcon from '@app-shared/assets/logo-icon.svg?react'
 import { ImageSlideshow, type ImageSlideshowHandle } from '@app-shared/components'
 import { BACKGROUND_SWAP_DURATION, BACKGROUND_SWAP_INTERVAL, GAMES, type Game } from '@app-shared/data'
 import { useUserAssetsStore } from '@app-shared/state/use-user-assets'
-import { CSS__GLASS_BG } from '@app-shared/utils/css-utils'
+import { CSS__GLASS_BG, DESKTOP_LAYOUT_MARGIN } from '@app-shared/utils/css-utils'
 import { Card, Image, useViewportService } from '@design-system'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -75,7 +75,10 @@ export const DesktopLayout = (props: DesktopLayoutProps) => {
       </aside>
 
       {/* PAGE */}
-      <div className="py-xs-5 m-(--app-desktop-layout-m) ml-0 flex min-w-0 flex-1" css={CSS__GLASS_BG}>
+      <div
+        className="py-xs-5 flex min-w-0 flex-1"
+        css={{ ...CSS__GLASS_BG, margin: DESKTOP_LAYOUT_MARGIN, marginLeft: 0 }}
+      >
         {/* SIDEBAR */}
         {currGame && currRoutes.length > 0 && (
           <Sidebar currGame={currGame} currRoutes={currRoutes} gameHrefs={gameHrefs} isNavCollapsed={isNavCollapsed} />

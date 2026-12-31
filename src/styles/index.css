@@ -2,13 +2,6 @@
 @import '../design-system/styles/index.css';
 @config './_tailwind.config.ts';
 
-:root {
-  --app-desktop-layout-m: var(--ds-spacing-xs-4);
-  --app-mobile-layout-m: var(--ds-spacing-xs-2);
-  --app-mobile-navbar-h: calc(var(--ds-spacing-field-h-xl) + 2 * var(--ds-spacing-xs-1) + 2px);
-  --app-mobile-drawer-mb: calc(var(--app-mobile-layout-m) + var(--app-mobile-navbar-h));
-}
-
 [data-no-css-blur='true'] * {
   backdrop-filter: none !important;
 }

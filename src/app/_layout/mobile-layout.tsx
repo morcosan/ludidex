@@ -1,7 +1,7 @@
 import { ImageSlideshow } from '@app-shared/components'
 import { BACKGROUND_SWAP_DURATION, BACKGROUND_SWAP_INTERVAL } from '@app-shared/data'
 import { useUserAssetsStore } from '@app-shared/state/use-user-assets'
-import { CSS__GLASS_BG } from '@app-shared/utils/css-utils'
+import { CSS__GLASS_BG, MOBILE_LAYOUT_MARGIN, MOBILE_NAVBAR_HEIGHT } from '@app-shared/utils/css-utils'
 import { useClickOutside } from '@app-shared/utils/use-click-outside'
 import { useState } from 'react'
 import { Outlet } from 'react-router'
@@ -30,7 +30,10 @@ export const MobileLayout = () => {
       />
 
       {/* PAGE */}
-      <div className="py-xs-5 relative m-(--app-mobile-layout-m) flex min-h-0 flex-1" css={CSS__GLASS_BG}>
+      <div
+        className="py-xs-5 relative flex min-h-0 flex-1"
+        css={{ ...CSS__GLASS_BG, margin: MOBILE_LAYOUT_MARGIN }}
+      >
         {/* CONTENT */}
         <main className="min-w-0 flex-1">
           <Outlet context={{ navbarRef }} />
@@ -40,8 +43,7 @@ export const MobileLayout = () => {
       {/* NAVBAR */}
       <Navbar
         isMenuOpen={isNavMenuOpen}
-        className="m-(--app-mobile-layout-m) mt-0 h-(--app-mobile-navbar-h)"
-        css={CSS__GLASS_BG}
+        css={{ ...CSS__GLASS_BG, margin: MOBILE_LAYOUT_MARGIN, marginTop: 0, height: MOBILE_NAVBAR_HEIGHT }}
         onClickNavMenu={() => setIsNavMenuOpen((open) => !open)}
       />
 

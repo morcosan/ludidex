@@ -5,7 +5,7 @@ import { CSS__GLASS_BG } from '@app-shared/utils/css-utils'
 import { useClickOutside } from '@app-shared/utils/use-click-outside'
 import { useState } from 'react'
 import { Outlet } from 'react-router'
-import { FiltersMenu } from './_mobile-partials/filters-menu'
+import { FilterMenu } from './_mobile-partials/filter-menu'
 import { NavMenu } from './_mobile-partials/nav-menu'
 import { Navbar } from './_mobile-partials/navbar'
 
@@ -34,9 +34,6 @@ export const MobileLayout = () => {
         <main className="min-w-0 flex-1">
           <Outlet />
         </main>
-
-        {/* NAV MENU */}
-        <NavMenu opened={isNavMenuOpen} />
       </div>
 
       {/* NAVBAR */}
@@ -48,7 +45,8 @@ export const MobileLayout = () => {
       />
 
       {/* MENUS */}
-      <FiltersMenu />
+      <NavMenu opened={isNavMenuOpen} />
+      <FilterMenu />
     </div>
   )
 }

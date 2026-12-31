@@ -51,7 +51,7 @@ export const PageTemplate = (props: PageTemplateProps) => {
     onChangeFilters,
   } = props
   const { t } = useTranslation()
-  const { isViewportMaxLG, isViewportMaxXL } = useViewportService()
+  const { isViewportMinXS, isViewportMaxLG, isViewportMaxXL } = useViewportService()
   const { viewId, viewName, tabParam, handleTabChange } = useViewNavContext()
   const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false)
   const [isViewMenuOpen, setIsViewMenuOpen] = useState(false)
@@ -90,9 +90,8 @@ export const PageTemplate = (props: PageTemplateProps) => {
           title={title}
           itemCount={itemCount}
           viewName={viewName}
-          filterCount={filterCount}
-          search={topBarFilters.search}
-          mobile={isViewportMaxLG}
+          filterCount={isViewportMinXS ? (isViewportMaxLG ? filterCount + 1 : filterCount) : 0}
+          search={isViewportMinXS ? (isViewportMaxLG ? '' : topBarFilters.search) : ''}
         />
 
         {/* TABS */}
@@ -126,22 +125,38 @@ export const PageTemplate = (props: PageTemplateProps) => {
                 data-view-menu-button
                 onClick={() => setIsViewMenuOpen((open) => !open)}
               />
-              <NavButton
-                icon={<FunnelIcon aria-hidden className="size-xs-8" />}
-                label={t('general.label.filters')}
-                selected={isFilterMenuOpen}
-                data-filter-menu-button
-                onClick={() => setIsFilterMenuOpen((open) => !open)}
-              />
+              <div className="relative">
+                <NavButton
+                  icon={<FunnelIcon aria-hidden className="size-xs-8" />}
+                  label={t('general.label.filters')}
+                  selected={isFilterMenuOpen}
+                  data-filter-menu-button
+                  onClick={() => setIsFilterMenuOpen((open) => !open)}
+                />
+                {(filterCount > 0 || topBarFilters.search) && (
+                  <span
+                    className={cx(
+                      'h-xs-7 min-w-xs-7 right-xs-3 -top-xs-0 absolute',
+                      'bg-color-text-selection flex-center rounded-max px-xs-0 flex',
+                      'text-color-text-inverse text-size-xxs font-weight-xs leading-1',
+                    )}
+                  >
+                    {filterCount + (topBarFilters.search ? 1 : 0)}
+                  </span>
+                )}
+              </div>
             </>,
             navbarRef,
           )}
+
           {/* MOBILE VIEWS */}
           <MobileDrawer opened={isViewMenuOpen} position="right">
             <div className={panelClass}>
               <ViewNavSectionMemo />
+              <AppearanceSection type={type} />
             </div>
           </MobileDrawer>
+
           {/* MOBILE FILTERS */}
           <MobileDrawer opened={isFilterMenuOpen} position="right">
             <div className={panelClass}>
@@ -151,7 +166,6 @@ export const PageTemplate = (props: PageTemplateProps) => {
                 otherFilters={topBarFilters}
                 onChange={onChangeFilters}
               />
-              <AppearanceSection type={type} />
             </div>
           </MobileDrawer>
         </>

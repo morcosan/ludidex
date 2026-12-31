@@ -14,21 +14,18 @@ export const AppDrawer = (props: AppDrawerProps) => {
       <div
         className={cx(
           'z-navbar fixed top-0',
-          viewport === 'desktop' ? 'bottom-0' : 'bottom-md-0',
+          viewport === 'desktop'
+            ? 'bottom-0 p-(--app-desktop-layout-m)'
+            : 'bottom-(--app-bottom-bar-h) mb-(--app-bottom-bar-mb) p-(--app-mobile-layout-m)',
           position === 'right' ? 'right-0 pl-0' : 'left-0 pr-0',
           'duration-md transition-transform ease-in-out',
           opened ? 'translate-x-0' : position === 'right' ? 'translate-x-[110%]' : 'translate-x-[-110%]',
           className,
         )}
-        style={{ padding: viewport === 'desktop' ? 'var(--app-desktop-layout-m)' : 'var(--app-mobile-layout-m)' }}
         data-app-drawer
       >
         <div
-          className={cx(
-            'h-full',
-            viewport === 'desktop' ? 'py-xs-2' : '',
-            position === 'right' ? 'pr-xs-2' : 'pl-xs-2',
-          )}
+          className={cx('h-full', viewport === 'desktop' ? 'p-xs-2' : 'p-xs-1', position === 'right' ? 'pl-0' : 'pr-0')}
         >
           {children}
         </div>

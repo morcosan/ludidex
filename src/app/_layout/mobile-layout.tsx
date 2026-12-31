@@ -11,7 +11,9 @@ export const MobileLayout = () => {
   const { getGameBackgrounds } = useUserAssetsStore()
   const [isNavMenuOpen, setIsNavMenuOpen] = useState(false)
 
-  const glassClass = cx('bg-color-bg-page border-color-border-inset shadow-below-sm rounded-lg border backdrop-blur-md')
+  const glassClass = cx(
+    'bg-color-bg-page border-color-white-alpha-10 shadow-below-sm rounded-md border backdrop-blur-md',
+  )
 
   return (
     <div className="relative flex h-full flex-col">
@@ -23,10 +25,7 @@ export const MobileLayout = () => {
       />
 
       {/* PAGE */}
-      <div
-        className={cx('py-xs-5 relative flex min-h-0 flex-1', glassClass)}
-        style={{ margin: 'var(--app-mobile-layout-m)' }}
-      >
+      <div className={cx('py-xs-5 relative m-(--app-mobile-layout-m) flex min-h-0 flex-1', glassClass)}>
         {/* CONTENT */}
         <main className="min-w-0 flex-1">
           <Outlet />
@@ -39,8 +38,7 @@ export const MobileLayout = () => {
       {/* BOTTOM BAR */}
       <BottomBar
         isMenuOpen={isNavMenuOpen}
-        className={cx('mx-xs-3', glassClass)}
-        style={{ height: 'var(--app-bottom-bar-h)', marginBottom: 'var(--app-bottom-bar-mb)' }}
+        className={cx('mx-xs-3 mb-(--app-bottom-bar-mb) h-(--app-bottom-bar-h)', glassClass)}
         onClickMenu={() => setIsNavMenuOpen((open) => !open)}
       />
 

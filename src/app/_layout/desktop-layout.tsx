@@ -76,10 +76,9 @@ export const DesktopLayout = (props: DesktopLayoutProps) => {
       {/* PAGE */}
       <div
         className={cx(
-          'py-xs-5 ml-0! flex min-w-0 flex-1',
+          'py-xs-5 m-(--app-desktop-layout-m) ml-0! flex min-w-0 flex-1',
           'bg-color-bg-page border-color-border-inset shadow-below-sm rounded-xl border backdrop-blur-md',
         )}
-        style={{ margin: 'var(--app-desktop-layout-m)' }}
       >
         {/* SIDEBAR */}
         {currGame && currRoutes.length > 0 && (

@@ -22,6 +22,7 @@ export const Navbar = (props: BottomBarProps) => {
         state={isMenuOpen ? 'selected' : 'active'}
         className="mr-auto rounded-md!"
         classNames={{ surface: 'rounded-md!', content: buttonClass }}
+        data-nav-menu-button
         onClick={onClickMenu}
       >
         <MenuIcon aria-hidden className="size-xs-8" />

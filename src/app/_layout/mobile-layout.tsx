@@ -2,6 +2,7 @@ import { ImageSlideshow } from '@app-shared/components'
 import { BACKGROUND_SWAP_DURATION, BACKGROUND_SWAP_INTERVAL } from '@app-shared/data'
 import { useUserAssetsStore } from '@app-shared/state/use-user-assets'
 import { CSS__GLASS_BG } from '@app-shared/utils/css-utils'
+import { useClickOutside } from '@app-shared/utils/use-click-outside'
 import { useState } from 'react'
 import { Outlet } from 'react-router'
 import { FiltersMenu } from './_mobile-partials/filters-menu'
@@ -11,6 +12,12 @@ import { Navbar } from './_mobile-partials/navbar'
 export const MobileLayout = () => {
   const { getGameBackgrounds } = useUserAssetsStore()
   const [isNavMenuOpen, setIsNavMenuOpen] = useState(false)
+
+  useClickOutside({
+    enabled: isNavMenuOpen,
+    insiders: ['[data-app-drawer]', '[data-nav-menu-button]'],
+    callback: () => setIsNavMenuOpen(false),
+  })
 
   return (
     <div className="relative flex h-full flex-col">

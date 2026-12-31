@@ -20,8 +20,8 @@ export const Breadcrumb = (props: BreadcrumbProps) => {
         className={cx(
           'flex items-center',
           bgClass,
-          large ? 'h-field-h-sm pr-xs-7' : 'h-field-h-xs pr-xs-5',
-          large ? (first ? 'pl-xs-8' : 'pl-xs-7') : first ? 'pl-xs-6' : 'pl-xs-5',
+          large ? 'h-field-h-sm pr-xs-7' : 'h-field-h-xs pr-xs-1',
+          large ? (first ? 'pl-xs-8' : 'pl-xs-7') : first ? 'pl-xs-4' : 'pl-xs-1',
           first && 'rounded-l-xs',
         )}
       >

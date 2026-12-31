@@ -51,7 +51,7 @@ export const PageTemplate = (props: PageTemplateProps) => {
     onChangeFilters,
   } = props
   const { t } = useTranslation()
-  const { isViewportMaxXL } = useViewportService()
+  const { isViewportMaxLG, isViewportMaxXL } = useViewportService()
   const { viewId, viewName, tabParam, handleTabChange } = useViewNavContext()
   const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false)
   const [isViewMenuOpen, setIsViewMenuOpen] = useState(false)
@@ -92,6 +92,7 @@ export const PageTemplate = (props: PageTemplateProps) => {
           viewName={viewName}
           filterCount={filterCount}
           search={topBarFilters.search}
+          mobile={isViewportMaxLG}
         />
 
         {/* TABS */}

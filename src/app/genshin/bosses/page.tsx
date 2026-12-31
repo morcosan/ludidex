@@ -80,7 +80,7 @@ export default function Page() {
           />
         }
         childrenRight={
-          <AppDrawer opened={isPreviewOpen} type="desktop" position="right">
+          <AppDrawer opened={isPreviewOpen} viewport="desktop" position="right">
             {previewBoss && (
               <BossCard
                 ref={cardRef}

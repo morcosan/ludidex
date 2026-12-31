@@ -23,7 +23,10 @@ export const MobileLayout = () => {
       />
 
       {/* PAGE */}
-      <div className={cx('m-xs-3 py-xs-5 relative flex min-h-0 flex-1', glassClass)}>
+      <div
+        className={cx('py-xs-5 relative flex min-h-0 flex-1', glassClass)}
+        style={{ margin: 'var(--app-mobile-layout-m)' }}
+      >
         {/* CONTENT */}
         <main className="min-w-0 flex-1">
           <Outlet />
@@ -35,8 +38,9 @@ export const MobileLayout = () => {
 
       {/* BOTTOM BAR */}
       <BottomBar
-        className={cx('mx-xs-3 mb-xs-2', glassClass)}
         isMenuOpen={isNavMenuOpen}
+        className={cx('mx-xs-3', glassClass)}
+        style={{ height: 'var(--app-bottom-bar-h)', marginBottom: 'var(--app-bottom-bar-mb)' }}
         onClickMenu={() => setIsNavMenuOpen((open) => !open)}
       />
 

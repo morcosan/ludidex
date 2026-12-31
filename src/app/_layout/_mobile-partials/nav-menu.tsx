@@ -1,3 +1,4 @@
+import { AppDrawer } from '@app-shared/components'
 import { Card } from '@design-system'
 
 interface NavMenuProps {
@@ -6,16 +7,10 @@ interface NavMenuProps {
 
 export const NavMenu = ({ opened }: NavMenuProps) => {
   return (
-    <div
-      className={cx(
-        'z-navbar absolute inset-y-0 left-0',
-        'duration-md transition-transform ease-in-out',
-        opened ? 'translate-x-0' : 'translate-x-[-110%]',
-      )}
-    >
+    <AppDrawer opened={opened} viewport="mobile" position="left">
       <Card className="w-character-card h-full">
         <div />
       </Card>
-    </div>
+    </AppDrawer>
   )
 }

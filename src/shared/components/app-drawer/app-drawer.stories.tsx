@@ -12,11 +12,11 @@ const meta: Meta = {
     },
     props: {
       opened: false,
-      type: 'desktop',
+      viewport: 'desktop',
       position: 'right',
       className: 'bg-color-white w-xl-0',
     },
-    inlineRadios: ['type', 'position'],
+    inlineRadios: ['viewport', 'position'],
 
     render: (props: AppDrawerProps) => {
       // eslint-disable-next-line react-hooks/rules-of-hooks

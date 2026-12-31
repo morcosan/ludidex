@@ -8,14 +8,14 @@ interface BottomBarProps extends ReactProps {
 }
 
 export const BottomBar = (props: BottomBarProps) => {
-  const { className, isMenuOpen, onClickMenu } = props
+  const { isMenuOpen, className, style, onClickMenu } = props
   const { t } = useTranslation()
 
   const buttonClass = cx('gap-xs-2 flex-center! pt-xs-0 flex-col')
   const labelClass = cx('text-size-xxs w-full truncate')
 
   return (
-    <div className={cx('p-xs-1 flex items-center', className)}>
+    <div className={cx('p-xs-1 flex items-center', className)} style={style}>
       <Button
         variant="menu-default"
         size="xl"

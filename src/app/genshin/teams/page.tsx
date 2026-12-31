@@ -168,7 +168,7 @@ export default function Page() {
           </>
         }
         childrenRight={
-          <AppDrawer opened={isPreviewOpen} type="desktop" position="right">
+          <AppDrawer opened={isPreviewOpen} viewport="desktop" position="right">
             {previewTeam && (
               <TeamCard
                 ref={cardRef}

@@ -2,27 +2,36 @@ import { ReactPortal } from '@design-system'
 
 export interface AppDrawerProps extends ReactProps {
   opened: boolean
-  type: 'desktop' | 'mobile'
+  viewport: 'desktop' | 'mobile'
   position: 'left' | 'right'
 }
 
 export const AppDrawer = (props: AppDrawerProps) => {
-  const { opened, type, position, children, className } = props
+  const { opened, viewport, position, children, className } = props
 
   return (
     <ReactPortal>
       <div
         className={cx(
-          'z-navbar py-xs-7 fixed top-0',
+          'z-navbar fixed top-0',
+          viewport === 'desktop' ? 'bottom-0' : 'bottom-md-0',
+          position === 'right' ? 'right-0 pl-0' : 'left-0 pr-0',
           'duration-md transition-transform ease-in-out',
-          type === 'desktop' ? 'bottom-0' : 'bottom-md-0',
-          position === 'right' ? 'pr-xs-7 right-0' : 'pl-xs-7 left-0',
           opened ? 'translate-x-0' : position === 'right' ? 'translate-x-[110%]' : 'translate-x-[-110%]',
           className,
         )}
+        style={{ padding: viewport === 'desktop' ? 'var(--app-desktop-layout-m)' : 'var(--app-mobile-layout-m)' }}
         data-app-drawer
       >
-        {children}
+        <div
+          className={cx(
+            'h-full',
+            viewport === 'desktop' ? 'py-xs-2' : '',
+            position === 'right' ? 'pr-xs-2' : 'pl-xs-2',
+          )}
+        >
+          {children}
+        </div>
       </div>
     </ReactPortal>
   )

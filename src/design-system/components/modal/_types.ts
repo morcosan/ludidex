@@ -13,8 +13,12 @@ export interface ModalProps extends HtmlDataProps {
   children: ReactNode
   /** Content to be rendered in footer, on the bottom-right corner, as action button */
   actions?: ReactNode
-  /** Extra content to be rendered in footer, on the bottom-left corner */
-  extras?: ReactNode
+  /** Content to be rendered in footer, on the bottom-left corner */
+  footer?: ReactNode
+  /** Content to be rendered inside the button that opens the bottom sheet */
+  sheetLabel?: ReactNode
+  /** Content to be rendered inside the bottom sheet that slides up */
+  sheetBody?: ReactNode
 
   /**
    * Props

@@ -1,7 +1,7 @@
 import { faPenToSquare } from '@fortawesome/free-regular-svg-icons'
 import { faXmark } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { CheckCheckIcon, Undo2Icon } from 'lucide-react'
+import { CheckCheckIcon, ChevronsUpIcon, Undo2Icon } from 'lucide-react'
 import { useId } from 'react'
 import { useI18nService } from '../../services/i18n-service'
 import { ReactPortal } from '../../utilities/react-portal'
@@ -19,26 +19,25 @@ export const Modal = (props: ModalProps) => {
   const {
     actions,
     children,
+    classNames,
     editable,
     editing,
-    extras,
+    footer,
     height = 'fit',
+    sheetBody,
+    sheetLabel,
+    title,
+    width = 'md',
     noClose,
     noDismiss,
     onClose,
-    title,
-    width = 'md',
-    classNames,
+    onDiscard,
     onEdit,
     onSave,
-    onDiscard,
   } = props
   const { translate } = useI18nService()
-  const { focusTrap1Ref, focusTrap2Ref, isMounted, isVisible, modalRef, stackIndex } = useEvents({
-    ...props,
-    width,
-    height,
-  })
+  const { focusTrap1Ref, focusTrap2Ref, isMounted, isSheetOpen, isVisible, modalRef, stackIndex, setIsSheetOpen } =
+    useEvents({ ...props, width, height })
   const {
     actionsCss,
     clickGuardCss,
@@ -50,9 +49,21 @@ export const Modal = (props: ModalProps) => {
     modalRootCss,
     overlayCss,
     rootCss,
-  } = useStyles({ ...props, height, isVisible, stackIndex, width })
+    sheetBodyCss,
+    sheetButtonCss,
+    sheetCardCss,
+  } = useStyles({ ...props, height, width, isVisible, isSheetOpen, stackIndex })
   const dataProps = useDataProps(props)
   const modalId = useId()
+
+  const sheetIcon = (
+    <ChevronsUpIcon
+      strokeWidth={1.7}
+      aria-hidden
+      className="size-xs-6"
+      style={{ transform: isSheetOpen ? 'rotate(180deg)' : undefined }}
+    />
+  )
 
   return (
     <ReactPortal>
@@ -111,7 +122,7 @@ export const Modal = (props: ModalProps) => {
                       onClick={editing ? onDiscard : onClose}
                     >
                       {editing ? (
-                        <Undo2Icon aria-hidden className="h-xs-9 w-xs-9" />
+                        <Undo2Icon aria-hidden className="size-xs-9" />
                       ) : (
                         <FontAwesomeIcon icon={faXmark} aria-hidden className="text-size-md" />
                       )}
@@ -126,7 +137,7 @@ export const Modal = (props: ModalProps) => {
 
                 {/* FOOTER */}
                 <div css={footerCss}>
-                  {extras}
+                  {footer}
 
                   <div css={actionsCss}>
                     {!noClose && (
@@ -137,6 +148,26 @@ export const Modal = (props: ModalProps) => {
                     {actions}
                   </div>
                 </div>
+
+                {/* SHEET */}
+                {sheetLabel && sheetBody && (
+                  <>
+                    <Button
+                      variant="optional"
+                      size="xs"
+                      css={sheetButtonCss}
+                      classNames={{ content: 'gap-xs-3' }}
+                      onClick={() => setIsSheetOpen((opened) => !opened)}
+                    >
+                      {sheetIcon}
+                      {sheetLabel}
+                      {sheetIcon}
+                    </Button>
+                    <div css={sheetCardCss}>
+                      <div css={sheetBodyCss}>{sheetBody}</div>
+                    </div>
+                  </>
+                )}
               </>
             )}
           </section>

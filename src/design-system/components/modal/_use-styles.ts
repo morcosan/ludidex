@@ -6,11 +6,12 @@ import { ANIM_TIME, type ModalProps } from './_types'
 
 interface Props extends ModalProps {
   isVisible: boolean
+  isSheetOpen: boolean
   stackIndex: number
 }
 
 export const useStyles = (props: Props) => {
-  const { height, isVisible, noDismiss, noFooter, stackIndex, width, zIndex } = props
+  const { height, width, zIndex, noDismiss, noFooter, isVisible, isSheetOpen, stackIndex } = props
   const { tokens } = useThemeService()
   const { isViewportMaxMD } = useViewportService()
 
@@ -129,6 +130,30 @@ export const useStyles = (props: Props) => {
     alignItems: 'center',
     gap: tokens.spacing['xs-7'],
   }
+  const sheetButtonCss: CSSObject = {
+    marginTop: tokens.spacing['xs-1'],
+    marginBottom: `calc(-1 * ${cssVars.modalCardPY} + ${tokens.spacing['xs-1']})`,
+    marginLeft: `calc(-1 * ${cssVars.modalCardPL} + ${tokens.spacing['xs-1']})`,
+    marginRight: `calc(-1 * ${cssVars.modalCardPR} + ${tokens.spacing['xs-1']})`,
+  }
+  const sheetCardCss: CSSObject = {
+    position: 'absolute',
+    inset: `${tokens.spacing['sm-9']} 0 calc(${tokens.spacing['field-h-xs']} + ${tokens.spacing['xs-1']})`,
+    height: isSheetOpen ? 'unset' : 0,
+    paddingLeft: cssVars.modalCardPL,
+    paddingRight: cssVars.modalCardPR,
+    border: `1px solid ${tokens.color['border-shadow']}`,
+    borderBottom: 'none',
+    borderTopLeftRadius: tokens.radius['xl'],
+    borderTopRightRadius: tokens.radius['xl'],
+    backgroundColor: tokens.color['red-3'],
+    // backgroundColor: tokens.color['bg-sheet'],
+    overflowY: 'hidden',
+  }
+  const sheetBodyCss: CSSObject = {
+    margin: `${cssVars.modalCardPY} 0`,
+    overflowY: 'scroll',
+  }
 
   return {
     actionsCss,
@@ -142,5 +167,8 @@ export const useStyles = (props: Props) => {
     modalRootCss,
     overlayCss,
     rootCss,
+    sheetBodyCss,
+    sheetButtonCss,
+    sheetCardCss,
   }
 }

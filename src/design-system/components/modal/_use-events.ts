@@ -10,6 +10,7 @@ export const useEvents = (props: ModalProps) => {
   const [isVisible, setIsVisible] = useState(false)
   const [isMounted, setIsMounted] = useState(opened)
   const [stackIndex, setStackIndex] = useState(0)
+  const [isSheetOpen, setIsSheetOpen] = useState(false)
   const modalRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLElement>(null)
   const focusTrap1Ref = useRef<HTMLDivElement>(null)
@@ -98,8 +99,10 @@ export const useEvents = (props: ModalProps) => {
     focusTrap1Ref,
     focusTrap2Ref,
     isMounted,
+    isSheetOpen,
     isVisible,
     modalRef,
     stackIndex,
+    setIsSheetOpen,
   }
 }

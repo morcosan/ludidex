@@ -10,7 +10,9 @@ const meta: Meta = {
       children: loremLongText(20),
       actions:
         '<button class="h-field-h-md px-button-px-md bg-color-blue-9 text-color-text-inverse rounded-max">Submit</button>',
-      extras: 'Extra content',
+      footer: 'Footer content',
+      sheetLabel: 'Bottom sheet',
+      sheetBody: loremLongText(20),
     },
     props: {
       opened: false,

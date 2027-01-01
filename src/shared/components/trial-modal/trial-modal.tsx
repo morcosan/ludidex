@@ -165,7 +165,7 @@ export const TrialModal = (props: TrialModalProps) => {
       onClose={onClose}
     >
       {/* LEFT SIDE */}
-      <div className="w-character-card gap-sm-0 flex min-h-0 flex-col">
+      <div className="min-w-character-card w-character-card gap-sm-0 flex min-h-0 flex-col">
         <TrialsSummary
           type={type}
           trials={type === 'domain' ? userDomainTrials : userBossFights}

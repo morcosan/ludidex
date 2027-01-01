@@ -11,15 +11,15 @@ import { AppearanceSection } from '../appearance-section/appearance-section'
 import { CharacterItem } from '../character-item/character-item'
 import { FiltersSection, type Filters } from '../filters-section/filters-section'
 import { ListHeader } from '../list-header/list-header'
-import { SelectionSlots, type CharactersModalSelection } from './_partials/selection-slots'
+import { SelectionSlots, type CharacterModalSelection } from './_partials/selection-slots'
 import { SlotCorner } from './_partials/slot-corner'
 
-export { type CharactersModalSelection }
+export { type CharacterModalSelection }
 
 export interface CharacterModalProps {
   opened: boolean
   title: string
-  selection?: CharactersModalSelection
+  selection?: CharacterModalSelection
   className?: string
   onSelect?: (character: CharacterData | null, slotIndex?: number) => void
   onPickSlot?: (slotIndex: number) => void

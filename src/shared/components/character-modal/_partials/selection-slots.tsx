@@ -6,13 +6,13 @@ import { DND_NO_ANIM_PLUGIN, DND_SENSORS } from '../../../utils/various'
 import { CharacterAvatar } from '../../character-avatar/character-avatar'
 import { CharacterSlot, type SlotDragData } from './character-slot'
 
-export interface CharactersModalSelection {
+export interface CharacterModalSelection {
   slots: (GenshinCharacter | null)[]
   index: number
 }
 
 interface SelectionSlotsProps {
-  selection: CharactersModalSelection
+  selection: CharacterModalSelection
   onPickSlot?: (slotIndex: number) => void
   onClearSlot?: (slotIndex: number) => void
   onSwapSlots?: (sourceIndex: number, targetIndex: number) => void

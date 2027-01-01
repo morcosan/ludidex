@@ -78,6 +78,7 @@ export default function Page() {
             sortItems={sortBosses}
             selectedItemId={isPreviewOpen ? previewBossId : undefined}
             search={filters.search}
+            centered={Boolean(navbarRef)}
             onClickItem={handleClickBoss}
           />
         }

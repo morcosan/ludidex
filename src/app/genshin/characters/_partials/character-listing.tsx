@@ -26,11 +26,12 @@ interface CharacterListingProps {
   sortItems: (items: CharacterData[]) => CharacterData[]
   selectedItemId?: string
   search?: string
+  centered?: boolean
   onClickItem?: (character: CharacterData) => void
 }
 
 export const CharacterListing = (props: CharacterListingProps) => {
-  const { characters, charactersPool, sortItems, selectedItemId, search, onClickItem } = props
+  const { characters, charactersPool, sortItems, selectedItemId, search, centered, onClickItem } = props
   const { viewId } = useViewNavContext<PageViewId>()
   const { t } = useTranslation()
   const setGenshinCharacter = useUserDataStore((state) => state.setGenshinCharacter)
@@ -179,6 +180,7 @@ export const CharacterListing = (props: CharacterListingProps) => {
         <ItemList
           tokenKeys={tokenKeys}
           renderCells={(cellStyle) => characters.map((char) => renderCell({ item: char, cellStyle }))}
+          centered={centered}
         />
       )}
     </ScrollArea>

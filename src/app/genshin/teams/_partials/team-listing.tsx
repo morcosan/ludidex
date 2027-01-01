@@ -27,12 +27,13 @@ interface TeamListingProps {
   sortItems: (items: TeamData[]) => TeamData[]
   selectedTeamId?: string
   search?: string
+  centered?: boolean
   onClickItem?: (team: TeamData) => void
   scrollRef?: RefObject<HTMLDivElement | null>
 }
 
 export const TeamListing = (props: TeamListingProps) => {
-  const { teams, teamsPool, sortItems, selectedTeamId, scrollRef, search, onClickItem } = props
+  const { teams, teamsPool, sortItems, selectedTeamId, scrollRef, search, centered, onClickItem } = props
   const { viewId, tabParam } = useViewNavContext<PageViewId>()
   const { t } = useTranslation()
   const setGenshinTeam = useUserDataStore((state) => state.setGenshinTeam)
@@ -173,6 +174,7 @@ export const TeamListing = (props: TeamListingProps) => {
         <ItemList
           tokenKeys={tokenKeys}
           renderCells={(cellStyle) => teams.map((team) => renderCell({ item: team, cellStyle }))}
+          centered={centered}
         />
       )}
     </ScrollArea>

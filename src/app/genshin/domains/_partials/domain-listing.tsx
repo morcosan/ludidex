@@ -17,11 +17,12 @@ interface DomainListingProps {
   sortItems: (domains: DomainData[]) => DomainData[]
   selectedItemId?: string
   search?: string
+  centered?: boolean
   onClickItem: (domain: DomainData) => void
 }
 
 export const DomainListing = (props: DomainListingProps) => {
-  const { domains, domainsPool, sortItems, selectedItemId, search, onClickItem } = props
+  const { domains, domainsPool, sortItems, selectedItemId, search, centered, onClickItem } = props
   const { viewId } = useViewNavContext<PageViewId>()
   const { t } = useTranslation()
   const userTeams = useUserDataStore((state) => state.userData?.genshin?.teams)
@@ -119,6 +120,7 @@ export const DomainListing = (props: DomainListingProps) => {
         <ItemList
           tokenKeys={tokenKeys}
           renderCells={(cellStyle) => domains.map((domain) => renderCell({ item: domain, cellStyle }))}
+          centered={centered}
         />
       )}
     </ScrollArea>

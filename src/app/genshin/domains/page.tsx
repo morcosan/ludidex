@@ -77,6 +77,7 @@ export default function Page() {
             sortItems={sortDomains}
             selectedItemId={isPreviewOpen ? previewDomainId : undefined}
             search={filters.search}
+            centered={Boolean(navbarRef)}
             onClickItem={handleClickDomain}
           />
         }

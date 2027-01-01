@@ -16,12 +16,13 @@ interface BossListingProps {
   bossesPool: BossData[]
   sortItems: (bosses: BossData[]) => BossData[]
   search?: string
+  centered?: boolean
   selectedItemId?: string
   onClickItem?: (boss: BossData) => void
 }
 
 export const BossListing = (props: BossListingProps) => {
-  const { bosses, bossesPool, sortItems, search, selectedItemId, onClickItem } = props
+  const { bosses, bossesPool, sortItems, search, centered, selectedItemId, onClickItem } = props
   const { viewId } = useViewNavContext<PageViewId>()
   const { t } = useTranslation()
   const userTeams = useUserDataStore((state) => state.userData?.genshin?.teams)
@@ -108,6 +109,7 @@ export const BossListing = (props: BossListingProps) => {
         <ItemList
           tokenKeys={tokenKeys}
           renderCells={(cellStyle) => bosses.map((boss) => renderCell({ item: boss, cellStyle }))}
+          centered={centered}
         />
       )}
     </ScrollArea>

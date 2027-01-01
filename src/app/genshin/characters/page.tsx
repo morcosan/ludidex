@@ -83,6 +83,7 @@ export default function Page() {
             sortItems={sortCharacters}
             selectedItemId={isPreviewOpen ? previewCharId : undefined}
             search={filters.search}
+            centered={Boolean(navbarRef)}
             onClickItem={handleClickCharacter}
           />
         }

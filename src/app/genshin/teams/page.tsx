@@ -153,6 +153,7 @@ export default function Page() {
               selectedTeamId={isPreviewOpen ? previewTeamId : undefined}
               scrollRef={scrollRef}
               search={filters.search}
+              centered={Boolean(navbarRef)}
               onClickItem={handleClickTeam}
             />
 

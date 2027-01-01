@@ -148,6 +148,7 @@ export const useStyles = (props: Props) => {
     bottom: `calc(${tokens.spacing['field-h-xs']} + ${tokens.spacing['xs-0']} + 3px)`,
     overflow: 'hidden',
     pointerEvents: isSheetOpen ? 'auto' : 'none',
+    zIndex: tokens.zIndex['sticky'],
   }
   const sheetCardCss: CSSObject = {
     display: 'flex',

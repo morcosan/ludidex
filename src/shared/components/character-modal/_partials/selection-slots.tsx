@@ -11,7 +11,7 @@ export interface CharacterModalSelection {
   index: number
 }
 
-interface SelectionSlotsProps {
+interface SelectionSlotsProps extends ReactProps {
   selection: CharacterModalSelection
   onPickSlot?: (slotIndex: number) => void
   onClearSlot?: (slotIndex: number) => void
@@ -19,7 +19,7 @@ interface SelectionSlotsProps {
 }
 
 export const SelectionSlots = (props: SelectionSlotsProps) => {
-  const { selection, onPickSlot, onClearSlot, onSwapSlots } = props
+  const { selection, className, onPickSlot, onClearSlot, onSwapSlots } = props
   const { t } = useTranslation()
   const userChars = useUserDataStore((state) => state.userData?.genshin?.characters)
 
@@ -54,7 +54,7 @@ export const SelectionSlots = (props: SelectionSlotsProps) => {
 
   return (
     <DragDropProvider sensors={DND_SENSORS} plugins={DND_NO_ANIM_PLUGIN} onDragEnd={handleDragEnd}>
-      <ul className="mt-xs-3 pr-xs-3 gap-xs-7 flex">
+      <ul className={cx('mt-xs-3 max-w-character-card gap-xs-4 flex justify-between', className)}>
         {selection.slots.map((slot, index) => (
           <li key={index}>
             <CharacterSlot

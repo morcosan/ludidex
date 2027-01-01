@@ -23,6 +23,7 @@ export const useStyles = (props: Props) => {
     modalCardPR: tokens.spacing['xs-7'],
     modalCardPY: tokens.spacing['xs-5'],
     modalCardGapY: tokens.spacing['xs-5'],
+    modalCardRadius: tokens.radius['lg'],
     modalZIndex: `calc(${zIndex || tokens.zIndex['modal']} + ${stackIndex})`,
     modalWidth: (() => {
       if (width === 'xs') return tokens.spacing['modal-xs']
@@ -39,6 +40,7 @@ export const useStyles = (props: Props) => {
       if (height === 'full') return '100%'
       return ''
     })(),
+    sheetPosBottom: `calc(${tokens.spacing['field-h-xs']} + ${tokens.spacing['xs-0']} + 3px)`,
   }
 
   const rootCss: CSSObject = {
@@ -60,7 +62,7 @@ export const useStyles = (props: Props) => {
     position: 'absolute',
     inset: `calc(-1 * ${tokens.spacing['xs-6']})`,
     zIndex: -1,
-    borderRadius: tokens.radius['lg'],
+    borderRadius: cssVars.modalCardRadius,
   }
   const modalRootCss: CSSObject = {
     position: 'relative',
@@ -86,7 +88,7 @@ export const useStyles = (props: Props) => {
     paddingLeft: cssVars.modalCardPL,
     paddingRight: cssVars.modalCardPR,
     border: `1px solid ${tokens.color['border-shadow']}`,
-    borderRadius: tokens.radius['lg'],
+    borderRadius: cssVars.modalCardRadius,
     backgroundColor: tokens.color['bg-sheet'],
     boxShadow: tokens.shadow['md'],
     color: tokens.color['text-default'],
@@ -133,6 +135,7 @@ export const useStyles = (props: Props) => {
     display: 'flex',
     alignItems: 'center',
     gap: tokens.spacing['xs-7'],
+    zIndex: tokens.zIndex['lv2'],
   }
   const sheetDockCss: CSSObject = {
     paddingTop: tokens.spacing['xs-0'],
@@ -143,12 +146,20 @@ export const useStyles = (props: Props) => {
   }
   const sheetRootCss: CSSObject = {
     position: 'absolute',
+    inset: '-1px',
+    bottom: cssVars.sheetPosBottom,
+    borderTopLeftRadius: cssVars.modalCardRadius,
+    borderTopRightRadius: cssVars.modalCardRadius,
+    background: isSheetOpen ? tokens.color['black-alpha-6'] : 'none',
+    pointerEvents: isSheetOpen ? 'auto' : 'none',
+    zIndex: tokens.zIndex['lv1'],
+  }
+  const sheetClipCss: CSSObject = {
+    position: 'absolute',
     inset: 0,
     top: tokens.spacing['md-7'],
-    bottom: `calc(${tokens.spacing['field-h-xs']} + ${tokens.spacing['xs-0']} + 3px)`,
+    bottom: cssVars.sheetPosBottom,
     overflow: 'hidden',
-    pointerEvents: isSheetOpen ? 'auto' : 'none',
-    zIndex: tokens.zIndex['sticky'],
   }
   const sheetCardCss: CSSObject = {
     display: 'flex',
@@ -193,6 +204,7 @@ export const useStyles = (props: Props) => {
     rootCss,
     sheetBodyCss,
     sheetCardCss,
+    sheetClipCss,
     sheetDockCss,
     sheetHandleCss,
     sheetRootCss,

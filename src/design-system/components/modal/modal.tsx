@@ -2,7 +2,7 @@ import { faPenToSquare } from '@fortawesome/free-regular-svg-icons'
 import { faXmark } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { CheckCheckIcon, ChevronsUpIcon, Undo2Icon } from 'lucide-react'
-import { useId } from 'react'
+import { type MouseEvent, useId } from 'react'
 import { useI18nService } from '../../services/i18n-service'
 import { ReactPortal } from '../../utilities/react-portal'
 import { useDataProps } from '../../utilities/react-utils'
@@ -51,12 +51,18 @@ export const Modal = (props: ModalProps) => {
     rootCss,
     sheetBodyCss,
     sheetCardCss,
+    sheetClipCss,
     sheetDockCss,
     sheetHandleCss,
     sheetRootCss,
   } = useStyles({ ...props, height, width, isVisible, isSheetOpen, stackIndex })
   const dataProps = useDataProps(props)
   const modalId = useId()
+
+  const handleClickOutsideSheet = (event: MouseEvent<HTMLDivElement>) => {
+    if (event.target !== event.currentTarget) return
+    setIsSheetOpen(false)
+  }
 
   const sheetIcon = (
     <ChevronsUpIcon
@@ -167,10 +173,16 @@ export const Modal = (props: ModalProps) => {
                         {sheetIcon}
                       </Button>
                     </div>
-                    <div css={sheetRootCss} aria-hidden={isSheetOpen ? 'false' : 'true'}>
-                      <div css={sheetCardCss}>
-                        <div css={sheetHandleCss} />
-                        <div css={sheetBodyCss}>{sheetBody}</div>
+                    <div
+                      css={sheetRootCss}
+                      aria-hidden={isSheetOpen ? 'false' : 'true'}
+                      onClick={handleClickOutsideSheet}
+                    >
+                      <div css={sheetClipCss}>
+                        <div css={sheetCardCss}>
+                          <div css={sheetHandleCss} />
+                          <div css={sheetBodyCss}>{sheetBody}</div>
+                        </div>
                       </div>
                     </div>
                   </>

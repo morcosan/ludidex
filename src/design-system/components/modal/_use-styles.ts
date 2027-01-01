@@ -130,28 +130,33 @@ export const useStyles = (props: Props) => {
     alignItems: 'center',
     gap: tokens.spacing['xs-7'],
   }
-  const sheetButtonCss: CSSObject = {
-    marginTop: tokens.spacing['xs-1'],
-    marginBottom: `calc(-1 * ${cssVars.modalCardPY} + ${tokens.spacing['xs-1']})`,
+  const sheetDockCss: CSSObject = {
+    paddingTop: tokens.spacing['xs-0'],
+    marginBottom: `calc(-1 * ${cssVars.modalCardPY})`,
     marginLeft: `calc(-1 * ${cssVars.modalCardPL} + ${tokens.spacing['xs-1']})`,
     marginRight: `calc(-1 * ${cssVars.modalCardPR} + ${tokens.spacing['xs-1']})`,
+    borderTop: `1px solid ${tokens.color['border-subtle']}`,
   }
   const sheetCardCss: CSSObject = {
     position: 'absolute',
-    inset: `${tokens.spacing['sm-9']} 0 calc(${tokens.spacing['field-h-xs']} + ${tokens.spacing['xs-1']})`,
+    inset: 0,
+    top: tokens.spacing['md-5'],
+    bottom: `calc(${tokens.spacing['field-h-xs']} + ${tokens.spacing['xs-0']} + 3px)`,
     height: isSheetOpen ? 'unset' : 0,
-    paddingLeft: cssVars.modalCardPL,
-    paddingRight: cssVars.modalCardPR,
-    border: `1px solid ${tokens.color['border-shadow']}`,
+    paddingTop: tokens.spacing['xs-7'],
+    paddingBottom: tokens.spacing['xs-2'],
+    border: `1px solid ${tokens.color['border-subtle']}`,
     borderBottom: 'none',
     borderTopLeftRadius: tokens.radius['xl'],
     borderTopRightRadius: tokens.radius['xl'],
-    backgroundColor: tokens.color['red-3'],
-    // backgroundColor: tokens.color['bg-sheet'],
+    backgroundColor: tokens.color['bg-sheet'],
+    opacity: isSheetOpen ? 1 : 0,
     overflowY: 'hidden',
   }
   const sheetBodyCss: CSSObject = {
-    margin: `${cssVars.modalCardPY} 0`,
+    height: '100%',
+    paddingLeft: cssVars.modalCardPL,
+    paddingRight: cssVars.modalCardPR,
     overflowY: 'scroll',
   }
 
@@ -168,7 +173,7 @@ export const useStyles = (props: Props) => {
     overlayCss,
     rootCss,
     sheetBodyCss,
-    sheetButtonCss,
     sheetCardCss,
+    sheetDockCss,
   }
 }

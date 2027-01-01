@@ -50,8 +50,8 @@ export const Modal = (props: ModalProps) => {
     overlayCss,
     rootCss,
     sheetBodyCss,
-    sheetButtonCss,
     sheetCardCss,
+    sheetDockCss,
   } = useStyles({ ...props, height, width, isVisible, isSheetOpen, stackIndex })
   const dataProps = useDataProps(props)
   const modalId = useId()
@@ -152,18 +152,20 @@ export const Modal = (props: ModalProps) => {
                 {/* SHEET */}
                 {sheetLabel && sheetBody && (
                   <>
-                    <Button
-                      variant="optional"
-                      size="xs"
-                      css={sheetButtonCss}
-                      classNames={{ content: 'gap-xs-3' }}
-                      onClick={() => setIsSheetOpen((opened) => !opened)}
-                    >
-                      {sheetIcon}
-                      {sheetLabel}
-                      {sheetIcon}
-                    </Button>
-                    <div css={sheetCardCss}>
+                    <div css={sheetDockCss}>
+                      <Button
+                        variant="optional"
+                        size="xs"
+                        className="w-full"
+                        classNames={{ content: 'gap-xs-3' }}
+                        onClick={() => setIsSheetOpen((opened) => !opened)}
+                      >
+                        {sheetIcon}
+                        {sheetLabel}
+                        {sheetIcon}
+                      </Button>
+                    </div>
+                    <div css={sheetCardCss} aria-hidden={isSheetOpen ? 'false' : 'true'}>
                       <div css={sheetBodyCss}>{sheetBody}</div>
                     </div>
                   </>

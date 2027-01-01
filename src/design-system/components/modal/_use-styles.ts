@@ -101,6 +101,7 @@ export const useStyles = (props: Props) => {
     paddingLeft: cssVars.modalCardPL,
     paddingRight: `calc(${cssVars.modalCardPR} - ${tokens.spacing['scrollbar-w']})`,
     overflowY: 'scroll',
+    filter: isSheetOpen ? `blur(${tokens.blur['xs']})` : undefined,
   }
   const headerCss: CSSObject = {
     display: 'flex',
@@ -146,8 +147,10 @@ export const useStyles = (props: Props) => {
     pointerEvents: isSheetOpen ? 'auto' : 'none',
   }
   const sheetCardCss: CSSObject = {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
     height: '100%',
-    paddingTop: tokens.spacing['xs-7'],
     paddingBottom: tokens.spacing['xs-2'],
     border: `1px solid ${tokens.color['border-subtle']}`,
     borderBottom: 'none',
@@ -157,8 +160,17 @@ export const useStyles = (props: Props) => {
     transform: isSheetOpen ? 'translateY(0)' : 'translateY(100%)',
     transition: isSheetOpen ? `transform ${ANIM_TIME.SHOW}ms ease-out` : `transform ${ANIM_TIME.HIDE}ms ease-in`,
   }
+  const sheetHandleCss: CSSObject = {
+    width: tokens.spacing['sm-7'],
+    height: tokens.spacing['xs-1'],
+    marginTop: tokens.spacing['xs-4'],
+    marginBottom: tokens.spacing['xs-1'],
+    borderRadius: tokens.radius['max'],
+    background: tokens.color['grey-5'],
+  }
   const sheetBodyCss: CSSObject = {
     height: '100%',
+    padding: `${tokens.spacing['a11y-padding']} 0`,
     paddingLeft: cssVars.modalCardPL,
     paddingRight: cssVars.modalCardPR,
     overflowY: 'scroll',
@@ -179,6 +191,7 @@ export const useStyles = (props: Props) => {
     sheetBodyCss,
     sheetCardCss,
     sheetDockCss,
+    sheetHandleCss,
     sheetRootCss,
   }
 }

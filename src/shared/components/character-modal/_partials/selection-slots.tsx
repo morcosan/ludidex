@@ -54,7 +54,7 @@ export const SelectionSlots = (props: SelectionSlotsProps) => {
 
   return (
     <DragDropProvider sensors={DND_SENSORS} plugins={DND_NO_ANIM_PLUGIN} onDragEnd={handleDragEnd}>
-      <ul className="mt-xs-3 pr-xs-3 flex justify-between">
+      <ul className="mt-xs-3 pr-xs-3 gap-xs-7 flex">
         {selection.slots.map((slot, index) => (
           <li key={index}>
             <CharacterSlot

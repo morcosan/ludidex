@@ -111,6 +111,7 @@ export const useStyles = (props: Props) => {
     fontSize: tokens.fontSize['lg'],
     fontWeight: tokens.fontWeight['lg'],
     lineHeight: 1,
+    filter: isSheetOpen ? `blur(${tokens.blur['xs']})` : undefined,
   }
   const footerCss: CSSObject = {
     display: noFooter ? 'none' : 'flex',
@@ -143,7 +144,7 @@ export const useStyles = (props: Props) => {
   const sheetRootCss: CSSObject = {
     position: 'absolute',
     inset: 0,
-    top: tokens.spacing['md-5'],
+    top: tokens.spacing['md-7'],
     bottom: `calc(${tokens.spacing['field-h-xs']} + ${tokens.spacing['xs-0']} + 3px)`,
     overflow: 'hidden',
     pointerEvents: isSheetOpen ? 'auto' : 'none',

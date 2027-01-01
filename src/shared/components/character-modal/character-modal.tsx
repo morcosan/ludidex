@@ -1,4 +1,4 @@
-import { Modal, ScrollArea } from '@design-system'
+import { Modal, ScrollArea, useViewportService } from '@design-system'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type CharacterData } from '../../state/types'
@@ -28,9 +28,9 @@ export interface CharactersModalProps {
 }
 
 export const CharacterModal = (props: CharactersModalProps) => {
-  const { opened, title, selection } = props
-  const { onSelect, onPickSlot, onSwapSlots, onClose } = props
+  const { opened, title, selection, onSelect, onPickSlot, onSwapSlots, onClose } = props
   const { t } = useTranslation()
+  const { isViewportMaxMD } = useViewportService()
   const userSettings = useUserLocalPrefsStore((state) => state.userSettings)
   const [filters, setFilters] = useState<Filters>({
     elements: [],
@@ -61,6 +61,13 @@ export const CharacterModal = (props: CharactersModalProps) => {
     }
   }
 
+  const renderFilters = () => (
+    <div className="gap-sm-2 flex flex-1 flex-col">
+      <FiltersSection type="character" filters={filters} surface="paper" onChange={setFilters} />
+      <AppearanceSection type="character" className="pb-xs-9" />
+    </div>
+  )
+
   return (
     <Modal
       opened={opened}
@@ -74,13 +81,22 @@ export const CharacterModal = (props: CharactersModalProps) => {
       }
       width="xl"
       height="full"
+      sheetLabel={isViewportMaxMD && t('general.label.filters')}
+      sheetBody={isViewportMaxMD && renderFilters()}
       noFooter
-      classNames={{ body: 'gap-sm-0 flex h-full overflow-visible! pr-0!' }}
+      classNames={{
+        body: cx('gap-sm-0 flex h-full overflow-auto!', isViewportMaxMD ? 'flex-col px-0!' : 'overflow-visible! pr-0!'),
+      }}
       data-character-modal
       onClose={onClose}
     >
       {/* LEFT SIDE */}
-      <div className="w-character-card gap-sm-0 flex min-h-0 flex-col">
+      <div
+        className={cx(
+          'gap-sm-0 flex min-h-0 flex-col',
+          isViewportMaxMD ? 'mx-xs-9' : 'min-w-character-card w-character-card',
+        )}
+      >
         {selection && (
           <SelectionSlots
             selection={selection}
@@ -89,25 +105,21 @@ export const CharacterModal = (props: CharactersModalProps) => {
             onSwapSlots={onSwapSlots}
           />
         )}
-
-        <ScrollArea className="gap-sm-2 flex flex-1 flex-col">
-          <FiltersSection type="character" filters={filters} surface="paper" onChange={setFilters} />
-          <AppearanceSection type="character" className="pb-xs-9" />
-        </ScrollArea>
+        {!isViewportMaxMD && <ScrollArea className="min-h-0 flex-1">{renderFilters()}</ScrollArea>}
       </div>
 
       {/* RIGHT SIDE */}
-      <div className="relative flex-1">
+      <div className={cx('relative flex-1', isViewportMaxMD && 'mt-sm-1 ml-xs-9 min-h-0')}>
         <ListHeader
           title={t('genshin.label.characters')}
           itemCount={listedCharacters.length}
           filterCount={countFilters(filters)}
           search={filters.search}
           surface="paper"
-          className="-top-xs-4 absolute left-0 z-10 -translate-y-full"
+          className="-top-xs-3 absolute left-0 z-10 -translate-y-full"
         />
 
-        <ScrollArea className="h-full">
+        <ScrollArea className={cx('h-full overflow-y-scroll!', isViewportMaxMD ? 'pr-xs-6!' : 'pr-xs-5!')}>
           {listedCharacters.length === 0 ? (
             <p className="text-size-sm text-color-text-subtle">{t('genshin.notice.noCharacters')}</p>
           ) : (

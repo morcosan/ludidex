@@ -141,15 +141,8 @@ export const TrialModal = (props: TrialModalProps) => {
     ))
   }
 
-  const renderFilters = (extraClass?: string) => (
-    <FiltersSection
-      type="trial"
-      trialType={type}
-      filters={filters}
-      surface="paper"
-      className={extraClass}
-      onChange={handleChangeFilters}
-    />
+  const renderFilters = () => (
+    <FiltersSection type="trial" trialType={type} filters={filters} surface="paper" onChange={handleChangeFilters} />
   )
 
   return (
@@ -168,7 +161,7 @@ export const TrialModal = (props: TrialModalProps) => {
       editable
       editing={editing}
       sheetLabel={isViewportMaxMD && t('general.label.filters')}
-      sheetBody={isViewportMaxMD && renderFilters('mt-xs-3')}
+      sheetBody={isViewportMaxMD && renderFilters()}
       noFooter
       noDismiss={formState.isDirty}
       classNames={{
@@ -197,14 +190,14 @@ export const TrialModal = (props: TrialModalProps) => {
       </div>
 
       {/* RIGHT SIDE */}
-      <div className={cx('relative flex-1', isViewportMaxMD && 'mt-sm-0 ml-xs-9 min-h-0')}>
+      <div className={cx('relative flex-1', isViewportMaxMD && 'mt-xs-9 ml-xs-9 min-h-0')}>
         <ListHeader
           title={t(type === 'domain' ? 'genshin.label.domainTrials' : 'genshin.label.bossFights')}
           itemCount={itemCount}
           filterCount={filterCount}
           search={filters.search}
           surface="paper"
-          className="-top-xs-4 absolute left-0 z-10 -translate-y-full"
+          className="-top-xs-3 absolute left-0 z-10 -translate-y-full"
         />
 
         <ScrollArea className={cx('h-full overflow-y-scroll!', isViewportMaxMD ? 'pr-xs-6!' : 'pr-xs-5!')}>

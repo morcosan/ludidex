@@ -27,7 +27,7 @@ export interface CharactersModalProps {
   onClose?: () => void
 }
 
-export const CharactersModal = (props: CharactersModalProps) => {
+export const CharacterModal = (props: CharactersModalProps) => {
   const { opened, title, selection } = props
   const { onSelect, onPickSlot, onSwapSlots, onClose } = props
   const { t } = useTranslation()
@@ -76,7 +76,7 @@ export const CharactersModal = (props: CharactersModalProps) => {
       height="full"
       noFooter
       classNames={{ body: 'gap-sm-0 flex h-full overflow-visible! pr-0!' }}
-      data-characters-modal
+      data-character-modal
       onClose={onClose}
     >
       {/* LEFT SIDE */}

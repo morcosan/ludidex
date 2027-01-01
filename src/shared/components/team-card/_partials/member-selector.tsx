@@ -6,7 +6,7 @@ import { type TeamData } from '../../../state/types'
 import { useUserDataStore } from '../../../state/use-user-data'
 import { packTeamId } from '../../../state/utils'
 import { ErrorNotice } from '../../_shared/error-notice'
-import { CharactersModal } from '../../characters-modal/characters-modal'
+import { CharacterModal } from '../../character-modal/character-modal'
 import { MemberItem } from './member-item'
 import { type TeamDraft } from './use-draft'
 
@@ -100,7 +100,7 @@ export const MemberSelector = (props: MemberSelectorProps) => {
         {editing && errorText && <ErrorNotice text={errorText} className="mt-xs-2" />}
       </div>
 
-      <CharactersModal
+      <CharacterModal
         opened={isModalOpen}
         title={modalTitle}
         selection={selection}

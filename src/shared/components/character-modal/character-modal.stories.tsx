@@ -5,11 +5,11 @@ import { useEffect, useState } from 'react'
 import { GENSHIN_CHARACTERS_BY_ID, type GenshinCharacter } from '../../data'
 import { useUserDataStore } from '../../state/use-user-data'
 import { EMPTY_USER_DATA } from '../../state/utils'
-import { CharactersModal, type CharactersModalProps, type CharactersModalSelection } from './characters-modal'
+import { CharacterModal, type CharactersModalProps, type CharactersModalSelection } from './character-modal'
 
 const meta: Meta = {
   title: 'App / Components / Characters Modal',
-  ...defineMeta(CharactersModal, {
+  ...defineMeta(CharacterModal, {
     props: {
       opened: false,
       title: 'Stellar Sandrone DPS',
@@ -73,7 +73,7 @@ const meta: Meta = {
             Open modal
           </Button>
 
-          <CharactersModal
+          <CharacterModal
             {...props}
             opened={opened}
             selection={selection}
@@ -107,7 +107,7 @@ const meta: Meta = {
   },
 }
 
-const Default: StoryObj<typeof CharactersModal> = {
+const Default: StoryObj<typeof CharacterModal> = {
   tags: ['autodocs', 'controls'],
 }
 

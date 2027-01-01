@@ -75,7 +75,7 @@ export default function Page() {
   useClickOutside({
     enabled: isPreviewOpen,
     insiders: [
-      '[data-characters-modal]',
+      '[data-character-modal]',
       '[data-team-delete-modal]',
       '[data-team-item]',
       '[data-trials-modal]',

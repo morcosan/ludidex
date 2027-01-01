@@ -8,6 +8,7 @@ const meta: Meta = {
     props: {
       tokenKeys: { itemWidth: 'md-9', minGap: 'xs-9', maxGap: 'sm-3' },
       renderCells: undefined,
+      centered: false,
       maxCols: 30,
       className: 'mx-md-0 border',
     },

@@ -10,38 +10,42 @@ export interface ItemListTokenKeys {
 export interface ItemListProps {
   tokenKeys: ItemListTokenKeys
   renderCells: (style: CSSProperties) => ReactNode
+  centered?: boolean
   maxCols?: number
   className?: string
 }
 
 export const ItemList = (props: ItemListProps) => {
-  const { tokenKeys, renderCells, maxCols = 30, className } = props
+  const { tokenKeys, renderCells, centered, maxCols = 30, className } = props
   const { tokens } = useThemeService()
+  const itemWidth = tokens.spacing[tokenKeys.itemWidth]
+  const minGap = tokens.spacing[tokenKeys.minGap]
+  const maxGap = tokens.spacing[tokenKeys.maxGap]
 
   const cellStyle: CSSProperties = {
     display: 'flex',
     flex: 1,
     minWidth: 'fit-content',
     maxWidth: 'calc({itemWidth} + {maxGapX} - {minGapX})'
-      .replace('{itemWidth}', tokens.spacing[tokenKeys.itemWidth])
-      .replace('{maxGapX}', tokens.spacing[tokenKeys.maxGap])
-      .replace('{minGapX}', tokens.spacing[tokenKeys.minGap]),
-    marginBottom: tokens.spacing[tokenKeys.maxGap],
+      .replace('{itemWidth}', itemWidth)
+      .replace('{maxGapX}', maxGap)
+      .replace('{minGapX}', minGap),
+    marginBottom: maxGap,
   }
   const listStyle: CSSProperties = {
-    gap: `0 ${tokens.spacing[tokenKeys.minGap]}`,
-    marginBottom: `calc(-1 * ${tokens.spacing[tokenKeys.maxGap]})`,
+    gap: `0 ${minGap}`,
+    marginBottom: `calc(-1 * ${maxGap})`,
   }
 
   return (
     <div className={className}>
-      <ul className="flex flex-wrap" style={listStyle}>
+      <ul className={cx('flex flex-wrap', centered ? 'justify-center' : '')} style={listStyle}>
         {/* CELLS */}
         {renderCells(cellStyle)}
 
         {/* SPACE FILLER */}
         {Array.from({ length: maxCols }, (_, index) => (
-          <li key={index} className="flex-1" style={{ minWidth: tokens.spacing[tokenKeys.itemWidth] }} />
+          <li key={index} className="flex-1" style={{ minWidth: itemWidth, maxWidth: itemWidth }} />
         ))}
       </ul>
     </div>

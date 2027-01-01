@@ -16,7 +16,7 @@ import { SlotCorner } from './_partials/slot-corner'
 
 export { type CharactersModalSelection }
 
-export interface CharactersModalProps {
+export interface CharacterModalProps {
   opened: boolean
   title: string
   selection?: CharactersModalSelection
@@ -27,7 +27,7 @@ export interface CharactersModalProps {
   onClose?: () => void
 }
 
-export const CharacterModal = (props: CharactersModalProps) => {
+export const CharacterModal = (props: CharacterModalProps) => {
   const { opened, title, selection, onSelect, onPickSlot, onSwapSlots, onClose } = props
   const { t } = useTranslation()
   const { isViewportMaxMD } = useViewportService()

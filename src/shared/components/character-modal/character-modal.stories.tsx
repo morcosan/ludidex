@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { GENSHIN_CHARACTERS_BY_ID, type GenshinCharacter } from '../../data'
 import { useUserDataStore } from '../../state/use-user-data'
 import { EMPTY_USER_DATA } from '../../state/utils'
-import { CharacterModal, type CharactersModalProps, type CharactersModalSelection } from './character-modal'
+import { CharacterModal, type CharacterModalProps, type CharactersModalSelection } from './character-modal'
 
 const meta: Meta = {
   title: 'App / Components / Character Modal',
@@ -22,7 +22,7 @@ const meta: Meta = {
     events: ['onSelect', 'onPickSlot', 'onSwapSlots', 'onClose'],
     clearDefaults: ['title', 'selection'],
 
-    render: (props: CharactersModalProps) => {
+    render: (props: CharacterModalProps) => {
       // eslint-disable-next-line react-hooks/rules-of-hooks
       const [opened, setOpened] = useState(props.opened)
       // eslint-disable-next-line react-hooks/rules-of-hooks

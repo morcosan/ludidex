@@ -8,7 +8,7 @@ import { EMPTY_USER_DATA } from '../../state/utils'
 import { CharacterModal, type CharactersModalProps, type CharactersModalSelection } from './character-modal'
 
 const meta: Meta = {
-  title: 'App / Components / Characters Modal',
+  title: 'App / Components / Character Modal',
   ...defineMeta(CharacterModal, {
     props: {
       opened: false,

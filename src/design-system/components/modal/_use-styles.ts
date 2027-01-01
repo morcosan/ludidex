@@ -1,6 +1,6 @@
-import { useViewportService } from '@design-system'
 import { type CSSObject } from '@emotion/react'
 import { useThemeService } from '../../services/theme-service'
+import { useViewportService } from '../../services/viewport-service'
 import { CSS__FIXED_OVERLAY } from '../../utilities/css-utils'
 import { ANIM_TIME, type ModalProps } from './_types'
 

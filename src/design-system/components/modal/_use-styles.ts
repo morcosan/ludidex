@@ -81,7 +81,6 @@ export const useStyles = (props: Props) => {
     position: 'relative',
     display: 'flex',
     flexDirection: 'column',
-    gap: cssVars.modalCardGapY,
     width: '100%',
     padding: cssVars.modalCardPY,
     paddingLeft: cssVars.modalCardPL,
@@ -95,6 +94,7 @@ export const useStyles = (props: Props) => {
   const modalBodyCss: CSSObject = {
     flex: '1 1 0%',
     minHeight: 0,
+    marginTop: cssVars.modalCardGapY,
     marginLeft: `calc(-1 * ${cssVars.modalCardPL})`,
     marginRight: `calc(-1 * ${cssVars.modalCardPR})`,
     padding: `${tokens.spacing['a11y-padding']} 0`,
@@ -116,6 +116,8 @@ export const useStyles = (props: Props) => {
     display: noFooter ? 'none' : 'flex',
     alignItems: 'center',
     flexWrap: 'wrap',
+    marginTop: cssVars.modalCardGapY,
+    marginBottom: cssVars.modalCardGapY,
   }
   const actionsCss: CSSObject = {
     display: 'flex',
@@ -151,7 +153,6 @@ export const useStyles = (props: Props) => {
     flexDirection: 'column',
     alignItems: 'center',
     height: '100%',
-    paddingBottom: tokens.spacing['xs-2'],
     border: `1px solid ${tokens.color['border-subtle']}`,
     borderBottom: 'none',
     borderTopLeftRadius: tokens.radius['xl'],
@@ -160,6 +161,13 @@ export const useStyles = (props: Props) => {
     transform: isSheetOpen ? 'translateY(0)' : 'translateY(100%)',
     transition: isSheetOpen ? `transform ${ANIM_TIME.SHOW}ms ease-out` : `transform ${ANIM_TIME.HIDE}ms ease-in`,
   }
+  const sheetBodyCss: CSSObject = {
+    height: '100%',
+    padding: `${tokens.spacing['a11y-padding']} 0`,
+    paddingLeft: cssVars.modalCardPL,
+    paddingRight: cssVars.modalCardPR,
+    overflowY: 'scroll',
+  }
   const sheetHandleCss: CSSObject = {
     width: tokens.spacing['sm-7'],
     height: tokens.spacing['xs-1'],
@@ -167,13 +175,6 @@ export const useStyles = (props: Props) => {
     marginBottom: tokens.spacing['xs-1'],
     borderRadius: tokens.radius['max'],
     background: tokens.color['grey-5'],
-  }
-  const sheetBodyCss: CSSObject = {
-    height: '100%',
-    padding: `${tokens.spacing['a11y-padding']} 0`,
-    paddingLeft: cssVars.modalCardPL,
-    paddingRight: cssVars.modalCardPR,
-    overflowY: 'scroll',
   }
 
   return {

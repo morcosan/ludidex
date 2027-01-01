@@ -1,5 +1,5 @@
 import { Modal, ScrollArea, useViewportService } from '@design-system'
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { useTranslation } from 'react-i18next'
 import { type CharacterData, type ItemSize } from '../../state/types'
 import { useUserLocalPrefsStore } from '../../state/use-user-local-prefs'
@@ -69,6 +69,24 @@ export const CharacterModal = (props: CharacterModalProps) => {
     }
   }
 
+  const renderCell = (char: CharacterData, cellStyle: CSSProperties) => {
+    const slotIndex = getCharSlotIndex(char)
+    return (
+      <li key={char.id} className="relative" style={cellStyle}>
+        <CharacterItem
+          character={char}
+          selected={slotIndex > -1}
+          size={userSettings.charItemSize}
+          topLabel={userSettings.charLabelTop && computeLabel(char, userSettings.charLabelTop)}
+          botLabel={userSettings.charLabelBottom && computeLabel(char, userSettings.charLabelBottom)}
+          onClick={onClickCharacter}
+        >
+          {slotIndex > -1 && <SlotCorner digit={String(slotIndex + 1)} selected />}
+        </CharacterItem>
+      </li>
+    )
+  }
+
   const renderFilters = () => (
     <div className="gap-sm-2 flex flex-1 flex-col">
       <FiltersSection type="character" filters={filters} surface="paper" onChange={setFilters} />
@@ -134,25 +152,7 @@ export const CharacterModal = (props: CharacterModalProps) => {
           ) : (
             <ItemList
               tokenKeys={tokenKeys}
-              renderCells={(cellStyle) => {
-                return listedCharacters.map((char) => {
-                  const slotIndex = getCharSlotIndex(char)
-                  return (
-                    <li key={char.id} className="relative" style={cellStyle}>
-                      <CharacterItem
-                        character={char}
-                        selected={slotIndex > -1}
-                        size={userSettings.charItemSize}
-                        topLabel={userSettings.charLabelTop && computeLabel(char, userSettings.charLabelTop)}
-                        botLabel={userSettings.charLabelBottom && computeLabel(char, userSettings.charLabelBottom)}
-                        onClick={onClickCharacter}
-                      >
-                        {slotIndex > -1 && <SlotCorner digit={String(slotIndex + 1)} selected />}
-                      </CharacterItem>
-                    </li>
-                  )
-                })
-              }}
+              renderCells={(cellStyle) => listedCharacters.map((char) => renderCell(char, cellStyle))}
               centered={isViewportMaxMD}
             />
           )}

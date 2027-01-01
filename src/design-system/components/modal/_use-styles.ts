@@ -137,12 +137,16 @@ export const useStyles = (props: Props) => {
     marginRight: `calc(-1 * ${cssVars.modalCardPR} + ${tokens.spacing['xs-1']})`,
     borderTop: `1px solid ${tokens.color['border-subtle']}`,
   }
-  const sheetCardCss: CSSObject = {
+  const sheetRootCss: CSSObject = {
     position: 'absolute',
     inset: 0,
     top: tokens.spacing['md-5'],
     bottom: `calc(${tokens.spacing['field-h-xs']} + ${tokens.spacing['xs-0']} + 3px)`,
-    height: isSheetOpen ? 'unset' : 0,
+    overflow: 'hidden',
+    pointerEvents: isSheetOpen ? 'auto' : 'none',
+  }
+  const sheetCardCss: CSSObject = {
+    height: '100%',
     paddingTop: tokens.spacing['xs-7'],
     paddingBottom: tokens.spacing['xs-2'],
     border: `1px solid ${tokens.color['border-subtle']}`,
@@ -150,8 +154,8 @@ export const useStyles = (props: Props) => {
     borderTopLeftRadius: tokens.radius['xl'],
     borderTopRightRadius: tokens.radius['xl'],
     backgroundColor: tokens.color['bg-sheet'],
-    opacity: isSheetOpen ? 1 : 0,
-    overflowY: 'hidden',
+    transform: isSheetOpen ? 'translateY(0)' : 'translateY(100%)',
+    transition: isSheetOpen ? `transform ${ANIM_TIME.SHOW}ms ease-out` : `transform ${ANIM_TIME.HIDE}ms ease-in`,
   }
   const sheetBodyCss: CSSObject = {
     height: '100%',
@@ -175,5 +179,6 @@ export const useStyles = (props: Props) => {
     sheetBodyCss,
     sheetCardCss,
     sheetDockCss,
+    sheetRootCss,
   }
 }

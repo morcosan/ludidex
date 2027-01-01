@@ -52,6 +52,7 @@ export const Modal = (props: ModalProps) => {
     sheetBodyCss,
     sheetCardCss,
     sheetDockCss,
+    sheetRootCss,
   } = useStyles({ ...props, height, width, isVisible, isSheetOpen, stackIndex })
   const dataProps = useDataProps(props)
   const modalId = useId()
@@ -165,8 +166,10 @@ export const Modal = (props: ModalProps) => {
                         {sheetIcon}
                       </Button>
                     </div>
-                    <div css={sheetCardCss} aria-hidden={isSheetOpen ? 'false' : 'true'}>
-                      <div css={sheetBodyCss}>{sheetBody}</div>
+                    <div css={sheetRootCss} aria-hidden={isSheetOpen ? 'false' : 'true'}>
+                      <div css={sheetCardCss}>
+                        <div css={sheetBodyCss}>{sheetBody}</div>
+                      </div>
                     </div>
                   </>
                 )}

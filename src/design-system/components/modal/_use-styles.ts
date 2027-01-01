@@ -103,7 +103,6 @@ export const useStyles = (props: Props) => {
     paddingLeft: cssVars.modalCardPL,
     paddingRight: `calc(${cssVars.modalCardPR} - ${tokens.spacing['scrollbar-w']})`,
     overflowY: 'scroll',
-    filter: isSheetOpen ? `blur(${tokens.blur['xs']})` : undefined,
   }
   const headerCss: CSSObject = {
     display: 'flex',
@@ -113,7 +112,6 @@ export const useStyles = (props: Props) => {
     fontSize: tokens.fontSize['lg'],
     fontWeight: tokens.fontWeight['lg'],
     lineHeight: 1,
-    filter: isSheetOpen ? `blur(${tokens.blur['xs']})` : undefined,
   }
   const footerCss: CSSObject = {
     display: noFooter ? 'none' : 'flex',
@@ -146,19 +144,28 @@ export const useStyles = (props: Props) => {
   }
   const sheetRootCss: CSSObject = {
     position: 'absolute',
-    inset: '-1px',
+    inset: 0,
     bottom: cssVars.sheetPosBottom,
     borderTopLeftRadius: cssVars.modalCardRadius,
     borderTopRightRadius: cssVars.modalCardRadius,
-    background: isSheetOpen ? tokens.color['black-alpha-6'] : 'none',
     pointerEvents: isSheetOpen ? 'auto' : 'none',
     zIndex: tokens.zIndex['lv1'],
+    '&::before': {
+      position: 'absolute',
+      inset: '-1px',
+      content: '""',
+      borderRadius: 'inherit',
+      backgroundColor: tokens.color['black-alpha-2'],
+      backdropFilter: isSheetOpen ? `blur(${tokens.blur['xs']})` : undefined,
+      opacity: isSheetOpen ? 1 : 0,
+      pointerEvents: 'none',
+      transition: isSheetOpen ? `opacity ${ANIM_TIME.SHOW}ms ease-out` : `opacity ${ANIM_TIME.HIDE}ms ease-in`,
+    },
   }
   const sheetClipCss: CSSObject = {
     position: 'absolute',
     inset: 0,
     top: tokens.spacing['md-7'],
-    bottom: cssVars.sheetPosBottom,
     overflow: 'hidden',
   }
   const sheetCardCss: CSSObject = {

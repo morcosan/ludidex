@@ -34,7 +34,7 @@ export const NavMenu = (props: SidebarProps) => {
         <span
           className={cx(
             'pt-xs-0 leading-xs font-weight-xl flex-1 tracking-wider',
-            'text-size-xs text-color-yellow-1 text-stroke-color-black-alpha-5',
+            'text-size-xs text-color-yellow-1 text-stroke-color-black-alpha-6',
             collapsed && 'hidden',
           )}
         >

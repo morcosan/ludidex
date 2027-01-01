@@ -15,10 +15,12 @@ export const useStyles = (props: Props) => {
   const { tokens } = useThemeService()
   const { isViewportMaxMD } = useViewportService()
 
+  const isMobile = isViewportMaxMD
+  const canDismiss = !noDismiss && !isMobile
   const cssVars = {
-    modalOverlayBgColor: noDismiss ? tokens.color['modal-overlay-strong'] : tokens.color['modal-overlay-subtle'],
-    modalOverlayBlur: noDismiss ? `blur(${tokens.blur['default']})` : `blur(${tokens.blur['subtle']})`,
-    modalMargin: isViewportMaxMD ? tokens.spacing['xs-5'] : tokens.spacing['xs-9'],
+    modalOverlayBgColor: canDismiss ? tokens.color['modal-overlay-subtle'] : tokens.color['modal-overlay-strong'],
+    modalOverlayBlur: canDismiss ? `blur(${tokens.blur['subtle']})` : `blur(${tokens.blur['default']})`,
+    modalMargin: isMobile ? tokens.spacing['xs-5'] : tokens.spacing['xs-9'],
     modalCardPL: tokens.spacing['xs-9'],
     modalCardPR: tokens.spacing['xs-7'],
     modalCardPY: tokens.spacing['xs-5'],
@@ -128,11 +130,11 @@ export const useStyles = (props: Props) => {
   }
   const iconButtonsCss: CSSObject = {
     position: 'absolute',
-    top: `calc(-1 * ${tokens.spacing[isViewportMaxMD ? 'xs-4' : 'xs-5']})`,
-    right: `calc(-1 * ${tokens.spacing[isViewportMaxMD ? 'xs-4' : 'xs-5']})`,
+    top: `calc(-1 * ${tokens.spacing[isMobile ? 'xs-4' : 'xs-5']})`,
+    right: `calc(-1 * ${tokens.spacing[isMobile ? 'xs-4' : 'xs-5']})`,
     display: 'flex',
     alignItems: 'center',
-    gap: tokens.spacing['xs-7'],
+    gap: isMobile ? tokens.spacing['xs-9'] : tokens.spacing['xs-7'],
     zIndex: tokens.zIndex['lv2'],
   }
   const sheetDockCss: CSSObject = {
@@ -155,7 +157,7 @@ export const useStyles = (props: Props) => {
       inset: '-1px',
       content: '""',
       borderRadius: 'inherit',
-      backgroundColor: tokens.color['black-alpha-2'],
+      backgroundColor: tokens.color['black-alpha-3'],
       backdropFilter: isSheetOpen ? `blur(${tokens.blur['xs']})` : undefined,
       opacity: isSheetOpen ? 1 : 0,
       pointerEvents: 'none',

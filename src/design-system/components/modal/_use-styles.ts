@@ -1,3 +1,4 @@
+import { useViewportService } from '@design-system'
 import { type CSSObject } from '@emotion/react'
 import { useThemeService } from '../../services/theme-service'
 import { CSS__FIXED_OVERLAY } from '../../utilities/css-utils'
@@ -11,11 +12,12 @@ interface Props extends ModalProps {
 export const useStyles = (props: Props) => {
   const { height, isVisible, noDismiss, noFooter, stackIndex, width, zIndex } = props
   const { tokens } = useThemeService()
+  const { isViewportMaxMD } = useViewportService()
 
   const cssVars = {
     modalOverlayBgColor: noDismiss ? tokens.color['modal-overlay-strong'] : tokens.color['modal-overlay-subtle'],
     modalOverlayBlur: noDismiss ? `blur(${tokens.blur['default']})` : `blur(${tokens.blur['subtle']})`,
-    modalMargin: tokens.spacing['xs-9'],
+    modalMargin: isViewportMaxMD ? tokens.spacing['xs-5'] : tokens.spacing['xs-9'],
     modalCardPL: tokens.spacing['xs-9'],
     modalCardPR: tokens.spacing['xs-7'],
     modalCardPY: tokens.spacing['xs-5'],
@@ -119,6 +121,14 @@ export const useStyles = (props: Props) => {
     gap: tokens.spacing['xs-9'],
     marginLeft: 'auto',
   }
+  const iconButtonsCss: CSSObject = {
+    position: 'absolute',
+    top: `calc(-1 * ${tokens.spacing[isViewportMaxMD ? 'xs-4' : 'xs-5']})`,
+    right: `calc(-1 * ${tokens.spacing[isViewportMaxMD ? 'xs-4' : 'xs-5']})`,
+    display: 'flex',
+    alignItems: 'center',
+    gap: tokens.spacing['xs-7'],
+  }
 
   return {
     actionsCss,
@@ -126,6 +136,7 @@ export const useStyles = (props: Props) => {
     cssVars,
     footerCss,
     headerCss,
+    iconButtonsCss,
     modalBodyCss,
     modalCardCss,
     modalRootCss,

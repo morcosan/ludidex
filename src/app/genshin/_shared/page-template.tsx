@@ -51,7 +51,7 @@ export const PageTemplate = (props: PageTemplateProps) => {
     onChangeFilters,
   } = props
   const { t } = useTranslation()
-  const { isViewportMinXS, isViewportMaxLG, isViewportMaxXL } = useViewportService()
+  const { isViewportMaxXS, isViewportMaxLG, isViewportMaxXL } = useViewportService()
   const { viewId, viewName, tabParam, handleTabChange } = useViewNavContext()
   const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false)
   const [isViewMenuOpen, setIsViewMenuOpen] = useState(false)
@@ -60,6 +60,12 @@ export const PageTemplate = (props: PageTemplateProps) => {
   const activeTab = tabItems?.some(({ id }) => id === tabParam) ? tabParam : tabItems?.[0]?.id
   const currSectionFilters = isViewportMaxXL ? { ...sectionFilters, ...topBarFilters } : sectionFilters
   const panelClass = cx('px-xs-8 pt-xs-4 pb-xs-6 gap-y-sm-5 flex h-full flex-col overflow-y-auto')
+
+  const bcConfig = isViewportMaxXS
+    ? { filterCount: 0, search: '' } // No filters, no search
+    : isViewportMaxLG
+      ? { filterCount: filterCount + (topBarFilters.search ? 1 : 0), search: '' } // Filters, but no search
+      : { filterCount: filterCount, search: topBarFilters.search } // Both filters and search
 
   useClickOutside({
     enabled: isViewMenuOpen,
@@ -90,8 +96,8 @@ export const PageTemplate = (props: PageTemplateProps) => {
           title={title}
           itemCount={itemCount}
           viewName={viewName}
-          filterCount={isViewportMinXS ? (isViewportMaxLG ? filterCount + 1 : filterCount) : 0}
-          search={isViewportMinXS ? (isViewportMaxLG ? '' : topBarFilters.search) : ''}
+          filterCount={bcConfig.filterCount}
+          search={bcConfig.search}
         />
 
         {/* TABS */}

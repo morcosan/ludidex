@@ -1,9 +1,9 @@
-import { ImageSlideshow } from '@app-shared/components'
+import { ImageSlideshow, type ImageSlideshowHandle } from '@app-shared/components'
 import { BACKGROUND_SWAP_DURATION, BACKGROUND_SWAP_INTERVAL, type Game } from '@app-shared/data'
 import { useUserAssetsStore } from '@app-shared/state/use-user-assets'
 import { CSS__GLASS_BG, MOBILE_LAYOUT_MARGIN, MOBILE_NAVBAR_HEIGHT } from '@app-shared/utils/css-utils'
 import { useClickOutside } from '@app-shared/utils/use-click-outside'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Outlet } from 'react-router'
 import { type AppRoute } from '../../routes'
 import { AppMenu } from './_mobile-partials/app-menu'
@@ -21,6 +21,8 @@ export const MobileLayout = (props: MobileLayoutProps) => {
   const { hrefConfig, currGame, currRoutes } = props
   const { navbarRef } = useNavbarContext()
   const { getGameBackgrounds } = useUserAssetsStore()
+  const bgSlideshowRef = useRef<ImageSlideshowHandle>(null)
+  const [isBgLoading, setIsBgLoading] = useState(false)
   const [isNavMenuOpen, setIsNavMenuOpen] = useState(false)
 
   useClickOutside({
@@ -32,9 +34,11 @@ export const MobileLayout = (props: MobileLayoutProps) => {
   return (
     <div className="relative flex h-full flex-col">
       <ImageSlideshow
+        ref={bgSlideshowRef}
         srcs={getGameBackgrounds()}
         interval={BACKGROUND_SWAP_INTERVAL}
         transition={BACKGROUND_SWAP_DURATION}
+        onLoading={setIsBgLoading}
         className="absolute! inset-0 -z-10"
       />
 
@@ -59,6 +63,8 @@ export const MobileLayout = (props: MobileLayoutProps) => {
         currGame={currGame}
         currRoutes={currRoutes}
         hrefConfig={hrefConfig}
+        isBgLoading={isBgLoading}
+        onClickNextBg={() => bgSlideshowRef.current?.next()}
         onClose={() => setIsNavMenuOpen(false)}
       />
     </div>

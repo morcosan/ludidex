@@ -98,26 +98,27 @@ export const TagsModal = (props: TagsModalProps) => {
       width="md"
       noDismiss={formState.isDirty}
       actions={<TagsSaveButton control={control} onClick={handleClickSave} label={t('general.action.applyChanges')} />}
+      classNames={{ body: 'gap-y-xs-3 flex h-fit flex-col' }}
       onClose={onClose}
     >
-      <div className="gap-y-xs-3 flex flex-col">
-        {showError && (
-          <Controller
-            control={control}
-            name="tags"
-            render={({ field }) =>
-              field.value.some(({ invalid }) => invalid) ? (
-                <p role="alert" className="text-size-sm text-color-red-11 gap-xs-1 mb-xs-4 flex items-center">
-                  <FontAwesomeIcon icon={faTriangleExclamation} aria-hidden />
-                  {t('general.notice.invalidTagLabels')}
-                </p>
-              ) : (
-                <></>
-              )
-            }
-          />
-        )}
+      {showError && (
+        <Controller
+          control={control}
+          name="tags"
+          render={({ field }) =>
+            field.value.some(({ invalid }) => invalid) ? (
+              <p role="alert" className="text-size-sm text-color-red-11 gap-xs-1 mb-xs-4 flex items-center">
+                <FontAwesomeIcon icon={faTriangleExclamation} aria-hidden />
+                {t('general.notice.invalidTagLabels')}
+              </p>
+            ) : (
+              <></>
+            )
+          }
+        />
+      )}
 
+      <div className="min-w-xl-8">
         <table className="w-full table-fixed">
           <thead>
             <tr className="text-left">

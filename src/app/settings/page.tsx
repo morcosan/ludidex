@@ -3,7 +3,7 @@ import { Button, ScrollArea, TextHighlight } from '@design-system'
 import { type ParseKeys } from 'i18next'
 import { type ComponentType, useCallback, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useLocation, useSearchParams } from 'react-router'
+import { useLocation, useOutletContext, useSearchParams } from 'react-router'
 import { type SectionProps } from './_partials/types'
 import { useSearchMap } from './_partials/use-search-map'
 import { DataSection } from './_sections/data-section'
@@ -17,10 +17,12 @@ interface SettingSection {
 
 export default function Page() {
   const { t } = useTranslation()
+  const { navbarRef } = useOutletContext<{ navbarRef: HTMLElement | null }>()
   const searchMap = useSearchMap()
   const { hash } = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
   const [keyword, setKeyword] = useState(searchParams.get('search') ?? '')
+  const isMobile = Boolean(navbarRef)
 
   const handleSearchChange = useCallback(
     (value: string) => {
@@ -59,22 +61,24 @@ export default function Page() {
   return (
     <div className="flex h-full">
       {/* LEFT SIDE */}
-      <nav className="w-lg-1 gap-xs-2 mx-xs-9 flex flex-col">
-        {sections.map(({ id, labelKey }) => (
-          <Button
-            key={id}
-            linkHref={`${searchParams.size ? `?${searchParams.toString()}` : ''}#${id}`}
-            variant="menu-default"
-            size="lg"
-            state={activeSections.some((section) => section.id === id) ? 'active' : 'disabled'}
-          >
-            {t(labelKey)}
-          </Button>
-        ))}
-      </nav>
+      {!isMobile && (
+        <nav className="w-lg-1 gap-xs-2 mx-xs-9 flex flex-col">
+          {sections.map(({ id, labelKey }) => (
+            <Button
+              key={id}
+              linkHref={`${searchParams.size ? `?${searchParams.toString()}` : ''}#${id}`}
+              variant="menu-default"
+              size="lg"
+              state={activeSections.some((section) => section.id === id) ? 'active' : 'disabled'}
+            >
+              {t(labelKey)}
+            </Button>
+          ))}
+        </nav>
+      )}
 
       {/* RIGHT SIDE */}
-      <div className="flex h-full min-w-0 flex-1 flex-col">
+      <div className={cx('flex h-full min-w-0 flex-1 flex-col', isMobile && 'p-xs-6')}>
         {/* HEADER */}
         <div className="max-w-xxl-0 mx-auto w-full">
           <div className="gap-xs-5 flex flex-col">
@@ -82,7 +86,7 @@ export default function Page() {
               id={'settings-search'}
               value={keyword}
               label={t('general.action.searchSettings')}
-              size="sm"
+              size="md"
               className="w-full"
               onChange={handleSearchChange}
             />

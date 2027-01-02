@@ -1,4 +1,4 @@
-import { PageSection } from '@app-shared/components'
+import { MenuSection } from '@app-shared/components'
 import { Button, TextHighlight } from '@design-system'
 import { faPenToSquare } from '@fortawesome/free-regular-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
@@ -16,7 +16,7 @@ export const PrefsSection = (props: SectionProps) => {
   const [isEditingTags, setIsEditingTags] = useState(false)
 
   return (
-    <PageSection id={id} title={title} className={className} classNames={{ body: 'pt-xs-5 gap-y-xs-3 flex flex-col' }}>
+    <MenuSection id={id} title={title} className={className} classNames={{ body: 'pt-xs-5 gap-y-xs-3 flex flex-col' }}>
       {/* RATINGS */}
       <div className="flex items-center">
         <TextHighlight text={`${t('general.label.ratingLabels')}:`} keyword={keyword} className={classNames?.label} />
@@ -55,6 +55,6 @@ export const PrefsSection = (props: SectionProps) => {
       <LabelsModal opened={isEditingRating} variant="rating" onClose={() => setIsEditingRating(false)} />
       <LabelsModal opened={isEditingTierList} variant="tier-list" onClose={() => setIsEditingTierList(false)} />
       <TagsModal opened={isEditingTags} onClose={() => setIsEditingTags(false)} />
-    </PageSection>
+    </MenuSection>
   )
 }

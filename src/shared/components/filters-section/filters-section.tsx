@@ -1,7 +1,7 @@
 import { Button } from '@design-system'
 import { useTranslation } from 'react-i18next'
 import { useFilters, type FiltersProps } from '../_shared/use-filters'
-import { PageSection } from '../page-section/page-section'
+import { MenuSection } from '../menu-section/menu-section'
 
 export { type Filters } from '../_shared/use-filters'
 
@@ -26,7 +26,7 @@ export const FiltersSection = (props: FiltersSectionProps) => {
   } = useFilters(props)
 
   return (
-    <PageSection
+    <MenuSection
       title={t('general.label.filters')}
       surface={surface}
       className={className}
@@ -52,6 +52,6 @@ export const FiltersSection = (props: FiltersSectionProps) => {
       {renderDomainTypes()}
       {renderBossTypes()}
       {renderNations()}
-    </PageSection>
+    </MenuSection>
   )
 }

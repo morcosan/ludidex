@@ -1,10 +1,10 @@
 import { defineMeta } from '@storybook-docs'
 import { type Meta, type StoryObj } from '@storybook/react-vite'
-import { PageSection } from './page-section'
+import { MenuSection } from './menu-section'
 
 const meta: Meta = {
-  title: 'App / Components / Page Section',
-  ...defineMeta(PageSection, {
+  title: 'App / Components / Menu Section',
+  ...defineMeta(MenuSection, {
     slots: {
       children: 'Content',
       actions: 'Actions',
@@ -22,7 +22,7 @@ const meta: Meta = {
   }),
 }
 
-const Default: StoryObj<typeof PageSection> = {
+const Default: StoryObj<typeof MenuSection> = {
   tags: ['autodocs', 'controls'],
 }
 

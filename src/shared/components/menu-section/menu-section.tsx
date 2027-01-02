@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react'
 
-export interface PageSectionProps extends ReactProps {
+export interface MenuSectionProps extends ReactProps {
   title: ReactNode
   id?: string
   surface?: 'glass' | 'paper'
@@ -12,7 +12,7 @@ export interface PageSectionProps extends ReactProps {
   }
 }
 
-export const PageSection = (props: PageSectionProps) => {
+export const MenuSection = (props: MenuSectionProps) => {
   const { id, title, actions, surface = 'glass', className, classNames, children } = props
 
   const rootClass = cx(surface === 'glass' ? 'divide-color-border-on-glass' : 'divide-color-border-subtle')

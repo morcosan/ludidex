@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react'
-import { PageSection } from '../page-section/page-section'
+import { MenuSection } from '../menu-section/menu-section'
 
 export interface SectionItem {
   key: string
@@ -20,7 +20,7 @@ interface CardSectionProps extends ReactProps {
 
 export const CardSection = ({ title, items, actions, children, classNames }: CardSectionProps) => {
   return (
-    <PageSection
+    <MenuSection
       surface="paper"
       title={title}
       actions={actions}
@@ -42,6 +42,6 @@ export const CardSection = ({ title, items, actions, children, classNames }: Car
         </dl>
       )}
       {children}
-    </PageSection>
+    </MenuSection>
   )
 }

@@ -2,7 +2,7 @@ import { SelectField, type SelectOption } from '@design-system'
 import { useTranslation } from 'react-i18next'
 import { type CharacterLabelKey, type CharacterSorting, type ItemSize } from '../../state/types'
 import { useUserLocalPrefsStore } from '../../state/use-user-local-prefs'
-import { PageSection } from '../page-section/page-section'
+import { MenuSection } from '../menu-section/menu-section'
 
 export interface AppearanceSectionProps extends ReactProps {
   type: 'character' | 'team' | 'boss' | 'domain'
@@ -49,7 +49,7 @@ export const AppearanceSection = (props: AppearanceSectionProps) => {
 
   if (type === 'domain' || type === 'boss') return null
   return (
-    <PageSection title={t('general.label.appearance')} className={className} classNames={{ body: 'gap-xs-3' }}>
+    <MenuSection title={t('general.label.appearance')} className={className} classNames={{ body: 'gap-xs-3' }}>
       {type === 'character' && (
         <>
           <div className={rowClass}>
@@ -121,6 +121,6 @@ export const AppearanceSection = (props: AppearanceSectionProps) => {
           </div>
         </>
       )}
-    </PageSection>
+    </MenuSection>
   )
 }

@@ -1,4 +1,4 @@
-import { PageSection } from '@app-shared/components'
+import { MenuSection } from '@app-shared/components'
 import { type UserData } from '@app-shared/state/types'
 import { parseUserData, USER_DATA_COOKIE_KEY, useUserDataStore } from '@app-shared/state/use-user-data'
 import { getDateAsYYYYMMDD, getTimeAsHHMMSS } from '@app-shared/utils/various'
@@ -122,7 +122,7 @@ export const DataSection = (props: SectionProps) => {
   }
 
   return (
-    <PageSection
+    <MenuSection
       id={id}
       title={title}
       className={className}
@@ -169,6 +169,6 @@ export const DataSection = (props: SectionProps) => {
         onClosed={handleClosedModal}
         onConfirm={handleConfirmImport}
       />
-    </PageSection>
+    </MenuSection>
   )
 }

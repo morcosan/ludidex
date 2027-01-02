@@ -1,4 +1,4 @@
-import { PageSection, RatingIcon, SearchField, StatusIcon, TierListIcon } from '@app-shared/components'
+import { MenuSection, RatingIcon, SearchField, StatusIcon, TierListIcon } from '@app-shared/components'
 import { Button, TextHighlight } from '@design-system'
 import { ArrowDownWideNarrowIcon, ChevronDownIcon, ChevronRightIcon, GripIcon, SwordsIcon } from 'lucide-react'
 import { memo, useCallback, useMemo, useState } from 'react'
@@ -59,7 +59,7 @@ export const ViewNavSection = () => {
   )
 
   return (
-    <PageSection
+    <MenuSection
       title={t('general.label.views')}
       actions={
         <SearchField
@@ -101,7 +101,7 @@ export const ViewNavSection = () => {
           ))}
         </>
       )}
-    </PageSection>
+    </MenuSection>
   )
 }
 

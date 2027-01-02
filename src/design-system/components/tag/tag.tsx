@@ -32,24 +32,34 @@ export const Tag = (props: TagProps) => {
   const { t } = useTranslation()
   const { tokens } = useThemeService()
 
-  const height = (() => {
-    if (size === 'xs') return tokens.spacing['tag-h-xs']
-    if (size === 'sm') return tokens.spacing['tag-h-sm']
-    if (size === 'md') return tokens.spacing['tag-h-md']
-    return ''
-  })()
-  const padding = (() => {
-    if (size === 'xs') return tokens.spacing['xs-2']
-    if (size === 'sm') return tokens.spacing['xs-3']
-    if (size === 'md') return tokens.spacing['xs-4']
-    return ''
-  })()
+  const cssVars = {
+    height: (() => {
+      if (size === 'xs') return tokens.spacing['tag-h-xs']
+      if (size === 'sm') return tokens.spacing['tag-h-sm']
+      if (size === 'md') return tokens.spacing['tag-h-md']
+      return ''
+    })(),
+    minWidth: (() => {
+      if (size === 'xs') return tokens.spacing['sm-3']
+      if (size === 'sm') return tokens.spacing['sm-4']
+      if (size === 'md') return tokens.spacing['sm-5']
+      return ''
+    })(),
+    padding: (() => {
+      if (size === 'xs') return tokens.spacing['xs-2']
+      if (size === 'sm') return tokens.spacing['xs-3']
+      if (size === 'md') return tokens.spacing['xs-4']
+      return ''
+    })(),
+  }
+
   const tagCss: CSSObject = {
     display: 'flex',
     alignItems: 'center',
-    height,
+    justifyContent: 'center',
+    height: cssVars.height,
     width: 'fit-content',
-    minWidth: 0,
+    minWidth: cssVars.minWidth,
     backgroundColor: tokens.color['grey-3'],
     border: `1px solid ${tokens.color['grey-6']}`,
     borderRadius: tokens.radius.max,
@@ -57,9 +67,9 @@ export const Tag = (props: TagProps) => {
   }
   const valueCss: CSSObject = {
     maxWidth: tokens.spacing['lg-5'],
-    padding: `0 ${padding}`,
+    padding: `0 ${cssVars.padding}`,
     fontSize: tokens.fontSize.xs,
-    lineHeight: `calc(${height} - 2px)`,
+    lineHeight: `calc(${cssVars.height} - 2px)`,
     overflow: 'hidden',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',

@@ -6,7 +6,7 @@ import { useViewportService } from '@design-system'
 import { useEffect, useRef, useState } from 'react'
 import { Outlet } from 'react-router'
 import { type AppRoute } from '../../routes'
-import { QuickSettings } from './_desktop-partials/quick-settings'
+import { SettingsPopover } from './_desktop-partials/settings-popover'
 import { GameBar } from './_shared/game-bar'
 import { NavMenu } from './_shared/nav-menu'
 import { type HrefConfig } from './types'
@@ -42,11 +42,11 @@ export const DesktopLayout = (props: DesktopLayoutProps) => {
 
       <GameBar currGame={currGame} hrefConfig={hrefConfig}>
         {/* QUICK SETTINGS */}
-        <QuickSettings
+        <SettingsPopover
           isBgLoading={isBgLoading}
           isNavCollapsed={isNavCollapsed}
-          onNextBg={() => bgSlideshowRef.current?.next()}
-          onToggleNav={() => setIsNavCollapsed((collapsed) => !collapsed)}
+          onClickNextBg={() => bgSlideshowRef.current?.next()}
+          onClickNavToggle={() => setIsNavCollapsed((collapsed) => !collapsed)}
         />
       </GameBar>
 

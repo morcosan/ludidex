@@ -52,7 +52,7 @@ export const ImportModal = (props: DataImportModalProps) => {
       onClosed={onClosed}
     >
       {importSummary && (
-        <table className="w-full table-fixed">
+        <table className="min-w-xl-2 w-full table-fixed">
           <thead>
             <tr className="border-color-border-subtle border-b">
               <th />

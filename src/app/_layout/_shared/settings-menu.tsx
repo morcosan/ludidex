@@ -31,10 +31,12 @@ export const SettingsMenu = (props: SettingsMenuProps) => {
       </div>
 
       {/* SIDEBAR EXPAND / COLLAPSE */}
-      <Button variant="menu-default" size="lg" className="w-full" onClick={onClickNavToggle}>
-        <NavIcon strokeWidth={2} aria-hidden className={cx(iconClass, 'h-xs-8')} />
-        {isNavCollapsed ? t('general.action.expandSidebar') : t('general.action.collapseSidebar')}
-      </Button>
+      {onClickNavToggle && (
+        <Button variant="menu-default" size="lg" className="w-full" onClick={onClickNavToggle}>
+          <NavIcon strokeWidth={2} aria-hidden className={cx(iconClass, 'h-xs-8')} />
+          {isNavCollapsed ? t('general.action.expandSidebar') : t('general.action.collapseSidebar')}
+        </Button>
+      )}
 
       <div className="border-color-border-subtle border-t" />
 
